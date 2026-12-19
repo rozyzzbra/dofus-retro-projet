@@ -1,0 +1,1154 @@
+======================================================================
+Antre du Kralamoure Géant (niveau 190, Abrak n°34) : 3 salle(s)
+-- salles
+  10693  Salle 1    groupe 1058 Tourbassingue | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  11096  Salle 2    groupe 1057 Roissingue 1058 Tourbassingue 1059 Bourbassingue | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  11095  Salle 3    groupe 423 Kralamoure Géant | note swf absent de overlay-local (perdu au prochain build si dist est recree) | note cases invalides (870 cases)
+-- BOSS 423 Kralamoure Géant (IA type 10)
+   stats identiques a Abrak
+   sort 1103 Kraken niv 1,2,3,4,5 : identique a Abrak
+   sort 1105 Kracheau Immobilisant niv 1,2,3,4,5 : identique a Abrak
+   sort 1106 Vulnérabilité de la Tourbière niv 1,2,3,4,5 : identique a Abrak
+   sort 1107 Invocation de Tentacule Primaire niv 1 : PO min 1->4
+   sort 1107 Invocation de Tentacule Primaire niv 2 : effets [(181, 424, 1, 0, 0)] -> [(181, 424, 2, 0, 0)] ; PO min 1->4
+   sort 1107 Invocation de Tentacule Primaire niv 3 : effets [(181, 424, 1, 0, 0)] -> [(181, 424, 3, 0, 0)] ; PO min 1->4
+   sort 1107 Invocation de Tentacule Primaire niv 4 : effets [(181, 424, 1, 0, 0)] -> [(181, 424, 4, 0, 0)] ; PO min 1->4
+   sort 1107 Invocation de Tentacule Primaire niv 5 : effets [(181, 424, 1, 0, 0)] -> [(181, 424, 5, 0, 0)] ; PO min 1->4
+   sort 1108 Invocation de Tentacule Secondaire niv 1 : PO min 1->4
+   sort 1108 Invocation de Tentacule Secondaire niv 2 : effets [(181, 1092, 1, 0, 0)] -> [(181, 1092, 2, 0, 0)] ; PO min 1->4
+   sort 1108 Invocation de Tentacule Secondaire niv 3 : effets [(181, 1092, 1, 0, 0)] -> [(181, 1092, 3, 0, 0)] ; PO min 1->4
+   sort 1108 Invocation de Tentacule Secondaire niv 4 : effets [(181, 1092, 1, 0, 0)] -> [(181, 1092, 4, 0, 0)] ; PO min 1->4
+   sort 1108 Invocation de Tentacule Secondaire niv 5 : effets [(181, 1092, 1, 0, 0)] -> [(181, 1092, 5, 0, 0)] ; PO min 1->4
+   sort 1109 Invocation de Tentacule Tertiaire niv 1 : PO min 1->4
+   sort 1109 Invocation de Tentacule Tertiaire niv 2 : effets [(181, 1091, 1, 0, 0)] -> [(181, 1091, 2, 0, 0)] ; PO min 1->4
+   sort 1109 Invocation de Tentacule Tertiaire niv 3 : effets [(181, 1091, 1, 0, 0)] -> [(181, 1091, 3, 0, 0)] ; PO min 1->4
+   sort 1109 Invocation de Tentacule Tertiaire niv 4 : effets [(181, 1091, 1, 0, 0)] -> [(181, 1091, 4, 0, 0)] ; PO min 1->4
+   sort 1109 Invocation de Tentacule Tertiaire niv 5 : effets [(181, 1091, 1, 0, 0)] -> [(181, 1091, 5, 0, 0)] ; PO min 1->4
+   sort 1110 Invocation de Tentacule Quaternaire niv 1 : PO min 1->4
+   sort 1110 Invocation de Tentacule Quaternaire niv 2 : effets [(181, 1090, 1, 0, 0)] -> [(181, 1090, 2, 0, 0)] ; PO min 1->4
+   sort 1110 Invocation de Tentacule Quaternaire niv 3 : effets [(181, 1090, 1, 0, 0)] -> [(181, 1090, 3, 0, 0)] ; PO min 1->4
+   sort 1110 Invocation de Tentacule Quaternaire niv 4 : effets [(181, 1090, 1, 0, 0)] -> [(181, 1090, 4, 0, 0)] ; PO min 1->4
+   sort 1110 Invocation de Tentacule Quaternaire niv 5 : effets [(181, 1090, 1, 0, 0)] -> [(181, 1090, 5, 0, 0)] ; PO min 1->4
+   sort 1279 Tourbe Écrasante niv 1,2,3,4,5 : effets [(124, 1000, -1, 0, -1), (950, -1, -1, 6, -1), (950, -1, -1, 7, -1), (950, -1, -1, 40, -1)] -> [(124, 1000, -1, 0, 63), (950, -1, -1, 6, 63), (950, -1, -1, 7, 63), (950, -1, -1, 40, 63)]
+   invocation 424 Tentacule Primaire : identique a Abrak
+   invocation 1090 Tentacule Quaternaire : identique a Abrak
+   invocation 1091 Tentacule Tertiaire : identique a Abrak
+   invocation 1092 Tentacule Secondaire : identique a Abrak
+   mecanique propre codee (Java, a verifier en jeu, absente du client Abrak) : Fighter.java:507
+-- autres monstres (3) : identiques a Abrak
+
+======================================================================
+Belvédère d'Ilyzaelle (niveau 190, Abrak n°35) : 6 salle(s)
+-- salles
+  11971  Salle 1    groupe 1211 Garde Havou 1212 Tireur d'Élite | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  11973  Salle 2    groupe 1212 Tireur d'Élite 1214 Palidane le Platiné  | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  11972  Salle 3    groupe 1215 Craqueleur Céleste 1216 Disciple de Turorte | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  11974  Salle 4    groupe 1213 Mage Céleste 1216 Disciple de Turorte | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  11970  Salle 5    aucun groupe | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  11976  Salle 6    groupe 1170 Ilyzaelle 1204 Cramody 1205 Mihssih 1206 Haras 1207 Yllib | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+-- BOSS 1170 Ilyzaelle (IA type 2)
+   stats identiques a Abrak
+   sort 1198 Brûlure Céleste niv 5 : identique a Abrak
+   sort 1200 Glace Disruptrice niv 5 : identique a Abrak
+   sort 1201 Bénédiction niv 5 : identique a Abrak
+   sort 1203 Inspiration Céleste niv 5 : identique a Abrak
+   sort 1204 Purification Céleste niv 5 : identique a Abrak
+   sort 1205 Pénitence niv 5 : identique a Abrak
+   sort 1206 Vol dans les Plumes niv 5 : identique a Abrak
+   mecanique propre codee (Java, a verifier en jeu, absente du client Abrak) : aucune trouvee
+-- autres monstres (10) : 5 differents
+   1205 Mihssih : note : niveaux de sorts differents selon le grade
+   1211 Garde Havou : note : niveaux de sorts differents selon le grade
+   1213 Mage Céleste : MECANIQUE sorts d Abrak absents de ce monstre : 1229 Malédiction de Faiblesse
+   1215 Craqueleur Céleste : MECANIQUE sorts d Abrak absents de ce monstre : 1240 Éboulement
+   1216 Disciple de Turorte : note : niveaux de sorts differents selon le grade
+
+======================================================================
+Sanctuaire de Qu'Tan (niveau 190, Abrak n°36) : 6 salle(s)
+-- salles
+  11965  Salle 1    groupe 1209 Chafer Maudit 1210 Chafer Archer Maudit | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  11966  Salle 2    groupe 1210 Chafer Archer Maudit 1217 Chafer Lamicel | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  11967  Salle 3    groupe 1218 Petit Démon Rapide 1219 Envoyé des Abysses | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  11968  Salle 4    groupe 1218 Petit Démon Rapide 1220 Sorcier Démon | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  11969  Salle 5    aucun groupe | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  11975  Salle 6    groupe 1195 Qu'Tan 1197 Sbire de Qu'Tan 1210 Chafer Archer Maudit | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+-- BOSS 1195 Qu'Tan (IA type 2)
+   note : niveaux de sorts differents selon le grade
+   sort 1176 Leutir de KuTan niv 5 : effets [(111, 1, -1, 0, 2), (128, 1, -1, 0, 1), (128, 7, -1, 0, -1), (169, 1, -1, 0, -1), (265, 50, -1, 0, 2), (781, -1, -1, 0, 1)] -> [(111, 1, -1, 0, 2), (128, 1, -1, 0, 1), (128, 7, -1, 0, 63), (169, 1, -1, 0, 63), (265, 50, -1, 0, 2), (781, -1, -1, 0, 1)]
+   sort 1178 Malédiction de Ku'Tan niv 5 : effets [(116, 2, 3, 0, 4), (171, 50, -1, 0, 4)] -> [(171, 50, -1, 0, 4)] ; critiques [(116, 3, -1, 0, 5), (171, 50, -1, 0, 5)] -> [(171, 50, -1, 0, 5)] ; zones PaPaPaPa->PaPa
+   sort 1179 Lacération de Ku'Tan niv 5 : identique a Abrak
+   sort 1180 Lacération Cruelle niv 5 : effets [(94, 201, 400, 0, 0), (152, 200, -1, 0, 2), (154, 200, -1, 0, 2), (155, 200, -1, 0, 2), (156, 200, -1, 0, 2), (157, 200, -1, 0, 2)] -> [(94, 201, 400, 0, 0), (101, 1, 2, 0, 1), (101, 2, -1, 0, 1), (101, 3, -1, 0, 1), (120, 1, -1, 0, 0), (120, 1, -1, 0, 0), (120, 1, -1, 0, 0), (152, 200, -1, 0, 2), (154, 200, -1, 0, 2), (155, 200, -1, 0, 2), (156, 200, -1, 0, 2), (157, 200, -1, 0, 2), (666, 0, -1, 0, 0), (666, 0, -1, 0, 0), (666, 0, -1, 0, 0)] ; zones PaPaPaPaPaPa->PaPaPaPaPaPaPaPaPaPaPaPaPaPaPa
+   sort 1191 Invocation de Diablotin niv 5 : relance 0->3
+   sort 1196 Captation Explosive niv 5 : zones PaCcPaCcCc->PaCcPaPaCc
+   sort 1479 Ici ou Là niv 1 : effets [(8, -1, -1, 0, 0), (96, 11, 30, 0, 0), (97, 11, 30, 0, 0), (98, 11, 30, 0, 0), (99, 11, 30, 0, 0), (100, 11, 30, 0, 0), (100, 21, 40, 0, 0), (140, 1, -1, 0, 0)] -> [(96, 81, 100, 0, 0), (97, 81, 100, 0, 0), (98, 81, 100, 0, 0), (99, 81, 100, 0, 0), (100, 81, 100, 0, 0), (100, 81, 100, 0, 0)] ; zones PaPaPaPaPaPaPaPa->PaPaPaPaPaPa
+   sort 1479 Ici ou Là niv 5 : effets [(8, -1, -1, 0, 0), (96, 11, 30, 0, 0), (97, 11, 30, 0, 0), (98, 11, 30, 0, 0), (99, 11, 30, 0, 0), (100, 11, 30, 0, 0), (100, 21, 40, 0, 0), (140, 1, -1, 0, 0)] -> [(8, -1, -1, 0, 0), (96, 81, 100, 0, 0), (97, 81, 100, 0, 0), (98, 81, 100, 0, 0), (99, 81, 100, 0, 0), (100, 81, 100, 0, 0)] ; zones PaPaPaPaPaPaPaPa->PaPaPaPaPaPa
+   sort 4168 Glyphe Enflammé niv 1 : identique a Abrak
+   invocation 1198 Diablotin Rouge (Invocation) : note : niveaux de sorts differents selon le grade
+   invocation 1199 Diablotin Jaune (Invocation) : note : niveaux de sorts differents selon le grade
+   invocation 1200 Diablotin Bleu (Invocation) : note : niveaux de sorts differents selon le grade
+   invocation 1203 Diablotin Vert (Invocation) : note : niveaux de sorts differents selon le grade
+   mecanique propre codee (Java, a verifier en jeu, absente du client Abrak) : aucune trouvee
+-- BOSS 1197 Sbire de Qu'Tan (IA type 2)
+   stats identiques a Abrak
+   sort 1181 Trait Magique niv 5 : identique a Abrak
+   sort 1182 Étreinte Vampirique niv 5 : identique a Abrak
+   sort 1266 Lenteur niv 5 : PA 4->3
+   sort 1267 Frénésie du Démon niv 5 : identique a Abrak
+   sort 1690 Boufinvoc niv 5 : identique a Abrak
+   mecanique propre codee (Java, a verifier en jeu, absente du client Abrak) : aucune trouvee
+-- autres monstres (6) : 3 differents
+   1210 Chafer Archer Maudit : MECANIQUE sorts d Abrak absents de ce monstre : 1222 Flèche Souillée
+   1217 Chafer Lamicel : MECANIQUE sorts d Abrak absents de ce monstre : 1223 Embourbement ; MECANIQUE sorts en plus (pas chez Abrak) : 647 Euphorie Malsaine
+   1220 Sorcier Démon : MECANIQUE sorts d Abrak absents de ce monstre : 1229 Malédiction de Faiblesse
+
+======================================================================
+Sanctuaire de Pandala (niveau 190, Abrak n°37) : 0 salle(s)
+  note : Abrak ne donne aucune salle pour ce donjon (pas de liste client)
+
+======================================================================
+Donjon Fungus (niveau 180, Abrak n°32) : 6 salle(s)
+-- salles
+  11931  Salle 1    groupe 1153 Tromperelle 1154 Champaknyde 1155 Champodonte 1156 Champmane 1157 Champbis | note la data du Lua serveur ne correspond pas au swf client (serveur et client voient 2 cartes differentes)
+  11932  Salle 2    groupe 1155 Champodonte 1157 Champbis 1158 Champ à Gnons
+  11933  Salle 3    groupe 1153 Tromperelle 1154 Champaknyde 1156 Champmane
+  11940  Salle 4    groupe 1153 Tromperelle 1154 Champaknyde 1155 Champodonte 1156 Champmane 1157 Champbis 1158 Champ à Gnons
+  11941  Salle 5    groupe 1153 Tromperelle 1154 Champaknyde 1155 Champodonte 1156 Champmane 1157 Champbis 1158 Champ à Gnons 1159 Ougah | note la data du Lua serveur ne correspond pas au swf client (serveur et client voient 2 cartes differentes)
+  11942  Sortie     sortie
+-- BOSS 1159 Ougah (IA type 2)
+   note : niveaux de sorts differents selon le grade
+   sort 1161 Hallucination niv 1 : effets [(108, 5000, -1, 0, 1), (108, 5000, -1, 0, 1), (108, 5000, -1, 0, 1)] -> [(108, 5000, -1, 0, 0)] ; critiques [(108, 5000, -1, 0, 1), (108, 5000, -1, 0, 1), (108, 5000, -1, 0, 1)] -> [(108, 5000, -1, 0, 0)] ; zones PaPaPaPaPaPa->PaPa
+   sort 1161 Hallucination niv 2,3,4,5 : effets [(108, 5000, -1, 0, 1), (108, 5000, -1, 0, 1), (108, 5000, -1, 0, 1)] -> [(108, 5000, -1, 0, 0), (108, 5000, -1, 0, 0), (108, 5000, -1, 0, 0)] ; critiques [(108, 5000, -1, 0, 1), (108, 5000, -1, 0, 1), (108, 5000, -1, 0, 1)] -> [(108, 5000, -1, 0, 0), (108, 5000, -1, 0, 0), (108, 5000, -1, 0, 0)]
+   sort 1162 Bizarrerie niv 1,2,3,4,5 : identique a Abrak
+   sort 1163 Acharnement niv 1,2,3,4,5 : identique a Abrak
+   sort 1263 Sirop Spore niv 1,2,3,4,5 : identique a Abrak
+   sort 1264 Spore Hanchambre niv 1,2,3,4,5 : identique a Abrak
+   sort 1265 Les Coprins dabord niv 1 : relance 3->1
+   sort 1265 Les Coprins dabord niv 2 : effets [(181, 1153, 1, 0, 0), (181, 1154, 1, 0, 0), (181, 1155, 1, 0, 0), (181, 1156, 1, 0, 0), (181, 1157, 1, 0, 0), (181, 1158, 1, 0, 0)] -> [(181, 1153, 2, 0, 0), (181, 1154, 2, 0, 0), (181, 1155, 2, 0, 0), (181, 1156, 2, 0, 0), (181, 1157, 2, 0, 0), (181, 1158, 2, 0, 0)] ; relance 3->1
+   sort 1265 Les Coprins dabord niv 3 : effets [(181, 1153, 1, 0, 0), (181, 1154, 1, 0, 0), (181, 1155, 1, 0, 0), (181, 1156, 1, 0, 0), (181, 1157, 1, 0, 0), (181, 1158, 1, 0, 0)] -> [(181, 1153, 3, 0, 0), (181, 1154, 3, 0, 0), (181, 1155, 3, 0, 0), (181, 1156, 3, 0, 0), (181, 1157, 3, 0, 0), (181, 1158, 3, 0, 0)] ; relance 3->1
+   sort 1265 Les Coprins dabord niv 4 : effets [(181, 1153, 1, 0, 0), (181, 1154, 1, 0, 0), (181, 1155, 1, 0, 0), (181, 1156, 1, 0, 0), (181, 1157, 1, 0, 0), (181, 1158, 1, 0, 0)] -> [(181, 1153, 4, 0, 0), (181, 1154, 4, 0, 0), (181, 1155, 4, 0, 0), (181, 1156, 4, 0, 0), (181, 1157, 4, 0, 0), (181, 1158, 4, 0, 0)] ; relance 3->1
+   sort 1265 Les Coprins dabord niv 5 : effets [(181, 1153, 1, 0, 0), (181, 1154, 1, 0, 0), (181, 1155, 1, 0, 0), (181, 1156, 1, 0, 0), (181, 1157, 1, 0, 0), (181, 1158, 1, 0, 0)] -> [(181, 1153, 5, 0, 0), (181, 1154, 5, 0, 0), (181, 1155, 5, 0, 0), (181, 1156, 5, 0, 0), (181, 1157, 5, 0, 0), (181, 1158, 5, 0, 0)] ; relance 3->1
+   sort 4167 Attaque Nuageuse niv 1 : identique a Abrak
+   invocation 1153 Tromperelle : identique a Abrak
+   invocation 1154 Champaknyde : identique a Abrak
+   invocation 1155 Champodonte : identique a Abrak
+   invocation 1156 Champmane : identique a Abrak
+   invocation 1157 Champbis : identique a Abrak
+   invocation 1158 Champ à Gnons : identique a Abrak
+   mecanique propre codee (Java, a verifier en jeu, absente du client Abrak) : aucune trouvee
+-- autres monstres (6) : identiques a Abrak
+
+======================================================================
+Donjon du Bworker (niveau 180, Abrak n°33) : 13 salle(s)
+-- salles
+  7530   Salle 1    aucun groupe | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  7519   Salle 2    groupe 53 Bwork Mage 74 Bwork Archer 876 Bwork | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  7531   Salle 3    aucun groupe | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  7522   Salle 4    groupe 53 Bwork Mage 74 Bwork Archer 479 Mama Bwork 484 Bwork Élémental de Feu 487 Bwork Élémental de Terre 876 Bwork | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  7532   Salle 5    aucun groupe | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  7536   Salle 6    aucun groupe | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  7524   Salle 7    groupe 479 Mama Bwork 484 Bwork Élémental de Feu 485 Bwork Élémental d'Eau 486 Bwork Élémental d'Air 487 Bwork Élémental de Terre | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  7537   Salle 8    aucun groupe | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  7538   Salle 9    aucun groupe | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  7539   Salle 10   aucun groupe | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  7525   Salle 11   groupe 479 Mama Bwork 484 Bwork Élémental de Feu 485 Bwork Élémental d'Eau 486 Bwork Élémental d'Air 487 Bwork Élémental de Terre 488 Cybwork | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  7534   Salle 12   aucun groupe | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  7526   Salle 13   groupe 478 Bworker 479 Mama Bwork 484 Bwork Élémental de Feu 486 Bwork Élémental d'Air 488 Cybwork | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+-- BOSS 478 Bworker (IA type 2)
+   note : niveaux de sorts differents selon le grade
+   sort 229 Croutage niv 5 : identique a Abrak
+   sort 1707 Sanction Bwork niv 1,2,3,4,5 : identique a Abrak
+   sort 1708 Correction Bwork niv 2,3,4,5 : identique a Abrak
+   mecanique propre codee (Java, a verifier en jeu, absente du client Abrak) : aucune trouvee
+-- autres monstres (9) : 7 differents
+   53 Bwork Mage : 2 grade(s) differents d Abrak (--tout pour le detail) ; note : niveaux de sorts differents selon le grade
+   74 Bwork Archer : note : niveaux de sorts differents selon le grade
+   484 Bwork Élémental de Feu : note : niveaux de sorts differents selon le grade
+   485 Bwork Élémental d'Eau : note : niveaux de sorts differents selon le grade
+   486 Bwork Élémental d'Air : note : niveaux de sorts differents selon le grade
+   487 Bwork Élémental de Terre : note : niveaux de sorts differents selon le grade
+   488 Cybwork : MECANIQUE sorts d Abrak absents de ce monstre : 440 Sacrifice
+
+======================================================================
+Canopée du Kimbo (niveau 170, Abrak n°31) : 6 salle(s)
+-- salles
+  11108  Salle 1    groupe 1020 Bitouf Aérien | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  11113  Salle 2    groupe 1020 Bitouf Aérien 1043 Poolay 1047 Abrakleur Clair | note cases de depart non reliees a pied (plateformes, combat a distance ?) : [40, 41, 71]
+  11121  Salle 3    groupe 1020 Bitouf Aérien 1043 Poolay 1046 Meupette 1047 Abrakleur Clair | note cases de depart non reliees a pied (plateformes, combat a distance ?) : [71, 97, 99]
+  11128  Salle 4    groupe 1020 Bitouf Aérien 1043 Poolay 1044 Kaskargo 1046 Meupette 1047 Abrakleur Clair
+  11133  Salle 5    groupe 1020 Bitouf Aérien 1043 Poolay 1044 Kaskargo 1045 Kimbo 1046 Meupette 1047 Abrakleur Clair
+  11518  Sortie     sortie | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+-- BOSS 1045 Kimbo (IA type 17)
+   note : niveaux de sorts differents selon le grade
+   sort 1071 Boum Boh niv 1,2,3,4,5 : identique a Abrak
+   sort 1074 Invocation du Disciple niv 1,2,3,4,5 : par cible 10->0
+   sort 1075 État pair niv 1,2,3,4,5 : identique a Abrak
+   sort 1076 État impair niv 1,2,3,4,5 : identique a Abrak
+   sort 1115 Furie du Kimbo niv 1,2,3,4,5 : identique a Abrak
+   sort 1118 Téléportation du Kimbo niv 1,2,3,4,5 : identique a Abrak
+   invocation 1088 Disciple du Kimbo : note : niveaux de sorts differents selon le grade
+   mecanique propre codee (Java, a verifier en jeu, absente du client Abrak) : Glyph.java:64, IA18.java:58
+-- autres monstres (5) : 2 differents
+   1020 Bitouf Aérien : note : niveaux de sorts differents selon le grade
+   1044 Kaskargo : note : niveaux de sorts differents selon le grade
+
+======================================================================
+Donjon des Firefoux (niveau 170, Abrak n°46) : 9 salle(s)
+-- salles
+  8279   Salle 1    groupe 582 Touchparak | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  8338   Salle 2    aucun groupe | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  8342   Salle 3    aucun groupe | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  8347   Salle 4    aucun groupe | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  8344   Salle 5    aucun groupe | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  10151  Salle 6    aucun groupe
+  8345   Salle 7    aucun groupe | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  8340   Salle 8    aucun groupe | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  8349   Salle 9    groupe 605 Péki Péki | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+-- BOSS 605 Péki Péki (IA type 2)
+   note : niveaux de sorts differents selon le grade
+   sort 142 Bond niv 5 : identique a Abrak
+   sort 229 Croutage niv 1,5 : identique a Abrak
+   sort 641 Aboiement niv 5 : zones Ce->C_
+   sort 1280 Transpékisation niv 1,2,3,4,5 : effets [(8, -1, -1, 0, 0), (98, 21, 30, 0, 0), (119, 101, 300, 0, 1), (132, -1, -1, 0, 0), (150, -1, -1, 0, 2)] -> [(8, -1, -1, 0, 0), (98, 21, 30, 0, 0), (119, 101, 300, 0, 1), (132, -1, -1, 0, 0), (150, -1, -1, 0, 1)] ; critiques [(8, -1, -1, 0, 0), (98, 41, 60, 0, 0), (119, 400, -1, 0, 1), (132, -1, -1, 0, 0), (150, -1, -1, 0, 2)] -> [(8, -1, -1, 0, 0), (98, 41, 60, 0, 0), (119, 400, -1, 0, 1), (132, -1, -1, 0, 0), (150, -1, -1, 0, 1)]
+   mecanique propre codee (Java, a verifier en jeu, absente du client Abrak) : IAHandler.java:30, IAPeki.java:11
+-- autres monstres (1) : identiques a Abrak
+
+======================================================================
+Repaire de Skeunk (niveau 160, Abrak n°42) : 13 salle(s)
+-- salles
+  8969   Salle 1    aucun groupe | note cases de depart non reliees a pied (plateformes, combat a distance ?) : [93, 119, 185, 343, 353, 365, 375, 121, 183, 269, 293, 331, 401, 410]
+  8968   Salle 2    aucun groupe | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  8967   Salle 3    aucun groupe | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  8970   Salle 4    aucun groupe | note swf absent de overlay-local (perdu au prochain build si dist est recree) | note cases de depart non reliees a pied (plateformes, combat a distance ?) : [65, 76, 162, 180, 257, 293, 312, 411]
+  8976   Salle 5    aucun groupe | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  8972   Salle 6    aucun groupe | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  8973   Salle 7    aucun groupe | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  8975   Salle 8    aucun groupe | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  8966   Salle 9    aucun groupe | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  8951   Salle 10   aucun groupe | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  8974   Salle 11   aucun groupe | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  8971   Salle 12   aucun groupe | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  8977   Salle 13   groupe 673 Émeraude 675 Saphira 676 Poupée Affamée 677 Rubise 681 Diamantine 780 Skeunk | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+-- BOSS 780 Skeunk (IA type 3)
+   stats identiques a Abrak
+   sort 121 Mot Curatif niv 5 : identique a Abrak
+   sort 126 Mot Stimulant niv 5 : zones XePaXe->XeXePa
+   sort 130 Mot Revitalisant niv 5 : identique a Abrak
+   sort 131 Mot de Régénération niv 5 : identique a Abrak
+   sort 133 Mot de Jouvence niv 5 : identique a Abrak
+   sort 136 Mot d'Immobilisation niv 5 : identique a Abrak
+   sort 140 Mot de Reconstitution niv 5 : identique a Abrak
+   sort 369 Foudroiement niv 5 : identique a Abrak
+   mecanique propre codee (Java, a verifier en jeu, absente du client Abrak) : aucune trouvee
+-- autres monstres (5) : 2 differents
+   677 Rubise : note : niveaux de sorts differents selon le grade
+   681 Diamantine : note : niveaux de sorts differents selon le grade
+
+======================================================================
+Donjon des Kitsounes (niveau 150, Abrak n°27) : 7 salle(s)
+-- salles
+  8303   Salle 1    groupe 523 Kitsou Nakwa 530 Kitsou Nere
+  8304   Salle 2    groupe 523 Kitsou Nakwa 530 Kitsou Nere 531 Kitsou Nae
+  8310   Salle 3    groupe 523 Kitsou Nakwa 530 Kitsou Nere 531 Kitsou Nae 532 Kitsou Nufeu
+  8313   Salle 4    groupe 523 Kitsou Nakwa 530 Kitsou Nere 531 Kitsou Nae 532 Kitsou Nufeu
+  8305   Salle 5    groupe 523 Kitsou Nakwa 530 Kitsou Nere 531 Kitsou Nae 532 Kitsou Nufeu
+  8314   Salle 6    groupe 523 Kitsou Nakwa 530 Kitsou Nere 531 Kitsou Nae 532 Kitsou Nufeu 568 Tanukouï San
+  8317   Sortie     sortie
+-- BOSS 568 Tanukouï San (IA type 3)
+   note : niveaux de sorts differents selon le grade
+   sort 557 Tanushi niv 1,2,3,4,5 : identique a Abrak
+   sort 558 Phéromone niv 1,2,3,4,5 : identique a Abrak
+   sort 559 Tanukick niv 1,2,3,4,5 : identique a Abrak
+   invocation 569 Tanuki Chan (Feu) : identique a Abrak
+   invocation 571 Tanuki Chan (Eau) : identique a Abrak
+   invocation 572 Tanuki Chan (Air) : identique a Abrak
+   invocation 574 Tanuki Chan (Terre) : identique a Abrak
+   invocation 577 Tanuki Chan (Neutre) : identique a Abrak
+   mecanique propre codee (Java, a verifier en jeu, absente du client Abrak) : aucune trouvee
+-- autres monstres (4) : identiques a Abrak
+
+======================================================================
+Donjon des Rats du Château d'Amakna (niveau 150, Abrak n°29) : 0 salle(s)
+  note : Abrak ne donne aucune salle pour ce donjon (pas de liste client)
+
+======================================================================
+Antre du Minotot (niveau 150, Abrak n°49) : 1 salle(s)
+-- salles
+  9879   Salle 1    groupe 121 Minotoror 668 Gamino 827 Minotot 830 Scaratos 831 Mominotor 832 Déminoboule | note swf absent de overlay-local (perdu au prochain build si dist est recree) | note cases invalides (543 cases)
+-- BOSS 121 Minotoror (IA type 2)
+   stats identiques a Abrak
+   sort 229 Croutage niv 5 : identique a Abrak
+   sort 245 Lancer de Tofu niv 5 : identique a Abrak
+   sort 246 Graines Magiques niv 5 : effets [(112, 10, -1, 0, -1), (125, 50, -1, 0, -1)] -> [(112, 10, -1, 0, 63), (125, 50, -1, 0, 63)]
+   invocation 120 Tofu lancé (Invocation) : note : niveaux de sorts differents selon le grade
+   mecanique propre codee (Java, a verifier en jeu, absente du client Abrak) : aucune trouvee
+-- BOSS 827 Minotot (IA type 2)
+   note : niveaux de sorts differents selon le grade
+   sort 245 Lancer de Tofu niv 1,2,3,4 : identique a Abrak
+   sort 261 Motivation Naturelle niv 1,2,3,4,5 : identique a Abrak
+   sort 812 Destinos niv 1,2,3,4,5 : identique a Abrak
+   sort 813 Mythos niv 1,2,3,4,5 : ligne de vue false->True ; PO modif false->True
+   sort 814 Kitos niv 1,2,3,4,5 : identique a Abrak
+   invocation 120 Tofu lancé (Invocation) : note : niveaux de sorts differents selon le grade
+   mecanique propre codee (Java, a verifier en jeu, absente du client Abrak) : aucune trouvee
+-- BOSS 831 Mominotor (IA type 2)
+   stats identiques a Abrak
+   sort 822 Kanope niv 1,2,3,4,5 : identique a Abrak
+   sort 823 Malédiction du Mominotor niv 1,2,3,4,5 : effets [(127, 3, -1, 0, 2), (149, -1, -1, 0, 2)] -> [(94, 301, 350, 0, 0), (127, 3, -1, 0, 2), (141, 1, -1, 0, 0), (149, -1, -1, 0, 2)] ; critiques [(127, 6, -1, 0, 2), (149, -1, -1, 0, 2)] -> [(94, 601, 700, 0, 0), (127, 6, -1, 0, 2), (141, 1, -1, 0, 0), (149, -1, -1, 0, 2)] ; zones C_C_C_C_C_C_->C_C_C_C_C_C_C_C_
+   sort 824 Embalse niv 1,2,3,4,5 : identique a Abrak
+   sort 825 Lancer de Dégelée niv 1,2,3,4,5 : identique a Abrak
+   invocation 828 Dégelée : identique a Abrak
+   mecanique propre codee (Java, a verifier en jeu, absente du client Abrak) : aucune trouvee
+-- BOSS 832 Déminoboule (IA type 2)
+   stats identiques a Abrak
+   sort 481 Libération niv 1,2,3,4,5 : identique a Abrak
+   sort 826 Souffle Étourdissant niv 1,2,3,4,5 : identique a Abrak
+   sort 827 Coup de Boulet niv 1,2,3,4,5 : identique a Abrak
+   sort 828 Minorage niv 1,2,3,4,5 : effets [(138, 50, 80, 0, 1)] -> [(138, 201, 300, 0, 1)] ; critiques [(138, 100, 150, 0, 1)] -> [(138, 401, 600, 0, 1)]
+   mecanique propre codee (Java, a verifier en jeu, absente du client Abrak) : aucune trouvee
+-- autres monstres (2) : identiques a Abrak
+
+======================================================================
+Donjon du Père Fwetar (niveau 150, Abrak n°52) : 0 salle(s)
+  note : Abrak ne donne aucune salle pour ce donjon (pas de liste client)
+
+======================================================================
+Laboratoire du Tynril (niveau 140, Abrak n°28) : 6 salle(s)
+-- salles
+  10807  Salle 1    groupe 1041 Bitouf Sombre 1074 Nerbe 1076 Chiendent | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  10808  Salle 2    groupe 1029 Floribonde 1041 Bitouf Sombre 1074 Nerbe | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  10809  Salle 3    groupe 1026 Craqueboule Poli 1074 Nerbe 1075 Fécorce 1076 Chiendent | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  10811  Salle 4    groupe 1026 Craqueboule Poli 1041 Bitouf Sombre 1077 Abrakleur Sombre | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  10812  Salle 5    groupe 1072 Tynril Consterné 1085 Tynril Déconcerté 1086 Tynril Perfide 1087 Tynril Ahuri | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  10813  Sortie     sortie | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+-- BOSS 1072 Tynril Consterné (IA type 2)
+   stats identiques a Abrak
+   sort 1054 Bisouille niv 1,2,3,4,5 : identique a Abrak
+   sort 1058 Hiffe niv 1 : identique a Abrak
+   sort 1059 Helse niv 1 : identique a Abrak
+   sort 1060 Forque niv 1,2,3,4,5 : identique a Abrak
+   sort 4163 Trêve niv 1 : identique a Abrak
+   mecanique propre codee (Java, a verifier en jeu, absente du client Abrak) : IAHandler.java:32
+-- BOSS 1085 Tynril Déconcerté (IA type 2)
+   stats identiques a Abrak
+   sort 1058 Hiffe niv 2 : identique a Abrak
+   sort 1059 Helse niv 2 : identique a Abrak
+   mecanique propre codee (Java, a verifier en jeu, absente du client Abrak) : IAHandler.java:32
+-- BOSS 1086 Tynril Perfide (IA type 2)
+   stats identiques a Abrak
+   sort 1058 Hiffe niv 3 : identique a Abrak
+   sort 1059 Helse niv 3 : identique a Abrak
+   mecanique propre codee (Java, a verifier en jeu, absente du client Abrak) : Action.java:2252
+-- BOSS 1087 Tynril Ahuri (IA type 2)
+   stats identiques a Abrak
+   sort 1058 Hiffe niv 5 : identique a Abrak
+   sort 1059 Helse niv 5 : identique a Abrak
+   mecanique propre codee (Java, a verifier en jeu, absente du client Abrak) : IAHandler.java:32
+-- autres monstres (7) : identiques a Abrak
+
+======================================================================
+Donjon du Chêne Mou (niveau 140, Abrak n°30) : 4 salle(s)
+-- salles
+  8714   Salle 1    groupe 253 Abraknyde Sombre 260 Branche Soignante 651 Abrakne Sombre
+  9125   Salle 2    groupe 253 Abraknyde Sombre 258 Branche Invocatrice 260 Branche Soignante 651 Abrakne Sombre
+  9126   Salle 3    groupe 257 Chêne Mou 258 Branche Invocatrice 260 Branche Soignante
+  10153  Sortie     sortie | groupe 257 Chêne Mou 258 Branche Invocatrice 260 Branche Soignante
+-- BOSS 257 Chêne Mou (IA type 3)
+   note : niveaux de sorts differents selon le grade
+   sort 483 Embranchement du Chêne Mou niv 1 : critiques [(97, 101, 150, 0, 0), (140, 1, 2, 0, 1)] -> [(97, 101, 150, 0, 0), (101, 3, 4, 0, 1)]
+   sort 483 Embranchement du Chêne Mou niv 2,3,4,5 : identique a Abrak
+   sort 484 Tornade de Branches niv 1,2,3,4,5 : identique a Abrak
+   sort 976 Complicité niv 1,2,3,4,5 : identique a Abrak
+   sort 977 Attirance Sylvestre niv 1,2,3,4,5 : identique a Abrak
+   sort 1021 Enracinement niv 1,2,3,4,5 : identique a Abrak
+   mecanique propre codee (Java, a verifier en jeu, absente du client Abrak) : aucune trouvee
+-- autres monstres (4) : 2 differents
+   253 Abraknyde Sombre : note : niveaux de sorts differents selon le grade
+   651 Abrakne Sombre : note : niveaux de sorts differents selon le grade
+
+======================================================================
+Donjon du Tofu Royal (niveau 140, Abrak n°45) : 6 salle(s)
+-- salles
+  9531   Salle 1    aucun groupe | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  9529   Salle 2    aucun groupe
+  9532   Salle 3    aucun groupe | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  9534   Salle 4    aucun groupe | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  9535   Salle 5    groupe 382 Tofu Royal 796 Tofu Noir 804 Tofoune 806 Tofukaz 808 Tofu Ventripotent | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  25405  Sortie     sortie
+-- BOSS 382 Tofu Royal (IA type 3)
+   note : niveaux de sorts differents selon le grade
+   sort 34 Invocation de Tofu niv 1,2,3,4,5 : identique a Abrak
+   sort 201 Béco du Tofu niv 1,2,3,4,5 : identique a Abrak
+   sort 625 Déchiquetage niv 1,2,3,4,5 : identique a Abrak
+   sort 642 Écrasement Royal niv 1,2,3,4,5 : critiques [(98, 60, -1, 0, 0), (101, 1, 2, 0, -1), (153, 51, 100, 0, -1)] -> [(98, 60, -1, 0, 0), (101, 1, 2, 0, 63), (153, 51, 100, 0, 63)]
+   invocation 43 Tofu (Invocation) : identique a Abrak
+   mecanique propre codee (Java, a verifier en jeu, absente du client Abrak) : aucune trouvee
+-- autres monstres (4) : 1 differents
+   796 Tofu Noir : note : niveaux de sorts differents selon le grade
+
+======================================================================
+Donjon des Canidés (niveau 130, Abrak n°21) : 7 salle(s)
+-- salles
+  9645   Salle 1    aucun groupe | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  9650   Salle 2    groupe 287 Kanigrou | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  9656   Salle 3    groupe 159 Milimulou 287 Kanigrou 301 Ouginak | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  9657   Salle 4    groupe 102 Mulou 301 Ouginak | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  9647   Salle 5    groupe 102 Mulou 159 Milimulou
+  9648   Salle 6    groupe 102 Mulou 159 Milimulou 232 Meulou 287 Kanigrou 301 Ouginak | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  9649   Sortie     sortie | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+-- BOSS 232 Meulou (IA type 2)
+   stats identiques a Abrak
+   sort 222 Eventration niv 5 : identique a Abrak
+   sort 241 Reconstitution niv 5 : identique a Abrak
+   sort 305 Fureur niv 5 : effets [(112, 1, -1, 0, -1)] -> [(112, 1, -1, 0, 63)] ; critiques [(112, 3, -1, 0, -1)] -> [(112, 3, -1, 0, 63)]
+   sort 306 Invocation de Milimulou niv 5 : identique a Abrak
+   invocation 159 Milimulou : identique a Abrak
+   mecanique propre codee (Java, a verifier en jeu, absente du client Abrak) : Action.java:1920
+-- autres monstres (4) : 2 differents
+   102 Mulou : note : niveaux de sorts differents selon le grade
+   301 Ouginak : MECANIQUE sorts d Abrak absents de ce monstre : 2028 Souffle ; MECANIQUE sorts en plus (pas chez Abrak) : 151 Souffle
+
+======================================================================
+Bibliothèque du Maître Corbac (niveau 120, Abrak n°3) : 8 salle(s)
+-- salles
+  9589   Salle 1    aucun groupe
+  9590   Salle 2    groupe 281 Corbac 818 Corbac Apprivoisé | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  9591   Salle 3    groupe 281 Corbac 818 Corbac Apprivoisé 820 Renarbo | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  9593   Salle 4    groupe 281 Corbac 818 Corbac Apprivoisé 819 Buveur 820 Renarbo
+  9724   Salle 5    groupe 281 Corbac 818 Corbac Apprivoisé 820 Renarbo | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  9602   Salle 6    groupe 281 Corbac 818 Corbac Apprivoisé 819 Buveur | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  9599   Salle 7    groupe 281 Corbac 818 Corbac Apprivoisé 819 Buveur 820 Renarbo | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  9595   Salle 8    groupe 289 Maître Corbac 823 Rono le Renarbo 824 Horace le Corbac Apprivoisé 825 Kapotie le Buveur | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+-- BOSS 289 Maître Corbac (IA type 3)
+   note : niveaux de sorts differents selon le grade
+   sort 627 Sanction Ténébreuse niv 1,2,3,4,5 : identique a Abrak
+   sort 628 Lien Volatile niv 1,2,3,4,5 : identique a Abrak
+   sort 629 Invocation de Corbac niv 1,2,3,4,5 : identique a Abrak
+   sort 630 Carapace d'Ailes niv 1,2,3,4,5 : effets [(93, 20, -1, 0, 0), (107, 150, -1, 0, 3), (149, -1, -1, 0, 3), (168, 12, -1, 0, 5), (169, 5, -1, 0, 5)] -> [(93, 20, -1, 0, 0), (107, 150, -1, 0, 3), (149, -1, -1, 0, 3), (168, 12, -1, 0, 3), (169, 5, -1, 0, 3)] ; critiques [(93, 40, -1, 0, 0), (107, 300, -1, 0, 3), (149, -1, -1, 0, 3), (168, 12, -1, 0, 5), (169, 5, -1, 0, 5)] -> [(93, 40, -1, 0, 0), (107, 300, -1, 0, 3), (149, -1, -1, 0, 3), (168, 12, -1, 0, 3), (169, 5, -1, 0, 3)]
+   invocation 281 Corbac : identique a Abrak
+   mecanique propre codee (Java, a verifier en jeu, absente du client Abrak) : aucune trouvee
+-- autres monstres (7) : 2 differents
+   818 Corbac Apprivoisé : MECANIQUE sorts d Abrak absents de ce monstre : 803 Plumeau ; MECANIQUE sorts en plus (pas chez Abrak) : 799 Plumeau
+   824 Horace le Corbac Apprivoisé : MECANIQUE sorts d Abrak absents de ce monstre : 803 Plumeau ; MECANIQUE sorts en plus (pas chez Abrak) : 799 Plumeau
+
+======================================================================
+Sanctuaire des Dragoeufs (niveau 120, Abrak n°7) : 9 salle(s)
+-- salles
+  10098  Salle 1    aucun groupe
+  10099  Salle 2    aucun groupe
+  10100  Salle 3    aucun groupe
+  10101  Salle 4    aucun groupe
+  10102  Salle 5    aucun groupe
+  10103  Salle 6    aucun groupe
+  10106  Salle 7    aucun groupe
+  10107  Salle 8    aucun groupe | note cases de depart non reliees a pied (plateformes, combat a distance ?) : [103, 117, 268, 272, 287, 334, 349, 384, 399, 55, 69, 121, 212, 219, 227, 233, 388, 403]
+  10109  Salle 9    groupe 854 Crocabulia 855 Dragueuse 858 Dragoss Noir Eveillé 862 Dragoeuf Volant 878 Dragoss Blanc Éveillé 879 Dragoss Doré Éveillé 905 Dragoss de Saphir Eveillé
+-- BOSS 854 Crocabulia (IA type 3)
+   note : niveaux de sorts differents selon le grade
+   sort 264 Coquillement niv 1 : identique a Abrak
+   sort 264 Coquillement niv 2 : effets [(181, 158, 2, 0, 0)] -> [(181, 158, 1, 0, 0)]
+   sort 264 Coquillement niv 3 : effets [(181, 158, 3, 0, 0)] -> [(181, 158, 1, 0, 0)]
+   sort 264 Coquillement niv 4 : effets [(181, 158, 4, 0, 0)] -> [(181, 158, 1, 0, 0)]
+   sort 264 Coquillement niv 5 : effets [(181, 158, 5, 0, 0)] -> [(181, 158, 1, 0, 0)]
+   sort 368 Libération niv 5 : identique a Abrak
+   sort 971 Souffle de Crocabulia niv 1,2,3,4,5 : identique a Abrak
+   sort 972 Cri de Crocabulia niv 1,2,3,4,5 : identique a Abrak
+   sort 973 Appel de Crocabulia niv 1,2,3,4,5 : identique a Abrak
+   invocation 158 Coquille Explosive : note : niveaux de sorts differents selon le grade
+   invocation 848 Dragoss Noir : identique a Abrak
+   invocation 853 Dragoeuf Guerrier : note : niveaux de sorts differents selon le grade
+   invocation 855 Dragueuse : identique a Abrak
+   invocation 858 Dragoss Noir Eveillé : note : niveaux de sorts differents selon le grade
+   invocation 862 Dragoeuf Volant : identique a Abrak
+   invocation 877 Aqualikros l'Impitoyable : note : niveaux de sorts differents selon le grade
+   invocation 878 Dragoss Blanc Éveillé : note : niveaux de sorts differents selon le grade
+   invocation 879 Dragoss Doré Éveillé : note : niveaux de sorts differents selon le grade
+   invocation 884 Dragoss de Saphir : identique a Abrak
+   invocation 885 Dragoss Blanc : identique a Abrak
+   invocation 886 Dragoss Doré : note : niveaux de sorts differents selon le grade
+   mecanique propre codee (Java, a verifier en jeu, absente du client Abrak) : aucune trouvee
+-- autres monstres (6) : 4 differents
+   858 Dragoss Noir Eveillé : note : niveaux de sorts differents selon le grade
+   878 Dragoss Blanc Éveillé : note : niveaux de sorts differents selon le grade
+   879 Dragoss Doré Éveillé : note : niveaux de sorts differents selon le grade
+   905 Dragoss de Saphir Eveillé : note : niveaux de sorts differents selon le grade
+
+======================================================================
+Goulet du Rasboul (niveau 120, Abrak n°25) : 6 salle(s)
+-- salles
+  11259  Salle 1    groupe 1019 Bitouf des Plaines 1026 Craqueboule Poli 1070 Kilibriss | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  11264  Salle 2    groupe 1019 Bitouf des Plaines 1025 Craqueleur Poli 1070 Kilibriss | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  11265  Salle 3    groupe 1068 Mufafah 1069 Kido 1070 Kilibriss | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  11266  Salle 4    groupe 1019 Bitouf des Plaines 1025 Craqueleur Poli 1068 Mufafah 1069 Kido 1070 Kilibriss | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  11267  Salle 5    groupe 1019 Bitouf des Plaines 1025 Craqueleur Poli 1068 Mufafah 1069 Kido 1070 Kilibriss 1071 Silf le Rasboul Majeur | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  11517  Sortie     sortie | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+-- BOSS 1071 Silf le Rasboul Majeur (IA type 22)
+   note : niveaux de sorts differents selon le grade
+   sort 1038 Rasage niv 1,2,3,4,5 : identique a Abrak
+   sort 1039 Hololole niv 1,2,3,4,5 : identique a Abrak
+   sort 1041 Modération niv 1,2,3,4,5 : identique a Abrak
+   sort 1053 Recrutement niv 1,2,3,4,5 : identique a Abrak
+   invocation 1084 Rasboul Mineur : identique a Abrak
+   mecanique propre codee (Java, a verifier en jeu, absente du client Abrak) : SpellEffect.java:2911
+-- autres monstres (6) : 2 differents
+   1019 Bitouf des Plaines : MECANIQUE sorts en plus (pas chez Abrak) : 206 Écrasement
+   1070 Kilibriss : note : niveaux de sorts differents selon le grade
+
+======================================================================
+Repaire des Pandikazes (niveau 120, Abrak n°26) : 6 salle(s)
+-- salles
+  8321   Salle 1    groupe 578 Pandikaze Aérien | note swf absent de overlay-local (perdu au prochain build si dist est recree) | note cases de depart non reliees a pied (plateformes, combat a distance ?) : [68, 80, 94, 108, 113, 322, 337, 352]
+  8326   Salle 2    groupe 578 Pandikaze Aérien 579 Pandikaze Vertige | note swf absent de overlay-local (perdu au prochain build si dist est recree) | note cases de depart non reliees a pied (plateformes, combat a distance ?) : [287, 372, 419, 430, 314, 332, 388, 414]
+  8329   Salle 3    groupe 578 Pandikaze Aérien 579 Pandikaze Vertige 580 Pandikwakaze 581 Pandulkaze | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  8330   Salle 4    groupe 607 Guerrier Pandikaze | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  8331   Salle 5    groupe 578 Pandikaze Aérien 579 Pandikaze Vertige 580 Pandikwakaze 581 Pandulkaze 612 Maître Pandore | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  8497   Sortie     sortie | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+-- BOSS 612 Maître Pandore (IA type 3)
+   note : niveaux de sorts differents selon le grade
+   sort 571 Invocation de Bouate de Pandore niv 1 : relance 10->1
+   sort 571 Invocation de Bouate de Pandore niv 2 : effets [(181, 606, 1, 0, 0)] -> [(181, 606, 2, 0, 0)] ; relance 10->1
+   sort 571 Invocation de Bouate de Pandore niv 3 : effets [(181, 606, 1, 0, 0)] -> [(181, 606, 3, 0, 0)] ; relance 10->1
+   sort 571 Invocation de Bouate de Pandore niv 4 : effets [(181, 606, 1, 0, 0)] -> [(181, 606, 4, 0, 0)] ; relance 10->1
+   sort 571 Invocation de Bouate de Pandore niv 5 : effets [(181, 606, 1, 0, 0)] -> [(181, 606, 5, 0, 0)] ; relance 10->1
+   sort 577 Bambou Musical niv 1,2,3,4,5 : critiques [(8, -1, -1, 0, 0), (84, 8, -1, 0, 1), (91, 110, -1, 0, 0), (122, 15, -1, 0, 5), (127, 1, 4, 0, -1)] -> [(8, -1, -1, 0, 0), (84, 8, -1, 0, 1), (91, 110, -1, 0, 0), (122, 15, -1, 0, 5), (127, 1, 4, 0, 63)]
+   invocation 606 Bouate de Pandore : identique a Abrak
+   mecanique propre codee (Java, a verifier en jeu, absente du client Abrak) : aucune trouvee
+-- autres monstres (5) : 4 differents
+   579 Pandikaze Vertige : note : niveaux de sorts differents selon le grade
+   580 Pandikwakaze : note : niveaux de sorts differents selon le grade
+   581 Pandulkaze : MECANIQUE sorts en plus (pas chez Abrak) : 95 Horloge
+   607 Guerrier Pandikaze : note : niveaux de sorts differents selon le grade
+
+======================================================================
+Labyrinthe du Minotoror (niveau 110, Abrak n°4) : 7 salle(s)
+-- salles
+  21210  Salle 1    groupe 834 Minoskito 835 Mandrine 836 Kraméléhon
+  21211  Salle 2    groupe 829 Serpiplume 830 Scaratos 836 Kraméléhon
+  21212  Salle 3    groupe 668 Gamino 829 Serpiplume 830 Scaratos
+  21213  Salle 4    groupe 668 Gamino 829 Serpiplume 831 Mominotor 832 Déminoboule
+  9880   Salle 5    groupe 121 Minotoror 668 Gamino 829 Serpiplume 830 Scaratos 831 Mominotor 832 Déminoboule | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  9877   Salle 6    aucun groupe | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  9879   Salle 7    groupe 121 Minotoror 668 Gamino 827 Minotot 830 Scaratos 831 Mominotor 832 Déminoboule | note swf absent de overlay-local (perdu au prochain build si dist est recree) | note cases invalides (543 cases)
+-- BOSS 121 Minotoror (IA type 2)
+   stats identiques a Abrak
+   sort 229 Croutage niv 5 : identique a Abrak
+   sort 245 Lancer de Tofu niv 5 : identique a Abrak
+   sort 246 Graines Magiques niv 5 : effets [(112, 10, -1, 0, -1), (125, 50, -1, 0, -1)] -> [(112, 10, -1, 0, 63), (125, 50, -1, 0, 63)]
+   invocation 120 Tofu lancé (Invocation) : note : niveaux de sorts differents selon le grade
+   mecanique propre codee (Java, a verifier en jeu, absente du client Abrak) : aucune trouvee
+-- BOSS 831 Mominotor (IA type 2)
+   stats identiques a Abrak
+   sort 822 Kanope niv 1,2,3,4,5 : identique a Abrak
+   sort 823 Malédiction du Mominotor niv 1,2,3,4,5 : effets [(127, 3, -1, 0, 2), (149, -1, -1, 0, 2)] -> [(94, 301, 350, 0, 0), (127, 3, -1, 0, 2), (141, 1, -1, 0, 0), (149, -1, -1, 0, 2)] ; critiques [(127, 6, -1, 0, 2), (149, -1, -1, 0, 2)] -> [(94, 601, 700, 0, 0), (127, 6, -1, 0, 2), (141, 1, -1, 0, 0), (149, -1, -1, 0, 2)] ; zones C_C_C_C_C_C_->C_C_C_C_C_C_C_C_
+   sort 824 Embalse niv 1,2,3,4,5 : identique a Abrak
+   sort 825 Lancer de Dégelée niv 1,2,3,4,5 : identique a Abrak
+   invocation 828 Dégelée : identique a Abrak
+   mecanique propre codee (Java, a verifier en jeu, absente du client Abrak) : aucune trouvee
+-- BOSS 832 Déminoboule (IA type 2)
+   stats identiques a Abrak
+   sort 481 Libération niv 1,2,3,4,5 : identique a Abrak
+   sort 826 Souffle Étourdissant niv 1,2,3,4,5 : identique a Abrak
+   sort 827 Coup de Boulet niv 1,2,3,4,5 : identique a Abrak
+   sort 828 Minorage niv 1,2,3,4,5 : effets [(138, 50, 80, 0, 1)] -> [(138, 201, 300, 0, 1)] ; critiques [(138, 100, 150, 0, 1)] -> [(138, 401, 600, 0, 1)]
+   mecanique propre codee (Java, a verifier en jeu, absente du client Abrak) : aucune trouvee
+-- autres monstres (7) : 1 differents
+   827 Minotot : note : niveaux de sorts differents selon le grade
+
+======================================================================
+Donjon des Abraknydes (niveau 110, Abrak n°19) : 6 salle(s)
+-- salles
+  8713   Salle 1    groupe 47 Abraknyde 652 Champa Vert 653 Champa Rouge
+  8709   Salle 2    groupe 47 Abraknyde 256 Tronknyde
+  8721   Salle 3    groupe 254 Abraknyde Vénérable 917 Araknotron
+  8711   Salle 4    groupe 47 Abraknyde 253 Abraknyde Sombre 254 Abraknyde Vénérable 650 Abrakne 917 Araknotron
+  10234  Salle 5    groupe 173 Abraknyde Ancestral 650 Abrakne 917 Araknotron
+  10235  Sortie     sortie
+-- BOSS 173 Abraknyde Ancestral (IA type 2)
+   note : niveaux de sorts differents selon le grade
+   sort 231 Morsure Sylvestre niv 1,2,3,4,5 : identique a Abrak
+   sort 240 Branche Paralysante niv 1,2,3,4,5 : identique a Abrak
+   sort 241 Reconstitution niv 1,2,3,4,5 : identique a Abrak
+   sort 466 Invocation d'Arakne Majeure niv 1,2,3,4,5 : identique a Abrak
+   invocation 259 Arakne Majeure : 1 grade(s) differents d Abrak (--tout pour le detail)
+   mecanique propre codee (Java, a verifier en jeu, absente du client Abrak) : aucune trouvee
+-- autres monstres (8) : 4 differents
+   253 Abraknyde Sombre : note : niveaux de sorts differents selon le grade
+   254 Abraknyde Vénérable : note : niveaux de sorts differents selon le grade
+   650 Abrakne : note : niveaux de sorts differents selon le grade
+   917 Araknotron : note : niveaux de sorts differents selon le grade
+
+======================================================================
+Cale de l'Arche d'Otomai (niveau 110, Abrak n°20) : 6 salle(s)
+-- salles
+  11067  Salle 1    groupe 228 Boomba 229 Nakunbra 1048 Sparo 1049 Barbroussa 1050 Le Flib | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  11068  Salle 2    groupe 231 Canon Dorf 1048 Sparo 1049 Barbroussa 1050 Le Flib | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  11072  Salle 3    groupe 229 Nakunbra 1048 Sparo 1049 Barbroussa 1050 Le Flib | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  11073  Salle 4    groupe 1048 Sparo 1049 Barbroussa 1050 Le Flib | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  11235  Salle 5    groupe 1048 Sparo 1049 Barbroussa 1050 Le Flib 1051 Gourlo le Terrible | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  11069  Sortie     sortie | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+-- BOSS 1051 Gourlo le Terrible (IA type 2)
+   note : niveaux de sorts differents selon le grade
+   sort 939 Invocation de Tonneau niv 1,2,3,4,5 : identique a Abrak
+   sort 940 Un Gros Boulet sur un autre Boulet niv 1,2,3,4,5 : identique a Abrak
+   sort 941 Bombarde niv 1,2,3,4,5 : identique a Abrak
+   invocation 1080 Tonneau : identique a Abrak
+   mecanique propre codee (Java, a verifier en jeu, absente du client Abrak) : aucune trouvee
+-- autres monstres (6) : 1 differents
+   229 Nakunbra : note : niveaux de sorts differents selon le grade
+
+======================================================================
+Donjon des Rats de Bonta (niveau 110, Abrak n°23) : 6 salle(s)
+-- salles
+  10200  Salle 1    groupe 442 Rat d'Égoutant 447 Chaman d'Egoutant  938 Rat Basher | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  10203  Salle 2    groupe 442 Rat d'Égoutant 447 Chaman d'Egoutant 
+  10204  Salle 3    groupe 442 Rat d'Égoutant 447 Chaman d'Egoutant  942 Rat Croc
+  10211  Salle 4    groupe 938 Rat Basher 941 Rat Bajoie 942 Rat Croc
+  10212  Salle 5    groupe 442 Rat d'Égoutant 447 Chaman d'Egoutant  938 Rat Basher 940 Rat Blanc 941 Rat Bajoie 942 Rat Croc | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  10213  Sortie     sortie | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+-- BOSS 940 Rat Blanc (IA type 2)
+   stats identiques a Abrak
+   sort 1010 Rascasse niv 1,2,3,4,5 : identique a Abrak
+   sort 1011 Peste Blanche niv 1,2,3,4,5 : identique a Abrak
+   sort 1012 Raclée niv 1,2,3,4,5 : identique a Abrak
+   sort 1013 Ravage niv 1,2,3,4,5 : identique a Abrak
+   mecanique propre codee (Java, a verifier en jeu, absente du client Abrak) : aucune trouvee
+-- autres monstres (5) : 1 differents
+   447 Chaman d'Egoutant  : MECANIQUE sorts d Abrak absents de ce monstre : 453 Percepteur : Armure Terrestre ; MECANIQUE sorts en plus (pas chez Abrak) : 6 Armure Terrestre
+
+======================================================================
+Donjon des Rats de Brâkmar (niveau 110, Abrak n°24) : 6 salle(s)
+-- salles
+  10176  Salle 1    groupe 442 Rat d'Égoutant 447 Chaman d'Egoutant  937 Rat Klure | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  10191  Salle 2    groupe 442 Rat d'Égoutant 447 Chaman d'Egoutant  935 Rat de Marais | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  10193  Salle 3    groupe 442 Rat d'Égoutant 447 Chaman d'Egoutant  | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  10196  Salle 4    groupe 442 Rat d'Égoutant 936 Rat Batteur | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  10198  Salle 5    groupe 442 Rat d'Égoutant 447 Chaman d'Egoutant  935 Rat de Marais 936 Rat Batteur 937 Rat Klure 939 Rat Noir | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  10199  Sortie     sortie | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+-- BOSS 939 Rat Noir (IA type 2)
+   note : niveaux de sorts differents selon le grade
+   sort 1006 Kackitu niv 1,2,3,4,5 : identique a Abrak
+   sort 1007 Kackisoigne niv 1,2,3,4,5 : identique a Abrak
+   sort 1008 Rafale niv 1,2,3,4,5 : identique a Abrak
+   sort 1009 Peste Noire niv 1,2,3,4,5 : identique a Abrak
+   mecanique propre codee (Java, a verifier en jeu, absente du client Abrak) : aucune trouvee
+-- autres monstres (5) : 1 differents
+   447 Chaman d'Egoutant  : MECANIQUE sorts d Abrak absents de ce monstre : 453 Percepteur : Armure Terrestre ; MECANIQUE sorts en plus (pas chez Abrak) : 6 Armure Terrestre
+
+======================================================================
+Donjon du Papa Nowel (niveau 110, Abrak n°51) : 0 salle(s)
+  note : Abrak ne donne aucune salle pour ce donjon (pas de liste client)
+
+======================================================================
+Labyrinthe du Dragon Cochon (niveau 100, Abrak n°5) : 1 salle(s)
+-- salles
+  9395   Salle 1    aucun groupe | note swf absent de overlay-local (perdu au prochain build si dist est recree) | note sortie case 51 -> carte 9375 introuvable (labyrinthe retire comme chez Abrak, salle inaccessible) | note sortie case 262 -> carte 9381 introuvable (labyrinthe retire comme chez Abrak, salle inaccessible) | note sortie case 417 -> carte 9377 introuvable (labyrinthe retire comme chez Abrak, salle inaccessible) | note sortie case 231 -> carte 9387 introuvable (labyrinthe retire comme chez Abrak, salle inaccessible)
+  note : une seule salle sans combat chez toi (labyrinthe / acces)
+-- autres monstres (0) : identiques a Abrak
+
+======================================================================
+Antre du Dragon Cochon (niveau 100, Abrak n°6) : 10 salle(s)
+-- salles
+  8541   Salle 1    groupe 123 Cochon de Lait | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  8542   Salle 2    groupe 603 Cochon de Farle | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  8545   Salle 3    groupe 123 Cochon de Lait 603 Cochon de Farle | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  8543   Salle 4    groupe 123 Cochon de Lait 601 Don Dorgan | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  8544   Salle 5    groupe 601 Don Dorgan 603 Cochon de Farle | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  8546   Salle 6    groupe 123 Cochon de Lait 601 Don Dorgan 603 Cochon de Farle | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  8547   Salle 7    groupe 123 Cochon de Lait 600 Don Duss Ang | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  8548   Salle 8    groupe 123 Cochon de Lait 600 Don Duss Ang 601 Don Dorgan 603 Cochon de Farle | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  8549   Salle 9    groupe 113 Dragon Cochon 123 Cochon de Lait 600 Don Duss Ang 601 Don Dorgan 603 Cochon de Farle | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  9989   Sortie     sortie | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+-- BOSS 113 Dragon Cochon (IA type 2)
+   stats identiques a Abrak
+   sort 206 Écrasement niv 5 : identique a Abrak
+   sort 228 Étourderie Mortelle niv 5 : identique a Abrak
+   sort 229 Croutage niv 5 : identique a Abrak
+   sort 244 Immobilisation niv 5 : identique a Abrak
+   mecanique propre codee (Java, a verifier en jeu, absente du client Abrak) : GameClient.java:6150, GameClient.java:6192
+-- autres monstres (4) : identiques a Abrak
+
+======================================================================
+Donjon de Moon (niveau 100, Abrak n°44) : 1 salle(s)
+-- salles
+  1836   Salle 1    aucun groupe | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  note : une seule salle sans combat chez toi (labyrinthe / acces)
+-- autres monstres (0) : identiques a Abrak
+
+======================================================================
+Donjon du Koulosse (niveau 90, Abrak n°22) : 13 salle(s)
+-- salles
+  8950   Salle 1    groupe 1019 Bitouf des Plaines 1026 Craqueboule Poli 1070 Kilibriss
+  8952   Salle 2    groupe 1068 Mufafah 1069 Kido 1070 Kilibriss
+  8953   Salle 3    groupe 1019 Bitouf des Plaines
+  8954   Salle 4    aucun groupe
+  8955   Salle 5    aucun groupe
+  8956   Salle 6    aucun groupe
+  8957   Salle 7    aucun groupe
+  8962   Salle 8    aucun groupe
+  8963   Salle 9    groupe 1019 Bitouf des Plaines 1025 Craqueleur Poli 1070 Kilibriss
+  8958   Salle 10   aucun groupe
+  8964   Salle 11   groupe 1068 Mufafah 1069 Kido 1070 Kilibriss
+  8965   Salle 12   groupe 670 Koulosse 671 Bouftou des Cavernes
+  9717   Sortie     sortie
+-- BOSS 670 Koulosse (IA type 3)
+   note : niveaux de sorts differents selon le grade
+   sort 604 Invocation de Bouftou des Cavernes niv 1,2,3,4,5 : identique a Abrak
+   sort 605 Calumet de la Paix niv 1,2,3,4,5 : identique a Abrak
+   sort 606 Appel du Koulosse niv 1,2,3,4,5 : identique a Abrak
+   sort 607 Souffle du Koulosse niv 1,2,3,4,5 : identique a Abrak
+   invocation 671 Bouftou des Cavernes : identique a Abrak
+   invocation 672 Boufcoul : identique a Abrak
+   mecanique propre codee (Java, a verifier en jeu, absente du client Abrak) : aucune trouvee
+-- autres monstres (7) : 2 differents
+   1019 Bitouf des Plaines : MECANIQUE sorts en plus (pas chez Abrak) : 206 Écrasement
+   1070 Kilibriss : note : niveaux de sorts differents selon le grade
+
+======================================================================
+Antre du Blop Multicolore Royal (niveau 90, Abrak n°53) : 1 salle(s)
+-- salles
+  11892  Salle 1    groupe 1182 Blopignon 1183 Tronkoblop 1184 Blop Coco Royal 1185 Blop Griotte Royal 1186 Blop Indigo Royal 1187 Blop Reinette Royal 1188 Blop Multicolore Royal | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+-- BOSS 1184 Blop Coco Royal (IA type 3)
+   stats identiques a Abrak
+   sort 1169 Blopunition Royale niv 1 : identique a Abrak
+   sort 1170 Blovocation niv 1 : Abrak utilise l effet 2127, non code chez toi ; effets [(181, 273, 1, 0, 0), (181, 274, 1, 0, 0), (181, 275, 1, 0, 0), (181, 276, 1, 0, 0), (181, 277, 1, 0, 0), (181, 278, 1, 0, 0), (181, 279, 1, 0, 0), (181, 280, 1, 0, 0), (181, 1181, 1, 0, 0), (181, 1182, 1, 0, 0), (181, 1183, 1, 0, 0)] -> [(181, 273, 1, 0, 0), (181, 274, 1, 0, 0), (181, 275, 1, 0, 0), (181, 276, 1, 0, 0), (181, 277, 1, 0, 0), (181, 278, 1, 0, 0), (181, 279, 1, 0, 0), (181, 280, 1, 0, 0), (181, 1181, 1, 0, 0), (181, 1182, 1, 0, 0), (181, 1183, 1, 0, 0), (2127, 2, -1, 0, 0), (2127, 2, -1, 0, 0), (2127, 3, -1, 0, 0)] ; zones PaPaPaPaPaPaPaPaPaPaPa->PaPaPaPaPaPaPaPaPaPaPaPaPaPa
+   sort 1170 Blovocation niv 2,3,4,5 : identique a Abrak
+   sort 1171 Blotection niv 1 : identique a Abrak
+   invocation 273 Blop Coco : identique a Abrak
+   invocation 274 Blop Indigo : identique a Abrak
+   invocation 275 Blop Griotte : identique a Abrak
+   invocation 276 Blop Reinette : identique a Abrak
+   invocation 277 Biblop Indigo : identique a Abrak
+   invocation 278 Biblop Coco : identique a Abrak
+   invocation 279 Biblop Griotte : identique a Abrak
+   invocation 280 Biblop Reinette : identique a Abrak
+   invocation 1181 Gloutoblop : identique a Abrak
+   invocation 1182 Blopignon : identique a Abrak
+   invocation 1183 Tronkoblop : identique a Abrak
+   mecanique propre codee (Java, a verifier en jeu, absente du client Abrak) : aucune trouvee
+-- BOSS 1185 Blop Griotte Royal (IA type 2)
+   stats identiques a Abrak
+   sort 1169 Blopunition Royale niv 2 : identique a Abrak
+   sort 1171 Blotection niv 2 : identique a Abrak
+   mecanique propre codee (Java, a verifier en jeu, absente du client Abrak) : aucune trouvee
+-- BOSS 1186 Blop Indigo Royal (IA type 2)
+   stats identiques a Abrak
+   sort 1169 Blopunition Royale niv 3 : identique a Abrak
+   sort 1171 Blotection niv 3 : identique a Abrak
+   mecanique propre codee (Java, a verifier en jeu, absente du client Abrak) : aucune trouvee
+-- BOSS 1187 Blop Reinette Royal (IA type 2)
+   nombre de grades 6 -> 5
+   sort 1169 Blopunition Royale niv 4 : identique a Abrak
+   sort 1171 Blotection niv 4 : identique a Abrak
+   mecanique propre codee (Java, a verifier en jeu, absente du client Abrak) : aucune trouvee
+-- BOSS 1188 Blop Multicolore Royal (IA type 2)
+   note : niveaux de sorts differents selon le grade
+   sort 1172 Blopoutrage Royal niv 1 : effets [(77, 1, -1, 0, 0), (91, 21, 30, 0, 0), (92, 21, 30, 0, 0), (93, 21, 30, 0, 0), (94, 21, 30, 0, 0)] -> [(77, 1, -1, 0, 0), (91, 21, 30, 0, 0), (92, 21, 30, 0, 0), (93, 21, 30, 0, 0), (94, 21, 30, 0, 0), (400, 2344, 1, 0, 0), (400, 2344, 2, 0, 0), (400, 2344, 3, 0, 0)] ; zones PaPaPaPaPaPaPaPaPaPa->PaPaPaPaPaPaPaPaPaPaPaPaPa
+   sort 1172 Blopoutrage Royal niv 2,3,5 : identique a Abrak
+   sort 1172 Blopoutrage Royal niv 4 : Abrak utilise l effet 2008, non code chez toi ; Abrak utilise l effet 2133, non code chez toi ; effets [(77, 1, -1, 0, 0), (91, 21, 30, 0, 0), (92, 21, 30, 0, 0), (93, 21, 30, 0, 0), (94, 21, 30, 0, 0)] -> [(77, 1, -1, 0, 0), (91, 21, 30, 0, 0), (92, 21, 30, 0, 0), (93, 21, 30, 0, 0), (94, 21, 30, 0, 0), (111, 2, 3, 0, 0), (111, 2, 3, 0, 0), (111, 2, 3, 0, 0), (112, 20, -1, 0, 0), (112, 30, -1, 0, 0), (112, 40, -1, 0, 0), (115, 10, -1, 0, 0), (115, 15, -1, 0, 0), (115, 20, -1, 0, 0), (120, 1, -1, 0, 0), (120, 1, -1, 0, 0), (120, 1, -1, 0, 0), (2008, 10, -1, 0, 0), (2008, 20, -1, 0, 0), (2008, 30, -1, 0, 0), (2133, 0, -1, 0, 0), (2133, 0, -1, 0, 0), (2133, 0, -1, 0, 0)] ; zones PaPaPaPaPaPaPaPaPaPa->PaPaPaPaPaPaPaPaPaPaPaPaPaPaPaPaPaPaPaPaPaPaPaPaPaPaPaPa
+   sort 1173 Blopagation niv 1 : Abrak utilise l effet 2126, non code chez toi ; effets [(179, 9000, -1, 0, 1)] -> [(179, 9000, -1, 0, 1), (2126, 10, 16, 0, 0), (2126, 13, 19, 0, 0), (2126, 18, 25, 0, 0)] ; critiques [(179, 9000, -1, 0, 2)] -> [(179, 9000, -1, 0, 2), (2126, 17, 20, 0, 0), (2126, 20, 25, 0, 0), (2126, 26, 33, 0, 0)] ; zones C_C_->C_PaPaPaC_PaPaPa
+   sort 1173 Blopagation niv 2 : Abrak utilise l effet 2126, non code chez toi ; effets [(179, 9000, -1, 0, 1)] -> [(179, 9000, -1, 0, 1), (2126, 7, 12, 0, 0), (2126, 9, 16, 0, 0), (2126, 13, 22, 0, 0)] ; critiques [(179, 9000, -1, 0, 2)] -> [(179, 9000, -1, 0, 2), (2126, 12, 16, 0, 0), (2126, 16, 22, 0, 0), (2126, 22, 30, 0, 0)] ; zones C_C_->C_bbbbbbC_bbbbbb
+   sort 1173 Blopagation niv 3 : identique a Abrak
+   sort 1173 Blopagation niv 4 : Abrak utilise l effet 2126, non code chez toi ; effets [(179, 9000, -1, 0, 1)] -> [(179, 9000, -1, 0, 1), (2126, 11, 16, 0, 0), (2126, 14, 19, 0, 0), (2126, 15, 20, 0, 0), (2126, 16, 21, 0, 0), (2126, 19, 24, 0, 0), (2126, 21, 26, 0, 0), (2126, 21, 26, 0, 0), (2126, 23, 28, 0, 0), (2126, 25, 30, 0, 0)] ; critiques [(179, 9000, -1, 0, 2)] -> [(179, 9000, -1, 0, 2), (2126, 16, -1, 0, 0), (2126, 19, -1, 0, 0), (2126, 20, -1, 0, 0), (2126, 21, -1, 0, 0), (2126, 24, -1, 0, 0), (2126, 26, -1, 0, 0), (2126, 26, -1, 0, 0), (2126, 28, -1, 0, 0), (2126, 30, -1, 0, 0)] ; zones C_C_->C_cbcbcbcbcbcbcbcbcbC_bbbbCbbbbbCbbbbbCb
+   sort 1173 Blopagation niv 5 : Abrak utilise l effet 2134, non code chez toi ; effets [(179, 9000, -1, 0, 1)] -> [(90, 20, -1, 0, 0), (90, 20, -1, 0, 0), (90, 20, -1, 0, 0), (179, 9000, -1, 0, 1), (2134, 12, 17, 0, 0), (2134, 15, 20, 0, 0), (2134, 20, 25, 0, 0)] ; critiques [(179, 9000, -1, 0, 2)] -> [(90, 20, -1, 0, 0), (90, 20, -1, 0, 0), (90, 20, -1, 0, 0), (179, 9000, -1, 0, 2), (2134, 14, 19, 0, 0), (2134, 19, 24, 0, 0), (2134, 25, 30, 0, 0)] ; zones C_C_->C_PaPaPaPaPaPaC_PaPaPaPaPaPa
+   sort 1174 Blopacification niv 1,3,4,5 : identique a Abrak
+   sort 1174 Blopacification niv 2 : Abrak utilise l effet 2126, non code chez toi ; Abrak utilise l effet 2135, non code chez toi ; effets [(112, 30, -1, 0, 1)] -> [(112, 30, -1, 0, 1), (2126, 9, 16, 0, 0), (2126, 11, 18, 0, 0), (2126, 11, 20, 0, 0), (2126, 13, 20, 0, 0), (2126, 13, 22, 0, 0), (2126, 13, 24, 0, 0), (2126, 15, 24, 0, 0), (2126, 15, 26, 0, 0), (2126, 17, 28, 0, 0), (2135, 9, -1, 0, 1), (2135, 11, -1, 0, 1), (2135, 13, -1, 0, 1), (2135, 15, -1, 0, 1), (2135, 17, -1, 0, 1), (2135, 19, -1, 0, 1), (2135, 21, -1, 0, 1), (2135, 23, -1, 0, 1), (2135, 25, -1, 0, 1)] ; critiques [(112, 60, -1, 0, 1)] -> [(112, 60, -1, 0, 1), (2126, 16, -1, 0, 0), (2126, 18, -1, 0, 0), (2126, 20, -1, 0, 0), (2126, 20, -1, 0, 0), (2126, 22, -1, 0, 0), (2126, 24, -1, 0, 0), (2126, 24, -1, 0, 0), (2126, 26, -1, 0, 0), (2126, 28, -1, 0, 0), (2135, 18, -1, 0, 0), (2135, 22, -1, 0, 0), (2135, 26, -1, 0, 0), (2135, 30, -1, 0, 0), (2135, 34, -1, 0, 0), (2135, 38, -1, 0, 0), (2135, 42, -1, 0, 0), (2135, 46, -1, 0, 0), (2135, 50, -1, 0, 0)] ; zones C_C_->C_PaPaPaPaPaPaPaPaPaPaPaPaPaPaPaPaPaPaC_PaPaPaPaPaPaPaPaPaPaPaPaPaPaPaPaPaPa
+   mecanique propre codee (Java, a verifier en jeu, absente du client Abrak) : aucune trouvee
+-- autres monstres (2) : identiques a Abrak
+
+======================================================================
+Donjon Wabbit (niveau 80, Abrak n°40) : 5 salle(s)
+-- salles
+  10141  Salle 1    groupe 442 Rat d'Égoutant 447 Chaman d'Egoutant  937 Rat Klure 938 Rat Basher | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  10142  Salle 2    aucun groupe | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  10147  Salle 3    groupe 442 Rat d'Égoutant 447 Chaman d'Egoutant  936 Rat Batteur 941 Rat Bajoie | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  10148  Salle 4    groupe 936 Rat Batteur 941 Rat Bajoie | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  10149  Salle 5    groupe 935 Rat de Marais 936 Rat Batteur 937 Rat Klure 939 Rat Noir 940 Rat Blanc 941 Rat Bajoie 942 Rat Croc 943 Sphincter Cell | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+-- BOSS 939 Rat Noir (IA type 2)
+   note : niveaux de sorts differents selon le grade
+   sort 1006 Kackitu niv 1,2,3,4,5 : identique a Abrak
+   sort 1007 Kackisoigne niv 1,2,3,4,5 : identique a Abrak
+   sort 1008 Rafale niv 1,2,3,4,5 : identique a Abrak
+   sort 1009 Peste Noire niv 1,2,3,4,5 : identique a Abrak
+   mecanique propre codee (Java, a verifier en jeu, absente du client Abrak) : aucune trouvee
+-- BOSS 940 Rat Blanc (IA type 2)
+   stats identiques a Abrak
+   sort 1010 Rascasse niv 1,2,3,4,5 : identique a Abrak
+   sort 1011 Peste Blanche niv 1,2,3,4,5 : identique a Abrak
+   sort 1012 Raclée niv 1,2,3,4,5 : identique a Abrak
+   sort 1013 Ravage niv 1,2,3,4,5 : identique a Abrak
+   mecanique propre codee (Java, a verifier en jeu, absente du client Abrak) : aucune trouvee
+-- BOSS 943 Sphincter Cell (IA type 2)
+   note : niveaux de sorts differents selon le grade
+   sort 1016 Raccourci niv 1,2,3,4,5 : par tour 1->0 ; par cible 1->0 ; relance 1->0
+   sort 1017 Rasoir niv 1,2,3,4,5 : identique a Abrak
+   sort 1018 Mutagen niv 1,2,3,4,5 : identique a Abrak
+   invocation 944 Raphaela : identique a Abrak
+   invocation 945 Donatella : identique a Abrak
+   invocation 946 Michelangela : identique a Abrak
+   invocation 947 Leonardawa : identique a Abrak
+   mecanique propre codee (Java, a verifier en jeu, absente du client Abrak) : aucune trouvee
+-- autres monstres (8) : 1 differents
+   447 Chaman d'Egoutant  : MECANIQUE sorts d Abrak absents de ce monstre : 453 Percepteur : Armure Terrestre ; MECANIQUE sorts en plus (pas chez Abrak) : 6 Armure Terrestre
+
+======================================================================
+Donjon des Craqueleurs (niveau 70, Abrak n°18) : 7 salle(s)
+-- salles
+  9578   Salle 1    aucun groupe | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  9583   Salle 2    aucun groupe | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  9584   Salle 3    groupe 483 Craqueboule | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  9587   Salle 4    aucun groupe | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  9588   Salle 5    aucun groupe | note cases de depart non marchables : [466]
+  9580   Salle 6    groupe 293 Craqueleur des Plaines 483 Craqueboule 669 Craqueleur Légendaire | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  9579   Sortie     sortie
+-- BOSS 669 Craqueleur Légendaire (IA type 2)
+   note : niveaux de sorts differents selon le grade
+   sort 36 Frappe du Craqueleur niv 1,2,3,4,5 : identique a Abrak
+   sort 511 Peau de Granite niv 1,2,3,4,5 : identique a Abrak
+   sort 512 Pierre Étourdissante niv 1,2,3,4,5 : identique a Abrak
+   sort 513 Peau de Silex niv 1,2,3,4,5 : identique a Abrak
+   sort 601 Invocation Montagnarde niv 1,2,3,4,5 : identique a Abrak
+   sort 602 Peau de Topaze niv 1,2,3,4,5 : identique a Abrak
+   sort 603 Coeur de Craqueleur niv 1,2,3,4,5 : identique a Abrak
+   invocation 106 Craqueleur : identique a Abrak
+   invocation 293 Craqueleur des Plaines : note : niveaux de sorts differents selon le grade
+   invocation 483 Craqueboule : 5 grade(s) differents d Abrak (--tout pour le detail)
+   mecanique propre codee (Java, a verifier en jeu, absente du client Abrak) : aucune trouvee
+-- autres monstres (2) : 2 differents
+   293 Craqueleur des Plaines : note : niveaux de sorts differents selon le grade
+   483 Craqueboule : 5 grade(s) differents d Abrak (--tout pour le detail)
+
+======================================================================
+Gelaxième Dimension (niveau 70, Abrak n°54) : 0 salle(s)
+  note : Abrak ne donne aucune salle pour ce donjon (pas de liste client)
+
+======================================================================
+Donjon des Larves (niveau 60, Abrak n°14) : 5 salle(s)
+-- salles
+  6691   Salle 1    groupe 31 Larve Bleue 34 Larve Verte | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  6722   Salle 2    groupe 31 Larve Bleue 34 Larve Verte 46 Larve Orange | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  6811   Salle 3    groupe 34 Larve Verte 46 Larve Orange 412 Larve Saphir | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  6721   Salle 4    groupe 46 Larve Orange 412 Larve Saphir 414 Larve Emeraude | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  8203   Salle 5    groupe 412 Larve Saphir 413 Larve Rubis 414 Larve Emeraude 456 Larve Dorée 457 Shin Larve | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+-- BOSS 457 Shin Larve (IA type 3)
+   note : niveaux de sorts differents selon le grade
+   sort 506 ShinLarvement niv 1,2,3,4,5 : identique a Abrak
+   sort 507 ShinLarvoc I niv 1,2,3,4,5 : identique a Abrak
+   sort 508 ShinLarvoc II niv 1,2,3,4,5 : identique a Abrak
+   sort 509 ShinLarvoc III niv 1,2,3,4,5 : identique a Abrak
+   sort 510 ShinLarberation niv 1,2,3,4,5 : identique a Abrak
+   invocation 31 Larve Bleue : note : niveaux de sorts differents selon le grade
+   invocation 34 Larve Verte : note : niveaux de sorts differents selon le grade
+   invocation 46 Larve Orange : note : niveaux de sorts differents selon le grade
+   invocation 412 Larve Saphir : note : niveaux de sorts differents selon le grade
+   invocation 413 Larve Rubis : note : niveaux de sorts differents selon le grade
+   invocation 414 Larve Emeraude : note : niveaux de sorts differents selon le grade
+   mecanique propre codee (Java, a verifier en jeu, absente du client Abrak) : aucune trouvee
+-- autres monstres (7) : 7 differents
+   31 Larve Bleue : note : niveaux de sorts differents selon le grade
+   34 Larve Verte : note : niveaux de sorts differents selon le grade
+   46 Larve Orange : note : niveaux de sorts differents selon le grade
+   412 Larve Saphir : note : niveaux de sorts differents selon le grade
+   413 Larve Rubis : note : niveaux de sorts differents selon le grade
+   414 Larve Emeraude : note : niveaux de sorts differents selon le grade
+   456 Larve Dorée : 5 grade(s) differents d Abrak (--tout pour le detail) ; note : niveaux de sorts differents selon le grade
+
+======================================================================
+Château du Wa Wabbit (niveau 60, Abrak n°39) : 5 salle(s)
+-- salles
+  1767   Salle 1    groupe 68 Black Tiwabbit 72 Tiwabbit Kiafin  96 Tiwabbit | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  1768   Salle 2    groupe 64 Wabbit 65 Black Wabbit 68 Black Tiwabbit 72 Tiwabbit Kiafin  | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  1769   Salle 3    groupe 64 Wabbit 65 Black Wabbit 97 Wo Wabbit 99 Grand Pa Wabbit | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  1770   Salle 4    groupe 68 Black Tiwabbit 72 Tiwabbit Kiafin  96 Tiwabbit 181 Wobot | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  1774   Salle 5    groupe 180 Wa Wabbit 181 Wobot | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+-- BOSS 180 Wa Wabbit (IA type 2)
+   note : niveaux de sorts differents selon le grade
+   sort 6 Armure Terrestre niv 1,2,3,4,5 : identique a Abrak
+   sort 337 WaWabehameha niv 1,2,3,4,5 : identique a Abrak
+   sort 338 Abrutissement niv 1,2,3,4,5 : identique a Abrak
+   sort 367 Cawotte niv 5 : identique a Abrak
+   invocation 556 Cawotte : 6 grade(s) differents d Abrak (--tout pour le detail)
+   mecanique propre codee (Java, a verifier en jeu, absente du client Abrak) : aucune trouvee
+-- autres monstres (8) : 5 differents
+   64 Wabbit : note : niveaux de sorts differents selon le grade
+   65 Black Wabbit : note : niveaux de sorts differents selon le grade
+   68 Black Tiwabbit : note : niveaux de sorts differents selon le grade
+   72 Tiwabbit Kiafin  : MECANIQUE sorts en plus (pas chez Abrak) : 213 Frappe
+   96 Tiwabbit : note : niveaux de sorts differents selon le grade
+
+======================================================================
+Donjon des Blops (niveau 60, Abrak n°43) : 9 salle(s)
+-- salles
+  11879  Salle 1    groupe 274 Blop Indigo 275 Blop Griotte 276 Blop Reinette 1182 Blopignon 1183 Tronkoblop | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  11880  Salle 2    groupe 273 Blop Coco 274 Blop Indigo 1182 Blopignon | note swf absent de overlay-local (perdu au prochain build si dist est recree) | note objets inexistants dans le client : [4816]
+  11881  Salle 3    groupe 273 Blop Coco 274 Blop Indigo 275 Blop Griotte 1181 Gloutoblop 1182 Blopignon 1183 Tronkoblop | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  11882  Salle 4    groupe 1181 Gloutoblop 1182 Blopignon 1183 Tronkoblop | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  11886  Salle 5    aucun groupe | note swf absent de overlay-local (perdu au prochain build si dist est recree) | note map.positions doit avoir 2 equipes non vides
+  11887  Salle 6    groupe 273 Blop Coco 1182 Blopignon 1183 Tronkoblop 1184 Blop Coco Royal | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  11888  Salle 7    groupe 275 Blop Griotte 1182 Blopignon 1183 Tronkoblop 1185 Blop Griotte Royal
+  11889  Salle 8    groupe 274 Blop Indigo 1182 Blopignon 1183 Tronkoblop 1186 Blop Indigo Royal
+  11890  Salle 9    groupe 276 Blop Reinette 1182 Blopignon 1183 Tronkoblop 1187 Blop Reinette Royal
+  note : boss trouve(s) dans une autre salle que celle d Abrak (None)
+-- BOSS 1184 Blop Coco Royal (IA type 3)
+   stats identiques a Abrak
+   sort 1169 Blopunition Royale niv 1 : identique a Abrak
+   sort 1170 Blovocation niv 1 : Abrak utilise l effet 2127, non code chez toi ; effets [(181, 273, 1, 0, 0), (181, 274, 1, 0, 0), (181, 275, 1, 0, 0), (181, 276, 1, 0, 0), (181, 277, 1, 0, 0), (181, 278, 1, 0, 0), (181, 279, 1, 0, 0), (181, 280, 1, 0, 0), (181, 1181, 1, 0, 0), (181, 1182, 1, 0, 0), (181, 1183, 1, 0, 0)] -> [(181, 273, 1, 0, 0), (181, 274, 1, 0, 0), (181, 275, 1, 0, 0), (181, 276, 1, 0, 0), (181, 277, 1, 0, 0), (181, 278, 1, 0, 0), (181, 279, 1, 0, 0), (181, 280, 1, 0, 0), (181, 1181, 1, 0, 0), (181, 1182, 1, 0, 0), (181, 1183, 1, 0, 0), (2127, 2, -1, 0, 0), (2127, 2, -1, 0, 0), (2127, 3, -1, 0, 0)] ; zones PaPaPaPaPaPaPaPaPaPaPa->PaPaPaPaPaPaPaPaPaPaPaPaPaPa
+   sort 1170 Blovocation niv 2,3,4,5 : identique a Abrak
+   sort 1171 Blotection niv 1 : identique a Abrak
+   invocation 273 Blop Coco : identique a Abrak
+   invocation 274 Blop Indigo : identique a Abrak
+   invocation 275 Blop Griotte : identique a Abrak
+   invocation 276 Blop Reinette : identique a Abrak
+   invocation 277 Biblop Indigo : identique a Abrak
+   invocation 278 Biblop Coco : identique a Abrak
+   invocation 279 Biblop Griotte : identique a Abrak
+   invocation 280 Biblop Reinette : identique a Abrak
+   invocation 1181 Gloutoblop : identique a Abrak
+   invocation 1182 Blopignon : identique a Abrak
+   invocation 1183 Tronkoblop : identique a Abrak
+   mecanique propre codee (Java, a verifier en jeu, absente du client Abrak) : aucune trouvee
+-- BOSS 1185 Blop Griotte Royal (IA type 2)
+   stats identiques a Abrak
+   sort 1169 Blopunition Royale niv 2 : identique a Abrak
+   sort 1171 Blotection niv 2 : identique a Abrak
+   mecanique propre codee (Java, a verifier en jeu, absente du client Abrak) : aucune trouvee
+-- BOSS 1186 Blop Indigo Royal (IA type 2)
+   stats identiques a Abrak
+   sort 1169 Blopunition Royale niv 3 : identique a Abrak
+   sort 1171 Blotection niv 3 : identique a Abrak
+   mecanique propre codee (Java, a verifier en jeu, absente du client Abrak) : aucune trouvee
+-- BOSS 1187 Blop Reinette Royal (IA type 2)
+   nombre de grades 6 -> 5
+   sort 1169 Blopunition Royale niv 4 : identique a Abrak
+   sort 1171 Blotection niv 4 : identique a Abrak
+   mecanique propre codee (Java, a verifier en jeu, absente du client Abrak) : aucune trouvee
+-- autres monstres (7) : identiques a Abrak
+
+======================================================================
+Sanctuaire des Familiers (niveau 60, Abrak n°48) : 0 salle(s)
+  note : Abrak ne donne aucune salle pour ce donjon (pas de liste client)
+
+======================================================================
+Donjon des Bulbes (niveau 50, Abrak n°13) : 6 salle(s)
+-- salles
+  8291   Salle 1    groupe 112 Boo 515 Bulbiflore 518 Bulbuisson 520 Araknawa 548 Bulbambou | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  8295   Salle 2    groupe 515 Bulbiflore 518 Bulbuisson 520 Araknawa 548 Bulbambou | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  8290   Salle 3    groupe 515 Bulbiflore 518 Bulbuisson 520 Araknawa 548 Bulbambou | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  8293   Salle 4    groupe 515 Bulbiflore 518 Bulbuisson 520 Araknawa 522 Cooleuvre 548 Bulbambou | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  8296   Salle 5    groupe 515 Bulbiflore 518 Bulbuisson 519 Bulbig 548 Bulbambou | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  8351   Sortie     sortie | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+-- BOSS 519 Bulbig (IA type 3)
+   stats identiques a Abrak
+   sort 535 Bulvocation niv 1,2,3,4,5 : identique a Abrak
+   sort 543 Bultombe niv 1,2,3,4,5 : identique a Abrak
+   invocation 515 Bulbiflore : note : niveaux de sorts differents selon le grade
+   invocation 518 Bulbuisson : note : niveaux de sorts differents selon le grade
+   invocation 548 Bulbambou : note : niveaux de sorts differents selon le grade
+   mecanique propre codee (Java, a verifier en jeu, absente du client Abrak) : aucune trouvee
+-- autres monstres (6) : 5 differents
+   515 Bulbiflore : note : niveaux de sorts differents selon le grade
+   518 Bulbuisson : note : niveaux de sorts differents selon le grade
+   520 Araknawa : note : niveaux de sorts differents selon le grade
+   522 Cooleuvre : note : niveaux de sorts differents selon le grade
+   548 Bulbambou : note : niveaux de sorts differents selon le grade
+
+======================================================================
+Grotte Hesque (niveau 50, Abrak n°15) : 6 salle(s)
+-- salles
+  10814  Salle 1    groupe 1060 Crustorail Kouraçao 1061 Crustorail Malibout 1062 Crustorail Passaoh 1063 Crustorail Morito 1064 Palmifleur Kouraçao | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  10815  Salle 2    groupe 1022 Corailleur 1064 Palmifleur Kouraçao 1065 Palmifleur Malibout 1066 Palmifleur Passaoh 1067 Palmifleur Morito | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  11075  Salle 3    groupe 1060 Crustorail Kouraçao 1061 Crustorail Malibout 1062 Crustorail Passaoh 1063 Crustorail Morito 1064 Palmifleur Kouraçao 1065 Palmifleur Malibout
+  11076  Salle 4    groupe 1022 Corailleur 1062 Crustorail Passaoh 1063 Crustorail Morito 1066 Palmifleur Passaoh 1067 Palmifleur Morito
+  11079  Salle 5    groupe 1022 Corailleur 1027 Corailleur Magistral 1060 Crustorail Kouraçao 1061 Crustorail Malibout 1064 Palmifleur Kouraçao 1065 Palmifleur Malibout 1066 Palmifleur Passaoh 1067 Palmifleur Morito
+  11234  Sortie     sortie
+-- BOSS 1027 Corailleur Magistral (IA type 2)
+   stats identiques a Abrak
+   sort 1026 Coraillement Magistral niv 1,2,3,4,5 : identique a Abrak
+   sort 1027 Lancer de Corail Magistral niv 1,2,3,4,5 : identique a Abrak
+   sort 1028 Frappe de Corail Magistrale niv 1,2,3,4,5 : identique a Abrak
+   mecanique propre codee (Java, a verifier en jeu, absente du client Abrak) : aucune trouvee
+-- autres monstres (9) : identiques a Abrak
+
+======================================================================
+Donjon des Bworks (niveau 50, Abrak n°16) : 6 salle(s)
+-- salles
+  9750   Salle 1    aucun groupe | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  9751   Salle 2    groupe 876 Bwork
+  9752   Salle 3    groupe 74 Bwork Archer
+  9758   Salle 4    groupe 53 Bwork Mage | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  9760   Salle 5    groupe 53 Bwork Mage 74 Bwork Archer 792 Bworkette 876 Bwork | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  9767   Sortie     sortie
+-- BOSS 792 Bworkette (IA type 2)
+   note : niveaux de sorts differents selon le grade
+   sort 130 Mot Revitalisant niv 1,2,3,4,5 : identique a Abrak
+   sort 140 Mot de Reconstitution niv 1,2,3,4,5 : identique a Abrak
+   sort 242 Rage niv 1 : effets [(112, 6, 10, 0, -1)] -> [(112, 6, 10, 0, 63)]
+   sort 242 Rage niv 2 : effets [(112, 7, 12, 0, -1)] -> [(112, 7, 12, 0, 63)]
+   sort 242 Rage niv 3 : effets [(112, 8, 14, 0, -1)] -> [(112, 8, 14, 0, 63)]
+   sort 242 Rage niv 4 : effets [(112, 9, 16, 0, -1)] -> [(112, 9, 16, 0, 63)]
+   sort 242 Rage niv 5 : effets [(112, 11, 20, 0, -1)] -> [(112, 11, 20, 0, 63)]
+   sort 251 Abolissement niv 1,2,3,4,5 : identique a Abrak
+   sort 632 Charge niv 1,2,3,4,5 : identique a Abrak
+   mecanique propre codee (Java, a verifier en jeu, absente du client Abrak) : aucune trouvee
+-- autres monstres (3) : 2 differents
+   53 Bwork Mage : 2 grade(s) differents d Abrak (--tout pour le detail) ; note : niveaux de sorts differents selon le grade
+   74 Bwork Archer : note : niveaux de sorts differents selon le grade
+
+======================================================================
+Donjon des Tofus (niveau 40, Abrak n°10) : 6 salle(s)
+-- salles
+  9521   Salle 1    groupe 98 Tofu | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  9523   Salle 2    aucun groupe
+  9524   Salle 3    aucun groupe
+  9765   Salle 4    groupe 98 Tofu 804 Tofoune
+  9766   Salle 5    groupe 98 Tofu 796 Tofu Noir 800 Batofu 804 Tofoune 806 Tofukaz 808 Tofu Ventripotent | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  9522   Sortie     sortie | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+-- BOSS 800 Batofu (IA type 3)
+   note : niveaux de sorts differents selon le grade
+   sort 142 Bond niv 1,2,3,4,5,6 : identique a Abrak
+   sort 201 Béco du Tofu niv 1,2,3,5 : identique a Abrak
+   sort 245 Lancer de Tofu niv 1,2,3,4,5 : identique a Abrak
+   sort 793 Gotame niv 1,2,3,4,5 : identique a Abrak
+   invocation 120 Tofu lancé (Invocation) : note : niveaux de sorts differents selon le grade
+   invocation 796 Tofu Noir : note : niveaux de sorts differents selon le grade
+   mecanique propre codee (Java, a verifier en jeu, absente du client Abrak) : aucune trouvee
+-- autres monstres (5) : 2 differents
+   98 Tofu : note : niveaux de sorts differents selon le grade
+   796 Tofu Noir : note : niveaux de sorts differents selon le grade
+
+======================================================================
+Donjon des Forgerons (niveau 40, Abrak n°12) : 15 salle(s)
+-- salles
+  2085   Salle 1    groupe 153 Boulanger Sombre 155 Bandit du clan des Roublards | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  2102   Salle 2    groupe 153 Boulanger Sombre 155 Bandit du clan des Roublards | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  2094   Salle 3    groupe 153 Boulanger Sombre 155 Bandit du clan des Roublards | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  2086   Salle 4    groupe 153 Boulanger Sombre 155 Bandit du clan des Roublards
+  2104   Salle 5    groupe 118 Mineur Sombre 153 Boulanger Sombre 155 Bandit du clan des Roublards | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  2087   Salle 6    groupe 118 Mineur Sombre 119 Forgeron Sombre 153 Boulanger Sombre 155 Bandit du clan des Roublards | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  2096   Salle 7    groupe 118 Mineur Sombre 153 Boulanger Sombre 155 Bandit du clan des Roublards
+  2105   Salle 8    groupe 155 Bandit du clan des Roublards | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  2088   Salle 9    groupe 153 Boulanger Sombre
+  2097   Salle 10   groupe 118 Mineur Sombre 119 Forgeron Sombre 153 Boulanger Sombre 155 Bandit du clan des Roublards
+  2089   Salle 11   groupe 118 Mineur Sombre 119 Forgeron Sombre 153 Boulanger Sombre 155 Bandit du clan des Roublards | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  2098   Salle 12   groupe 118 Mineur Sombre | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  2090   Salle 13   groupe 119 Forgeron Sombre | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  2099   Salle 14   groupe 118 Mineur Sombre 119 Forgeron Sombre 153 Boulanger Sombre 155 Bandit du clan des Roublards | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  2163   Salle 15   groupe 252 Coffre au Trésor | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+-- BOSS 252 Coffre au Trésor (IA type 3)
+   stats identiques a Abrak
+   mecanique propre codee (Java, a verifier en jeu, absente du client Abrak) : aucune trouvee
+-- autres monstres (4) : identiques a Abrak
+
+======================================================================
+Donjon des Scarafeuilles (niveau 40, Abrak n°17) : 6 salle(s)
+-- salles
+  9775   Salle 1    aucun groupe | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  9778   Salle 2    aucun groupe | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  9782   Salle 3    aucun groupe | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  9781   Salle 4    aucun groupe | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  9784   Salle 5    groupe 194 Scarafeuille Rouge 198 Scarafeuille Bleu 240 Scarafeuille Vert 241 Scarafeuille Blanc 795 Scarafeuille Noir 797 Scarabosse Doré | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  9785   Sortie     sortie | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+-- BOSS 797 Scarabosse Doré (IA type 3)
+   stats identiques a Abrak
+   sort 481 Libération niv 1,2,3,4,5 : identique a Abrak
+   sort 787 Soin Feuillu niv 1,2,3,4,5 : identique a Abrak
+   sort 788 Picoti niv 1,2,3,4,5 : identique a Abrak
+   sort 789 Brouillard Empoisonné  niv 1,2,3,4,5 : identique a Abrak
+   sort 790 Naissance niv 1,2,3,4,5 : identique a Abrak
+   invocation 798 Scarafeuille Immature : 5 grade(s) differents d Abrak (--tout pour le detail)
+   mecanique propre codee (Java, a verifier en jeu, absente du client Abrak) : aucune trouvee
+-- autres monstres (5) : 4 differents
+   194 Scarafeuille Rouge : note : niveaux de sorts differents selon le grade
+   198 Scarafeuille Bleu : note : niveaux de sorts differents selon le grade
+   240 Scarafeuille Vert : note : niveaux de sorts differents selon le grade
+   241 Scarafeuille Blanc : note : niveaux de sorts differents selon le grade
+
+======================================================================
+Donjon du Sapik (niveau 40, Abrak n°50) : 0 salle(s)
+  note : Abrak ne donne aucune salle pour ce donjon (pas de liste client)
+
+======================================================================
+Donjon Bouftou (niveau 30, Abrak n°1) : 6 salle(s)
+-- salles
+  2073   Salle 1    groupe 134 Boufton Blanc 149 Boufton Noir | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  2076   Salle 2    groupe 101 Bouftou 134 Boufton Blanc 149 Boufton Noir | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  2077   Salle 3    groupe 101 Bouftou 134 Boufton Blanc 149 Boufton Noir | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  2082   Salle 4    groupe 101 Bouftou 148 Chef de Guerre Bouftou  | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  2083   Salle 5    groupe 101 Bouftou 147 Bouftou Royal 148 Chef de Guerre Bouftou  | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  2084   Sortie     sortie | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+-- BOSS 147 Bouftou Royal (IA type 3)
+   note : niveaux de sorts differents selon le grade
+   sort 202 Morsure du Bouftou niv 5 : identique a Abrak
+   sort 251 Abolissement niv 5 : identique a Abrak
+   sort 252 Guérison Bouftou niv 1,5 : identique a Abrak
+   mecanique propre codee (Java, a verifier en jeu, absente du client Abrak) : aucune trouvee
+-- autres monstres (4) : 2 differents
+   134 Boufton Blanc : 4 grade(s) differents d Abrak (--tout pour le detail)
+   149 Boufton Noir : 3 grade(s) differents d Abrak (--tout pour le detail)
+
+======================================================================
+Donjon des Squelettes (niveau 30, Abrak n°11) : 6 salle(s)
+-- salles
+  2110   Salle 1    groupe 54 Chafer 111 Tofu Maléfique | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  2114   Salle 2    groupe 54 Chafer 110 Chafer Invisible 111 Tofu Maléfique | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  2115   Salle 3    groupe 54 Chafer 108 Rib 110 Chafer Invisible 111 Tofu Maléfique | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  2116   Salle 4    groupe 54 Chafer 108 Rib 110 Chafer Invisible 111 Tofu Maléfique 396 Chafer Fantassin | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  2118   Salle 5    groupe 108 Rib 396 Chafer Fantassin | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  2119   Sortie     sortie | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  note : aucun monstre de la salle 2118 n est un boss, chez Abrak non plus (donjon sans boss)
+-- autres monstres (5) : 2 differents
+   111 Tofu Maléfique : 1 grade(s) differents d Abrak (--tout pour le detail)
+   396 Chafer Fantassin : note : niveaux de sorts differents selon le grade
+
+======================================================================
+Donjon des champs (niveau 20, Abrak n°2) : 6 salle(s)
+-- salles
+  9768   Salle 1    groupe 59 Champ Champ 61 Moskito 79 Pissenlit Diabolique | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  9770   Salle 2    groupe 31 Larve Bleue 34 Larve Verte 59 Champ Champ | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  9772   Salle 3    groupe 48 Tournesol Sauvage 59 Champ Champ 78 Rose Démoniaque | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  9773   Salle 4    groupe 61 Moskito 78 Rose Démoniaque 79 Pissenlit Diabolique | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  9774   Salle 5    groupe 31 Larve Bleue 34 Larve Verte 46 Larve Orange 48 Tournesol Sauvage 59 Champ Champ 78 Rose Démoniaque 79 Pissenlit Diabolique 799 Tournesol Affamé | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  9786   Sortie     sortie | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+-- BOSS 799 Tournesol Affamé (IA type 2)
+   note : niveaux de sorts differents selon le grade
+   sort 787 Soin Feuillu niv 1,2,3,4,5 : identique a Abrak
+   sort 791 Appel des Champs niv 1,2,3,4,5 : identique a Abrak
+   sort 792 Goinfrage niv 1,2,3,4,5 : identique a Abrak
+   invocation 31 Larve Bleue : note : niveaux de sorts differents selon le grade
+   invocation 34 Larve Verte : note : niveaux de sorts differents selon le grade
+   invocation 46 Larve Orange : note : niveaux de sorts differents selon le grade
+   invocation 48 Tournesol Sauvage : identique a Abrak
+   invocation 59 Champ Champ : identique a Abrak
+   invocation 61 Moskito : 3 grade(s) differents d Abrak (--tout pour le detail)
+   invocation 78 Rose Démoniaque : identique a Abrak
+   invocation 79 Pissenlit Diabolique : note : niveaux de sorts differents selon le grade
+   mecanique propre codee (Java, a verifier en jeu, absente du client Abrak) : aucune trouvee
+-- autres monstres (8) : 5 differents
+   31 Larve Bleue : note : niveaux de sorts differents selon le grade
+   34 Larve Verte : note : niveaux de sorts differents selon le grade
+   46 Larve Orange : note : niveaux de sorts differents selon le grade
+   61 Moskito : 3 grade(s) differents d Abrak (--tout pour le detail)
+   79 Pissenlit Diabolique : note : niveaux de sorts differents selon le grade
+
+======================================================================
+Donjon Ensablé  (niveau 20, Abrak n°9) : 6 salle(s)
+-- salles
+  10156  Salle 1    groupe 63 Crabe | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  10158  Salle 2    groupe 63 Crabe 921 Pichon Bleu 922 Pichon Blanc 927 Étoile de la Mer d'Asse | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  10161  Salle 3    groupe 920 Pichon Orange 921 Pichon Bleu 922 Pichon Blanc 923 Pichon Vert 927 Étoile de la Mer d'Asse | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  10163  Salle 4    groupe 63 Crabe 920 Pichon Orange 921 Pichon Bleu 922 Pichon Blanc 923 Pichon Vert 924 Pichon Kloune | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  10164  Salle 5    groupe 920 Pichon Orange 921 Pichon Bleu 922 Pichon Blanc 923 Pichon Vert 924 Pichon Kloune 926 Raul Mops 927 Étoile de la Mer d'Asse 928 Mob l'Éponge | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+  10165  Sortie     sortie | note swf absent de overlay-local (perdu au prochain build si dist est recree)
+-- BOSS 928 Mob l'Éponge (IA type 2)
+   note : niveaux de sorts differents selon le grade
+   sort 990 Dégraissage niv 1,2,3,4,5 : identique a Abrak
+   sort 991 Rinçage niv 1,2,3,4,5 : identique a Abrak
+   sort 992 Régénération Spontanée niv 1,2,3,4,5 : identique a Abrak
+   mecanique propre codee (Java, a verifier en jeu, absente du client Abrak) : aucune trouvee
+-- autres monstres (8) : 4 differents
+   920 Pichon Orange : note : niveaux de sorts differents selon le grade
+   921 Pichon Bleu : note : niveaux de sorts differents selon le grade
+   922 Pichon Blanc : note : niveaux de sorts differents selon le grade
+   923 Pichon Vert : note : niveaux de sorts differents selon le grade
+
+======================================================================
+Donjon d'Incarnam (niveau 10, Abrak n°41) : 0 salle(s)
+  note : Abrak ne donne aucune salle pour ce donjon (pas de liste client)

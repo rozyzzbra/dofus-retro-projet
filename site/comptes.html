@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comptes de jeu</title>
+<style>
+  :root { --bg:#0f1115; --panel:#181b22; --line:#2a2f3a; --text:#eef1f6; --muted:#8b93a3; --gold:#f5b82e; --red:#ff6b6b; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,Arial,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px; }
+  .modal { width:min(1000px,100%); height:min(680px,calc(100vh - 48px)); background:var(--panel); border:1px solid var(--line); border-radius:14px; display:flex; flex-direction:column; overflow:hidden; }
+  .top { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:18px 22px; border-bottom:1px solid var(--line); }
+  .top h1 { margin:0; font-size:1.5rem; }
+  .sub { color:var(--gold); font-size:.9rem; margin-top:2px; }
+  .search { flex:1; max-width:340px; }
+  input[type=search], input[type=text] { width:100%; padding:10px 12px; border-radius:8px; border:1px solid var(--line); background:#0c0e12; color:var(--text); font-size:.95rem; }
+  .body { display:flex; flex:1; min-height:0; }
+  aside { width:240px; border-right:1px solid var(--line); padding:18px; display:flex; flex-direction:column; gap:10px; }
+  aside h2 { font-size:.75rem; letter-spacing:.12em; color:var(--muted); margin:0 0 4px; }
+  .btn { background:#0c0e12; border:1px solid var(--line); color:var(--text); padding:12px; border-radius:10px; cursor:pointer; text-align:center; font-size:.95rem; }
+  .btn:hover { border-color:var(--gold); }
+  .btn.primary { background:var(--gold); color:#14110a; border-color:var(--gold); font-weight:700; }
+  .main { flex:1; display:flex; flex-direction:column; min-width:0; }
+  .toolbar { display:flex; align-items:center; justify-content:space-between; padding:12px 18px; color:var(--muted); font-size:.9rem; gap:12px; flex-wrap:wrap; }
+  .toolbar a { color:var(--text); cursor:pointer; margin-right:12px; }
+  .toolbar a:hover { color:var(--gold); }
+  .list { overflow-y:auto; padding:0 18px 12px; flex:1; }
+  .row { display:flex; align-items:center; gap:14px; background:#12151b; border:1px solid var(--line); border-radius:10px; padding:12px 14px; margin-bottom:10px; }
+  .row.on { border-color:var(--gold); background:#1f1b12; }
+  .row input[type=checkbox] { width:18px; height:18px; accent-color:var(--gold); }
+  .avatar { width:40px; height:40px; border-radius:50%; border:2px solid var(--line); display:flex; align-items:center; justify-content:center; font-weight:700; color:var(--muted); }
+  .row.on .avatar { border-color:var(--gold); color:var(--gold); }
+  .info { flex:1; min-width:0; }
+  .name { font-weight:700; }
+  .tag { font-size:.8rem; color:var(--muted); }
+  .del { background:none; border:none; color:var(--muted); cursor:pointer; font-size:1.1rem; }
+  .del:hover { color:var(--red); }
+  .empty { color:var(--muted); text-align:center; margin-top:40px; }
+  .foot { display:flex; align-items:center; justify-content:space-between; padding:14px 18px; border-top:1px solid var(--line); gap:12px; flex-wrap:wrap; }
+  .foot .add { display:flex; gap:8px; flex:1; max-width:520px; }
+  .foot .add input { flex:1; }
+  .foot .add button { white-space:nowrap; }
+  .validate { min-width:220px; }
+  .groups { display:flex; flex-direction:column; gap:6px; }
+  .group { font-size:.9rem; color:var(--text); background:#0c0e12; border:1px solid var(--line); border-radius:8px; padding:8px 10px; cursor:pointer; text-align:left; }
+  .group:hover { border-color:var(--gold); }
+</style>
+</head>
+<body>
+
+<div class="modal" role="dialog" aria-labelledby="titre">
+  <div class="top">
+    <div>
+      <h1 id="titre">Comptes de jeu</h1>
+      <div class="sub" id="compteur">0 compte sélectionné</div>
+    </div>
+    <div class="search"><input type="search" id="recherche" placeholder="Rechercher un compte…"></div>
+  </div>
+
+  <div class="body">
+    <aside>
+      <h2>GROUPES</h2>
+      <div class="groups" id="groupes"></div>
+      <button class="btn" id="nouveauGroupe">+ Nouveau groupe</button>
+      <button class="btn" id="reinit">Réinitialiser</button>
+      <p class="tag" style="margin-top:auto">Un clic sur un groupe coche ses comptes.</p>
+    </aside>
+
+    <div class="main">
+      <div class="toolbar">
+        <div><a id="toutSel">Tout sélectionner</a><a id="aucun">Aucun</a></div>
+        <span id="total"></span>
+      </div>
+      <div class="list" id="liste"></div>
+      <div class="foot">
+        <div class="add">
+          <input type="text" id="nouveauCompte" placeholder="Nom du compte à ajouter">
+          <button class="btn" id="ajouter">Ajouter</button>
+        </div>
+        <button class="btn primary validate" id="valider">VALIDER</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const KEY = 'comptes-jeu-v1';
+  let etat = JSON.parse(localStorage.getItem(KEY) || 'null') || { comptes: [], groupes: {} };
+
+  const $ = id => document.getElementById(id);
+  const sauver = () => localStorage.setItem(KEY, JSON.stringify(etat));
+
+  function initiales(nom) { return nom.trim().charAt(0).toUpperCase(); }
+
+  function rendre() {
+    const q = $('recherche').value.trim().toLowerCase();
+    const liste = $('liste');
+    liste.innerHTML = '';
+    const visibles = etat.comptes.filter(c => c.nom.toLowerCase().includes(q));
+    if (!etat.comptes.length) {
+      liste.innerHTML = '<p class="empty">Aucun compte. Ajoute-en un en bas.</p>';
+    }
+    visibles.forEach(c => {
+      const row = document.createElement('div');
+      row.className = 'row' + (c.coche ? ' on' : '');
+      row.innerHTML = `
+        <input type="checkbox" ${c.coche ? 'checked' : ''} aria-label="Sélectionner ${c.nom}">
+        <div class="avatar">${initiales(c.nom)}</div>
+        <div class="info"><div class="name"></div><div class="tag"></div></div>
+        <button class="del" title="Retirer le compte">✕</button>`;
+      row.querySelector('.name').textContent = c.nom;
+      row.querySelector('.tag').textContent = c.note || 'Compte local';
+      row.querySelector('input').addEventListener('change', e => { c.coche = e.target.checked; sauver(); rendre(); });
+      row.querySelector('.del').addEventListener('click', () => {
+        etat.comptes = etat.comptes.filter(x => x !== c);
+        sauver(); rendre();
+      });
+      liste.appendChild(row);
+    });
+    const n = etat.comptes.filter(c => c.coche).length;
+    $('compteur').textContent = `${n} compte${n > 1 ? 's' : ''} sélectionné${n > 1 ? 's' : ''} sur ${etat.comptes.length}`;
+    $('total').textContent = `${etat.comptes.length} compte${etat.comptes.length > 1 ? 's' : ''}`;
+    $('valider').textContent = `VALIDER · ${n} compte${n > 1 ? 's' : ''}`;
+    rendreGroupes();
+  }
+
+  function rendreGroupes() {
+    const zone = $('groupes');
+    zone.innerHTML = '';
+    Object.keys(etat.groupes).forEach(nom => {
+      const b = document.createElement('button');
+      b.className = 'group';
+      b.textContent = `${nom} (${etat.groupes[nom].length})`;
+      b.addEventListener('click', () => {
+        etat.comptes.forEach(c => { c.coche = etat.groupes[nom].includes(c.nom); });
+        sauver(); rendre();
+      });
+      zone.appendChild(b);
+    });
+  }
+
+  $('ajouter').addEventListener('click', () => {
+    const nom = $('nouveauCompte').value.trim();
+    if (!nom) return;
+    if (etat.comptes.some(c => c.nom.toLowerCase() === nom.toLowerCase())) return;
+    etat.comptes.push({ nom, coche: false });
+    $('nouveauCompte').value = '';
+    sauver(); rendre();
+  });
+  $('nouveauCompte').addEventListener('keydown', e => { if (e.key === 'Enter') $('ajouter').click(); });
+
+  $('nouveauGroupe').addEventListener('click', () => {
+    const nom = prompt('Nom du groupe ?');
+    if (!nom) return;
+    const coches = etat.comptes.filter(c => c.coche).map(c => c.nom);
+    if (!coches.length) { alert('Coche d\'abord les comptes à mettre dans le groupe.'); return; }
+    etat.groupes[nom] = coches;
+    sauver(); rendre();
+  });
+
+  $('reinit').addEventListener('click', () => {
+    etat.comptes.forEach(c => c.coche = false);
+    sauver(); rendre();
+  });
+  $('toutSel').addEventListener('click', () => { etat.comptes.forEach(c => c.coche = true); sauver(); rendre(); });
+  $('aucun').addEventListener('click', () => { etat.comptes.forEach(c => c.coche = false); sauver(); rendre(); });
+  $('recherche').addEventListener('input', rendre);
+
+  $('valider').addEventListener('click', () => {
+    const n = etat.comptes.filter(c => c.coche).length;
+    alert(`${n} compte(s) sélectionné(s). Cette page ne lance pas le jeu : elle sert seulement à choisir les comptes.`);
+  });
+
+  rendre();
+</script>
+</body>
+</html>

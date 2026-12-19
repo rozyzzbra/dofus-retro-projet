@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Mes héros</title>
+<style>
+  * { box-sizing:border-box; }
+  html, body { margin:0; height:100%; }
+  body { font-family:"Segoe UI", Arial, sans-serif; background:#1e1a15; color:#f1ead8; font-size:17px; }
+  .page { min-height:100vh; display:flex; flex-direction:column; gap:18px; padding:20px 28px; }
+  button { font-family:inherit; cursor:pointer; }
+
+  header { display:flex; align-items:center; gap:16px; }
+  header h1 { margin:0; font-size:28px; }
+  header .chef { margin-left:auto; display:flex; align-items:center; gap:10px; font-size:18px; }
+  header select, header input { font-size:18px; padding:8px 12px; border-radius:8px; border:2px solid #6b5d4b; background:#2d2620; color:#fff; min-width:220px; }
+  .msg { min-height:26px; font-size:17px; color:#ffcf6e; }
+
+  section { background:#2b241d; border:1px solid #4a4034; border-radius:12px; padding:18px 20px; }
+  section h2 { margin:0 0 14px; font-size:19px; color:#e8c88a; }
+
+  .actions { display:grid; grid-template-columns:repeat(4, 1fr); gap:12px; }
+  .actions button { background:#3a3127; border:2px solid #5c5041; border-radius:10px; color:#fff; padding:16px 10px; font-size:17px; font-weight:600; }
+  .actions button:hover { border-color:#f0640a; background:#45392c; }
+  .actions small { display:block; font-weight:400; font-size:13px; color:#bfb39a; margin-top:4px; }
+
+  .reglage { display:flex; align-items:center; gap:16px; padding:10px 0; border-top:1px solid #3d342a; }
+  .reglage:first-of-type { border-top:0; }
+  .reglage span { flex:1; }
+  .ouinon { display:flex; border-radius:8px; overflow:hidden; border:2px solid #5c5041; flex:none; width:max-content; }
+  .ouinon button { border:0; padding:8px 20px; font-size:16px; font-weight:700; background:#3a3127; color:#8d806a; }
+  .ouinon button.oui.on { background:#2f9a44; color:#fff; }
+  .ouinon button.non.on { background:#b8322c; color:#fff; }
+  .ouinon.off { opacity:.4; pointer-events:none; }
+
+  table { width:100%; border-collapse:collapse; }
+  th { text-align:left; font-size:14px; color:#bfb39a; font-weight:600; padding:8px 10px; border-bottom:2px solid #4a4034; }
+  td { padding:12px 10px; border-bottom:1px solid #3d342a; vertical-align:middle; }
+  tr.tour td { background:#5a1f1a; }
+  .nom { font-weight:700; font-size:19px; }
+  .sous { font-size:14px; color:#bfb39a; }
+  .barre { width:160px; height:12px; background:#463c30; border-radius:6px; overflow:hidden; }
+  .barre i { display:block; height:100%; background:#d63a2e; }
+  .etat { font-weight:600; }
+  .e-tour { color:#ff8a7a; } .e-combat { color:#ffb36b; } .e-groupe { color:#7fd68e; } .e-seul { color:#a39a88; }
+  .btn { background:#3a3127; border:2px solid #5c5041; border-radius:8px; color:#fff; padding:7px 14px; font-size:15px; margin-right:6px; }
+  .btn:hover { border-color:#f0640a; }
+  .btn:disabled { opacity:.3; cursor:default; border-color:#5c5041; }
+  .vide { color:#a39a88; padding:20px 0; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <h1>Mes héros</h1>
+    <label class="chef">Chef du groupe :
+      <select id="chefSel" style="display:none"></select>
+      <input id="chefTxt" placeholder="Nom d'un de tes persos">
+    </label>
+  </header>
+  <div class="msg" id="msg"></div>
+
+  <section>
+    <h2>Le groupe</h2>
+    <div class="actions">
+      <button data-a="groupe">Grouper tous mes persos<small>Ils rejoignent le chef et le suivent</small></button>
+      <button data-a="rappel">Faire venir tout le monde<small>Téléporte les héros sur le chef</small></button>
+      <button data-a="combat">Tout le monde au combat<small>Les héros rejoignent le combat du chef</small></button>
+      <button data-a="dissoudre">Défaire le groupe<small>Chacun redevient seul</small></button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Réglages</h2>
+    <div class="reglage"><span>Mes héros suivent le chef quand il change de carte</span>
+      <div class="ouinon" id="rSuivi"><button class="oui">OUI</button><button class="non">NON</button></div></div>
+    <div class="reglage"><span>La fenêtre du perso qui doit jouer passe devant toute seule en combat</span>
+      <div class="ouinon" id="rFenetre"><button class="oui">OUI</button><button class="non">NON</button></div></div>
+  </section>
+
+  <section style="flex:1">
+    <h2>Mes persos connectés</h2>
+    <table>
+      <thead><tr><th>Perso</th><th>Vie</th><th>Où il en est</th><th>Passe ses tours tout seul</th><th></th></tr></thead>
+      <tbody id="lignes"></tbody>
+    </table>
+    <div class="vide" id="vide"></div>
+  </section>
+</div>
+<script>
+const API = location.protocol + '//' + location.hostname + ':8082/heros';
+const LANCEUR = 'http://127.0.0.1:8083';
+const CL = {1:'Féca',2:'Osamodas',3:'Enutrof',4:'Sram',5:'Xélor',6:'Ecaflip',7:'Eniripsa',8:'Iop',9:'Crâ',10:'Sadida',11:'Sacrieur',12:'Pandawa'};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let chef = new URLSearchParams(location.search).get('perso') || localStorage.getItem('herosChef') || '';
+$('chefTxt').value = chef;
+
+function setChef(n) { chef = n; localStorage.setItem('herosChef', n); tick(); }
+$('chefTxt').onchange = () => setChef($('chefTxt').value.trim());
+$('chefSel').onchange = () => setChef($('chefSel').value);
+
+function ouinon(id, on) {
+  $(id).querySelector('.oui').classList.toggle('on', on);
+  $(id).querySelector('.non').classList.toggle('on', !on);
+}
+async function appel(chemin, extra) {
+  if (!chef) return { ok:false, msg:"Tape le nom d'un de tes persos en haut à droite." };
+  return (await fetch(API + chemin + '?perso=' + encodeURIComponent(chef) + (extra || ''), { cache:'no-store' })).json();
+}
+async function agir(a, cible) {
+  const d = await appel('/action', '&a=' + a + (cible ? '&cible=' + encodeURIComponent(cible) : ''));
+  $('msg').textContent = d.msg || ''; tick();
+}
+async function fenetreAuto(on) {
+  try {
+    const d = await (await fetch(LANCEUR + '/switch' + (on === undefined ? '' : '?on=' + (on ? 1 : 0)))).json();
+    ouinon('rFenetre', d.on); $('rFenetre').classList.remove('off');
+  } catch (e) { $('rFenetre').classList.add('off'); }
+}
+
+async function tick() {
+  let d;
+  try { d = await appel('/etat'); } catch (e) { $('vide').textContent = 'Le serveur de jeu est éteint.'; $('lignes').innerHTML = ''; return; }
+  if (!d.ok) { $('vide').textContent = d.msg; $('lignes').innerHTML = ''; return; }
+  $('vide').textContent = d.persos.length ? '' : 'Aucun perso connecté.';
+
+  // choix du chef dans une liste une fois les persos connus
+  if (document.activeElement !== $('chefSel')) {
+    $('chefSel').innerHTML = d.persos.map(p => `<option ${p.nom.toLowerCase() === chef.toLowerCase() ? 'selected' : ''}>${esc(p.nom)}</option>`).join('');
+  }
+  $('chefSel').style.display = ''; $('chefTxt').style.display = 'none';
+
+  ouinon('rSuivi', d.persos.some(p => p.maitre));
+  // le chef affiche suit le maitre du groupe (ex : compte principal groupe par le launcher)
+  const m = d.persos.find(p => p.maitre);
+  if (m && m.nom.toLowerCase() !== chef.toLowerCase()) { chef = m.nom; localStorage.setItem('herosChef', chef); }
+
+  $('lignes').innerHTML = d.persos.map(p => {
+    const etat = p.tour ? '<span class="etat e-tour">C\'est à lui de jouer</span>'
+      : p.combat ? '<span class="etat e-combat">En combat</span>'
+      : p.groupe ? `<span class="etat e-groupe">Dans le groupe${p.maitre ? ' (chef)' : ''}</span>`
+      : '<span class="etat e-seul">Pas dans le groupe</span>';
+    const vie = p.pvMax ? Math.round(100 * p.pv / p.pvMax) : 0;
+    return `<tr class="${p.tour ? 'tour' : ''}" data-n="${esc(p.nom)}">
+      <td><div class="nom">${esc(p.nom)}</div><div class="sous">${CL[p.classe] || '?'} niveau ${p.niveau}</div></td>
+      <td><div class="barre"><i style="width:${vie}%"></i></div><div class="sous">${p.pv ?? '?'} / ${p.pvMax ?? '?'}</div></td>
+      <td>${etat}</td>
+      <td><div class="ouinon ${p.groupe ? '' : 'off'}" title="${p.groupe ? '' : 'Groupe tes persos d\'abord'}">
+        <button class="oui ${p.passe ? 'on' : ''}" data-passe="1">OUI</button><button class="non ${p.passe ? '' : 'on'}" data-passe="0">NON</button></div></td>
+      <td><button class="btn" data-act="fenetre">Voir sa fenêtre</button><button class="btn" data-act="finTour" ${p.tour ? '' : 'disabled'}>Finir son tour</button></td>
+    </tr>`;
+  }).join('');
+}
+
+document.querySelectorAll('[data-a]').forEach(b => b.onclick = () => agir(b.dataset.a));
+$('rSuivi').onclick = e => {
+  if (e.target.tagName !== 'BUTTON') return;
+  const veut = e.target.classList.contains('oui');
+  if (veut !== $('rSuivi').querySelector('.oui').classList.contains('on')) agir('maitre');
+};
+$('rFenetre').onclick = e => { if (e.target.tagName === 'BUTTON') fenetreAuto(e.target.classList.contains('oui')); };
+$('lignes').onclick = e => {
+  const tr = e.target.closest('tr'); const b = e.target.closest('button'); if (!tr || !b || b.disabled) return;
+  const nom = tr.dataset.n;
+  if (b.dataset.passe !== undefined) {
+    if (!b.classList.contains('on')) agir('passe', nom);   // ne bascule que si on change vraiment
+  } else if (b.dataset.act === 'fenetre') {
+    fetch(LANCEUR + '/fenetre?nom=' + encodeURIComponent(nom)).catch(() => $('msg').textContent = 'Lance Launcher.bat pour pouvoir changer de fenêtre.');
+  } else if (b.dataset.act === 'finTour') agir('finTour', nom);
+};
+
+// Trouve tout seul un perso connecte (via la liste des comptes du launcher) si aucun chef n'est connu
+async function trouverChef() {
+  if (chef) { const d = await appel('/etat').catch(() => null); if (d && d.ok) return; }
+  try {
+    const comptes = await (await fetch(LANCEUR + '/comptes')).json();
+    for (const c of comptes) for (const p of c.persos) {
+      const d = await (await fetch(API + '/etat?perso=' + encodeURIComponent(p.nom))).json();
+      if (d.ok) { setChef(p.nom); return; }
+    }
+  } catch (e) {}
+}
+fenetreAuto(); trouverChef().then(tick);
+setInterval(tick, 1000); setInterval(fenetreAuto, 5000);
+</script>
+</body>
+</html>

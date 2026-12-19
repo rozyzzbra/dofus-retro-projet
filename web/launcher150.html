@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dofus Local - Launcher</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 60'%3E%3Cpath d='M24 2C36 2 46 22 46 37a22 21 0 0 1-44 0C2 22 12 2 24 2Z' fill='%2323b26d'/%3E%3C/svg%3E">
+<style>
+  :root { color-scheme:dark; --or:#ffc22e; --noir:#0a0b0e; --carte:#14151bed; --carte2:#1d1f27; --trait:#ffffff17; --txt:#f4f2ec; --gris:#a4a6b0; --violet:#9d74dd; --vert:#4fd08a; --rouge:#ff7a6b; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; height:100%; }
+  body { font-family:"Outfit","Segoe UI Variable Display","Segoe UI",sans-serif; font-size:15px; color:var(--txt); background:var(--noir); display:flex; flex-direction:column; overflow:hidden; }
+  button { font:inherit; color:inherit; background:none; border:0; cursor:pointer; padding:0; }
+  a { color:inherit; text-decoration:none; }
+  button:focus-visible, a:focus-visible, input:focus-visible { outline:2px solid var(--or); outline-offset:2px; }
+  [hidden] { display:none !important; }
+
+  nav { height:60px; flex:none; display:flex; align-items:stretch; padding:0 28px 0 32px; border-bottom:1px solid var(--trait); gap:30px; }
+  .onglet { display:flex; align-items:center; font-weight:600; font-size:13.5px; letter-spacing:.09em; color:#c9cad1; border-bottom:3px solid transparent; border-top:3px solid transparent; white-space:nowrap; }
+  .onglet:hover { color:#fff; }
+  .onglet.on { color:#fff; font-weight:700; border-bottom-color:var(--or); }
+  .droite { margin-left:auto; display:flex; align-items:center; gap:14px; }
+  .srv { display:flex; align-items:center; gap:9px; background:var(--carte2); border-radius:20px; padding:9px 16px; font-size:13.5px; font-weight:600; white-space:nowrap; }
+  .pt { width:9px; height:9px; border-radius:50%; background:#777; flex:none; }
+  .ok .pt { background:var(--vert); } .ko .pt { background:var(--rouge); }
+  .ico { width:34px; height:34px; border-radius:9px; display:grid; place-items:center; color:#c9cad1; }
+  .ico:hover { background:var(--carte2); color:#fff; }
+  .ico svg { width:19px; height:19px; }
+  .av { display:grid; place-items:center; background:var(--or); color:#1a1404; font-weight:800; border-radius:8px; width:34px; height:34px; flex:none; }
+  .av.rond { border-radius:50%; }
+
+  main { flex:1; position:relative; min-height:0; }
+  .vue { position:absolute; inset:0; overflow:auto; }
+  #decor { position:absolute; inset:0; background-size:cover; background-position:center 30%; }
+  #decor::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,#0a0b0ecc 0%,#0a0b0e66 38%,transparent 62%),linear-gradient(0deg,#0a0b0ecc 0%,transparent 45%); }
+
+  .jouer { position:relative; min-height:100%; display:flex; align-items:flex-end; justify-content:space-between; gap:32px; padding:32px 44px 36px 56px; }
+  .gauche { width:470px; flex:none; margin-top:auto; }
+  .marque { display:flex; align-items:center; gap:20px; margin-bottom:26px; }
+  .marque svg { width:78px; height:98px; filter:drop-shadow(0 6px 14px #0009); flex:none; }
+  .marque b { font-size:54px; line-height:.98; font-weight:800; letter-spacing:.05em; text-shadow:0 3px 14px #0009; text-transform:uppercase; overflow-wrap:anywhere; }
+  .rang { display:flex; gap:10px; position:relative; }
+  .choix { width:200px; flex:none; height:60px; background:var(--carte); border:1px solid var(--trait); border-radius:11px; display:flex; align-items:center; gap:10px; padding:0 12px; text-align:left; }
+  .choix:hover { border-color:#ffffff40; }
+  .choix span.t { min-width:0; flex:1; }
+  .choix b, .choix small { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  small, .sous { color:var(--gris); font-size:12.5px; }
+  .go { flex:1; height:60px; border-radius:11px; background:var(--or); color:#1a1404; font-size:19px; font-weight:800; letter-spacing:.05em; }
+  .go:hover { background:#ffd05c; } .go:active { transform:translateY(1px); }
+  .go:disabled { background:#4a4b52; color:#c9cad1; cursor:default; transform:none; }
+  .liste { position:absolute; bottom:68px; left:0; width:330px; max-height:340px; overflow:auto; background:#14151b; border:1px solid #ffffff2b; border-radius:12px; padding:7px; z-index:5; box-shadow:0 14px 40px #000b; }
+  .liste h4 { margin:8px 9px 5px; font-size:12px; color:var(--gris); font-weight:600; }
+  .liste button { width:100%; display:flex; align-items:center; gap:10px; padding:7px 9px; border-radius:8px; text-align:left; }
+  .liste button:hover, .liste button.on { background:#2a2c36; }
+  .liste .av { width:28px; height:28px; font-size:13px; border-radius:7px; }
+  .liste .t { flex:1; min-width:0; } .liste .sous { float:right; }
+  .bande { display:flex; align-items:center; gap:14px; margin-top:16px; background:var(--carte); border:1px solid var(--trait); border-left:3px solid var(--or); border-radius:11px; padding:12px 16px; width:100%; text-align:left; }
+  .bande:hover { border-color:#ffffff40; border-left-color:var(--or); }
+  .bande svg { width:26px; height:26px; color:var(--or); flex:none; }
+  .bande .f { margin-left:auto; color:var(--or); font-size:22px; }
+  .etat { margin-top:16px; min-height:20px; font-size:13.5px; text-shadow:0 1px 4px #000; }
+
+  .panneau { width:360px; flex:none; background:var(--carte); border:1px solid var(--trait); border-radius:14px; padding:12px; align-self:flex-end; }
+  .panneau header { display:flex; align-items:center; gap:14px; padding:0 2px 2px; }
+  .panneau header b { flex:1; font-size:13.5px; letter-spacing:.06em; }
+  .panneau header button { color:#cfd0d6; font-size:13.5px; font-weight:500; padding:4px; } .panneau header button:hover { color:#fff; }
+  .perso { position:relative; background:var(--carte2); border-radius:9px; padding:12px 14px 13px 16px; margin-top:8px; overflow:hidden; }
+  .perso::before { content:""; position:absolute; left:0; top:10px; bottom:10px; width:3px; border-radius:3px; background:var(--violet); }
+  .perso.chef::before { background:var(--or); }
+  .perso div.l { display:flex; gap:10px; align-items:baseline; margin-bottom:9px; }
+  .perso b { flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .perso .n { color:var(--or); font-weight:700; white-space:nowrap; }
+  .jauge { height:4px; border-radius:4px; background:#33353f; overflow:hidden; } .jauge i { display:block; height:100%; background:var(--violet); border-radius:4px; } .chef .jauge i { background:var(--or); }
+  #equipe { max-height:min(318px, calc(100vh - 220px)); overflow:auto; }
+
+  .page { padding:30px 44px 44px 56px; max-width:1300px; margin:0 auto; }
+  .page h1 { font-size:28px; margin:0; font-weight:800; }
+  .tete { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:20px; } .tete h1 { margin-right:auto; }
+  .btn { background:var(--carte2); border:1px solid var(--trait); border-radius:8px; padding:8px 13px; font-size:13.5px; font-weight:600; white-space:nowrap; }
+  .btn:hover { border-color:#ffffff55; } .btn:disabled { opacity:.45; cursor:default; } .btn.or { background:var(--or); color:#1a1404; border-color:var(--or); } .btn.sel { border-color:var(--or); color:var(--or); }
+  .groupes { display:flex; gap:9px; flex-wrap:wrap; margin-bottom:22px; align-items:center; }
+  .grp { display:flex; background:var(--carte2); border:1px solid var(--trait); border-radius:9px; overflow:hidden; }
+  .grp button { padding:9px 13px; font-weight:600; } .grp button:hover { background:#2a2c36; } .grp .x { color:var(--rouge); border-left:1px solid var(--trait); }
+  .cpt { display:grid; grid-template-columns:22px minmax(110px,.8fr) minmax(170px,1.3fr) 196px 244px auto; gap:14px; align-items:center; background:#14151b; border:1px solid var(--trait); border-radius:11px; padding:11px 15px; margin-bottom:8px; cursor:pointer; }
+  .cpt:hover { border-color:#ffffff33; } .cpt.on { border-color:#ffc22e80; background:#1e1b14; }
+  .cpt input { width:19px; height:19px; margin:0; accent-color:var(--or); cursor:pointer; }
+  .cpt .nom { font-weight:700; font-size:16px; overflow-wrap:anywhere; }
+  .cpt > .btn { justify-self:start; }
+  .puces { display:flex; gap:6px; flex-wrap:wrap; }
+  .puce { border:1px solid var(--trait); border-radius:7px; padding:5px 9px; font-size:13px; } .puce:hover { border-color:#ffffff55; } .puce.on { border-color:var(--or); color:var(--or); font-weight:600; }
+  .actus { display:grid; grid-template-columns:repeat(auto-fill,minmax(310px,1fr)); gap:16px; margin-top:20px; }
+  .actu { background:#14151b; border:1px solid var(--trait); border-radius:13px; overflow:hidden; }
+  .actu .img { height:130px; background-size:cover; background-position:center; }
+  .actu div.c { padding:14px 17px 18px; } .actu h2 { font-size:18px; margin:5px 0 7px; } .actu p { margin:0; line-height:1.5; color:#c9cad1; font-size:14.5px; }
+
+  .modal { position:fixed; inset:0; background:#000a; display:grid; place-items:center; z-index:20; }
+  .boite { background:#17181f; border:1px solid #ffffff2b; border-radius:14px; padding:24px; width:440px; max-width:92vw; display:flex; flex-direction:column; gap:14px; }
+  .boite h3 { margin:0; font-size:19px; } .boite label { font-size:13.5px; color:var(--gris); }
+  .boite input { width:100%; background:#0c0d11; border:1px solid #ffffff2b; border-radius:8px; color:#fff; padding:11px; font:inherit; margin-top:6px; }
+  .decors { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+  .decors button { height:62px; border-radius:8px; border:2px solid transparent; background-size:cover; background-position:center; display:flex; align-items:flex-end; padding:5px 7px; font-size:12px; font-weight:700; text-shadow:0 1px 4px #000,0 0 2px #000; background-color:#2a2c36; } .decors button.on { border-color:var(--or); }
+  .pied { display:flex; gap:9px; }
+  @media (max-width:1180px) { nav { gap:20px; padding:0 18px; } .jouer { padding:26px; } .gauche { width:430px; } .panneau { width:290px; } .marque b { font-size:42px; }
+    .cpt { grid-template-columns:22px minmax(110px,1fr) 1.4fr; } .cpt > :nth-child(4), .cpt > :nth-child(6) { grid-column:2; } }
+  @media (max-width:840px) { #creer { display:none; } .jouer { flex-direction:column; align-items:stretch; justify-content:flex-end; } .gauche, .panneau { width:100%; } .panneau { align-self:auto; } nav { overflow-x:auto; } .cpt { grid-template-columns:22px 1fr; } .cpt > :nth-child(n+3) { grid-column:2; } .page { padding:22px; } }
+</style>
+</head>
+<body>
+<nav>
+  <button class="onglet on" data-v="jouer">JOUER</button>
+  <button class="onglet" data-v="comptes">COMPTES</button>
+  <button class="onglet" data-v="actus">ACTUALITÉS</button>
+  <div class="droite">
+    <div class="srv" id="srv"><i class="pt"></i><span>…</span></div>
+    <a class="ico" id="creer" href="http://127.0.0.1:8080/" target="_blank" title="Créer un compte" aria-label="Créer un compte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="8" r="4"/><path d="M3 20c0-4 3-6 7-6s7 2 7 6M19 7v6M16 10h6"/></svg></a>
+    <button class="ico" id="regl" title="Réglages" aria-label="Réglages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg></button>
+    <button class="av rond" id="avatar" title="Mes comptes" aria-label="Mes comptes"></button>
+  </div>
+</nav>
+
+<main>
+  <div class="vue" id="v-jouer">
+    <div id="decor"></div>
+    <div class="jouer">
+      <div class="gauche">
+        <div class="marque">
+          <svg viewBox="0 0 48 60" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7cf0ae"/><stop offset=".5" stop-color="#23b26d"/><stop offset="1" stop-color="#0c5e3d"/></linearGradient></defs><path d="M24 2C36 2 46 22 46 37a22 21 0 0 1-44 0C2 22 12 2 24 2Z" fill="url(#g)" stroke="#06331f" stroke-width="2"/><path d="M4 35l7-6 7 6 6-6 7 6 6-6 7 6" fill="none" stroke="#ffc22e" stroke-width="3" stroke-linejoin="round"/><ellipse cx="17" cy="16" rx="4" ry="7" fill="#fff" opacity=".45" transform="rotate(24 17 16)"/></svg>
+          <b id="nomServ"></b>
+        </div>
+        <div class="rang">
+          <button class="choix" id="choix" aria-haspopup="true"></button>
+          <button class="go" id="go" disabled>JOUER</button>
+          <div class="liste" id="liste" hidden></div>
+        </div>
+        <button class="bande" id="bande"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 18h18M3 7l4 8h10l4-8-5 4-4-7-4 7z"/></svg><span><b id="bT"></b><br><small id="bS"></small></span><span class="f">›</span></button>
+        <div class="etat" id="msg" role="status"></div>
+      </div>
+      <div class="panneau" id="panneau">
+        <header><b>MON ÉQUIPE</b><button id="voir">Tout voir</button><button id="plier" aria-label="Replier ou déplier">−</button></header>
+        <div id="equipe"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="vue" id="v-comptes" hidden><div class="page">
+    <div class="tete"><h1>Mes comptes</h1><button class="btn" id="tout">Tout cocher</button><button class="btn" id="aucun">Tout décocher</button><button class="btn or" id="goC" disabled></button></div>
+    <div class="groupes" id="groupes"></div>
+    <div id="lignes"></div>
+    <p class="sous">Le principal reste visible et devient le maître du groupe. « Sans fenêtre » : le héros est connecté par le principal et se joue dans sa fenêtre (le compte doit avoir déjà joué une fois sur ce PC).</p>
+  </div></div>
+
+  <div class="vue" id="v-actus" hidden><div class="page"><h1>Actualités</h1><div class="actus" id="actus"></div></div></div>
+</main>
+
+<div class="modal" id="modal" hidden><form class="boite" id="boite"></form></div>
+
+<script>
+// ---- ACTUALITES : ajoute une ligne en haut pour publier une nouveaute (image : noel, dragodinde, ile, prairie, caverne)
+const ACTUS = [
+  { date:'13 décembre 2026', titre:'Donjons et butin revus', texte:'Les salles des donjons sont remises dans l’ordre et les taux de butin sont ajustés.', image:'caverne' },
+  { date:'13 décembre 2026', titre:'Encyclopédie à jour', texte:'L’encyclopédie du jeu affiche les taux de butin du serveur et les objets ajoutés. Les bonus de panoplie faux sont corrigés.', image:'prairie' },
+  { date:'11 décembre 2026', titre:'Cap sur Frigost', texte:'Des soleils indiquent les sorties sur les cartes de Frigost. La mort ne fait plus perdre d’énergie.', image:'noel' },
+  { date:'8 décembre 2026', titre:'Mode héros', texte:'Joue toute ton équipe dans une seule fenêtre : bouton couronne ou /heros en jeu. Les combats sont aussi plus fluides.', image:'ile' },
+];
+const DECORS = { noel:'Noël', dragodinde:'Dragodinde', ile:'Île', prairie:'Prairie', caverne:'Caverne' };
+const fond = n => `url("/img/${n}.jpg"), url("http://127.0.0.1/launcher/${n}.jpg")`;
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const lire = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
+let comptes = [], jeu = false, vuA = '', msgFin = 0, occupe = 0;
+let sel = new Set(lire('l5Sel', [])), groupes = lire('lGrp', []), choixPerso = lire('lPerso', {}), sansF = new Set(lire('lSansF', []));
+let princ = localStorage.getItem('lPrinc') || '', cible = localStorage.getItem('lCible') || '';   // cible : "coches", "c:<compte>", "g:<groupe>"
+let nomServ = localStorage.getItem('lNom') || 'Dofus Local', decor = localStorage.getItem('lDecor') || '';
+const save = () => { for (const [k, v] of [['l5Sel',[...sel]],['lGrp',groupes],['lPerso',choixPerso],['lSansF',[...sansF]]]) localStorage.setItem(k, JSON.stringify(v));
+  localStorage.setItem('lPrinc', princ); localStorage.setItem('lCible', cible); localStorage.setItem('lNom', nomServ); localStorage.setItem('lDecor', decor); };
+const existe = c => comptes.some(x => x.compte === c);
+const persoChoisi = c => c.persos.find(p => p.nom === choixPerso[c.compte]) || c.persos[0];
+const coches = () => [...sel].filter(existe);
+const s = n => n > 1 ? 's' : '';
+function dire(t) { $('msg').textContent = t; msgFin = Date.now() + 9000; }
+
+async function post(url, corps) {
+  return (await fetch(url, { method:'POST', headers:{ 'X-Launcher':'1', 'Content-Type':'application/json' }, body: JSON.stringify(corps) })).json();
+}
+async function lancer(liste) {
+  if (!liste.length || Date.now() < occupe) return;
+  occupe = Date.now() + 4000; aller('jouer'); dire('Lancement…');
+  try {
+    const d = await post('/lancer', { comptes: liste, principal: liste.includes(princ) ? princ : '', persos: choixPerso, sansFenetre: [...sansF] });
+    const sans = d.sansMdp || [];
+    const fin = sans.length ? ` Mot de passe à enregistrer : ${sans.join(', ')}.` : '';
+    dire(!d.ok ? (d.msg || 'Le lancement a échoué.') : d.lances ? `Ouverture de ${d.lances} client${s(d.lances)}…${(d.sansFenetre || []).length ? ` Sans fenêtre : ${d.sansFenetre.join(', ')}.` : ''}${fin}` : `Rien n’a été lancé.${fin}`);
+    if (sans.length) { if (!d.lances) occupe = 0; ouvrirMdp(sans[0]); }
+  } catch (e) { occupe = 0; dire('Le launcher ne répond pas. Relance Launcher-150.bat.'); }
+}
+
+function viser() {   // ce que le bouton JOUER va lancer
+  if (cible.startsWith('c:') && existe(cible.slice(2))) { const c = comptes.find(x => x.compte === cible.slice(2)), p = persoChoisi(c); return { titre: p ? p.nom : c.compte, sous: p ? 'Compte ' + c.compte : 'Aucun perso', liste:[c.compte] }; }
+  const g = cible.startsWith('g:') && groupes.find(x => x.nom === cible.slice(2));
+  if (g) { const l = g.comptes.filter(existe); return { titre:g.nom, sous:`Groupe, ${l.length} compte${s(l.length)}`, liste:l }; }
+  const l = coches();
+  if (l.length) return { titre:`${l.length} compte${s(l.length)}`, sous:`Coché${s(l.length)}`, liste:l };
+  if (!comptes.length) return { titre:'Aucun compte', sous:'Allume le serveur', liste:[] };
+  const c = existe(princ) ? princ : comptes[0].compte, p = persoChoisi(comptes.find(x => x.compte === c));
+  return { titre: p ? p.nom : c, sous: p ? 'Compte ' + c : 'Aucun perso', liste:[c] };
+}
+
+function rendre() {
+  const v = viser(), n = coches().length;
+  document.title = nomServ + ' - Launcher'; $('nomServ').textContent = nomServ;
+  $('decor').style.backgroundImage = fond(decor || (new Date().getMonth() === 11 ? 'noel' : 'dragodinde'));
+  $('choix').innerHTML = `<span class="av">${esc(v.titre[0] || '?').toUpperCase()}</span><span class="t"><b>${esc(v.titre)}</b><small>${esc(v.sous)}</small></span><span>⌄</span>`;
+  $('go').disabled = !jeu || !v.liste.length; $('go').textContent = jeu ? 'JOUER' : 'SERVEUR ÉTEINT';
+  const pc = comptes.find(c => c.compte === princ), pp = pc && persoChoisi(pc);
+  $('avatar').textContent = ((pp && pp.nom) || princ || nomServ)[0].toUpperCase();
+  $('bT').textContent = ACTUS[0].titre; $('bS').textContent = 'Nouveauté du ' + ACTUS[0].date;
+
+  const eq = v.liste.map(x => comptes.find(c => c.compte === x)).sort((a, b) => (b.compte === princ) - (a.compte === princ));
+  $('equipe').innerHTML = eq.map(c => { const p = persoChoisi(c), chef = c.compte === princ;
+    return p ? `<div class="perso${chef ? ' chef' : ''}"><div class="l"><b>${esc(p.nom)}</b><span class="sous">${esc(p.classe)}${chef ? ', principal' : sansF.has(c.compte) ? ', sans fenêtre' : ''}</span><span class="n">Niv. ${p.niveau}</span></div><div class="jauge"><i style="width:${Math.min(100, p.niveau / 2)}%"></i></div></div>`
+      : `<div class="perso"><div class="l" style="margin:0"><b>${esc(c.compte)}</b><span class="sous">aucun perso</span></div></div>`; }).join('') || '<div class="perso sous">Choisis un compte ou un groupe à gauche.</div>';
+
+  const opt = (val, t, so) => `<button data-v="${esc(val)}" class="${cible === val ? 'on' : ''}"><span class="av">${esc(t[0] || '?').toUpperCase()}</span><span class="t">${esc(t)} <span class="sous">${esc(so)}</span></span></button>`;
+  $('liste').innerHTML = (n ? opt('coches', `${n} compte${s(n)} coché${s(n)}`, '') : '')
+    + (groupes.length ? '<h4>Groupes</h4>' + groupes.map(g => opt('g:' + g.nom, g.nom, g.comptes.filter(existe).length + ' comptes')).join('') : '')
+    + '<h4>Comptes</h4>' + (comptes.map(c => { const p = persoChoisi(c); return opt('c:' + c.compte, p ? p.nom : c.compte, p ? `${p.classe} ${p.niveau}` : 'aucun perso'); }).join('') || '<h4>Allume le serveur pour voir tes comptes.</h4>');
+
+  $('goC').disabled = !n || !jeu; $('goC').textContent = n ? `Lancer ${n} compte${s(n)}` : 'Lancer';
+  $('groupes').innerHTML = groupes.map((g, i) => `<div class="grp"><button data-g="${i}">▶ ${esc(g.nom)} <span class="sous">${g.comptes.length} comptes</span></button><button class="x" data-x="${i}" aria-label="Supprimer le groupe">✕</button></div>`).join('') + `<button class="btn" data-new="1">+ Créer un groupe avec les comptes cochés</button>`;
+  $('lignes').innerHTML = comptes.map(c => { const on = sel.has(c.compte), ch = persoChoisi(c), chef = c.compte === princ, sf = sansF.has(c.compte);
+    return `<div class="cpt${on ? ' on' : ''}" data-c="${esc(c.compte)}"><input type="checkbox" aria-label="${esc(c.compte)}" ${on ? 'checked' : ''}><div class="nom">${esc(c.compte)}</div>
+      <div class="puces">${c.persos.map(p => `<button class="puce${p === ch ? ' on' : ''}" data-act="perso" data-p="${esc(p.nom)}">${esc(p.nom)} <span class="sous">${esc(p.classe)} ${p.niveau}</span></button>`).join('') || '<span class="sous">Aucun perso</span>'}</div>
+      <button class="btn" data-act="mdp">${c.auto ? 'Changer le mot de passe' : 'Mettre le mot de passe'}</button>
+      <div class="puces">${chef ? '<button class="btn sel">★ Principal</button>' : `<button class="btn" data-act="princ">Mettre principal</button><button class="btn${sf ? ' sel' : ''}" data-act="sansf">${sf ? '✓ ' : ''}Sans fenêtre</button>`}</div>
+      <button class="btn" data-act="lancer" ${jeu ? '' : 'disabled'}>Lancer</button></div>`; }).join('') || '<p class="sous">Aucun compte. Allume le serveur avec Lancer-StarLoco.bat.</p>';
+}
+
+function aller(v) { for (const x of ['jouer','comptes','actus']) $('v-' + x).hidden = x !== v; document.querySelectorAll('.onglet[data-v]').forEach(o => o.classList.toggle('on', o.dataset.v === v)); }
+document.querySelectorAll('.onglet[data-v]').forEach(o => o.onclick = () => aller(o.dataset.v));
+$('avatar').onclick = $('voir').onclick = () => aller('comptes'); $('bande').onclick = () => aller('actus');
+$('plier').onclick = () => { const p = !$('equipe').hidden; $('equipe').hidden = p; $('plier').textContent = p ? '+' : '−'; };
+$('choix').onclick = e => { e.stopPropagation(); $('liste').hidden = !$('liste').hidden; };
+document.addEventListener('click', () => $('liste').hidden = true);
+$('liste').onclick = e => { const b = e.target.closest('button'); if (b) { cible = b.dataset.v; save(); rendre(); } };
+$('go').onclick = () => lancer(viser().liste); $('goC').onclick = () => lancer(coches());
+$('tout').onclick = () => { comptes.forEach(c => sel.add(c.compte)); cible = 'coches'; save(); rendre(); };
+$('aucun').onclick = () => { sel.clear(); if (cible === 'coches') cible = ''; save(); rendre(); };
+$('lignes').onclick = e => {
+  const l = e.target.closest('[data-c]'); if (!l) return; const c = l.dataset.c, b = e.target.closest('button');
+  if (b) { const a = b.dataset.act;
+    if (a === 'lancer') return lancer([c]); if (a === 'mdp') return ouvrirMdp(c);
+    if (a === 'princ') princ = c; if (a === 'perso') choixPerso[c] = b.dataset.p; if (a === 'sansf') sansF.has(c) ? sansF.delete(c) : sansF.add(c);
+  } else { sel.has(c) ? sel.delete(c) : sel.add(c); cible = sel.size ? 'coches' : ''; }
+  save(); rendre();
+};
+$('groupes').onclick = e => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.g !== undefined) { cible = 'g:' + groupes[+b.dataset.g].nom; save(); rendre(); if (jeu) lancer(viser().liste); else aller('jouer'); }
+  else if (b.dataset.x !== undefined) { if (confirm('Supprimer ce groupe ?')) { groupes.splice(+b.dataset.x, 1); save(); rendre(); } }
+  else if (!coches().length) ouvrir('<h3>Créer un groupe</h3><label>Coche d’abord les comptes à mettre dans le groupe.</label>', () => {}, 'OK');
+  else ouvrir('<h3>Créer un groupe</h3><label>Nom du groupe<input id="i1" maxlength="24" required></label>', () => {
+    const n = $('i1').value.trim(); if (n) { groupes = groupes.filter(g => g.nom !== n); groupes.push({ nom:n, comptes:coches() }); cible = 'g:' + n; save(); rendre(); } }, 'Créer');
+};
+
+let valider = null;
+function ouvrir(html, ok, bouton) { $('boite').innerHTML = html + `<div class="pied"><button class="btn or">${bouton}</button><button type="button" class="btn" data-fin="1">Annuler</button></div>`; valider = ok; $('modal').hidden = false; const i = $('boite').querySelector('input'); if (i) i.focus(); }
+function fermer() { $('modal').hidden = true; $('boite').innerHTML = ''; }
+$('boite').onsubmit = async e => { e.preventDefault(); await valider(); fermer(); };
+$('modal').onmousedown = e => { if (e.target === $('modal')) fermer(); };
+$('modal').onclick = e => { if (e.target.dataset.fin) fermer(); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { fermer(); $('liste').hidden = true; } });
+function ouvrirMdp(c) {
+  const envoyer = async m => { try { await post('/mdp', { compte:c, mdp:m }); dire(m ? `Mot de passe de ${c} enregistré.` : `Mot de passe de ${c} supprimé.`); charger(); } catch (e) { dire('Le mot de passe n’a pas été enregistré : le launcher ne répond pas.'); } };
+  ouvrir(`<h3>Mot de passe de ${esc(c)}</h3><label>Mot de passe du compte<input id="i1" type="password" autocomplete="off" required></label><small>Il est chiffré par Windows sur ce PC et n’est jamais affiché.</small>`, () => envoyer($('i1').value), 'Enregistrer');
+  const x = comptes.find(y => y.compte === c);
+  if (x && x.auto) { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.textContent = 'Supprimer'; b.onclick = async () => { await envoyer(''); fermer(); }; $('boite').querySelector('.pied').append(b); }
+}
+$('regl').onclick = () => {
+  let d = decor;
+  ouvrir(`<h3>Réglages</h3><label>Nom du serveur<input id="i1" maxlength="18" value="${esc(nomServ)}" required></label><label>Décor</label><div class="decors">${[['','Automatique'], ...Object.entries(DECORS)].map(([k, t]) => `<button type="button" data-d="${k}" class="${k === d ? 'on' : ''}"${k ? ` style='background-image:${fond(k)}'` : ''}>${t}</button>`).join('')}</div>`, () => { nomServ = $('i1').value.trim() || 'Dofus Local'; decor = d; save(); rendre(); }, 'Enregistrer');
+  $('boite').querySelector('.decors').onclick = e => { const b = e.target.closest('button'); if (!b) return; d = b.dataset.d; $('boite').querySelectorAll('.decors button').forEach(x => x.classList.toggle('on', x === b)); };
+};
+$('actus').innerHTML = ACTUS.map(a => `<article class="actu"><div class="img" style='background-image:${fond(a.image)}'></div><div class="c"><small>${esc(a.date)}</small><h2>${esc(a.titre)}</h2><p>${esc(a.texte)}</p></div></article>`).join('');
+
+async function charger() {
+  let etat = 'ko', texte = 'Launcher arrêté', msg = 'Relance Launcher-150.bat.';
+  try { const x = await (await fetch('/serveur')).json(); jeu = x.jeu; etat = jeu ? 'ok' : 'ko'; texte = jeu ? 'Serveur allumé' : 'Serveur éteint';
+    msg = !x.client ? 'Client 1.50 introuvable dans C:\\RetroClient\\dist\\windows.' : !jeu ? 'Lance Lancer-StarLoco.bat pour allumer le serveur.' : x.msg || 'Prêt à jouer';
+  } catch (e) { jeu = false; }
+  try { comptes = await (await fetch('/comptes')).json(); } catch (e) {}
+  $('srv').className = 'srv ' + etat; $('srv').lastElementChild.textContent = texte;
+  if (Date.now() > msgFin) $('msg').textContent = msg;
+  const a = JSON.stringify([comptes, jeu]); if (a !== vuA) { vuA = a; rendre(); }
+}
+rendre(); charger(); setInterval(charger, 4000);
+</script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Serveur Dofus Rétro privé</title>
+<style>
+  :root { --bg:#1d1a16; --panel:#2a251f; --gold:#e0b25a; --text:#f1e8d6; --muted:#b5a88f; --line:#3d3429; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, Arial, sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+  header { background:var(--panel); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:5; }
+  header .wrap { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:14px 0; flex-wrap:wrap; }
+  .brand { font-weight:700; color:var(--gold); font-size:1.2rem; text-decoration:none; }
+  nav a { color:var(--text); text-decoration:none; margin-left:18px; font-size:.95rem; }
+  nav a:hover { color:var(--gold); }
+  .wrap { max-width:1000px; margin:0 auto; padding:0 20px; }
+  section { padding:56px 0; border-bottom:1px solid var(--line); }
+  h1 { font-size:2.4rem; margin:0 0 12px; color:var(--gold); }
+  h2 { font-size:1.6rem; margin:0 0 16px; color:var(--gold); }
+  h3 { font-size:1.1rem; margin:0 0 6px; }
+  p { color:var(--text); }
+  .lead { font-size:1.15rem; color:var(--muted); max-width:700px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:16px; margin-top:24px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:18px; }
+  .btn { display:inline-block; background:var(--gold); color:#1d1a16; padding:10px 18px; border-radius:8px; text-decoration:none; font-weight:700; margin-top:12px; }
+  ol.steps li { margin-bottom:8px; color:var(--text); }
+  input[type=search] { width:100%; padding:12px 14px; border-radius:8px; border:1px solid var(--line); background:#15120f; color:var(--text); font-size:1rem; margin-bottom:18px; }
+  table { width:100%; border-collapse:collapse; background:var(--panel); border-radius:10px; overflow:hidden; }
+  th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--gold); background:#241f19; }
+  code { background:#15120f; padding:2px 6px; border-radius:4px; color:var(--gold); }
+  footer { padding:28px 0; color:var(--muted); font-size:.9rem; text-align:center; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#accueil">Serveur Dofus Rétro</a>
+    <nav>
+      <a href="#accueil">Accueil</a>
+      <a href="#connexion">Connexion</a>
+      <a href="#commandes">Commandes</a>
+    </nav>
+  </div>
+</header>
+
+<section id="accueil">
+  <div class="wrap">
+    <h1>Bienvenue sur le serveur</h1>
+    <p class="lead">Un serveur Dofus Rétro privé. Crée ton perso, monte tes métiers, forme ton groupe de héros et explore les donjons.</p>
+    <div class="cards">
+      <div class="card"><h3>Héros</h3><p>Forme un groupe avec <code>.groupe</code>, deviens maître avec <code>.maitre</code>, puis fais venir tes héros avec <code>.rappel</code>.</p></div>
+      <div class="card"><h3>Banque</h3><p>Ouvre ta banque à tout moment avec <code>.banque</code>. Pas d'abonnement.</p></div>
+      <div class="card"><h3>Aide</h3><p>Toutes les commandes joueur sont dans la section <a href="#commandes" style="color:var(--gold)">Commandes</a>.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="connexion">
+  <div class="wrap">
+    <h2>Se connecter</h2>
+    <ol class="steps">
+      <li>Installe le client Dofus Rétro.</li>
+      <li>Renseigne l'adresse du serveur fournie par l'administrateur.</li>
+      <li>Crée ton compte, puis ton personnage.</li>
+      <li>Lis les règles du serveur avant de jouer.</li>
+    </ol>
+    <p class="lead">Les identifiants de connexion ne sont jamais demandés par le site. Ne les partage avec personne.</p>
+  </div>
+</section>
+
+<section id="commandes">
+  <div class="wrap">
+    <h2>Commandes joueur</h2>
+    <p>Tape ces commandes dans le chat du jeu. Elles commencent toutes par un point.</p>
+    <input type="search" id="filtre" placeholder="Rechercher une commande…">
+    <table id="table-commandes">
+      <thead><tr><th>Commande</th><th>Alias</th><th>Ce qu'elle fait</th></tr></thead>
+      <tbody>
+        <tr><td><code>.help</code></td><td>—</td><td>Affiche le message d'aide.</td></tr>
+        <tr><td><code>.all [message]</code></td><td>—</td><td>Envoie un message sur le canal général à tous les joueurs. Délai de 10 s entre deux messages.</td></tr>
+        <tr><td><code>.noall</code></td><td>—</td><td>Masque ou réaffiche les messages <code>.all</code>.</td></tr>
+        <tr><td><code>.staff</code></td><td><code>.admin</code></td><td>Liste les membres du staff connectés.</td></tr>
+        <tr><td><code>.deblo</code></td><td>—</td><td>Te remet sur une cellule libre si tu es bloqué.</td></tr>
+        <tr><td><code>.infos</code></td><td>—</td><td>Affiche l'uptime du serveur et le nombre de joueurs connectés.</td></tr>
+        <tr><td><code>.groupe</code></td><td>—</td><td>Forme un groupe avec les joueurs connectés depuis la même IP (jusqu'à 9).</td></tr>
+        <tr><td><code>.maitre</code></td><td><code>.master</code>, <code>.maître</code>, <code>.maestro</code></td><td>Devient maître du groupe, ou passe le rôle à un joueur si tu indiques son nom.</td></tr>
+        <tr><td><code>.rappel</code></td><td><code>.heros</code></td><td>Fait venir tous tes héros sur ta cellule (même IP, hors combat). Il faut être maître.</td></tr>
+        <tr><td><code>.transfert</code></td><td>—</td><td>Envoie tes objets à la banque, ou les récupère avec <code>.transfert bank</code>.</td></tr>
+        <tr><td><code>.banque</code></td><td>—</td><td>Ouvre ta banque. Refusé en prison, en combat ou pendant un échange.</td></tr>
+        <tr><td><code>.pass</code></td><td>—</td><td>Active ou désactive l'option « passer » dans le groupe.</td></tr>
+        <tr><td><code>.interval [1-29]</code></td><td>—</td><td>Règle le délai entre les membres du groupe (maître seulement).</td></tr>
+        <tr><td><code>.start</code></td><td><code>.astrub</code></td><td>Te téléporte à Astrub. Tes héros de la même map suivent si tu es maître.</td></tr>
+        <tr><td><code>.savepos</code></td><td>—</td><td>Te renvoie à ton point de sauvegarde.</td></tr>
+        <tr><td><code>.walkfast</code></td><td>—</td><td>Active ou désactive le déplacement instantané.</td></tr>
+        <tr><td><code>.event</code></td><td>—</td><td>T'inscrit à l'événement en cours.</td></tr>
+        <tr><td><code>.auction</code></td><td>—</td><td>Ouvre les commandes de l'hôtel des ventes.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Serveur privé, non affilié à Ankama. Dofus est une marque de ses propriétaires respectifs.</div>
+</footer>
+
+<script>
+  const input = document.getElementById('filtre');
+  const rows = document.querySelectorAll('#table-commandes tbody tr');
+  input.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    rows.forEach(r => {
+      r.style.display = r.textContent.toLowerCase().includes(q) ? '' : 'none';
+    });
+  });
+</script>
+</body>
+</html>

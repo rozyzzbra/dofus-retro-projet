@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Mes comptes Dofus</title>
+<style>
+  * { box-sizing:border-box; }
+  html, body { margin:0; height:100%; }
+  body { font-family:"Segoe UI", Arial, sans-serif; background:#1e1a15; color:#f1ead8; font-size:17px; }
+  .page { min-height:100vh; display:flex; flex-direction:column; gap:18px; padding:20px 28px; }
+  button { font-family:inherit; cursor:pointer; }
+  a { color:inherit; }
+
+  header { display:flex; align-items:center; gap:14px; }
+  header h1 { margin:0; font-size:28px; }
+  .serveur { font-size:15px; font-weight:700; padding:6px 14px; border-radius:20px; background:#3a3127; }
+  .serveur.ok { background:#1f4a28; color:#8be39b; } .serveur.ko { background:#5a1f1a; color:#ff9a8a; }
+  .liens { margin-left:auto; display:flex; gap:10px; }
+  .lien { text-decoration:none; background:#3a3127; border:2px solid #5c5041; border-radius:10px; padding:9px 16px; font-size:16px; font-weight:600; }
+  .lien:hover { border-color:#f0640a; }
+  .msg { min-height:26px; font-size:17px; color:#ffcf6e; }
+
+  section { background:#2b241d; border:1px solid #4a4034; border-radius:12px; padding:18px 20px; }
+  section h2 { margin:0 0 14px; font-size:19px; color:#e8c88a; display:flex; align-items:center; gap:12px; }
+
+  .lancer { background:linear-gradient(#ff7d26, #e05300); color:#fff; border:0; border-radius:12px; padding:16px 34px; font-size:20px; font-weight:800; box-shadow:0 3px 0 #a63e00; }
+  .lancer:disabled { opacity:.35; cursor:default; }
+  .barre { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .btn { background:#3a3127; border:2px solid #5c5041; border-radius:8px; color:#fff; padding:8px 14px; font-size:15px; }
+  .btn:hover { border-color:#f0640a; }
+
+  .groupes { display:flex; gap:10px; flex-wrap:wrap; }
+  .groupe { display:flex; align-items:center; background:#3a3127; border:2px solid #5c5041; border-radius:10px; overflow:hidden; }
+  .groupe button { background:none; border:0; color:#fff; padding:10px 14px; font-size:16px; }
+  .groupe .go { font-weight:700; } .groupe .go:hover { background:#45392c; }
+  .groupe .x { color:#ff8a7a; border-left:1px solid #5c5041; }
+  .rien { color:#a39a88; font-size:15px; }
+
+  table { width:100%; border-collapse:collapse; }
+  th { text-align:left; font-size:14px; color:#bfb39a; font-weight:600; padding:8px 10px; border-bottom:2px solid #4a4034; }
+  td { padding:12px 10px; border-bottom:1px solid #3d342a; vertical-align:middle; }
+  tr.coche td { background:#3a3018; }
+  td.case { width:44px; } td.case input { width:22px; height:22px; accent-color:#f0640a; cursor:pointer; }
+  .nom { font-weight:700; font-size:19px; }
+  .sous { font-size:14px; color:#bfb39a; }
+  .auto { font-weight:700; }
+  .princ.on { background:#5a4a14; border-color:#f2b632; color:#ffd56b; font-weight:700; }
+  .aide { color:#bfb39a; font-size:15px; margin-top:10px; }
+  .auto.oui { color:#7fd68e; } .auto.non { color:#a39a88; }
+
+  .modal { position:fixed; inset:0; background:#000b; display:none; align-items:center; justify-content:center; }
+  .boite { background:#2b241d; border:1px solid #5c5041; border-radius:12px; padding:24px; width:430px; display:flex; flex-direction:column; gap:14px; }
+  .boite h3 { margin:0; }
+  .boite input { background:#1e1a15; border:2px solid #5c5041; border-radius:8px; color:#fff; padding:11px; font-size:17px; }
+  .boite small { color:#a39a88; font-size:14px; }
+  .boite .ligne { display:flex; gap:10px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <h1>Mes comptes Dofus</h1>
+    <span class="serveur" id="srv">…</span>
+    <div class="liens">
+      <a class="lien" href="http://127.0.0.1/heros.html" target="_blank">Mes héros</a>
+      <a class="lien" href="http://127.0.0.1/fm.html" target="_blank">Forgemagie</a>
+      <a class="lien" href="http://127.0.0.1:8080/" target="_blank">Créer un compte</a>
+    </div>
+  </header>
+  <div class="msg" id="msg"></div>
+
+  <section>
+    <div class="barre">
+      <button class="lancer" id="go" disabled>Lancer les comptes cochés</button>
+      <button class="btn" id="tout">Tout cocher</button>
+      <button class="btn" id="aucun">Tout décocher</button>
+    </div>
+    <div class="aide">Les comptes se connectent tout seuls jusqu'au personnage. Le compte <b>★ Principal</b> reste devant en plein écran ; les comptes secondaires sont réduits et tournent en priorité basse. En combat, la fenêtre d'un secondaire revient juste pendant son tour.</div>
+  </section>
+
+  <section>
+    <h2>Mes groupes de comptes <button class="btn" id="nouveau">+ Créer un groupe avec les comptes cochés</button></h2>
+    <div class="groupes" id="groupes"></div>
+  </section>
+
+  <section style="flex:1">
+    <h2>Mes comptes</h2>
+    <table>
+      <thead><tr><th></th><th>Compte</th><th>Persos</th><th>Connexion automatique</th><th>Fenêtre</th><th></th></tr></thead>
+      <tbody id="lignes"></tbody>
+    </table>
+  </section>
+</div>
+
+<div class="modal" id="modal"><div class="boite">
+  <h3 id="mTitre"></h3>
+  <input id="mMdp" type="password" autocomplete="off" placeholder="Mot de passe du compte">
+  <small>Il est chiffré par Windows sur ce PC et n'est jamais affiché. Le launcher le tape pour toi à chaque lancement.</small>
+  <div class="ligne"><button class="lancer" id="mOk" style="padding:10px 22px;font-size:16px">Enregistrer</button>
+    <button class="btn" id="mOubli">Supprimer</button><button class="btn" id="mAnnul">Annuler</button></div>
+</div></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let comptes = [];
+let sel = new Set(JSON.parse(localStorage.getItem('lSel') || '[]'));
+let groupes = JSON.parse(localStorage.getItem('lGrp') || '[]');
+let princ = localStorage.getItem('lPrinc') || '';
+const save = () => { localStorage.setItem('lSel', JSON.stringify([...sel])); localStorage.setItem('lGrp', JSON.stringify(groupes)); };
+
+async function post(url, corps) {
+  return (await fetch(url, { method:'POST', headers:{ 'X-Launcher':'1', 'Content-Type':'application/json' }, body: JSON.stringify(corps) })).json();
+}
+async function lancer(liste) {
+  if (!liste.length) return;
+  const d = await post('/lancer', { comptes: liste, principal: liste.includes(princ) ? princ : '' });
+  const deja = (d.deja || []).length ? ` Déjà ouvert, pas relancé : ${d.deja.join(', ')}.` : '';
+  $('msg').textContent = !d.ok ? 'Le lancement a échoué.'
+    : d.lances ? `Ouverture de ${d.lances} fenêtre(s)… Ne touche pas la souris pendant la connexion.${deja}`
+    : `Rien à lancer.${deja}`;
+}
+
+function rendre() {
+  $('lignes').innerHTML = comptes.map(c => {
+    const coche = sel.has(c.compte);
+    const persos = c.persos.length ? c.persos.map(p => `${esc(p.nom)} <span class="sous">(${p.classe} ${p.niveau})</span>`).join('<br>') : '<span class="sous">aucun perso</span>';
+    return `<tr class="${coche ? 'coche' : ''}" data-c="${esc(c.compte)}">
+      <td class="case"><input type="checkbox" ${coche ? 'checked' : ''}></td>
+      <td><div class="nom">${esc(c.compte)}</div></td>
+      <td>${persos}</td>
+      <td>${c.auto ? '<span class="auto oui">OUI</span> <span class="sous">mot de passe enregistré</span>' : '<span class="auto non">NON</span> <span class="sous">tu te connectes à la main</span>'}
+        <br><button class="btn" data-act="mdp" style="margin-top:6px">${c.auto ? 'Changer le mot de passe' : 'Enregistrer le mot de passe'}</button></td>
+      <td>${c.compte === princ ? '<button class="btn princ on" data-act="princ">★ Principal (visible)</button>' : '<button class="btn princ" data-act="princ">Secondaire (cachée)</button>'}</td>
+      <td><button class="btn" data-act="lancer">Lancer ce compte</button></td>
+    </tr>`;
+  }).join('') || '<tr><td colspan="6" class="rien">Aucun compte. Allume le serveur (Lancer-StarLoco.bat).</td></tr>';
+  const n = [...sel].filter(c => comptes.some(x => x.compte === c)).length;
+  $('go').textContent = n ? `Lancer les ${n} compte${n > 1 ? 's' : ''} coché${n > 1 ? 's' : ''}` : 'Coche des comptes à lancer';
+  $('go').disabled = n === 0;
+  $('groupes').innerHTML = groupes.map((g, i) => `<div class="groupe"><button class="go" data-g="${i}">▶ ${esc(g.nom)} <span class="sous">(${g.comptes.length} comptes)</span></button><button class="x" data-x="${i}" title="Supprimer ce groupe">✖</button></div>`).join('')
+    || '<span class="rien">Aucun groupe. Coche des comptes puis clique sur « Créer un groupe ».</span>';
+}
+
+$('lignes').onclick = e => {
+  const tr = e.target.closest('tr[data-c]'); if (!tr) return;
+  const c = tr.dataset.c, b = e.target.closest('button');
+  if (b && b.dataset.act === 'lancer') return lancer([c]);
+  if (b && b.dataset.act === 'mdp') return ouvrirMdp(c);
+  if (b && b.dataset.act === 'princ') { princ = c; localStorage.setItem('lPrinc', c); return rendre(); }
+  if (b) return;
+  sel.has(c) ? sel.delete(c) : sel.add(c); save(); rendre();
+};
+$('groupes').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.x !== undefined) { if (confirm('Supprimer ce groupe ?')) { groupes.splice(+b.dataset.x, 1); save(); rendre(); } }
+  else if (b.dataset.g !== undefined) lancer(groupes[+b.dataset.g].comptes);
+};
+$('nouveau').onclick = () => {
+  if (!sel.size) return $('msg').textContent = "Coche d'abord les comptes du groupe.";
+  const nom = prompt('Nom du groupe ?'); if (!nom) return;
+  groupes.push({ nom, comptes:[...sel] }); save(); rendre();
+};
+$('tout').onclick = () => { comptes.forEach(c => sel.add(c.compte)); save(); rendre(); };
+$('aucun').onclick = () => { sel.clear(); save(); rendre(); };
+$('go').onclick = () => lancer([...sel].filter(c => comptes.some(x => x.compte === c)));
+
+let cible = null;
+function ouvrirMdp(c) { cible = c; $('mTitre').textContent = 'Mot de passe du compte ' + c; $('mMdp').value = ''; $('modal').style.display = 'flex'; $('mMdp').focus(); }
+async function finirMdp(mdp) {
+  await post('/mdp', { compte: cible, mdp }); $('modal').style.display = 'none'; $('mMdp').value = '';
+  $('msg').textContent = mdp ? `Mot de passe de ${cible} enregistré.` : `Mot de passe de ${cible} supprimé.`; charger();
+}
+$('mOk').onclick = () => finirMdp($('mMdp').value);
+$('mOubli').onclick = () => finirMdp('');
+$('mAnnul').onclick = () => { $('modal').style.display = 'none'; $('mMdp').value = ''; };
+$('mMdp').onkeydown = e => { if (e.key === 'Enter') finirMdp($('mMdp').value); };
+
+async function charger() {
+  try { comptes = await (await fetch('/comptes')).json(); } catch (e) { comptes = []; }
+  rendre();
+  try {
+    const s = await (await fetch('/serveur')).json();
+    $('srv').textContent = s.jeu ? 'Serveur allumé' : 'Serveur éteint';
+    $('srv').className = 'serveur ' + (s.jeu ? 'ok' : 'ko');
+  } catch (e) { $('srv').textContent = 'Launcher arrêté'; $('srv').className = 'serveur ko'; }
+}
+charger(); setInterval(charger, 10000);
+</script>
+</body>
+</html>
