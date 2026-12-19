@@ -1,0 +1,49 @@
+<config>
+
+    <delay value="500"/>
+    <rdelay value="3000"/>
+    <rcount value="10"/>
+	
+	<launchers>
+		<launcher name="StarLoco" port="0"/>
+	</launchers>
+	<connservers>
+		<connserver name="StarLoco" url="127.0.0.1"/>
+	</connservers>
+	<ports>
+		<port value="450"/>
+	</ports>
+	<clientdata>
+		<environment name="StarLoco">
+			<databank id="0">
+				<dataserver url="http://127.0.0.1/v150/" priority="3"/>
+				<dataserver url="data/" type="local" priority="4"/>
+			</databank>
+		</environment>
+	</clientdata>
+
+    <cacheasbitmap>
+        <cache element="ExternalContainer/InteractionCell" value="true"/>
+        <cache element="ExternalContainer/Ground" value="true"/>
+        <cache element="ExternalContainer/Object1" value="true"/>
+        <cache element="ExternalContainer/Object2" value="true"/>
+        <cache element="ExternalContainer/Zone" value="true"/>
+        <cache element="ExternalContainer/Select" value="false"/>
+        <cache element="ExternalContainer/Grid" value="true"/>
+        <cache element="ExternalContainer/Pointer" value="true"/>
+        <cache element="GAPI/UI" value="false"/>
+        <cache element="GAPI/UITop" value="false"/>
+        <cache element="GAPI/Popup" value="false"/>
+        <cache element="GAPI/UIUltimate" value="false"/>
+        <cache element="GAPI/Cursor" value="true"/>
+        <cache element="mapHandler/BACKGROUND" value="false"/>
+        <cache element="mapHandler/Cell/Ground" value="false"/>
+        <cache element="mapHandler/Cell/Object1" value="false"/>
+        <cache element="mapHandler/Cell/Object2" value="false"/>
+        <cache element="mapHandler/Cell/ObjectExternal" value="false"/>
+        <cache element="Zone/Zone" value="true"/>
+        <cache element="Zone/Pointers" value="true"/>
+        <cache element="Controls/Loader" value="false" />
+    </cacheasbitmap>
+
+</config>

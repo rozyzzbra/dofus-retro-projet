@@ -1,0 +1,15 @@
+{
+ "frames": [
+  {
+   "place": [
+    {
+     "depth": 1,
+     "export": "boutons/moins_fond",
+     "x": 0,
+     "y": 0,
+     "name": "left_mc"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "frames": [
+  {
+    "place": [
+      { "depth": 1, "export": "BackgroundHidder", "x": 0, "y": 0, "scaleX": 14.83998, "scaleY": 8.63995, "actions": true },
+      { "depth": 10, "export": "Window", "x": 3106.0, "y": 360, "scaleX": 3.21967, "scaleY": 0.40004, "name": "\u001e\u0010\u001c", "actions": true },
+      { "depth": 11, "export": "Window", "x": 531, "y": 42, "scaleX": 1.9, "scaleY": 3.09, "name": "_winInventory", "actions": true },
+      { "depth": 12, "export": "Window", "x": 3106.0, "y": 20, "scaleX": 3.2201, "scaleY": 2.56079, "name": "_winItemViewer", "actions": true },
+      { "depth": 13, "export": "Window", "x": 3504.05, "y": 46.4, "scaleX": 2.2298, "scaleY": 0.44742, "name": "\u001e\u0010\u001d", "actions": true },
+      { "depth": 14, "export": "Window", "x": 3106.0, "y": 281, "scaleX": 3.21967, "scaleY": 0.82004, "name": "_cgCraft", "actions": true },
+      { "depth": 15, "export": "ContainerGrid", "x": 539.6, "y": 120.5, "scaleX": 1.715, "scaleY": 1.905, "name": "_cgGrid", "actions": true },
+      { "depth": 16, "export": "ItemViewerBigLite", "x": 3107.0, "y": 20, "name": "_itvItemViewer", "actions": true },
+      { "depth": 35, "export": "Button", "x": 703, "y": 50, "scaleX": 0.12001, "scaleY": 0.66669, "name": "_btnClose", "actions": true },
+      { "depth": 36, "export": "Label", "x": 3513.95, "y": 52.65, "scaleX": 2.08087, "scaleY": 1.61249, "name": "_lblSkill", "actions": true },
+      { "depth": 37, "export": "Container", "x": 286.5, "y": 70.5, "scale": 0.6, "name": "_ctrItem", "actions": true },
+      { "depth": 38, "export": "Label", "x": 3106.0, "y": 337, "scaleX": 1.6099, "scaleY": 1, "name": "_lblRuneTitle", "actions": true },
+      { "depth": 39, "export": "Label", "x": 3267.0, "y": 337, "scaleX": 1.60986, "scaleY": 1, "name": "_lblSignatureTitle", "actions": true },
+      { "depth": 40, "export": "Label", "x": 3151.0, "y": 370, "scaleX": 2.71979, "scaleY": 1, "name": "_lblSignature", "actions": true },
+      { "depth": 41, "export": "Button", "x": 3270.0, "y": 400, "scaleX": 1.58002, "scaleY": 1.11111, "name": "_btnOneShot", "actions": true },
+      { "depth": 42, "export": "Container", "x": 539, "y": 362, "scale": 0.48, "name": "_ctrSignature", "actions": true },
+      { "depth": 43, "export": "Container", "x": 369.5, "y": 70.5, "scale": 0.6, "name": "_ctrRune", "actions": true },
+      { "depth": 44, "export": "Button", "x": 3106.1, "y": 400, "scaleX": 1.58012, "scaleY": 1.11111, "name": "_btnLoop", "actions": true },
+      { "depth": 45, "export": "PlayerWeight", "x": 536.5, "y": 326, "scaleX": 1.0, "scaleY": 1, "actions": true },
+      { "depth": 47, "export": "KamaSymbol", "x": 699.8, "y": 322.85, "scaleX": 1.30035, "scaleY": 1.29997, "color": { "mult": [0, 0, 0, 1], "add": [255, 255, 255, 0] }, "name": "_bShowKamas" },
+      { "depth": 50, "export": "KamaSymbol", "x": 702, "y": 325, "scaleX": 1.00029, "scaleY": 1, "name": "_mcKamaSymbol" },
+      { "depth": 53, "export": "Label", "x": 608, "y": 321.5, "scaleX": 0.9, "scaleY": 0.9, "name": "_lblKama", "actions": true },
+      { "depth": 57, "export": "ContainerGrid", "x": 3277.0, "y": 5, "scaleX": 0.38, "scaleY": 0.38002, "name": "_cgDistant", "actions": true },
+      { "depth": 58, "export": "ContainerGrid", "x": 3126.05, "y": 4, "scaleX": 1.18065, "scaleY": 0.38, "name": "_cgLocal", "actions": true },
+      { "depth": 59, "export": "Button", "x": 561, "y": 70.5, "scaleX": 0.18, "scaleY": 1, "name": "_btnFilterNonEquipement", "actions": true },
+      { "depth": 60, "export": "Button", "x": 539, "y": 70.5, "scaleX": 0.18, "scaleY": 1, "name": "_btnFilterEquipement", "actions": true },
+      { "depth": 61, "export": "Button", "x": 583, "y": 70.5, "scaleX": 0.18, "scaleY": 1, "name": "_btnFilterRessoureces", "actions": true },
+      { "depth": 62, "export": "Button", "x": 605, "y": 70.5, "scaleX": 0.18, "scaleY": 1, "name": "_btnFilterSoul", "actions": true },
+      { "depth": 63, "export": "Button", "x": 627, "y": 70.5, "scaleX": 0.18, "scaleY": 1, "name": "_btnFilterRunes", "actions": true },
+      { "depth": 64, "export": "Button", "x": 649, "y": 70.5, "scaleX": 0.18, "scaleY": 1, "name": "_btnFilterCards", "actions": true },
+      { "depth": 65, "export": "StylizedRectangle", "x": 539, "y": 97, "scaleX": 1.725, "scaleY": 0.2, "name": "_srSearch", "actions": true },
+      { "depth": 66, "export": "TextInput", "x": 539, "y": 97, "scaleX": 1.725, "scaleY": 0.8, "name": "_tiSearch", "actions": true },
+      { "depth": 67, "export": "ComboBox", "x": 539, "y": 97, "scaleX": 1.725, "scaleY": 1, "name": "_cbTypes", "actions": true },
+      { "depth": 68, "export": "Button", "x": 3697.0, "y": 163, "scaleX": 0.2, "scaleY": 1.11096, "name": "_btnSearch", "actions": true }
+    ]
+  }
+ ]
+}

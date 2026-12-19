@@ -1,0 +1,12 @@
+{
+  "ffdec": "C:/tools/ffdec/ffdec.jar",
+  "java": "java",
+  "upstream": {
+    "windows": "C:/Users/me/AppData/Local/Programs/Dofus Retro",
+    "linux": "/home/me/Ankama/Retro",
+    "mac": "/Applications/Ankama/Retro/Dofus Retro.app"
+  },
+  "overlay": "C:/Users/me/retro-overlay",
+  "executable": { "windows": "Dofus Retro.exe" },
+  "dev": { "login": "admin1", "password": "admin", "server": 2, "character": "MyCharacter" }
+}
