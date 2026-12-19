@@ -1,0 +1,503 @@
+# Objets d'Abrak importes
+
+Genere par `generer_objets.py`.
+
+Objets importes : **4838** ; panoplies : **5** (Panoplie du Boostache, Panoplie du Wa Wobot, Panoplie de Daigoro, Panoplie de Kanigroula, Panoplie de la Reine Nyee) ; recettes : **76** ; icones converties : 2957 ; objets sans icone : 346.
+
+## Importes par type
+
+- Objet d'apparat : 1346
+- Cadeaux : 492
+- Alteres : 301
+- Toniques : 264
+- Sort temporis : 252
+- Objet de Quete : 207
+- Epee : 155
+- Document : 127
+- Potion : 124
+- Parchemin de titre : 83
+- Personnage suiveur : 81
+- Ressource : 79
+- Chapeau : 74
+- Objet vivant : 58
+- Pierre d'ame de gardien de donjon : 58
+- Cape : 57
+- Monture d'apparat : 55
+- L'ile de Nowel : 52
+- Ornement : 50
+- Bouclier : 45
+- Sac de ressources : 43
+- Mystery Box : 42
+- Dofus : 33
+- Box de panoplie : 33
+- Friandise : 32
+- Objet Invisible : 30
+- Ascension : 29
+- Clefs : 26
+- Coffre : 25
+- Coquille : 25
+- Benediction : 24
+- Familier : 20
+- Certificat de monture : 19
+- Services : 19
+- Figurine : 19
+- Emballage : 18
+- Anneau : 17
+- Peau : 17
+- Divers : 17
+- Carnet : 16
+- Poil : 15
+- Pierre magique : 14
+- Ceinture : 14
+- Patee pour Glouton : 13
+- Fragment de Dofus : 12
+- Amulette : 12
+- Botte : 12
+- Os : 12
+- Temporis : 11
+- Parchemin de caracteristique : 10
+- Baton : 10
+- Parchemin : 10
+- Carte rare : 9
+- Pierre precieuse : 8
+- Roleplay Buffs : 8
+- Ensemble : 8
+- Objet de Mutation : 7
+- Dague : 7
+- Boisson : 7
+- Viande : 6
+- Marteau : 6
+- [Reserve] : 6
+- Panoplie d'apparat : 6
+- Souvenir : 6
+- Starter Pack : 6
+- Carte epique : 6
+- Certificat de mise en chanil : 5
+- Poudre : 5
+- Viande comestible : 5
+- Ile de Pwak : 5
+- Jetons : 5
+- Objet Vivants : 5
+- Arc : 5
+- Arme magique : 5
+- Corruption : 5
+- Fantome de Familier : 4
+- Potion de familier : 4
+- Hache : 4
+- Etoffe : 4
+- Viande conservee : 4
+- Oeil : 4
+- Queue : 4
+- Fin Patrack : 4
+- Parchemin de sort : 4
+- Objet utilisable : 3
+- Pelle : 3
+- Fragments : 3
+- Apparat d'assistant : 3
+- Carte ultime : 3
+- Kolyclier : 2
+- Sac a dos : 2
+- Nourriture boost : 2
+- Rune de forgemagie : 2
+- Oreille : 2
+- Rune de puissance : 2
+- Baguette : 2
+- Minerai : 2
+- Carte commune : 2
+- Nowel : 1
+- Cereale : 1
+- Fee d'artifice : 1
+- Planche : 1
+- Objet de dons : 1
+- Patte : 1
+- Racine : 1
+- Ecorce : 1
+- Plume : 1
+- Gemme : 1
+- Pain : 1
+- Maitrise : 1
+- Plante : 1
+- Bois : 1
+- Achat de kamas : 1
+- Oeuf : 1
+- Fleur : 1
+- Assistant : 1
+- Paquet de cartes : 1
+
+## Ecartes (raison : nombre)
+
+- meme nom deja chez moi : 617
+- zone exclue : 87
+- aucun metier Abrak : 5
+- ingredients absents : [43475] : 1
+- ingredients absents : [43485] : 1
+- ingredients absents : [43485, 43475] : 1
+- ingredients absents : [43713] : 1
+
+Systemes Abrak absents par type :
+
+
+## Effets d'objets retires (inconnus de mon serveur) : id hexa x nombre
+
+3eb x1254, 29d x187, 3e8 x161, 844 x147, bc2 x45, 26f x21, 3fc x17, d1 x13, 23 x8, b05 x7, beb x6, b14 x6, b15 x6, b16 x5, b17 x5, b18 x4, b19 x4, bbd x4, 7d8 x3, b1a x3, b1b x3, bbf x3, a0 x2, 3f8 x2, 403 x2, b1c x2, b1d x2, b1e x2, b1f x2, bbe x2, a1 x2, 895 x1, 834 x1, 404 x1, ab x1, 3fb x1, 3fa x1, 3ee x1, 3ed x1, 3ef x1, 3ec x1, 3f6 x1, 3f5 x1, 3f3 x1, 3f2 x1, 3f4 x1, 3f7 x1, 3f9 x1, 3f1 x1, b0d x1, b44 x1, b20 x1, b21 x1, 32e x1, b2e x1, b2f x1, b30 x1, b38 x1, b46 x1, 871 x1, b10 x1, 5dc x1, b7c x1, 13da x1
+
+## Objets sans icone
+
+- 11858 Gwo Tofu Ventripotent (type 118, gfx 18072)
+- 11950 Kanigloups (type 118, gfx 18073)
+- 11955 Bulbisou (type 118, gfx 18074)
+- 11966 Blerodoudou (type 118, gfx 20020)
+- 11971 Bisouglours (type 118, gfx 18076)
+- 12185 Coupon des Was Mages. (type 137, gfx 15791)
+- 12188 Ow. (type 137, gfx 24922)
+- 12189 Mywwhe. (type 137, gfx 24923)
+- 12190 Encens. (type 137, gfx 24924)
+- 12896 Buche de Nowel. (type 42, gfx 42156)
+- 12982 Sourisette (type 118, gfx 18082)
+- 12994 Rauleur (type 118, gfx 18084)
+- 13000 Meulourd (type 118, gfx 18085)
+- 13076 Certificat de mise en chanil : Croum Aqueux (type 77, gfx 50150)
+- 14095 Tifoux Tigre (type 118, gfx 18063)
+- 16276 Bloalak (type 118, gfx 18107)
+- 17000 Potion Eniripsa (type 12, gfx None)
+- 17001 Potion Iop (type 12, gfx None)
+- 17003 Potion Sacrieur (type 12, gfx None)
+- 17004 Gerbouille (type 118, gfx 18112)
+- 17005 Potion Pandawa (type 12, gfx None)
+- 17006 Potion Ecaflip (type 12, gfx None)
+- 17007 Potion CrA (type 12, gfx None)
+- 17008 Potion FAca (type 12, gfx None)
+- 17009 Bouclier Gunsen (type 82, gfx 82123)
+- 17011 Cocochapeau (type 16, gfx 16472)
+- 17111 Alliance du Capitaine Pirate (type 9, gfx 9310)
+- 17119 Ceinture du K.O. (type 10, gfx 10298)
+- 17120 Amulette du K.O. (type 1, gfx 1272)
+- 17126 Cadeau dd skull (type 89, gfx None)
+- 17714 Potion de metier d'Alchimiste (type 12, gfx None)
+- 17715 Potion de metier Bucheron (type 12, gfx None)
+- 17716 Potion de metier Chasseur (type 12, gfx None)
+- 17717 Potion de metier Mineur (type 12, gfx None)
+- 17718 Potion de metier Paysan (type 12, gfx None)
+- 17719 Potion de metier Pecheur (type 12, gfx None)
+- 17720 Potion de metier Bijoutier (type 12, gfx None)
+- 17721 Potion de metier Boucher (type 12, gfx None)
+- 17722 Potion de metier Boulanger (type 12, gfx None)
+- 17723 Potion de metier Bricoleur (type 12, gfx None)
+- 17724 Potion de metier Cordonnier (type 12, gfx None)
+- 17725 Potion de metier Forgeur d'Epees (type 12, gfx None)
+- 17726 Potion de metier Forgeur de Boucliers (type 12, gfx None)
+- 17727 Potion de metier Forgeur de Dagues (type 12, gfx None)
+- 17728 Potion de metier Forgeur de Haches (type 12, gfx None)
+- 17729 Potion de metier Forgeur de Marteaux (type 12, gfx None)
+- 17730 Potion de metier Forgeur de Pelles (type 12, gfx None)
+- 17731 Coiffe Dragocourse (type 16, gfx 16494)
+- 17732 Cape Dragocourse (type 17, gfx 17366)
+- 17733 Bottes Dragocourse (type 11, gfx 11309)
+- 17734 Ceinture Dragocourse (type 10, gfx 10309)
+- 17735 Potion de metier Tailleur (type 12, gfx None)
+- 17736 Pack parchemin de Vitalite (type 89, gfx None)
+- 17737 Pack parchemin de Sagesse (type 89, gfx None)
+- 17738 Pack parchemin de Force (type 89, gfx None)
+- 17739 Pack parchemin d Intelligence (type 89, gfx None)
+- 17740 Pack parchemin de Chance (type 89, gfx None)
+- 17741 Pack parchemin d Agilite (type 89, gfx None)
+- 17755 Bouclier unique (type 82, gfx None)
+- 17764 Badge Magique (type 24, gfx None)
+- 18655 Pack Obvijevan (type 89, gfx None)
+- 18998 Le Boune (type 118, gfx 18124)
+- 19072 Jeton de Loterie Shigekax (type 15, gfx None)
+- 19614 Cape du Scarab (type 118, gfx 17405)
+- 19615 Casque du Scarab (type 118, gfx 16542)
+- 20136 Bouloute d'Halouine (type 118, gfx 18153)
+- 20137 Chauffe-souris d'Halouine (type 118, gfx 18152)
+- 20320 Storf (type 118, gfx 18160)
+- 20349 Hesk (type 118, gfx 121028)
+- 20916 Coupon noisette (type 140, gfx 148016)
+- 20922 Carnet de coupons noisette (type 140, gfx 213002)
+- 21405 Skrane (type 118, gfx 18186)
+- 22016 Potion Cube MJ (type 12, gfx None)
+- 22017 Potion Alkatraz (type 12, gfx None)
+- 22018 Potion ile MJ (type 12, gfx None)
+- 22019 Potion de Vie (MJ) (type 12, gfx None)
+- 22020 Potion Morph Admin (type 12, gfx None)
+- 22021 Titre : Voteur Novice (type 25, gfx None)
+- 22022 Titre : Voteur Confirme (type 25, gfx None)
+- 22023 Titre : Voteur Veteran (type 25, gfx None)
+- 22024 Titre : Voteur en Bronze (type 25, gfx None)
+- 22025 Titre : Voteur en Argent (type 25, gfx None)
+- 22026 Titre : Voteur en Or (type 25, gfx None)
+- 22027 Parchemin reset sort (type 25, gfx None)
+- 22028  (type 12, gfx None)
+- 22029 Potion Zaap Tainela (Le berceau) (type 12, gfx None)
+- 22030 Potion Zaap Pandala Neutre (Village de Pandala) (type 12, gfx None)
+- 22031 Potion Zaap Amakna (Port de Madrestam) (type 12, gfx None)
+- 22032 Potion Zaap Amakna (La Millifutaie) (type 12, gfx None)
+- 22033 Potion Zaap Amakna (Le village) (type 12, gfx None)
+- 22034 Potion Zaap Amakna (Bord de la foret malefique) (type 12, gfx None)
+- 22035 Potion Zaap Amakna (Porte de Sufokia) (type 12, gfx None)
+- 22036 Potion Zaap Amakna (Plaine des Scarafeuilles) (type 12, gfx None)
+- 22037 Potion Zaap Lande de Sidimote (type 12, gfx None)
+- 22038 Potion Zaap Montagne des Koalaks (Village des Elev (type 12, gfx None)
+- 22039 Potion Zaap Montagne des Koalaks (Village des Elev (type 12, gfx None)
+- 22040 Potion Zaap Territoire des Dopeuls (type 12, gfx None)
+- 22041 Potion Zaap Plaine de Cania (Massif de Cania) (type 12, gfx None)
+- 22042 Potion Zaap Plaine de Cania (Massif de Cania) (type 12, gfx None)
+- 22043 Potion Zaap Bonta (type 12, gfx None)
+- 22044 Potion Zaap Brakmar (type 12, gfx None)
+- 22045 Titre : Heros (type 25, gfx None)
+- 22046 Titre : Maitre (type 25, gfx None)
+- 22047 Titre : Plein aux AS (type 25, gfx None)
+- 22048 Titre : Temps mort (type 25, gfx None)
+- 22049 Titre : Woi wabbit (type 25, gfx None)
+- 22050 Titre : No Moon (type 25, gfx None)
+- 22051 Titre : L'Union fait la force (type 25, gfx None)
+- 22052 Titre : Fan du Serveur (type 25, gfx None)
+- 22054 Titre : Conquerant (type 25, gfx None)
+- 22056  (type 25, gfx None)
+- 22057 Titre : Chevalier en Armure (type 25, gfx None)
+- 22058 Titre : Sanguinaire (type 25, gfx None)
+- 22059 Titre : Annihilateur (type 25, gfx None)
+- 22060 Titre : Nettoyeur de donjon (type 25, gfx None)
+- 22061 Titre : Executeur de Bontarien (type 25, gfx None)
+- 22062 Titre : Executeur de Brakmarien (type 25, gfx None)
+- 22063 Titre : NoLife (type 25, gfx None)
+- 22064 Titre : Chevalier Noir (type 25, gfx None)
+- 22065 Titre : Mercenaire (type 25, gfx None)
+- 22066 Titre : Accwo aux Cawottes (type 25, gfx None)
+- 22067 Titre : Mascotte (type 25, gfx None)
+- 22068 Titre : Pandawan (type 25, gfx None)
+- 22069 Titre : Boulet (type 25, gfx None)
+- 22070 Titre : Aventurier (type 25, gfx None)
+- 22071 Titre : Marchand (type 25, gfx None)
+- 22072 Titre : Eleveur (type 25, gfx None)
+- 22073 Titre : Tueur de piou (type 25, gfx None)
+- 22074 Titre : Traqueur (type 25, gfx None)
+- 22075 Titre : Tueur de Percepteur (type 25, gfx None)
+- 22076 Titre : Ange de la Mort (type 25, gfx None)
+- 22077 Titre : Casanova (type 25, gfx None)
+- 22078 Titre : Artisan (type 25, gfx None)
+- 22079 Titre : Voyageur (type 25, gfx None)
+- 22080 Titre : Fils de Bwork (type 25, gfx None)
+- 22081 Titre : Chercheur de Tresor (type 25, gfx None)
+- 22082 Titre : Gardien (type 25, gfx None)
+- 22083 Titre : Sniffeur de Kamas (type 25, gfx None)
+- 22084 Titre : Obvijevan man (type 25, gfx None)
+- 22085 Titre : Force de la Nature (type 25, gfx None)
+- 22086 Titre : Pere Fwetar (type 25, gfx None)
+- 22087 Titre : Assassin (type 25, gfx None)
+- 22088 Titre : Berserker (type 25, gfx None)
+- 22089 Titre : Protecteur (type 25, gfx None)
+- 22090 Titre : Cervelle de Iop (type 25, gfx None)
+- 22091 Titre : Blackjack (type 25, gfx None)
+- 22092 Titre : Mercurochrome (type 25, gfx None)
+- 22093 Titre : Maitre du Temps (type 25, gfx None)
+- 22094 Titre : Pauvre comme un Enutrof (type 25, gfx None)
+- 22095 Titre : Tireur d'Elite (type 25, gfx None)
+- 22096 Titre : Ivre Mort (type 25, gfx None)
+- 22097 Titre : Maitre des Titres (type 25, gfx None)
+- 22098 Titre : Sac a Ogrines (type 25, gfx None)
+- 22099 Titre : Maitre des Dofus (type 25, gfx None)
+- 22101 Parchemin Reset sort (type 25, gfx None)
+- 22103 Cadeau Guildalogemme (type 89, gfx None)
+- 22104 Cadeau Guildalogemme (type 89, gfx None)
+- 22252 Ratalda (type 118, gfx 18191)
+- 22300 Minibora (type 118, gfx 18192)
+- 23000 Cadeau epee du bandit fine-lame (type 89, gfx None)
+- 23001 Cadeau arc du bandit archer (type 89, gfx None)
+- 23068 Codex Aqua (type 118, gfx 121048)
+- 23069 Codex Terra (type 118, gfx 121047)
+- 23070 Codex ris (type 118, gfx 121044)
+- 23071 Codex Ignis (type 118, gfx 121046)
+- 23072 Codex Magicae (type 118, gfx 121043)
+- 23648 Fecamilier (type 118, gfx 18210)
+- 24155 Bakenaki (type 118, gfx 18217)
+- 25995 Eliomilier (type 118, gfx 18237)
+- 26002 Bouclier Eliotrope (type 118, gfx 82325)
+- 26110 Rwadera (type 118, gfx 18243)
+- 27849 Tutuyutu (type 118, gfx 18285)
+- 30003 Fami (type 18, gfx None)
+- 35650 Doplon (type 24, gfx None)
+- 40012 Le Boune (type 18, gfx 18124)
+- 40182 Miniboux (type 118, gfx 182010)
+- 40368 Coupon praline (type 140, gfx 148017)
+- 40373 Goultus (type 118, gfx 18600)
+- 40507 Deguisement Roublard (Male) (type 12, gfx 12784)
+- 40509 Deguisement Roublard (Femelle) (type 12, gfx 12784)
+- 40511 Deguisement Goule (type 12, gfx 12784)
+- 40513 Deguisement Fantome (type 12, gfx 12784)
+- 40515 Deguisement Disciple Roublard (type 12, gfx 12784)
+- 40540 Deguisement Chauffe-Souris) (type 12, gfx 12784)
+- 40568 Munition Mansot (type 137, gfx 18067)
+- 40611 Butin de Glugubrr. (type 137, gfx 141010)
+- 40639 Grifforis (type 118, gfx 121049)
+- 40679 Trefle a 4 feuilles enchante * (type 139, gfx 36050)
+- 40680 Trefle a 4 feuilles enchante ** (type 139, gfx 36050)
+- 40681 Trefle a 4 feuilles enchante *** (type 139, gfx 36050)
+- 40682 Trefle a 4 feuilles enchante **** (type 139, gfx 36050)
+- 40692 Bounivan (type 113, gfx 83025)
+- 40693 Chachavan (type 113, gfx 83026)
+- 40694 Tofuvan (type 113, gfx 83027)
+- 40695 Godronvan (type 113, gfx 83028)
+- 40730 Lapino Kramelehon (type 118, gfx 204028)
+- 40731 Givrefoux Kramelehon (type 118, gfx 204029)
+- 40732 Meulourd Kramelehon (type 118, gfx 204030)
+- 40733 Walk Kramelehon (type 118, gfx 204031)
+- 40750 Mystery box de Prestance (type 121, gfx 250000)
+- 41018 Rauleur Kramelehon (type 118, gfx 204038)
+- 41020 Parchemin de sort : Invocation de Dopeul Feca (type 144, gfx None)
+- 41021 Parchemin de sort : Invocation de Dopeul Osamodas (type 144, gfx None)
+- 41022 Parchemin de sort : Invocation de Dopeul Enutrof (type 144, gfx None)
+- 41023 Parchemin de sort : Invocation de Dopeul Sram (type 144, gfx None)
+- 41024 Parchemin de sort : Invocation de Dopeul Xelor (type 144, gfx None)
+- 41025 Parchemin de sort : Invocation de Dopeul Ecaflip (type 144, gfx None)
+- 41026 Parchemin de sort : Invocation de Dopeul Eniripsa (type 144, gfx None)
+- 41027 Parchemin de sort : Invocation de Dopeul Iop (type 144, gfx None)
+- 41028 Parchemin de sort : Invocation de Dopeul Cra (type 144, gfx None)
+- 41029 Parchemin de sort : invocation de Dopeul Sadida (type 144, gfx None)
+- 41030 Parchemin de sort : Invocation de Dopeul Sacrieur (type 144, gfx None)
+- 41031 Parchemin de sort : Invocation de Dopeul Pandawa (type 144, gfx None)
+- 41036 Mystery box de Temporis (type 121, gfx 141049)
+- 41075 Bebe Pandawa Kramelehon (type 118, gfx 204042)
+- 41076 Equipe 1 (type 27, gfx 32154)
+- 41077 Equipe 2 (type 27, gfx 32154)
+- 41087 Potion de Trikortritt (type 89, gfx 12783)
+- 41094 Pioute Kramelehon (type 118, gfx 204046)
+- 41100 Sherajah Fidele Kramelehon (type 118, gfx 182320)
+- 41104 Chacha Angora Kramelehon (type 118, gfx 204049)
+- 41107 Bouclier Boule de Neige (type 118, gfx 40702)
+- 41478 Minidinde Ascensionnel (type 18, gfx 205081)
+- 41479 Cape Ascensionnel (type 118, gfx 205080)
+- 41480 Chapeau Ascensionnel (type 118, gfx 205079)
+- 41492 Certificat du Haume du Bel Huert (type 24, gfx None)
+- 41493 Certificat du Karnage (type 24, gfx None)
+- 41609 Shushu le Rushu Kramelehon (type 118, gfx 50051)
+- 41612 Chercheur d'Ogrines Kramelehon (type 118, gfx 50054)
+- 41614 Miniminotot Kramelehon (type 118, gfx 50056)
+- 41615 Crocodaille Kramelehon (type 118, gfx 50057)
+- 41617 Ross Kramelehon (type 118, gfx 50059)
+- 41620 Cape Ilyza'aile Kramelehon (type 118, gfx 50062)
+- 41622 Cape Dragoeuf Kramelehon (type 118, gfx 50064)
+- 41690 Bouclier du Minotot (type 118, gfx 50093)
+- 41757 Bebe Pandawa d'Anniversaire (type 118, gfx 50109)
+- 41771 Pandawa Festif (type 118, gfx 50109)
+- 41775 Blokus (type 118, gfx 50127)
+- 42546 Medaille de Wonko (type 24, gfx None)
+- 43089 Meulourd cameleon (type 18, gfx 204030)
+- 43113 Ross Cameleon (type 18, gfx 50059)
+- 43114 Chacha Angora cameleon (type 18, gfx 204049)
+- 43115 Rauleur cameleon (type 18, gfx 204038)
+- 43116 Pioute Cameleon (type 18, gfx 204046)
+- 43366 Minimortel (type 118, gfx 50385)
+- 43450 Changement de blason de guilde (type 215, gfx 12747)
+- 43462 Kamas (type 217, gfx 100056)
+- 43585 Masque de Padgref (type 118, gfx 40003)
+- 43586 Bouclier de Padgref (type 118, gfx 40004)
+- 43587 Cape de Padgref (type 118, gfx 40006)
+- 43588 Epee de Padgref (type 118, gfx 40005)
+- 43670 Ecaille de Bonita (type 118, gfx 40018)
+- 43678 Dorsale Hydrothermique (type 118, gfx 40013)
+- 43699 Chacha Ventru (type 118, gfx 18132)
+- 43945 Essence du Scarafeuille (type 12, gfx 167001)
+- 44015 WIP (type 16, gfx 16268)
+- 44016 WIP (type 16, gfx 16271)
+- 44017 WIP (type 16, gfx 16272)
+- 44018 WIP (type 16, gfx 16273)
+- 44019 WIP (type 16, gfx 16274)
+- 44020 WIP (type 16, gfx 16275)
+- 44021 WIP (type 16, gfx 16277)
+- 44022 WIP (type 16, gfx 16278)
+- 44023 WIP (type 16, gfx 16279)
+- 44024 WIP (type 16, gfx 16280)
+- 44025 WIP (type 16, gfx 16281)
+- 44026 WIP (type 16, gfx 16284)
+- 44027 WIP (type 16, gfx 16289)
+- 44028 WIP (type 16, gfx 16290)
+- 44029 WIP (type 16, gfx 16291)
+- 44030 WIP (type 16, gfx 16292)
+- 44031 WIP (type 16, gfx 16297)
+- 44032 WIP (type 16, gfx 16304)
+- 44033 WIP (type 16, gfx 16305)
+- 44034 WIP (type 16, gfx 16306)
+- 44035 WIP (type 16, gfx 16354)
+- 44036 WIP (type 16, gfx 16355)
+- 44037 WIP (type 16, gfx 16356)
+- 44038 WIP (type 16, gfx 16357)
+- 44039 WIP (type 16, gfx 16358)
+- 44040 WIP (type 16, gfx 16359)
+- 44041 WIP (type 16, gfx 16360)
+- 44042 WIP (type 16, gfx 16361)
+- 44043 WIP (type 16, gfx 16362)
+- 44044 WIP (type 16, gfx 16363)
+- 44045 WIP (type 16, gfx 16364)
+- 44046 WIP (type 16, gfx 16365)
+- 44047 WIP (type 16, gfx 16366)
+- 44048 WIP (type 16, gfx 16441)
+- 44049 WIP (type 16, gfx 16447)
+- 44050 WIP (type 16, gfx 16448)
+- 44051 WIP (type 17, gfx 17203)
+- 44052 WIP (type 17, gfx 17205)
+- 44053 WIP (type 17, gfx 17206)
+- 44054 WIP (type 17, gfx 17207)
+- 44055 WIP (type 17, gfx 17208)
+- 44056 WIP (type 17, gfx 17211)
+- 44057 WIP (type 17, gfx 17213)
+- 44058 WIP (type 17, gfx 17214)
+- 44059 WIP (type 17, gfx 17215)
+- 44060 WIP (type 17, gfx 17217)
+- 44061 WIP (type 17, gfx 17221)
+- 44062 WIP (type 17, gfx 17222)
+- 44063 WIP (type 17, gfx 17223)
+- 44064 WIP (type 17, gfx 17224)
+- 44065 WIP (type 17, gfx 17254)
+- 44066 WIP (type 17, gfx 17255)
+- 44067 WIP (type 17, gfx 17256)
+- 44068 WIP (type 17, gfx 17257)
+- 44069 WIP (type 17, gfx 17258)
+- 44070 WIP (type 17, gfx 17259)
+- 44071 WIP (type 17, gfx 17262)
+- 44072 WIP (type 17, gfx 17263)
+- 44073 WIP (type 17, gfx 17264)
+- 44074 WIP (type 17, gfx 17265)
+- 44075 WIP (type 17, gfx 17266)
+- 44076 WIP (type 17, gfx 17267)
+- 44077 WIP (type 17, gfx 17268)
+- 44078 WIP (type 17, gfx 17269)
+- 44079 WIP (type 17, gfx 17270)
+- 44080 WIP (type 17, gfx 17271)
+- 44081 WIP (type 17, gfx 17327)
+- 44082 WIP (type 17, gfx 17330)
+- 44083 WIP (type 17, gfx 17331)
+- 44341 Cape du Champion Kramelehon (type 118, gfx 40254)
+- 44342 Coiffe du Champion Kramelehon (type 118, gfx 40253)
+- 44343 Bouclier du Champion Kramelehon (type 118, gfx 40255)
+- 44344 Mini Champion Kramelehon (type 118, gfx 40256)
+- 44349 Poodeur (type 118, gfx 40261)
+- 44521 Bouclier des ames eclatant (type 118, gfx 41000)
+- 44527 Coiffe Parabiote Kramelehon (type 113, gfx 41002)
+- 44528 Cape Parabiote Kramelehon (type 113, gfx 41003)
+- 44623 Potion de mouvement de l'Ascension (type 12, gfx 3002)
+- 44624 Potion de puissance de l'Ascension (type 12, gfx 3004)
+- 44625 Potion de garde de l'Ascension (type 12, gfx 3008)
+- 44626 Potion de portee de l'Ascension (type 12, gfx 3003)
+- 44627 Potion de precision de l'Ascension (type 12, gfx 3005)
+- 44628 Potion de vitalite de l'Ascension (type 12, gfx 3006)
+- 44629 Potion de soin de l'Ascension (type 12, gfx 3007)
+- 44642 Casque Machouille (type 15, gfx 15800)
+- 44643 Casque de Metag Robill (type 16, gfx 16333)
+- 44645 Dolmanax (type 23, gfx 44645)
+- 44646 Almaton (type 24, gfx 44646)
+- 44647 Page de Calendrier (type 24, gfx 44647)
+- 44661 Saltik - No.484 (type 150, gfx 484)
+- 177633 Jeton du Dragoeuf (type 15, gfx 177633)
+
+## Recettes ecartees
+
+- recette 43931 : aucun metier Abrak
+- recette 43932 : aucun metier Abrak
+- recette 43933 : aucun metier Abrak
+- recette 43934 : aucun metier Abrak
+- recette 44638 : ingredients absents : [43475]
+- recette 44639 : ingredients absents : [43485]
+- recette 44640 : ingredients absents : [43485, 43475]
+- recette 44641 : ingredients absents : [43713]
+- recette 44643 : aucun metier Abrak

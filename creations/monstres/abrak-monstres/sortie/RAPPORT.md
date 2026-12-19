@@ -1,0 +1,2441 @@
+# Monstres d'Abrak importes
+
+Genere par `generer.py`. Base lue : export du jour.
+
+| | nombre |
+|---|---|
+| importes | 483 |
+| ecartes : stats cachees par Abrak | 820 |
+| ecartes : meme nom deja chez moi | 667 |
+| ecartes : zone exclue | 45 |
+| ecartes : aucun sprite | 10 |
+
+Sorts importes : 563. Butins : 506. Sprites a convertir : 175.
+
+Valeurs estimees (Abrak ne les donne pas) : force/sagesse/intel/chance/agi, XP, kamas (medianes de mes monstres du meme niveau).
+
+## Par zone Abrak
+
+- (sans zone : invocations, evenements, donjons) : 319
+- Pandala Neutre / Sanctuaire de Pandala : 17
+- Foire du Trool / Gladiatrool : 13
+- Vulkania / Foret des Rugissements : 12
+- Vulkania / Jungle Velocite  : 12
+- Vulkania / Sylve des Grands Reptiles : 12
+- Vulkania / Foret des Crocs Suspendus : 12
+- Zone arctique / L'ile de Nowel : 6
+- Plaine de Cania / Antre de la mort : 6
+- Vulkania / Cratere Ardente : 5
+- Vulkania / Fosse des Griffes : 5
+- Vulkania / Cratere Echosang : 5
+- Vulkania / Rivage des Ecailles : 5
+- Amakna / Les cryptes : 5
+- Incarnam / Crypte de Kardorim : 5
+- Vulkania / Abime Prehistorique : 4
+- Vulkania / Village de Vulkania : 4
+- Plaine de Cania / Dents de pierre : 4
+- Vulkania / Plage de l'Aube Ecarlate : 3
+- Vulkania / Musee de Vulkania : 3
+- Incarnam / Pitons rocheux : 2
+- Amakna / La foret malefique : 2
+- Sufokia / Aquadome de Merkator : 2
+- Astrub / Foret d'Astrub : 1
+- Amakna / La montagne des Craqueleurs : 1
+- Foret des Abraknydes / //Foret des Abraknydes : 1
+- Amakna / Le cimetiere : 1
+- Plaine de Cania / Foret de Cania : 1
+- Amakna / Le champ des Ingalsses : 1
+- Pandala Neutre / l'ile de Grobe (Peki Garou) : 1
+- Vulkania / Bouche du Volcan : 1
+- Amakna / //La gelaxieme dimension (royale) : 1
+- Amakna / Le village : 1
+- Vulkania / Cratere Kakratao : 1
+- Astrub / Souterrain profond d'Astrub : 1
+- Plaine de Cania / Massif de Cania : 1
+- L'ile des Wabbits / Ile du chateau des Wabbits : 1
+- Pandala Terre / Repaire fretillant : 1
+- Ile d'Otomai  / Tourbiere nauseabonde : 1
+- Lande de Sidimote / //Lande de Sidimote : 1
+- L'ile de Moon / La jungle profonde de Moon : 1
+- Bonta / Egout de Bonta : 1
+- Plaine de Cania / Grotte de Kanigroula : 1
+
+## Importes
+
+- 1130 Soldat d'elite bontarien (niv 181)
+- 1131 Mage d'elite bontarien (niv 181)
+- 1146 Tequelest (niv 172)
+- 1147 Esprit de Lumiere (niv 174)
+- 1148 Wapinou (niv 176)
+- 1149 Einniw le Nosruo (niv 176)
+- 1150 Non-Non (niv 176)
+- 1151 Le Schproutmf (niv 176)
+- 1152 Taketik (niv 176)
+- 1161 Recrue Brakmarienne (niv 10)
+- 1162 Trooll Sidimote (niv 180)
+- 1235 Champion Merveilleux (niv 180)
+- 1236 Champion du Chaos (niv 180)
+- 1237 Assassin Supreme (niv 180)
+- 1238 Psychopathe (niv 180)
+- 1239 Brakmartien (niv 180)
+- 1240 Rozouel (niv 180)
+- 1241 Deuxieme type (niv 1)
+- 1242 Troisieme type (niv 1)
+- 1243 Milicien de Bonta (niv 180)
+- 1244 Guerrier de Brakmar (niv 180)
+- 1269 Rafnif (niv 189)
+- 2665 Esprit de Lave (niv 172)
+- 2666 Charme Sombre Ensorcele (niv 173)
+- 2667 Buveur egare (niv 172)
+- 2674 Gnerah (niv 174)
+- 2675 Chacharlatan (niv 174)
+- 2676 Chouwy (niv 177)
+- 2677 Olos Nah (niv 177)
+- 2678 Dolan Sianrical (niv 177)
+- 2679 Aiel (niv 177)
+- 2686 Xela Daymun (niv 174)
+- 2687 Litana Kooc (niv 174)
+- 2688 Danly Derssan (niv 174)
+- 2689 Djaun Leysbo (niv 174)
+- 2690 Saigneur Vampire (niv 175)
+- 2692 Boule Sulfureuse (niv 180)
+- 2693 Craqueboule en fusion (niv 180)
+- 2694 Craqueboulet (niv 179)
+- 2695 Abominable Sept des mers (niv 179)
+- 2696 Ver Aule (niv 179)
+- 2697 Ver Uqueux (niv 179)
+- 2698 Minoskito Migrateur (niv 179)
+- 2699 Gelee Chbotte (niv 1)
+- 2724 Mercenaire d'Astrub (niv 182)
+- 2725 Fee Recyde Desyros (niv 20)
+- 2748 Investigateur Bontarien (niv 181)
+- 2758 Dragonnet ventripotent (niv 5)
+- 2762 La Petite Sacrifiee (niv 6)
+- 2845 Totem Terra (niv 1/50/100/100/100)
+- 2846 Totem Ignis (niv 1/50/100/100/100)
+- 2847 Totem Aqua (niv 1/50/100/100/100)
+- 2848 Totem Aera (niv 1/50/100/100/100)
+- 2849 Fleur (niv 1/50/100/100/100)
+- 2856 Petit demon (niv 1/2/3/3/3)
+- 2857 Moyen demon (niv 1/2/3/3/3)
+- 2858 Grand demon (niv 1/2/3/3/3)
+- 2859 Colossal Demon (niv 1/2/3/3/3)
+- 2892 Parchomancien Ignis (niv 150/150/150/150/150)
+- 2893 Parchomancien Aqua (niv 150/150/150/150/150)
+- 2894 Parchomancien Terra (niv 150/150/150/150/150)
+- 2895 Parchomancien Aera (niv 150/150/150/150/150)
+- 2928 Boufmouth Royal (niv 150/155/160/165/170)
+- 2929 Chef de Guerre Boufmouth (niv 102/107/112/117/122)
+- 2930 Jiva la Sage (niv 180/180/180/180/180/360)
+- 2932 Ulgrude du Tonnerre (niv 130/130/130/130/130/260)
+- 2933 Silouate (niv 130/130/130/130/130/260)
+- 2934 Rosal (niv 130/130/130/130/130/260)
+- 2935 Sumens (niv 150/150/150/150/150/300)
+- 2936 Hecate La Mystificatrice (niv 150/150/150/150/150/300)
+- 2937 Pouchecot le Grand Fruite (niv 150/150/150/150/150/300)
+- 2938 Raval le Terrible (niv 170/170/170/170/170/340)
+- 2939 Maimane le Stabilisateur (niv 170/170/170/170/170/340)
+- 2940 Brumaire le Saigneur Macabre (niv 170/170/170/170/170/340)
+- 2941 Djaul le Grand Pataugeur (niv 180/180/180/180/180/360)
+- 2945 Intimimicrok (niv 100/100/100/100/100)
+- 2946 Intimimicro (niv 80/80/80/80/80)
+- 2949 Sac sans fond (niv 1/2/3/3/3/3)
+- 2954 Bosko (niv 160/160/160/160/160)
+- 2955 Pirate des Mers (niv 160/160/160/160/160)
+- 2964 Sanglier d'Halouine (niv 10/12/13/15/18/18)
+- 2965 Craqueleur d'Halouine (niv 25/28/31/34/37/37)
+- 2966 Abraknyde d'Halouine (niv 23/28/33/36/39/39)
+- 2967 Chafer Fantassin d'Halouine (niv 31/33/35/37/39/31)
+- 2968 Mulou d'Halouine (niv 60/65/70/75/80/60)
+- 2972 Fantome Pandikaze aerien (niv 160/165/170/175/180)
+- 2973 Fantome Zilla Freux (niv 420/430/440/450/460)
+- 2974 Fantome Pandawa Ivre (niv 210/215/220/225/230)
+- 2975 Boostache (niv 40/44/68/175/180)
+- 2976 Ashi-magari (niv 1/400/410/420/430)
+- 2978 Fantome Pandalette Ivre (niv 210/215/220/225/230)
+- 2979 Fantome Pandit (niv 160/165/170/175/180)
+- 2980 Fantome Kitsou Nufeu (niv 245/250/255/260/265)
+- 2981 Fantome Kitsou Nae (niv 215/220/225/230/235)
+- 2982 Fantome Kitsou Nere (niv 230/235/240/245/250)
+- 2983 Fantome Kitsou Nakwa (niv 200/205/210/215/220)
+- 2984 Fantome Maitre Tanukoui San (niv 420/430/440/450/460)
+- 2985 Fantome Maitre Tanuki Chan (niv 60)
+- 2986 Fantome Maitre Tanuki Chan (niv 60)
+- 2990 Fantome d'Araknawa (niv 240/244/248/252/256)
+- 2991 Fantome Bambouto (niv 220/224/228/232/236)
+- 2992 Fantome Bulbambou (niv 220/224/228/232/236)
+- 2993 Fantome d'Arbre (niv 6)
+- 2994 Fantome Bulbuisson (niv 164/168/172/176/180)
+- 2995 Fantome Bambouto Sacre (niv 300/305/310/315/320)
+- 2996 Fantome Bulbig (niv 420/430/440/450/460)
+- 2997 Fantome de Peki Garou (niv 880/900/920/940/960)
+- 2998 Fantome de Peki Peki (niv 280)
+- 2999 Fantome de Gamelle (niv 1)
+- 3006 Arbre (niv 1/2/3)
+- 3007 Dragonnet Rouge (niv 1/2/3/4/5/6)
+- 3010 Pandawasta (niv 1/2/3)
+- 3018 Ganos (niv 150/150/150/150/150)
+- 3019 Jack'O Lent et Terne (niv 666)
+- 3021 Bouftou Pueril (niv 3/4/5/6/7)
+- 3032 Arakne Faiblarde (niv 1/1/2/2/2)
+- 3033 Dragounette Doree (niv 67)
+- 3235 Boostache Prepubere (niv 40)
+- 3991 Arapex (niv 190/192/194/196/198)
+- 3992 Dardalaine (niv 190/192/194/196/198)
+- 3993 Nefileuse (niv 190/192/194/196/198)
+- 3994 Saltik (niv 190/192/194/196/198)
+- 3995 Gargantul (niv 190/192/194/196/198)
+- 3996 Reine Nyee (niv 500/500/500/500/500)
+- 3997 Oeuf de Tregenaire (niv 190/192/194/196/198)
+- 3998 Tregenaire (niv 190/192/194/196/198)
+- 3999 Toile (niv 190/192/194/196/198)
+- 4020 Portail Brakmarien (niv 1000/1000/1000/1000/1000)
+- 4021 Feca le Parchomancien (niv 200/200/200/200/200)
+- 4022 Osamoda le Parchomancien (niv 200/200/200/200/200)
+- 4023 Enutrof le Parchomancien (niv 200/200/200/200/200)
+- 4024 Sram le Parchomancien (niv 200/200/200/200/200)
+- 4025 Xelor le Parchomancien (niv 200/200/200/200/200)
+- 4026 Ecaflip le Parchomancien (niv 200/200/200/200/200)
+- 4027 Eniripsa le Parchomancien (niv 200/200/200/200/200)
+- 4028 Iop le Parchomancien (niv 200/200/200/200/200)
+- 4029 Cra le Parchomancien (niv 200/200/200/200/200)
+- 4030 Sadida le Parchomancien (niv 200/200/200/200/200)
+- 4031 Sacrieur le Parchomancien (niv 200/200/200/200/200)
+- 4032 Pandawa le Parchomancien (niv 200/200/200/200/200)
+- 4033 Feca la Parchomancienne (niv 200/200/200/200/200)
+- 4034 Osamoda la Parchomancienne (niv 200/200/200/200/200)
+- 4035 Enutrof la Parchomancienne (niv 200/200/200/200/200)
+- 4036 Sram la Parchomancienne (niv 200/200/200/200/200)
+- 4037 Xelor la Parchomancienne (niv 200/200/200/200/200)
+- 4038 Ecaflip la Parchomancienne (niv 200/200/200/200/200)
+- 4039 Eniripsa la Parchomancienne (niv 200/200/200/200/200)
+- 4040 Iop la Parchomancienne (niv 200/200/200/200/200)
+- 4041 Cra la Parchomancienne (niv 200/200/200/200/200)
+- 4042 Sadida la Parchomancienne (niv 200/200/200/200/200)
+- 4043 Sacrieur la Parchomancienne (niv 200/200/200/200/200)
+- 4044 Pandawa la Parchomancienne (niv 200/200/200/200/200)
+- 4045 Lethaline Sigisbul (niv 200/200/200/200/200)
+- 5374 Citwouille Maudite (niv 25)
+- 5377 Malice (niv 100)
+- 5788 Citwouille Geante (niv 150)
+- 6002 Equipe 1 (niv 1)
+- 6003 Equipe 2 (niv 1)
+- 8000 Arbre Roncier (niv 1/2/3/4/5/6)
+- 8001 Coffre Arme (niv 1/2/3/4/5/6)
+- 8047 Chevalier de Nuage (niv 100/200/300/400)
+- 8048 Chevalier de Goutte (niv 100/200/300/400)
+- 8049 Chevalier de Feuille (niv 100/200/300/400)
+- 8050 Chevalier de Flamme (niv 100/200/300/400)
+- 8051 Comploteur de pindair (niv 250)
+- 8052 Boueglione (niv 500/1000/1500/2000)
+- 8053 Pindair (niv 500/1000/1500/2000)
+- 8054 Flamara (niv 500/1000/1500/2000)
+- 8055 Leauyal (niv 500)
+- 8160 Scroutch le bagarreur' (niv 150)
+- 8161 Odrome le lache (niv 150)
+- 8162 Biboulga le ruse (niv 150)
+- 8163 Belin le cogneur (niv 150)
+- 8165 Ilyzaelle Divin (niv 1/2/3/4/5/6)
+- 8167 Hachacave (niv 10)
+- 8168 Qu'tan Divin (niv 1/2/3/4/5/6)
+- 8169 Chaton Divin (niv 1/2/3/4/5/6)
+- 8170 Pandawasta Divin (niv 1/2/3/4/5/6)
+- 8172 Chaferfu (niv 1/2/3/4/5/6)
+- 8200 Fantome Kitsou Nakwa (niv 121/123/125/127/129)
+- 8201 Fantome Kitsou Nere (niv 173/175/177/179/181)
+- 8202 Fantome Kitsou Nae (niv 153/155/157/159/161)
+- 8203 Fantome Kitsou Nufeu (niv 193/155/197/199/211)
+- 8204 Fantome Maitre Tanukoui San (niv 400/410/420/430/440)
+- 8209 Ancetre Fantome Bulbig (niv 175/177/179/181/183)
+- 8210 Fantome Maitre Pandore (niv 380/385/390/395/400)
+- 8211 Fantome Peki Peki (niv 800/810/820/830/840)
+- 8212 Petit Lutin (niv 25/50/75/100/125)
+- 8213 Gros Lutin (niv 150/175/200/225/250)
+- 8252 Feca Gladiatrool (niv 200)
+- 8253 Feca Gladiatrool (niv 200)
+- 8254 Osaomodas Gladiatrool (niv 200)
+- 8255 Osaomodas Gladiatrool (niv 200)
+- 8256 Enutrof Gladiatrool (niv 200)
+- 8257 Enutrof Gladiatrool (niv 200)
+- 8258 Sram Gladiatrool (niv 200)
+- 8259 Sram Gladiatrool (niv 200)
+- 8260 Xelor Gladiatrool (niv 200)
+- 8261 Xelor Gladiatrool (niv 200)
+- 8262 Ecaflip Gladiatrool (niv 200)
+- 8263 Ecaflip Gladiatrool (niv 200)
+- 8264 Eniripsa Gladiatrool (niv 200)
+- 8265 Eniripsa Gladiatrool (niv 200)
+- 8266 Iop Gladiatrool (niv 200)
+- 8267 Iop Gladiatrool (niv 200)
+- 8268 Cra Gladiatrool (niv 200)
+- 8269 Cra Gladiatrool (niv 200)
+- 8270 Sadida Gladiatrool (niv 200)
+- 8271 Sadida Gladiatrool (niv 200)
+- 8272 Sacrieur Gladiatroll (niv 200)
+- 8273 Sacrieur Gladiatroll (niv 200)
+- 8274 Pandawa Gladiatrool (niv 200)
+- 8275 Pandawa Gladiatrool (niv 200)
+- 8276 La Sacrifiee Destructrice (niv 1)
+- 8279 Krokille Juvenile Boueuse (niv 40)
+- 8280 Krokille Novice Boueuse (niv 90)
+- 8281 Krokille Mature Boueuse (niv 140)
+- 8282 Krokille Venerable Boueuse (niv 198)
+- 8283 Krokette la Croustillante (niv 40)
+- 8284 Krokenjambe la Tombeuse (niv 90)
+- 8285 Krokrodaille la Mordante (niv 140)
+- 8286 Krokage la Vorace (niv 198)
+- 8287 Krokille Juvenile Incandescente (niv 40)
+- 8288 Krokille Novice Incandescente (niv 90)
+- 8289 Krokille Mature Incandescente (niv 140)
+- 8290 Krokille Venerable Incandescente (niv 198)
+- 8291 Krokcinelle la Tachetee (niv 40)
+- 8292 Krokotte la Minutee (niv 90)
+- 8293 Krokine l'Allumeuse (niv 140)
+- 8294 Krokuite la Calcinee (niv 198)
+- 8295 Krokille Juvenile Humide (niv 40)
+- 8296 Krokille Novice Humide (niv 90)
+- 8297 Krokille Mature Humide (niv 140)
+- 8298 Krokille Venerable Humide (niv 198)
+- 8299 Krokillagee la Sage (niv 198)
+- 8300 Krokillage la Marine (niv 40)
+- 8301 Kroktail la Desalterante (niv 90)
+- 8302 Kroknemboure la Mousseuse (niv 140)
+- 8303 Krokille Juvenile Seche (niv 40)
+- 8304 Krokille Novice Seche (niv 90)
+- 8305 Krokille Mature Seche (niv 140)
+- 8306 Krokille Venerable Seche (niv 198)
+- 8307 Krokis L'esquissee (niv 40)
+- 8308 Krokblanche l'immaculee (niv 90)
+- 8309 Krokpit la Pilotee (niv 140)
+- 8310 Krokrane la Distordue (niv 198)
+- 8311 Krokille Juvenile Insipide (niv 40)
+- 8312 Krokille Novice Insipide (niv 90)
+- 8313 Krokille Mature Insipide (niv 140)
+- 8314 Krokille Venerable Insipide (niv 198)
+- 8315 Krokikrisp la Cerealiere (niv 40)
+- 8316 Krokee l'Entamee (niv 90)
+- 8317 Krokue la Trompee (niv 140)
+- 8318 Krokobure la Maudite (niv 198)
+- 8319 Krokille Juvenile Crue (niv 25)
+- 8320 Krokille Novice Crue (niv 75)
+- 8321 Krokille Mature Crue (niv 125)
+- 8322 Krokille Venerable Crue (niv 175)
+- 8323 Krocarapace la Dure (niv 25)
+- 8324 Krocorne la Cornue (niv 75)
+- 8325 Krokechine la Tranchante (niv 125)
+- 8326 Kroketoile la Scintillante (niv 175)
+- 8327 Drakina la Bruleuse (niv 900)
+- 8328 Ignisvolant (niv 181)
+- 8329 Dracoguerrier (niv 201)
+- 8330 Draconomancien (niv 190)
+- 8331 Patoche (niv 80)
+- 8332 Oceanus (niv 30)
+- 8333 Solarius (niv 30)
+- 8334 Incendius (niv 30)
+- 8335 Planteus (niv 30)
+- 8336 Flechelin (niv 125)
+- 8337 Tranch'acier (niv 133)
+- 8338 Ensorceleur (niv 120)
+- 8818 Bworkinia la Reine des Malices (niv 198)
+- 8819 Pandaroulant (niv 84)
+- 8820 Pandalochon (niv 92)
+- 8821 Pandacier (niv 98)
+- 8822 Patissandra la Masse Patissiere (niv 120)
+- 8823 Ombreflamme (niv 80)
+- 8824 Felina (niv 80)
+- 8825 Eperon (niv 76)
+- 8826 Pandaline la Matriarche des Plages (niv 240)
+- 8827 Venorak (niv 35)
+- 8828 Hermibard (niv 35)
+- 8829 Ocealis (niv 35)
+- 8830 Rexfire le Pistolero Agile (niv 58)
+- 8831 Martelius le Marteau Tonerre (niv 140)
+- 8832 Nyxana la Fleche Etheree (niv 125)
+- 8833 Ravengarde le Chevalier Impitoyable (niv 140)
+- 8836 Gelee Royale Orange (niv 240/252/254/256/258)
+- 8837 Gelee Royale Caramel (niv 275/280/290/295/304)
+- 8838 Gelee Royale Violette (niv 309/314/319/324/330)
+- 8839 Gelee Royale Cerise (niv 350/356/359/365/380)
+- 8840 Gelee Orange (niv 50/54/56/58/60)
+- 8841 Gelee Caramel (niv 64/68/72/76/80)
+- 8842 Gelee Violette (niv 83/87/92/97/101)
+- 8843 Gelee Cerise (niv 105/108/112/115/120)
+- 8844 Roi Gelax (niv 500)
+- 8847 Goule (niv 90/92/94/96/98)
+- 8848 Vampire Bestial (niv 125/127/129/131/133)
+- 8849 Vampire Sauvage (niv 125/127/129/131/133)
+- 8850 Vampire Vorace (niv 125/127/129/131/133)
+- 8851 Vampire Primal (niv 125/127/129/131/133)
+- 8853 Chiropteres Feu (niv 1/2/3/4/5)
+- 8854 Chiropteres Eau (niv 1/2/3/4/5)
+- 8855 Chiropteres Terre (niv 1/2/3/4/5)
+- 8856 Chiropteres Air (niv 1/2/3/4/5)
+- 8857 Behef (Shushu diabolique) (niv 100)
+- 8858 Rubilax (niv 100)
+- 8859 Serguei (niv 100)
+- 8860 Ruel (niv 100)
+- 8861 Vampyro (niv 100)
+- 8862 Zara (niv 100)
+- 8863 Igor (niv 100)
+- 8864 Berim (niv 100)
+- 8865 Baltazar (niv 100)
+- 8866 Jeune Rubilax (niv 100)
+- 8867 Vieux Rubilax (niv 100)
+- 8868 Poutch Explosif (niv 10/20/50/100/200/500/1000)
+- 8869 Poutch Explosif (niv 50)
+- 8870 Poutch Explosif (niv 100)
+- 8871 Poutch Explosif (niv 200)
+- 8872 Poutch Explosif (niv 500)
+- 8873 Poutch Explosif (niv 1000)
+- 9000 Hurledent sauvage (niv 200/201/202/203)
+- 9007 Abraknyde d'Halouine (niv 23/28/33/36/39)
+- 9008 Sanglier d'Halouine (niv 10/12/13/15/18)
+- 9009 Craqueleur d' Halouine (niv 25/28/31/34/37)
+- 9010 Chafer Fantassin d'Halouine (niv 31/33/35/37/39)
+- 9011 Mulou d'Halouine (niv 60/65/70/75/80)
+- 9012 Carcassebrak l'Effroyable (niv 89/91/94/97/101)
+- 9013 Friscomoufok le Rigolard (niv 85/87/89/97/108)
+- 9014 Sangrelique le Sanguinaire (niv 124/127/130/133/135)
+- 9015 Tenebris le Faucheur (niv 115/117/121/124/130)
+- 9016 Rictus le Malicieux (niv 120/125/130/135/140)
+- 9018 Necromancien (niv 400)
+- 9019 Kimbo Animation (niv 1)
+- 9020 Chauve-souris (niv 14)
+- 9479 Gronchon (niv 400)
+- 9480 Glutin Boudeur (niv 200)
+- 9481 Glutin Morose (niv 200)
+- 9482 Glutin Acariate (niv 200)
+- 9483 Glutin Colerique (niv 200)
+- 9484 Flammeche Feu de l'Animateur (niv 5)
+- 9485 Flammeche Eau de l'Animateur (niv 5)
+- 9486 Flammeche Terre de l'Animateur (niv 5)
+- 9487 Flammeche Air de l'Animateur (niv 5)
+- 10105 Kimbo de l'Animateur (niv 1)
+- 10107 Premier Ballotin (niv 35)
+- 10108 Deuxieme Ballotin (niv 35)
+- 10109 Troisieme Ballotin (niv 35)
+- 10110 Quatrieme Ballotin (niv 35)
+- 10111 Cinquieme Ballotin (niv 35)
+- 10112 Sixieme Ballotin (niv 35)
+- 10113 Septieme Ballotin (niv 35)
+- 10114 Huitieme Ballotin (niv 35)
+- 10115 Neuvieme Ballotin (niv 35)
+- 10116 Dixieme Ballotin (niv 35)
+- 10129 Ecureuil Enrage (niv 90)
+- 10130 Wonko (niv 200)
+- 10166 Crocabulia Eveille (niv 2000)
+- 10167 Vulkanien Krokille (niv 50)
+- 10168 Vulkanien Dragosse (niv 50)
+- 10170 Vulkanien Crocara (niv 50)
+- 10171 Torturelle orange (niv 35)
+- 10172 Torturelle bleu (niv 35)
+- 10173 Torturelle verte (niv 35)
+- 10174 Torturelle rose (niv 35)
+- 10176 Kardorim (niv 35/90)
+- 10177 Kardorib (niv 18)
+- 10178 Chafer Eclaireur (niv 10)
+- 10179 Chafer Piquier (niv 14)
+- 10180 Sergent Chafer (niv 16)
+- 10181 Chafer Debutant (niv 9)
+- 10182 Chaman d'Egoutant Malade (niv 20/22/24/26/28)
+- 10183 Craqueboule des plaines (niv 25/27/29/31/33)
+- 10188 Demongorgon (niv 184/186/188/190/200)
+- 10189 Vekna (niv 180)
+- 10190 Portail Maudit (niv 1000)
+- 10191 Demongorgons superieur (niv 200)
+- 10205 Craqueboule d'Obsidienne (niv 10/20/30/40/50)
+- 10207 Poupee Aycetroy (niv 52)
+- 10209 Lapino (niv 1/2/3/4/5/6)
+- 10211 Grounch le Porkass infame (niv 220)
+- 10213 Porgrimm le Goinfre (niv 220)
+- 10219 Draguisla Bonita (niv 160)
+- 10220 Poulpor (niv 200)
+- 10222 Wa Wobot (niv 80)
+- 10223 Hurlemort l'Enrage (niv 220)
+- 10225 Daigoro (niv 220)
+- 10226 Cul Bidon (niv 150)
+- 10227 Roi Ballotin (niv 220)
+- 10228 Rat Bougrit (niv 82/84/86/86/88)
+- 10229 Crabe Hijacob (niv 82/84/86/88/90)
+- 10230 Gelikan (niv 82/84/86/88/90)
+- 10231 Chachachovage (niv 82/84/86/88/90)
+- 10232 Rat Bougrit Delaves (niv 90/90/90/90/90)
+- 10233 La Bete (niv 400/400/400/400/400)
+- 10234 Ali Grothor (niv 140)
+- 10235 Simbadas (niv 110)
+- 10236 Trukipik (niv 90)
+- 10239 Moussorat (niv 80)
+- 10240 Test (niv 1)
+- 10241 Cendrito (niv 1/2/3/4/5)
+- 10242 Test (niv 100)
+- 10243 Le Chapelier Fou (niv 175)
+- 10244 Alice (niv 200)
+- 10245 Le Chat du Cheshire (niv 150)
+- 10246 La Chenille (niv 150)
+- 10247 Gardes-Cartes Carreau (niv 190)
+- 10248 Gardes-Cartes Coeur (niv 190)
+- 10249 Gardes-Cartes Pique (niv 190)
+- 10250 Gardes-Cartes Trefle (niv 190)
+- 10251 Le Lapin Blanc (niv 120)
+- 10252 La Reine de Coeur (niv 200)
+- 10254 Lievre de Mars (niv 175)
+- 10255 La carte (niv 200)
+- 10257 Felygiene (niv 190/192/194/196/198)
+- 10258 Panthegros (niv 190/192/194/196/198)
+- 10259 Kaniblou (niv 191/193/195/197/199)
+- 10260 Orfelin (niv 191/193/195/197/199)
+- 10261 Kanihilan (niv 191/193/195/197/199)
+- 10262 Kanigroula (niv 500)
+- 10263 Troolette (niv 160)
+- 10264 Trooleuse (niv 170)
+- 10265 Kangarnage (niv 165)
+- 10266 Troolcorne (niv 180)
+- 10267 Troolomage (niv 185)
+- 10268 Troolache (niv 195)
+- 10287 Sanglacier (niv 132/134/136/138/140)
+- 10288 Fricochere (niv 132/134/136/138/140)
+- 10289 Kaniglou (niv 132/134/136/138/140)
+- 10290 Ecumouth (niv 132/134/136/138/140)
+- 10291 Smilomouth (niv 132/134/136/138/140)
+- 10292 Mansot Royal (niv 140/140/140/140/140)
+- 10293 Timansot (niv 132/134/136/138/140)
+- 10294 Shamansot (niv 132/134/136/138/140)
+- 10295 Mansobese (niv 132/134/136/138/140)
+- 10296 Mamansot (niv 132/134/136/138/140)
+- 10297 Fu Mansot (niv 132/134/136/138/140)
+- 10305 Crapeur (niv 152/154/156/158/160)
+- 10306 Atomystique (niv 152/154/156/158/160)
+- 10307 Mofette (niv 152/154/156/158/160)
+- 10308 Fumrirolle (niv 152/154/156/158/160)
+- 10309 Solfatare (niv 152/154/156/158/160)
+- 10310 Obsidiantre (niv 160/160/160/160/160)
+- 10311 Pougnette (niv 160/160/160/160/160)
+- 10312 Fancrome (niv 142/144/146/148/150)
+- 10313 Fantomalamere (niv 142/144/146/148/150)
+- 10314 Vigie pirate (niv 142/144/146/148/150)
+- 10315 Ben le Ripate (niv 150/150/150/150/150)
+- 10316 Harpirate (niv 142/144/146/148/150)
+- 10317 Fantomat (niv 142/144/146/148/150)
+- 10318 Fantimonier (niv 142/144/146/148/150)
+- 10319 Pitraille (niv 142/144/146/148/150)
+- 10320 Hamrack (niv 150/150/150/150/150)
+- 10329 Yokai Givrefoux (niv 162/164/166/168/170)
+- 10330 Maho Givrefoux (niv 162/164/166/168/170)
+- 10331 Soryo Givrefoux (niv 162/164/166/168/170)
+- 10332 Yomi Givrefoux (niv 162/164/166/168/170)
+- 10333 Tengu Givrefoux (niv 170/170/170/170/170)
+- 10334 Kami Givrefoux (niv 162/164/166/168/170)
+- 10335 Fuji Givrefoux Nourriciere (niv 190/190/190/190/190)
+- 10336 Dramanite (niv 172/174/176/178/180)
+- 10337 Fistulor (niv 172/174/176/178/180)
+- 10338 Fongeur (niv 172/174/176/178/180)
+- 10339 Abrazif (niv 172/174/176/178/180)
+- 10340 Motte (niv 172/174/176/178/180)
+- 10341 Merulette (niv 172/174/176/178/180)
+- 10342 Korriandre (niv 180/180/180/180/180)
+- 10343 Sporakne (niv 180/180/180/180/180)
+- 10345 Ul'Khan (niv 150/200/250/300)
+- 10346 Shushboul Terre (niv 150/200/250/300)
+- 10347 Shushboul Eau (niv 150/200/250/300)
+- 10348 Shushboul Feu (niv 150/200/250/300)
+- 10349 Noyau Multicolore (niv 150)
+- 10350 Blop Multicolore Royal Ressuscite (niv 150/155/160/165/170)
+- 10351 Coffre maudit (niv 150)
+- 10352 Vulkhan (niv 150/200/250/300)
+- 10353 Oeil de lave ardent (niv 150/200/250/300)
+- 10354 Oeil de lave vif (niv 150/200/250/300)
+- 10355 Oeil de lave de braise (niv 150/200/250/300)
+
+## Ecartes
+
+- 2844 Rouge Blard : PV/PA/PM caches par Abrak
+- 2877 Percepteur Sauvage : PV/PA/PM caches par Abrak
+- 2886 Momie Nova : meme nom deja chez moi
+- 2891 Peki Garou : meme nom deja chez moi
+- 2927 Boufmouth : meme nom deja chez moi
+- 2943 Percepteur Gardien : PV/PA/PM caches par Abrak
+- 2944 Percepteur Perfide : PV/PA/PM caches par Abrak
+- 2947 Boufmouth legendaire : meme nom deja chez moi
+- 2948 Pylone : PV/PA/PM caches par Abrak
+- 2956 Totem Stabilisateur : PV/PA/PM caches par Abrak
+- 2963 Portail de Rushu : PV/PA/PM caches par Abrak
+- 2977 Bouate de Fantome Pandore : meme nom deja chez moi
+- 3004 Fantome Soryo Firefoux : meme nom deja chez moi
+- 3005 Fantome Maho Firefoux : meme nom deja chez moi
+- 3008 Bwork Mage : meme nom deja chez moi
+- 3009 Craqueleur : meme nom deja chez moi
+- 3020 Dark Vlad : meme nom deja chez moi
+- 3028 Dardondakal : PV/PA/PM caches par Abrak
+- 3029 Flamme : PV/PA/PM caches par Abrak
+- 3040 Chafmarcel le Fetard l'Evade : PV/PA/PM caches par Abrak
+- 3041 Rauligo le Sale l'Evade : PV/PA/PM caches par Abrak
+- 3042 Serpistule le Purulent l'Evade : PV/PA/PM caches par Abrak
+- 3043 Dragsta le Detendu l'Evade : PV/PA/PM caches par Abrak
+- 3044 Piradain le Pingre l'Evade : PV/PA/PM caches par Abrak
+- 3045 Onihylis le Destructeur l'Evade : PV/PA/PM caches par Abrak
+- 3046 Fanjo le Pilote l'Evade : PV/PA/PM caches par Abrak
+- 3047 Wara l'Amer l'Evade : PV/PA/PM caches par Abrak
+- 3048 Sevoia : PV/PA/PM caches par Abrak
+- 3049 Passifleur : PV/PA/PM caches par Abrak
+- 4008 Rat Blanc : meme nom deja chez moi
+- 4009 Dark Vlad : meme nom deja chez moi
+- 4010 Abraknyde Ancestral : meme nom deja chez moi
+- 4011 Tofu Royal : meme nom deja chez moi
+- 4015 Degelee : meme nom deja chez moi
+- 4016 Minotoror : meme nom deja chez moi
+- 4017 Tanukoui San : meme nom deja chez moi
+- 4018 Minotot : meme nom deja chez moi
+- 4019 Kralamoure Geant : meme nom deja chez moi
+- 5800 Maitre Vampire : meme nom deja chez moi
+- 6000 Crocodaille : meme nom deja chez moi
+- 6001 Chef Crocodaille : meme nom deja chez moi
+- 7000 Cawotte : meme nom deja chez moi
+- 8002 Boomba : meme nom deja chez moi
+- 8003 Nakunbra : meme nom deja chez moi
+- 8004 Le Chouque : meme nom deja chez moi
+- 8005 Abrakne Sombre : meme nom deja chez moi
+- 8006 Abraknyde Sombre : meme nom deja chez moi
+- 8007 Abraknyde Venerable : meme nom deja chez moi
+- 8008 Araknotron : meme nom deja chez moi
+- 8009 Abraknyde Ancestral : meme nom deja chez moi
+- 8010 Meulou : meme nom deja chez moi
+- 8011 Trooll : meme nom deja chez moi
+- 8012 Mulou : meme nom deja chez moi
+- 8013 Milimulou : meme nom deja chez moi
+- 8014 Larve Doree : meme nom deja chez moi
+- 8015 Larve Saphir : meme nom deja chez moi
+- 8016 Larve Rubis : meme nom deja chez moi
+- 8017 Larve Emeraude : meme nom deja chez moi
+- 8018 Shin Larve : meme nom deja chez moi
+- 8019 Gelee Bleue : meme nom deja chez moi
+- 8020 Gelee Menthe : meme nom deja chez moi
+- 8021 Gelee Fraise : meme nom deja chez moi
+- 8022 Gelee Royale Bleue : meme nom deja chez moi
+- 8023 Gelee Royale Menthe : meme nom deja chez moi
+- 8024 Gelee Royale Fraise : meme nom deja chez moi
+- 8025 Gelee Citron : meme nom deja chez moi
+- 8026 Gelee Royale Citron : meme nom deja chez moi
+- 8027 Scarafeuille Vert : meme nom deja chez moi
+- 8028 Scarafeuille Blanc : meme nom deja chez moi
+- 8029 Scarafeuille Noir : meme nom deja chez moi
+- 8030 Scarafeuille Bleu : meme nom deja chez moi
+- 8031 Scarafeuille Rouge : meme nom deja chez moi
+- 8032 Scarabosse Dore : meme nom deja chez moi
+- 8033 Branche Soignante : meme nom deja chez moi
+- 8034 Araknotron Irascible : meme nom deja chez moi
+- 8035 Abrakne Sombre Irascible : meme nom deja chez moi
+- 8036 Branche Invocatrice : meme nom deja chez moi
+- 8037 Chene Mou : meme nom deja chez moi
+- 8038 Cramody : meme nom deja chez moi
+- 8039 Mihssih : meme nom deja chez moi
+- 8040 Haras : meme nom deja chez moi
+- 8041 Yllib : meme nom deja chez moi
+- 8042 Ilyzaelle : meme nom deja chez moi
+- 8043 Rat Basher : meme nom deja chez moi
+- 8044 Rat Croc : meme nom deja chez moi
+- 8045 Rat Bajoie : meme nom deja chez moi
+- 8046 Rat Blanc : meme nom deja chez moi
+- 8056 Chafer Archer Maudit : meme nom deja chez moi
+- 8057 Chafer Lamicel : meme nom deja chez moi
+- 8058 Envoye des Abysses : meme nom deja chez moi
+- 8059 Sorcier Demon : meme nom deja chez moi
+- 8060 Qu\'Tan : meme nom deja chez moi
+- 8061 Sbire de Qu\'Tan : meme nom deja chez moi
+- 8062 Corbac Apprivoise : meme nom deja chez moi
+- 8063 Buveur : meme nom deja chez moi
+- 8064 Renarbo : meme nom deja chez moi
+- 8065 Rono le Renarbo : meme nom deja chez moi
+- 8066 Horace le Corbac Apprivoise : meme nom deja chez moi
+- 8067 Kapotie le Buveur : meme nom deja chez moi
+- 8068 Maitre Corbac : meme nom deja chez moi
+- 8069 Blopignon : meme nom deja chez moi
+- 8070 Tronkoblop : meme nom deja chez moi
+- 8071 Blop Coco Royal : meme nom deja chez moi
+- 8072 Blop Griotte Royal : meme nom deja chez moi
+- 8073 Blop Indigo Royal : meme nom deja chez moi
+- 8074 Blop Reinette Royal : meme nom deja chez moi
+- 8075 Crustorail Malibout : meme nom deja chez moi
+- 8076 Crustorail Morito : meme nom deja chez moi
+- 8077 Palmifleur Kouracao : meme nom deja chez moi
+- 8078 Palmifleur Morito : meme nom deja chez moi
+- 8079 Palmifleur Malibout : meme nom deja chez moi
+- 8080 Crustorail Kouracao : meme nom deja chez moi
+- 8081 Corailleur : meme nom deja chez moi
+- 8082 Corailleur Magistral : meme nom deja chez moi
+- 8083 Pichon Orange : meme nom deja chez moi
+- 8084 Pichon Vert : meme nom deja chez moi
+- 8085 Pichon Kloune : meme nom deja chez moi
+- 8086 Raul Mops : meme nom deja chez moi
+- 8087 Mob l\'Eponge : meme nom deja chez moi
+- 8088 Rat de Marais : meme nom deja chez moi
+- 8089 Rat Batteur : meme nom deja chez moi
+- 8090 Rat Klure : meme nom deja chez moi
+- 8091 Rat Noir : meme nom deja chez moi
+- 8092 Rib : meme nom deja chez moi
+- 8093 Chafer Invisible : meme nom deja chez moi
+- 8094 Kanniboul Archer : zone exclue (Kanniboul Archer)
+- 8095 Kanniboul Thierry : zone exclue (Kanniboul Thierry)
+- 8096 Kanniboul Jav : zone exclue (Kanniboul Jav)
+- 8097 Kanniboul Sarbak : zone exclue (Kanniboul Sarbak)
+- 8098 Chafer d\'elite : meme nom deja chez moi
+- 8099 Chafer Fantassin : meme nom deja chez moi
+- 8100 Moon : meme nom deja chez moi
+- 8101 Sphincter Cell : meme nom deja chez moi
+- 8102 Gardienne des Egouts : meme nom deja chez moi
+- 8103 Mama Koalak : meme nom deja chez moi
+- 8104 Koalak Farouche : meme nom deja chez moi
+- 8105 Maitre Koalak : meme nom deja chez moi
+- 8106 Guerrier Koalak : meme nom deja chez moi
+- 8107 Pekeualak : meme nom deja chez moi
+- 8108 Koulosse : meme nom deja chez moi
+- 8109 Koalak Forestier : meme nom deja chez moi
+- 8110 Fauchalak : meme nom deja chez moi
+- 8111 Skeunk : meme nom deja chez moi
+- 8112 Poupee Affamee : meme nom deja chez moi
+- 8113 Diamantine : meme nom deja chez moi
+- 8114 Poupee Mortelle : meme nom deja chez moi
+- 8115 Le Flib : meme nom deja chez moi
+- 8116 Gourlo le Terrible : meme nom deja chez moi
+- 8117 Bwork Mage : meme nom deja chez moi
+- 8118 Bwork Archer : meme nom deja chez moi
+- 8119 Mama Bwork : meme nom deja chez moi
+- 8120 Bwork : meme nom deja chez moi
+- 8121 Bworkette : meme nom deja chez moi
+- 8122 Tofuzmo : meme nom deja chez moi
+- 8123 Tofoune : meme nom deja chez moi
+- 8124 Tofukaz : meme nom deja chez moi
+- 8125 Tofu Ventripotent : meme nom deja chez moi
+- 8126 Tofu Royal : meme nom deja chez moi
+- 8127 Bouftou : meme nom deja chez moi
+- 8128 Boufton Blanc : meme nom deja chez moi
+- 8129 Boufton Noir : meme nom deja chez moi
+- 8130 Chef de Guerre Bouftou : meme nom deja chez moi
+- 8131 Bouftou Royal : meme nom deja chez moi
+- 8132 Don Duss Ang : meme nom deja chez moi
+- 8133 Don Dorgan : meme nom deja chez moi
+- 8134 Cochon de Farle : meme nom deja chez moi
+- 8135 Dragon Cochon : meme nom deja chez moi
+- 8136 Tournesol Sauvage : meme nom deja chez moi
+- 8137 Rose Demoniaque : meme nom deja chez moi
+- 8138 Pissenlit Diabolique : meme nom deja chez moi
+- 8139 Tournesol Affame : meme nom deja chez moi
+- 8140 Craqueboule : meme nom deja chez moi
+- 8141 Craqueleur des plaines : meme nom deja chez moi
+- 8142 Craqueleur Legendaire : meme nom deja chez moi
+- 8143 Bwork Elemental de Feu : meme nom deja chez moi
+- 8144 Bworkette : meme nom deja chez moi
+- 8145 Cybwork : meme nom deja chez moi
+- 8146 Bworker : meme nom deja chez moi
+- 8147 Champaknyde : meme nom deja chez moi
+- 8148 Champodonte : meme nom deja chez moi
+- 8149 Champmane : meme nom deja chez moi
+- 8150 Champbis : meme nom deja chez moi
+- 8151 Champ a Gnons : meme nom deja chez moi
+- 8152 Ougah : meme nom deja chez moi
+- 8153 Gamino : meme nom deja chez moi
+- 8154 Serpiplume : meme nom deja chez moi
+- 8155 Deminoboule : meme nom deja chez moi
+- 8156 Mominotor : meme nom deja chez moi
+- 8157 Minotoror : meme nom deja chez moi
+- 8158 Minotot : meme nom deja chez moi
+- 8159 Tromperelle : meme nom deja chez moi
+- 8164 Minotoboule de Nowel : meme nom deja chez moi
+- 8171 Chaferfu Lancier : PV/PA/PM caches par Abrak
+- 8205 Fantome Kitsou Nakwa : PV/PA/PM caches par Abrak
+- 8206 Fantome Kitsou Nere : PV/PA/PM caches par Abrak
+- 8207 Fantome Kitsou Nae : PV/PA/PM caches par Abrak
+- 8208 Fantome Kitsou Nufeu : PV/PA/PM caches par Abrak
+- 8214 Leprechaun : meme nom deja chez moi
+- 8215 Abrakleur en chocolat : zone exclue (Abrakleur en chocolat)
+- 8216 Abraknyde en chocolat : zone exclue (Abraknyde en chocolat)
+- 8217 Bambouto en chocolat : zone exclue (Bambouto en chocolat)
+- 8218 Gelee en chocolat : zone exclue (Gelée en chocolat)
+- 8219 Gloutovore en chocolat : zone exclue (Gloutovore en chocolat)
+- 8220 Kanigrou en chocolat : zone exclue (Kanigrou en chocolat)
+- 8221 Blop en chocolat : zone exclue (Blop en chocolat)
+- 8222 Bouftou en chocolat : zone exclue (Bouftou en chocolat)
+- 8223 Bourbassingue en chocolat : zone exclue (Bourbassingue en chocolat)
+- 8224 Corbac en chocolat : zone exclue (Corbac en chocolat)
+- 8225 Craqueleur en chocolat : zone exclue (Craqueleur en chocolat)
+- 8226 Dragoeuf en chocolat : zone exclue (Dragoeuf en chocolat)
+- 8227 Degelee en chocolat : zone exclue (Dégelée en chocolat)
+- 8228 Dragodinde en chocolat : zone exclue (Dragodinde en chocolat)
+- 8229 Kitsou en chocolat : zone exclue (Kitsou en chocolat)
+- 8230 Koalak en chocolat : zone exclue (Koalak en chocolat)
+- 8231 Fantome Pandore en chocolat : zone exclue (Fantôme Pandore en chocolat)
+- 8232 Larve en chocolat : zone exclue (Larve en chocolat)
+- 8233 Maitre Bolet en chocolat : zone exclue (Maître Bolet en chocolat)
+- 8234 Piou en chocolat : zone exclue (Piou en chocolat)
+- 8235 Cavalier Porkass en chocolat : zone exclue (Cavalier Porkass en chocolat)
+- 8236 Sanglier en chocolat : zone exclue (Sanglier en chocolat)
+- 8237 Scarafeuille en chocolat : zone exclue (Scarafeuille en chocolat)
+- 8238 Scorbute en chocolat : zone exclue (Scorbute en chocolat)
+- 8239 Tofu en chocolat : zone exclue (Tofu en chocolat)
+- 8240 Tortue en chocolat : zone exclue (Tortue en chocolat)
+- 8241 Trooll en chocolat : zone exclue (Trooll en chocolat)
+- 8242 Wabbit en chocolat : zone exclue (Wabbit en chocolat)
+- 8243 Chafer en chocolat : zone exclue (Chafer en chocolat)
+- 8244 Champa en chocolat : zone exclue (Champa en chocolat)
+- 8245 Kido en chocolat : zone exclue (Kido en chocolat)
+- 8246 Pichon en chocolat : zone exclue (Pichon en chocolat)
+- 8247 Wapin en chocolat : zone exclue (Wapin en chocolat)
+- 8248 Tofu Royal en chocolat : zone exclue (Tofu Royal en chocolat)
+- 8249 Bouftou Royal en chocolat : zone exclue (Bouftou Royal en chocolat)
+- 8250 Blop Multi Royal en chocolat : zone exclue (Blop Multi Royal en chocolat)
+- 8251 Gelee Royal en chocolat : zone exclue (Gelée Royal en chocolat)
+- 8277 Grozilla : meme nom deja chez moi
+- 8278 Grasmera : meme nom deja chez moi
+- 8339 Mousaillon Joe : aucun sprite (gfx 8339)
+- 8340 Capitaine Nel'Khan : aucun sprite (gfx 8340)
+- 8341 Explobombe : aucun sprite (gfx 8341)
+- 8342 Bombe a Eau : aucun sprite (gfx 8342)
+- 8343 Tornabombe : aucun sprite (gfx 8343)
+- 8344 Sismobombe : aucun sprite (gfx 8344)
+- 8345 O' Bombe : aucun sprite (gfx 8345)
+- 8346 Mousaillon Jackson : aucun sprite (gfx 8339)
+- 8347  : PV/PA/PM caches par Abrak
+- 8348 Pichon Orange : meme nom deja chez moi
+- 8349 Pichon Bleu : meme nom deja chez moi
+- 8350 Pichon Blanc : meme nom deja chez moi
+- 8351 Pichon Vert : meme nom deja chez moi
+- 8352 Pichon Kloune : meme nom deja chez moi
+- 8353 Raul Mops : meme nom deja chez moi
+- 8354 Etoile de la Mer d\'Asse : meme nom deja chez moi
+- 8355 Mob l\'Eponge : meme nom deja chez moi
+- 8356 Larve Bleue : meme nom deja chez moi
+- 8357 Larve Verte : meme nom deja chez moi
+- 8358 Larve Orange : meme nom deja chez moi
+- 8359 Tournesol Sauvage : meme nom deja chez moi
+- 8360 Champ Champ : meme nom deja chez moi
+- 8361 Rose Demoniaque : meme nom deja chez moi
+- 8362 Pissenlit Diabolique : meme nom deja chez moi
+- 8363 Tournesol Affam : PV/PA/PM caches par Abrak
+- 8364 Bouftou : meme nom deja chez moi
+- 8365 Bouftou Royal : meme nom deja chez moi
+- 8366 Chef de Guerre Bouftou : meme nom deja chez moi
+- 8367 Rat de Marais : meme nom deja chez moi
+- 8368 Rat Batteur : meme nom deja chez moi
+- 8369 Rat Klure : meme nom deja chez moi
+- 8370 Rat Noir : meme nom deja chez moi
+- 8371 Rat Blanc : meme nom deja chez moi
+- 8372 Rat Bajoie : meme nom deja chez moi
+- 8373 Rat Croc : meme nom deja chez moi
+- 8374 Sphincter Cell : meme nom deja chez moi
+- 8375 Chafer Fantassin : meme nom deja chez moi
+- 8376 Rib : meme nom deja chez moi
+- 8377 Chafer Invisible : meme nom deja chez moi
+- 8378 Mineur Sombre : meme nom deja chez moi
+- 8379 Forgeron Sombre : meme nom deja chez moi
+- 8380 Boulanger Sombre : meme nom deja chez moi
+- 8381 Bandit du clan des Roublards : meme nom deja chez moi
+- 8382 Coffre au tresor : meme nom deja chez moi
+- 8383 Bwork Mage : meme nom deja chez moi
+- 8384 Bwork Archer : meme nom deja chez moi
+- 8385 Bworkette : meme nom deja chez moi
+- 8386 Bwork : meme nom deja chez moi
+- 8387 Tofu : meme nom deja chez moi
+- 8388 Tofu Noir : meme nom deja chez moi
+- 8389 Batofu : meme nom deja chez moi
+- 8390 Tofukaz : meme nom deja chez moi
+- 8391 Tofu Ventripotent : meme nom deja chez moi
+- 8392 Tofoune : meme nom deja chez moi
+- 8393 Tofu Royal : meme nom deja chez moi
+- 8394 Craqueleur des plaines : meme nom deja chez moi
+- 8395 Craqueleur Legendaire : meme nom deja chez moi
+- 8396 Craqueboule : meme nom deja chez moi
+- 8397 Larve Saphir : meme nom deja chez moi
+- 8398 Larve Rubis : meme nom deja chez moi
+- 8399 Larve Emeraude : meme nom deja chez moi
+- 8400 Larve Dor : PV/PA/PM caches par Abrak
+- 8401 Shin Larve : meme nom deja chez moi
+- 8402 Scarafeuille Rouge : meme nom deja chez moi
+- 8403 Scarafeuille Bleu : meme nom deja chez moi
+- 8404 Scarafeuille Vert : meme nom deja chez moi
+- 8405 Scarafeuille Blanc : meme nom deja chez moi
+- 8406 Scarafeuille Noir : meme nom deja chez moi
+- 8407 Scarabosse Dor : PV/PA/PM caches par Abrak
+- 8408 Gelee Royale Bleue : meme nom deja chez moi
+- 8409 Gelee Royale Menthe : meme nom deja chez moi
+- 8410 Gelee Royale Citron : meme nom deja chez moi
+- 8411 Gele e Royale Fraise : meme nom deja chez moi
+- 8412 Dragoss Noir Eveille : meme nom deja chez moi
+- 8413 Dragoss Blanc Eveille : meme nom deja chez moi
+- 8414 Dragoss Dore Eveille : meme nom deja chez moi
+- 8415 Dragoss de Saphir Eveille : meme nom deja chez moi
+- 8416 Dragueuse : meme nom deja chez moi
+- 8417 Dragoeuf Volant : meme nom deja chez moi
+- 8418 Crocabulia : meme nom deja chez moi
+- 8419 Don Duss Ang : meme nom deja chez moi
+- 8420 Don Dorgan : meme nom deja chez moi
+- 8421 Dragon Cochon : meme nom deja chez moi
+- 8422 Cochon de Lait : meme nom deja chez moi
+- 8423 Cochon de Farle : meme nom deja chez moi
+- 8424 Rat Basher : meme nom deja chez moi
+- 8425 Rat d\'Egoutant : meme nom deja chez moi
+- 8426 Chaman d\'Egoutant : meme nom deja chez moi
+- 8427 Bulbiflore : meme nom deja chez moi
+- 8428 Bulbuisson : meme nom deja chez moi
+- 8429 Bulbig : meme nom deja chez moi
+- 8430 Bulbambou : meme nom deja chez moi
+- 8431 Kitsou Nakwa : meme nom deja chez moi
+- 8432 Kitsou Nere : meme nom deja chez moi
+- 8433 Kitsou Nae : meme nom deja chez moi
+- 8434 Kitsou Nufeu : meme nom deja chez moi
+- 8435 Tanukoui San : meme nom deja chez moi
+- 8436 Pandikaze aerien : meme nom deja chez moi
+- 8437 Pandikaze vertige : meme nom deja chez moi
+- 8438 Pandikwakaze : meme nom deja chez moi
+- 8439 Pandulkaze : meme nom deja chez moi
+- 8440 Maitre Pandore : meme nom deja chez moi
+- 8441 Peki Peki : meme nom deja chez moi
+- 8442 Maitre Corbac : meme nom deja chez moi
+- 8443 Horace le Corbac Apprivois : PV/PA/PM caches par Abrak
+- 8444 Kapotie le Buveur : meme nom deja chez moi
+- 8445 Rono le Renarbo : meme nom deja chez moi
+- 8446 Blop Coco : meme nom deja chez moi
+- 8447 Blop Indigo : meme nom deja chez moi
+- 8448 Blop Griotte : meme nom deja chez moi
+- 8449 Blop Reinette : meme nom deja chez moi
+- 8450 Blopignon : meme nom deja chez moi
+- 8451 Tronkoblop : meme nom deja chez moi
+- 8452 Blop Coco Royal : meme nom deja chez moi
+- 8453 Blop Griotte Royal : meme nom deja chez moi
+- 8454 Blop Indigo Royal : meme nom deja chez moi
+- 8455 Blop Reinette Royal : meme nom deja chez moi
+- 8456 Blop Multicolore Royal : meme nom deja chez moi
+- 8457 Ilyzaelle : meme nom deja chez moi
+- 8458 Yllib : meme nom deja chez moi
+- 8459 Haras : meme nom deja chez moi
+- 8460 Mihssih : meme nom deja chez moi
+- 8461 Cramody : meme nom deja chez moi
+- 8462 Meulou : meme nom deja chez moi
+- 8463 Mulou : meme nom deja chez moi
+- 8464 Milimulou : meme nom deja chez moi
+- 8465 Kanigrou : meme nom deja chez moi
+- 8466 Ouginak : meme nom deja chez moi
+- 8467 Bworker : meme nom deja chez moi
+- 8468 Mama Bwork : meme nom deja chez moi
+- 8469 Bwork Elemental de Feu : meme nom deja chez moi
+- 8470 Bwork Elemental d\'Air : meme nom deja chez moi
+- 8471 Cybwork : meme nom deja chez moi
+- 8472 Ougah : meme nom deja chez moi
+- 8473 Champaknyde : meme nom deja chez moi
+- 8474 Champodonte : meme nom deja chez moi
+- 8475 Champmane : meme nom deja chez moi
+- 8476 Champbis : meme nom deja chez moi
+- 8477 Champ a Gnons : meme nom deja chez moi
+- 8478 Tromperelle : meme nom deja chez moi
+- 8479 Qu\'Tan : meme nom deja chez moi
+- 8480 Sbire de Qu\'Tan : meme nom deja chez moi
+- 8481 Chafer Archer Maudit : meme nom deja chez moi
+- 8482 Abraknyde Ancestral : meme nom deja chez moi
+- 8483 Tronknyde : meme nom deja chez moi
+- 8484 Abrakne : meme nom deja chez moi
+- 8485 Chene Mou : meme nom deja chez moi
+- 8486 Branche Invocatrice : meme nom deja chez moi
+- 8487 Branche Soignante : meme nom deja chez moi
+- 8488 Koulosse : meme nom deja chez moi
+- 8489 Bouftou des Cavernes : meme nom deja chez moi
+- 8490 Skeunk : meme nom deja chez moi
+- 8491 Diamantine : meme nom deja chez moi
+- 8492 Saphira : meme nom deja chez moi
+- 8493 Emeraude : meme nom deja chez moi
+- 8494 Rubise : meme nom deja chez moi
+- 8495 Poupee Affame : PV/PA/PM caches par Abrak
+- 8496 Moon : meme nom deja chez moi
+- 8497 Wa Wabbit : meme nom deja chez moi
+- 8498 Wobot : meme nom deja chez moi
+- 8499 Tiwabbit : meme nom deja chez moi
+- 8500 Black Tiwabbit : meme nom deja chez moi
+- 8501 Wo Wabbit : meme nom deja chez moi
+- 8502 Grand Pa Wabbit : meme nom deja chez moi
+- 8503 Minotoror : meme nom deja chez moi
+- 8504 Gamino : meme nom deja chez moi
+- 8505 Mominotor : meme nom deja chez moi
+- 8506 Deminoboule : meme nom deja chez moi
+- 8507 Serpiplume : meme nom deja chez moi
+- 8508 Scaratos : meme nom deja chez moi
+- 8509 Minotot : meme nom deja chez moi
+- 8510 Crustorail Kouracao : meme nom deja chez moi
+- 8511 Crustorail Malibout : meme nom deja chez moi
+- 8512 Palmifleur Kouracao : meme nom deja chez moi
+- 8513 Palmifleur Malibout : meme nom deja chez moi
+- 8514 Palmifleur Passaoh : meme nom deja chez moi
+- 8515 Palmifleur Morito : meme nom deja chez moi
+- 8516 Corailleur : meme nom deja chez moi
+- 8517 Corailleur Magistral : meme nom deja chez moi
+- 8518 Le Flib : meme nom deja chez moi
+- 8519 Barbroussa : meme nom deja chez moi
+- 8520 Gourlo le Terrible : meme nom deja chez moi
+- 8521 Sparo : meme nom deja chez moi
+- 8522 Kilibriss : meme nom deja chez moi
+- 8523 Bitouf des Plaines : meme nom deja chez moi
+- 8524 Kido : meme nom deja chez moi
+- 8525 Mufafah : meme nom deja chez moi
+- 8526 Craqueleur Poli : meme nom deja chez moi
+- 8527 Silf le Rasboul Majeur : meme nom deja chez moi
+- 8528 Tynril Consterne : meme nom deja chez moi
+- 8529 Tynril Deconcert : PV/PA/PM caches par Abrak
+- 8530 Tynril Perfide : meme nom deja chez moi
+- 8531 Tynril Ahuri : meme nom deja chez moi
+- 8532 Abrakleur Clair : meme nom deja chez moi
+- 8533 Meupette : meme nom deja chez moi
+- 8534 Poolay : meme nom deja chez moi
+- 8535 Kaskargo : meme nom deja chez moi
+- 8536 Bitouf Aerien : meme nom deja chez moi
+- 8537 Kimbo : meme nom deja chez moi
+- 8538 Kralamoure Geant : meme nom deja chez moi
+- 8539 Pichon Orange : meme nom deja chez moi
+- 8540 Pichon Bleu : meme nom deja chez moi
+- 8541 Pichon Blanc : meme nom deja chez moi
+- 8542 Pichon Vert : meme nom deja chez moi
+- 8543 Pichon Kloune : meme nom deja chez moi
+- 8544 Raul Mops : meme nom deja chez moi
+- 8545 Etoile de la Mer d\'Asse : meme nom deja chez moi
+- 8546 Mob l\'Eponge : meme nom deja chez moi
+- 8547 Larve Bleue : meme nom deja chez moi
+- 8548 Larve Verte : meme nom deja chez moi
+- 8549 Larve Orange : meme nom deja chez moi
+- 8550 Tournesol Sauvage : meme nom deja chez moi
+- 8551 Champ Champ : meme nom deja chez moi
+- 8552 Rose Demoniaque : meme nom deja chez moi
+- 8553 Pissenlit Diabolique : meme nom deja chez moi
+- 8554 Tournesol Affam : PV/PA/PM caches par Abrak
+- 8555 Bouftou : meme nom deja chez moi
+- 8556 Bouftou Royal : meme nom deja chez moi
+- 8557 Chef de Guerre Bouftou : meme nom deja chez moi
+- 8558 Rat de Marais : meme nom deja chez moi
+- 8559 Rat Batteur : meme nom deja chez moi
+- 8560 Rat Klure : meme nom deja chez moi
+- 8561 Rat Noir : meme nom deja chez moi
+- 8562 Rat Blanc : meme nom deja chez moi
+- 8563 Rat Bajoie : meme nom deja chez moi
+- 8564 Rat Croc : meme nom deja chez moi
+- 8565 Sphincter Cell : meme nom deja chez moi
+- 8566 Chafer Fantassin : meme nom deja chez moi
+- 8567 Rib : meme nom deja chez moi
+- 8568 Chafer Invisible : meme nom deja chez moi
+- 8569 Mineur Sombre : meme nom deja chez moi
+- 8570 Forgeron Sombre : meme nom deja chez moi
+- 8571 Boulanger Sombre : meme nom deja chez moi
+- 8572 Bandit du clan des Roublards : meme nom deja chez moi
+- 8573 Coffre au tresor : meme nom deja chez moi
+- 8574 Bwork Mage : meme nom deja chez moi
+- 8575 Bwork Archer : meme nom deja chez moi
+- 8576 Bworkette : meme nom deja chez moi
+- 8577 Bwork : meme nom deja chez moi
+- 8578 Tofu : meme nom deja chez moi
+- 8579 Tofu Noir : meme nom deja chez moi
+- 8580 Batofu : meme nom deja chez moi
+- 8581 Tofukaz : meme nom deja chez moi
+- 8582 Tofu Ventripotent : meme nom deja chez moi
+- 8583 Tofoune : meme nom deja chez moi
+- 8584 Tofu Royal : meme nom deja chez moi
+- 8585 Craqueleur des plaines : meme nom deja chez moi
+- 8586 Craqueleur Legendaire : meme nom deja chez moi
+- 8587 Craqueboule : meme nom deja chez moi
+- 8588 Larve Saphir : meme nom deja chez moi
+- 8589 Larve Rubis : meme nom deja chez moi
+- 8590 Larve Emeraude : meme nom deja chez moi
+- 8591 Larve Dor : PV/PA/PM caches par Abrak
+- 8592 Shin Larve : meme nom deja chez moi
+- 8593 Scarafeuille Rouge : meme nom deja chez moi
+- 8594 Scarafeuille Bleu : meme nom deja chez moi
+- 8595 Scarafeuille Vert : meme nom deja chez moi
+- 8596 Scarafeuille Blanc : meme nom deja chez moi
+- 8597 Scarafeuille Noir : meme nom deja chez moi
+- 8598 Scarabosse Dor : PV/PA/PM caches par Abrak
+- 8599 Gelee Royale Bleue : meme nom deja chez moi
+- 8600 Gelee Royale Menthe : meme nom deja chez moi
+- 8601 Gelee Royale Citron : meme nom deja chez moi
+- 8602 Gelee Royale Fraise : meme nom deja chez moi
+- 8603 Dragoss Noir Eveille : meme nom deja chez moi
+- 8604 Dragoss Blanc Eveille : meme nom deja chez moi
+- 8605 Dragoss Dore Eveille : meme nom deja chez moi
+- 8606 Dragoss de Saphir Eveille : meme nom deja chez moi
+- 8607 Dragueuse : meme nom deja chez moi
+- 8608 Dragoeuf Volant : meme nom deja chez moi
+- 8609 Crocabulia : meme nom deja chez moi
+- 8610 Don Duss Ang : meme nom deja chez moi
+- 8611 Don Dorgan : meme nom deja chez moi
+- 8612 Dragon Cochon : meme nom deja chez moi
+- 8613 Cochon de Lait : meme nom deja chez moi
+- 8614 Cochon de Farle : meme nom deja chez moi
+- 8615 Rat Basher : meme nom deja chez moi
+- 8616 Rat d\'Egoutant : meme nom deja chez moi
+- 8617 Chaman d\'Egoutant : meme nom deja chez moi
+- 8618 Bulbiflore : meme nom deja chez moi
+- 8619 Bulbuisson : meme nom deja chez moi
+- 8620 Bulbig : meme nom deja chez moi
+- 8621 Bulbambou : meme nom deja chez moi
+- 8622 Kitsou Nakwa : meme nom deja chez moi
+- 8623 Kitsou Nere : meme nom deja chez moi
+- 8624 Kitsou Nae : meme nom deja chez moi
+- 8625 Kitsou Nufeu : meme nom deja chez moi
+- 8626 Tanukoui San : meme nom deja chez moi
+- 8627 Pandikaze aerien : meme nom deja chez moi
+- 8628 Pandikaze vertige : meme nom deja chez moi
+- 8629 Pandikwakaze : meme nom deja chez moi
+- 8630 Pandulkaze : meme nom deja chez moi
+- 8631 Maitre Pandore : meme nom deja chez moi
+- 8632 Peki Peki : meme nom deja chez moi
+- 8633 Maitre Corbac : meme nom deja chez moi
+- 8634 Horace le Corbac Apprivois : PV/PA/PM caches par Abrak
+- 8635 Kapotie le Buveur : meme nom deja chez moi
+- 8636 Rono le Renarbo : meme nom deja chez moi
+- 8637 Blop Coco : meme nom deja chez moi
+- 8638 Blop Indigo : meme nom deja chez moi
+- 8639 Blop Griotte : meme nom deja chez moi
+- 8640 Blop Reinette : meme nom deja chez moi
+- 8641 Blopignon : meme nom deja chez moi
+- 8642 Tronkoblop : meme nom deja chez moi
+- 8643 Blop Coco Royal : meme nom deja chez moi
+- 8644 Blop Griotte Royal : meme nom deja chez moi
+- 8645 Blop Indigo Royal : meme nom deja chez moi
+- 8646 Blop Reinette Royal : meme nom deja chez moi
+- 8647 Blop Multicolore Royal : meme nom deja chez moi
+- 8648 Ilyzaelle : meme nom deja chez moi
+- 8649 Yllib : meme nom deja chez moi
+- 8650 Haras : meme nom deja chez moi
+- 8651 Mihssih : meme nom deja chez moi
+- 8652 Cramody : meme nom deja chez moi
+- 8653 Meulou : meme nom deja chez moi
+- 8654 Mulou : meme nom deja chez moi
+- 8655 Milimulou : meme nom deja chez moi
+- 8656 Kanigrou : meme nom deja chez moi
+- 8657 Ouginak : meme nom deja chez moi
+- 8658 Bworker : meme nom deja chez moi
+- 8659 Mama Bwork : meme nom deja chez moi
+- 8660 Bwork Elemental de Feu : meme nom deja chez moi
+- 8661 Bwork Elemental d\'Air : meme nom deja chez moi
+- 8662 Cybwork : meme nom deja chez moi
+- 8663 Ougah : meme nom deja chez moi
+- 8664 Champaknyde : meme nom deja chez moi
+- 8665 Champodonte : meme nom deja chez moi
+- 8666 Champmane : meme nom deja chez moi
+- 8667 Champbis : meme nom deja chez moi
+- 8668 Champ a Gnons : meme nom deja chez moi
+- 8669 Tromperelle : meme nom deja chez moi
+- 8670 Qu\'Tan : meme nom deja chez moi
+- 8671 Sbire de Qu\'Tan : meme nom deja chez moi
+- 8672 Chafer Archer Maudit : meme nom deja chez moi
+- 8673 Abraknyde Ancestral : meme nom deja chez moi
+- 8674 Tronknyde : meme nom deja chez moi
+- 8675 Abrakne : meme nom deja chez moi
+- 8676 Chene Mou : meme nom deja chez moi
+- 8677 Branche Invocatrice : meme nom deja chez moi
+- 8678 Branche Soignante : meme nom deja chez moi
+- 8679 Koulosse : meme nom deja chez moi
+- 8680 Bouftou des Cavernes : meme nom deja chez moi
+- 8681 Skeunk : meme nom deja chez moi
+- 8682 Diamantine : meme nom deja chez moi
+- 8683 Saphira : meme nom deja chez moi
+- 8684 Emeraude : meme nom deja chez moi
+- 8685 Rubise : meme nom deja chez moi
+- 8686 Poupee Affame : PV/PA/PM caches par Abrak
+- 8687 Moon : meme nom deja chez moi
+- 8688 Wa Wabbit : meme nom deja chez moi
+- 8689 Wobot : meme nom deja chez moi
+- 8690 Tiwabbit : meme nom deja chez moi
+- 8691 Black Tiwabbit : meme nom deja chez moi
+- 8692 Wo Wabbit : meme nom deja chez moi
+- 8693 Grand Pa Wabbit : meme nom deja chez moi
+- 8694 Minotoror : meme nom deja chez moi
+- 8695 Gamino : meme nom deja chez moi
+- 8696 Mominotor : meme nom deja chez moi
+- 8697 Deminoboule : meme nom deja chez moi
+- 8698 Serpiplume : meme nom deja chez moi
+- 8699 Scaratos : meme nom deja chez moi
+- 8700 Minotot : meme nom deja chez moi
+- 8701 Crustorail Kouracao : meme nom deja chez moi
+- 8702 Crustorail Malibout : meme nom deja chez moi
+- 8703 Palmifleur Kouracao : meme nom deja chez moi
+- 8704 Palmifleur Malibout : meme nom deja chez moi
+- 8705 Palmifleur Passaoh : meme nom deja chez moi
+- 8706 Palmifleur Morito : meme nom deja chez moi
+- 8707 Corailleur : meme nom deja chez moi
+- 8708 Corailleur Magistral : meme nom deja chez moi
+- 8709 Le Flib : meme nom deja chez moi
+- 8710 Barbroussa : meme nom deja chez moi
+- 8711 Gourlo le Terrible : meme nom deja chez moi
+- 8712 Sparo : meme nom deja chez moi
+- 8713 Kilibriss : meme nom deja chez moi
+- 8714 Bitouf des Plaines : meme nom deja chez moi
+- 8715 Kido : meme nom deja chez moi
+- 8716 Mufafah : meme nom deja chez moi
+- 8717 Craqueleur Poli : meme nom deja chez moi
+- 8718 Silf le Rasboul Majeur : meme nom deja chez moi
+- 8719 Tynril Consterne : meme nom deja chez moi
+- 8720 Tynril Deconcert : PV/PA/PM caches par Abrak
+- 8721 Tynril Perfide : meme nom deja chez moi
+- 8722 Tynril Ahuri : meme nom deja chez moi
+- 8723 Abrakleur Clair : meme nom deja chez moi
+- 8724 Meupette : meme nom deja chez moi
+- 8725 Poolay : meme nom deja chez moi
+- 8726 Kaskargo : meme nom deja chez moi
+- 8727 Bitouf Aerien : meme nom deja chez moi
+- 8728 Kimbo : meme nom deja chez moi
+- 8729 Kralamoure Geant : meme nom deja chez moi
+- 8730 Arakne : meme nom deja chez moi
+- 8731 Champa Vert : meme nom deja chez moi
+- 8732 Champa Rouge : meme nom deja chez moi
+- 8733 Champa Bleu : meme nom deja chez moi
+- 8734 Champa Marron : meme nom deja chez moi
+- 8735 Darkli Moon : meme nom deja chez moi
+- 8736 Tronknyde : meme nom deja chez moi
+- 8737 Tonneau : meme nom deja chez moi
+- 8738 Pichon Orange : meme nom deja chez moi
+- 8739 Pichon Bleu : meme nom deja chez moi
+- 8740 Pichon Blanc : meme nom deja chez moi
+- 8741 Pichon Vert : meme nom deja chez moi
+- 8742 Pichon Kloune : meme nom deja chez moi
+- 8743 Arakne Majeure : meme nom deja chez moi
+- 8744 Abraknyde : meme nom deja chez moi
+- 8745 Abraknyde Ancestral : meme nom deja chez moi
+- 8746 Abraknyde Sombre : meme nom deja chez moi
+- 8747 Abraknyde Venerable : meme nom deja chez moi
+- 8748 Abrakne : meme nom deja chez moi
+- 8749 Abrakne Sombre : meme nom deja chez moi
+- 8750 Araknotron : meme nom deja chez moi
+- 8751 Tofu Malefique : meme nom deja chez moi
+- 8752 Flammeche Feu : meme nom deja chez moi
+- 8753 Larve Bleue : meme nom deja chez moi
+- 8754 Larve Verte : meme nom deja chez moi
+- 8755 Larve Orange : meme nom deja chez moi
+- 8756 Gelee Menthe : meme nom deja chez moi
+- 8757 Gelee Fraise : meme nom deja chez moi
+- 8758 Gelee Bleue : meme nom deja chez moi
+- 8759 Gelee Citron : meme nom deja chez moi
+- 8760 Flammeche Eau : meme nom deja chez moi
+- 8761 Flammeche Terre : meme nom deja chez moi
+- 8762 Flammeche Air : meme nom deja chez moi
+- 8763 Diablotin rouge : PV/PA/PM caches par Abrak
+- 8764 Diablotin jaune : PV/PA/PM caches par Abrak
+- 8765 Diablotin bleu : PV/PA/PM caches par Abrak
+- 8766 Diablotin vert : PV/PA/PM caches par Abrak
+- 8767 Raphaela : meme nom deja chez moi
+- 8768 Donatella : meme nom deja chez moi
+- 8769 Michelangela : meme nom deja chez moi
+- 8770 Leonardawa : meme nom deja chez moi
+- 8771 Corbac : meme nom deja chez moi
+- 8772 Blop Coco : meme nom deja chez moi
+- 8773 Blop Indigo : meme nom deja chez moi
+- 8774 Blop Griotte : meme nom deja chez moi
+- 8775 Blop Reinette : meme nom deja chez moi
+- 8776 Biblop Indigo : meme nom deja chez moi
+- 8777 Biblop Coco : meme nom deja chez moi
+- 8778 Biblop Griotte : meme nom deja chez moi
+- 8779 Biblop Reinette : meme nom deja chez moi
+- 8780 Gloutoblop : meme nom deja chez moi
+- 8781 Blopignon : meme nom deja chez moi
+- 8782 Tronkoblop : meme nom deja chez moi
+- 8783 Warko Marron : meme nom deja chez moi
+- 8784 DoK Alako : meme nom deja chez moi
+- 8785 Koalak Immature : meme nom deja chez moi
+- 8786 Koalak Indigo : meme nom deja chez moi
+- 8787 Koalak Coco : meme nom deja chez moi
+- 8788 Koalak Griotte : meme nom deja chez moi
+- 8789 Koalak Reinette : meme nom deja chez moi
+- 8790 Piralak : meme nom deja chez moi
+- 8791 Koalak Forestier : meme nom deja chez moi
+- 8792 Pekeualak : meme nom deja chez moi
+- 8793 Bouftou des Cavernes : meme nom deja chez moi
+- 8794 Poupee Mortelle : meme nom deja chez moi
+- 8795 Maitre Koalak : meme nom deja chez moi
+- 8796 Chevaucheur Koalak : meme nom deja chez moi
+- 8797 Momie Koalak : meme nom deja chez moi
+- 8798 Fossoyeur Koalak : meme nom deja chez moi
+- 8799 Tofu : meme nom deja chez moi
+- 8800 Bomberfu : meme nom deja chez moi
+- 8801 Cochon de Farle : meme nom deja chez moi
+- 8802 Tournesol Sauvage : meme nom deja chez moi
+- 8803 Champ Champ : meme nom deja chez moi
+- 8804 Moskito : meme nom deja chez moi
+- 8805 Rose Demoniaque : meme nom deja chez moi
+- 8806 Pissenlit Diabolique : meme nom deja chez moi
+- 8807 Craqueleur : meme nom deja chez moi
+- 8808 Craqueleur des plaines : meme nom deja chez moi
+- 8809 Craqueboule : meme nom deja chez moi
+- 8810 Champa Explosif : meme nom deja chez moi
+- 8811 Tromperelle : meme nom deja chez moi
+- 8812 Champaknyde : meme nom deja chez moi
+- 8813 Champodonte : meme nom deja chez moi
+- 8814 Champmane : meme nom deja chez moi
+- 8815 Champbis : meme nom deja chez moi
+- 8816 Champ a Gnons : meme nom deja chez moi
+- 8834 Grozilla : meme nom deja chez moi
+- 8835 Grasmera : meme nom deja chez moi
+- 8845 Raafang : aucun sprite (gfx 8836)
+- 8846 Marionette de Raafang : aucun sprite (gfx 8837)
+- 8852 Vampire Dupyr : meme nom deja chez moi
+- 8874 la sacrifiee : PV/PA/PM caches par Abrak
+- 9017 Arakne : meme nom deja chez moi
+- 9022 Flambibraise : PV/PA/PM caches par Abrak
+- 9023 Kourvit : PV/PA/PM caches par Abrak
+- 9024 Trevif : PV/PA/PM caches par Abrak
+- 9025 Microcher : PV/PA/PM caches par Abrak
+- 9026 Macrocher : PV/PA/PM caches par Abrak
+- 9027 Koabandeau : PV/PA/PM caches par Abrak
+- 9028 Koalame : PV/PA/PM caches par Abrak
+- 9029 Marcastagne : PV/PA/PM caches par Abrak
+- 9030 Sanglouton : PV/PA/PM caches par Abrak
+- 9031 Goinfrelon : PV/PA/PM caches par Abrak
+- 9032 Chacharmant : PV/PA/PM caches par Abrak
+- 9033 Rirequin : PV/PA/PM caches par Abrak
+- 9034 Bebourjon : PV/PA/PM caches par Abrak
+- 9035 Boufilou : PV/PA/PM caches par Abrak
+- 9036 Pistoufu : PV/PA/PM caches par Abrak
+- 9037 Harpiege : PV/PA/PM caches par Abrak
+- 9038 Cachalouche : PV/PA/PM caches par Abrak
+- 9039 Bandocile : PV/PA/PM caches par Abrak
+- 9040 Bandominant : PV/PA/PM caches par Abrak
+- 9041 Dravage : PV/PA/PM caches par Abrak
+- 9042 Boufondu : PV/PA/PM caches par Abrak
+- 9043 Vaudoudou : PV/PA/PM caches par Abrak
+- 9044 Corboyau : PV/PA/PM caches par Abrak
+- 9045 Corboyar : PV/PA/PM caches par Abrak
+- 9046 Epicruelle : PV/PA/PM caches par Abrak
+- 9047 Niekaille : PV/PA/PM caches par Abrak
+- 9048 Pakparite : PV/PA/PM caches par Abrak
+- 9049 Emigraine : PV/PA/PM caches par Abrak
+- 9050 Tournesouffre : PV/PA/PM caches par Abrak
+- 9051 Mistigre : PV/PA/PM caches par Abrak
+- 9052 Crapostiche : PV/PA/PM caches par Abrak
+- 9053 Scarosse : PV/PA/PM caches par Abrak
+- 9054 Minicorne : PV/PA/PM caches par Abrak
+- 9055 Mysticorne : PV/PA/PM caches par Abrak
+- 9056 Rouze : PV/PA/PM caches par Abrak
+- 9057 Affamale : PV/PA/PM caches par Abrak
+- 9058 Musculard : PV/PA/PM caches par Abrak
+- 9059 Tarentruc : PV/PA/PM caches par Abrak
+- 9060 Tarentrax : PV/PA/PM caches par Abrak
+- 9061 Mimolosse : PV/PA/PM caches par Abrak
+- 9062 Grocodile : PV/PA/PM caches par Abrak
+- 9063 Lapouri : PV/PA/PM caches par Abrak
+- 9064 Chinchilarve : PV/PA/PM caches par Abrak
+- 9065 Tekilarve : PV/PA/PM caches par Abrak
+- 9066 Arkantou : PV/PA/PM caches par Abrak
+- 9067 Arakajou : PV/PA/PM caches par Abrak
+- 9068 Champisteur : PV/PA/PM caches par Abrak
+- 9069 Koalache : PV/PA/PM caches par Abrak
+- 9070 Koalaron : PV/PA/PM caches par Abrak
+- 9071 Tragicrane : PV/PA/PM caches par Abrak
+- 9072 Stylezar : PV/PA/PM caches par Abrak
+- 9073 Caskoko : PV/PA/PM caches par Abrak
+- 9074 Mycostaud : PV/PA/PM caches par Abrak
+- 9075 Mycoriace : PV/PA/PM caches par Abrak
+- 9076 Sourituel : PV/PA/PM caches par Abrak
+- 9077 Vegecorce : PV/PA/PM caches par Abrak
+- 9078 Polichimere : PV/PA/PM caches par Abrak
+- 9079 Capuchiffon : PV/PA/PM caches par Abrak
+- 9080 Capuchef : PV/PA/PM caches par Abrak
+- 9081 Poupeluche : PV/PA/PM caches par Abrak
+- 9082 Momarto : PV/PA/PM caches par Abrak
+- 9083 Dingroin : PV/PA/PM caches par Abrak
+- 9084 Tronchon : PV/PA/PM caches par Abrak
+- 9085 Tronfleur : PV/PA/PM caches par Abrak
+- 9086 Galibogue : PV/PA/PM caches par Abrak
+- 9087 Faucombustion : PV/PA/PM caches par Abrak
+- 9088 Sirokoko : PV/PA/PM caches par Abrak
+- 9089 Escarpince : PV/PA/PM caches par Abrak
+- 9090 Mascarpince : PV/PA/PM caches par Abrak
+- 9091 Papalmier : PV/PA/PM caches par Abrak
+- 9092 Guerillard : PV/PA/PM caches par Abrak
+- 9093 Eculbute : PV/PA/PM caches par Abrak
+- 9094 Dolmenu : PV/PA/PM caches par Abrak
+- 9095 Dolmenir : PV/PA/PM caches par Abrak
+- 9096 Etoilusk : PV/PA/PM caches par Abrak
+- 9097 Taurdure : PV/PA/PM caches par Abrak
+- 9098 Moustonique : PV/PA/PM caches par Abrak
+- 9099 Volovan : PV/PA/PM caches par Abrak
+- 9100 Vautouragan : PV/PA/PM caches par Abrak
+- 9101 Brontoglace : PV/PA/PM caches par Abrak
+- 9102 Incrame : PV/PA/PM caches par Abrak
+- 9103 Infernuit : PV/PA/PM caches par Abrak
+- 9104 Gobgob : PV/PA/PM caches par Abrak
+- 9105 Gobueur : PV/PA/PM caches par Abrak
+- 9106 Alphane : PV/PA/PM caches par Abrak
+- 9107 Snouffle : PV/PA/PM caches par Abrak
+- 9108 Grozepine : PV/PA/PM caches par Abrak
+- 9109 Balaronin : PV/PA/PM caches par Abrak
+- 9110 Gwobalar : PV/PA/PM caches par Abrak
+- 9111 Ephebec : PV/PA/PM caches par Abrak
+- 9112 Leveinere : PV/PA/PM caches par Abrak
+- 9113 Fourbousse : PV/PA/PM caches par Abrak
+- 9114 Evoki : PV/PA/PM caches par Abrak
+- 9115 Brasaki : PV/PA/PM caches par Abrak
+- 9116 Celeki : PV/PA/PM caches par Abrak
+- 9117 Telluki : PV/PA/PM caches par Abrak
+- 9118 Nautiki : PV/PA/PM caches par Abrak
+- 9119 Bihilete : PV/PA/PM caches par Abrak
+- 9120 Sakadan : PV/PA/PM caches par Abrak
+- 9121 Uridnacs : PV/PA/PM caches par Abrak
+- 9122 Dracoquille : PV/PA/PM caches par Abrak
+- 9123 Dracoguerrier : PV/PA/PM caches par Abrak
+- 9124 Troolomage : PV/PA/PM caches par Abrak
+- 9125 Tigefeuille : PV/PA/PM caches par Abrak
+- 9126 Tetunel : PV/PA/PM caches par Abrak
+- 9127 Miniplosif : PV/PA/PM caches par Abrak
+- 9128 Maxiplosif : PV/PA/PM caches par Abrak
+- 9129 Scandale : PV/PA/PM caches par Abrak
+- 9130 Ratacharge : PV/PA/PM caches par Abrak
+- 9131 Dinosseux : PV/PA/PM caches par Abrak
+- 9132 Poissitrouille : PV/PA/PM caches par Abrak
+- 9133 Toxitrouille : PV/PA/PM caches par Abrak
+- 9134 Kangarnage : PV/PA/PM caches par Abrak
+- 9135 Moulouche : PV/PA/PM caches par Abrak
+- 9136 Troolache : PV/PA/PM caches par Abrak
+- 9137 Mixomascotte : PV/PA/PM caches par Abrak
+- 9138 Mixomastoc : PV/PA/PM caches par Abrak
+- 9139 Yitire : PV/PA/PM caches par Abrak
+- 9140 Minimaillet : PV/PA/PM caches par Abrak
+- 9141 Scorpince : PV/PA/PM caches par Abrak
+- 9143 Dragoflamme : PV/PA/PM caches par Abrak
+- 9144 Safarieur : PV/PA/PM caches par Abrak
+- 9145 Krokogneur : PV/PA/PM caches par Abrak
+- 9146 Hurlepoil : PV/PA/PM caches par Abrak
+- 9147 Durandal : PV/PA/PM caches par Abrak
+- 9148 Excalibur : PV/PA/PM caches par Abrak
+- 9149 Bougrimace : PV/PA/PM caches par Abrak
+- 9150 Koagivre : PV/PA/PM caches par Abrak
+- 9151 Sapristigre : PV/PA/PM caches par Abrak
+- 9152 Scaramure : PV/PA/PM caches par Abrak
+- 9153 Scaraforge : PV/PA/PM caches par Abrak
+- 9154 Mimiduze : PV/PA/PM caches par Abrak
+- 9155 Kwacougnar : PV/PA/PM caches par Abrak
+- 9156 Crapoisseux : PV/PA/PM caches par Abrak
+- 9157 Grainissot : PV/PA/PM caches par Abrak
+- 9158 Foliflamme : PV/PA/PM caches par Abrak
+- 9159 Tados : PV/PA/PM caches par Abrak
+- 9160 Poilonge : PV/PA/PM caches par Abrak
+- 9161 Magmacaque : PV/PA/PM caches par Abrak
+- 9162 Grufon : PV/PA/PM caches par Abrak
+- 9163 Tadbou : PV/PA/PM caches par Abrak
+- 9164 Noxine : PV/PA/PM caches par Abrak
+- 9165 Cabroche : PV/PA/PM caches par Abrak
+- 9166 Cybourgs : PV/PA/PM caches par Abrak
+- 9167 Demonstre : PV/PA/PM caches par Abrak
+- 9168 Demonange : PV/PA/PM caches par Abrak
+- 9169 Malotrunes : PV/PA/PM caches par Abrak
+- 9170 Mutabouf : PV/PA/PM caches par Abrak
+- 9173 Flambifoux Kromatique : PV/PA/PM caches par Abrak
+- 9174 Flambibraise Kromatique : PV/PA/PM caches par Abrak
+- 9175 Kourvit Kromatique : PV/PA/PM caches par Abrak
+- 9176 Trevif Kromatique : PV/PA/PM caches par Abrak
+- 9177 Microcher Kromatique : PV/PA/PM caches par Abrak
+- 9178 Macrocher Kromatique : PV/PA/PM caches par Abrak
+- 9179 Koabandeau Kromatique : PV/PA/PM caches par Abrak
+- 9180 Koalame Kromatique : PV/PA/PM caches par Abrak
+- 9181 Marcastagne Kromatique : PV/PA/PM caches par Abrak
+- 9182 Sanglouton Kromatique : PV/PA/PM caches par Abrak
+- 9183 Goinfrelon Kromatique : PV/PA/PM caches par Abrak
+- 9184 Chacharmant Kromatique : PV/PA/PM caches par Abrak
+- 9185 Rirequin Kromatique : PV/PA/PM caches par Abrak
+- 9186 Bebourjon Kromatique : PV/PA/PM caches par Abrak
+- 9187 Boufilou Kromatique : PV/PA/PM caches par Abrak
+- 9188 Pistoufu Kromatique : PV/PA/PM caches par Abrak
+- 9189 Harpiege Kromatique : PV/PA/PM caches par Abrak
+- 9190 Cachalouche Kromatique : PV/PA/PM caches par Abrak
+- 9191 Bandocile Kromatique : PV/PA/PM caches par Abrak
+- 9192 Bandominant Kromatique : PV/PA/PM caches par Abrak
+- 9193 Dravage Kromatique : PV/PA/PM caches par Abrak
+- 9194 Boufondu Kromatique : PV/PA/PM caches par Abrak
+- 9195 Vaudoudou Kromatique : PV/PA/PM caches par Abrak
+- 9196 Corboyau Kromatique : PV/PA/PM caches par Abrak
+- 9197 Corboyar Kromatique : PV/PA/PM caches par Abrak
+- 9198 Epicruelle Kromatique : PV/PA/PM caches par Abrak
+- 9199 Niekaille Kromatique : PV/PA/PM caches par Abrak
+- 9200 Pakparite Kromatique : PV/PA/PM caches par Abrak
+- 9201 Emigraine Kromatique : PV/PA/PM caches par Abrak
+- 9202 Tournesouffre Kromatique : PV/PA/PM caches par Abrak
+- 9203 Mistigre  Kromatique : PV/PA/PM caches par Abrak
+- 9204 Crapostiche Kromatique : PV/PA/PM caches par Abrak
+- 9205 Scarosse  Kromatique : PV/PA/PM caches par Abrak
+- 9206 Minicorne Kromatique : PV/PA/PM caches par Abrak
+- 9207 Mysticorne Kromatique : PV/PA/PM caches par Abrak
+- 9208 Rouze  Kromatique : PV/PA/PM caches par Abrak
+- 9209 Affamale Kromatique : PV/PA/PM caches par Abrak
+- 9210 Musculard Kromatique : PV/PA/PM caches par Abrak
+- 9211 Tarentruc Kromatique : PV/PA/PM caches par Abrak
+- 9212 Tarentrax Kromatique : PV/PA/PM caches par Abrak
+- 9213 Mimolosse Kromatique : PV/PA/PM caches par Abrak
+- 9214 Grocodile Kromatique : PV/PA/PM caches par Abrak
+- 9215 Lapouri Kromatique : PV/PA/PM caches par Abrak
+- 9216 Chinchilarve Kromatique : PV/PA/PM caches par Abrak
+- 9217 Tekilarve Kromatique : PV/PA/PM caches par Abrak
+- 9218 Arkantou Kromatique : PV/PA/PM caches par Abrak
+- 9219 Arakajou Kromatique : PV/PA/PM caches par Abrak
+- 9220 Champisteur Kromatique : PV/PA/PM caches par Abrak
+- 9221 Koalache Kromatique : PV/PA/PM caches par Abrak
+- 9222 Koalaron Kromatique : PV/PA/PM caches par Abrak
+- 9223 Tragicrane Kromatique : PV/PA/PM caches par Abrak
+- 9224 Stylezar Kromatique : PV/PA/PM caches par Abrak
+- 9225 Caskoko Kromatique : PV/PA/PM caches par Abrak
+- 9226 Mycostaud Kromatique : PV/PA/PM caches par Abrak
+- 9227 Mycoriace Kromatique : PV/PA/PM caches par Abrak
+- 9228 Sourituel Kromatique : PV/PA/PM caches par Abrak
+- 9229 Vegecorce Kromatique : PV/PA/PM caches par Abrak
+- 9230 Polichimere Kromatique : PV/PA/PM caches par Abrak
+- 9231 Capuchiffon Kromatique : PV/PA/PM caches par Abrak
+- 9232 Capuchef Kromatique : PV/PA/PM caches par Abrak
+- 9233 Poupeluche Kromatique : PV/PA/PM caches par Abrak
+- 9234 Momarto Kromatique : PV/PA/PM caches par Abrak
+- 9235 Dingroin Kromatique : PV/PA/PM caches par Abrak
+- 9236 Tronchon Kromatique : PV/PA/PM caches par Abrak
+- 9237 Tronfleur Kromatique : PV/PA/PM caches par Abrak
+- 9238 Galibogue Kromatique : PV/PA/PM caches par Abrak
+- 9239 Faucombustion Kromatique : PV/PA/PM caches par Abrak
+- 9240 Sirokoko Kromatique : PV/PA/PM caches par Abrak
+- 9241 Escarpince Kromatique : PV/PA/PM caches par Abrak
+- 9242 Mascarpince Kromatique : PV/PA/PM caches par Abrak
+- 9243 Papalmier Kromatique : PV/PA/PM caches par Abrak
+- 9244 Guerillard Kromatique : PV/PA/PM caches par Abrak
+- 9245 Eculbute Kromatique : PV/PA/PM caches par Abrak
+- 9246 Dolmenu Kromatique : PV/PA/PM caches par Abrak
+- 9247 Dolmenir Kromatique : PV/PA/PM caches par Abrak
+- 9248 Etoilusk Kromatique : PV/PA/PM caches par Abrak
+- 9249 Taurdure Kromatique : PV/PA/PM caches par Abrak
+- 9250 Moustonique Kromatique : PV/PA/PM caches par Abrak
+- 9251 Volovan Kromatique : PV/PA/PM caches par Abrak
+- 9252 Vautouragan Kromatique : PV/PA/PM caches par Abrak
+- 9253 Brontoglace Kromatique : PV/PA/PM caches par Abrak
+- 9254 Incrame Kromatique : PV/PA/PM caches par Abrak
+- 9255 Infernuit Kromatique : PV/PA/PM caches par Abrak
+- 9256 Gobgob Kromatique : PV/PA/PM caches par Abrak
+- 9257 Gobueur Kromatique : PV/PA/PM caches par Abrak
+- 9258 Alphane  Kromatique : PV/PA/PM caches par Abrak
+- 9259 Snouffle Kromatique : PV/PA/PM caches par Abrak
+- 9260 Grozepine Kromatique : PV/PA/PM caches par Abrak
+- 9261 Balaronin Kromatique : PV/PA/PM caches par Abrak
+- 9262 Gwobalar Kromatique : PV/PA/PM caches par Abrak
+- 9263 Ephebec Kromatique : PV/PA/PM caches par Abrak
+- 9264 Leveinere Kromatique : PV/PA/PM caches par Abrak
+- 9265 Fourbousse Kromatique : PV/PA/PM caches par Abrak
+- 9266 Evoki Kromatique : PV/PA/PM caches par Abrak
+- 9267 Brasaki Kromatique : PV/PA/PM caches par Abrak
+- 9268 Celeki Kromatique : PV/PA/PM caches par Abrak
+- 9269 Telluki Kromatique : PV/PA/PM caches par Abrak
+- 9270 Nautiki Kromatique : PV/PA/PM caches par Abrak
+- 9271 Bihilete Kromatique : PV/PA/PM caches par Abrak
+- 9272 Sakadan Kromatique : PV/PA/PM caches par Abrak
+- 9273 Uridnacs Kromatique : PV/PA/PM caches par Abrak
+- 9274 Dracoquille Kromatique : PV/PA/PM caches par Abrak
+- 9275 Dracoguerrier Kromatique : PV/PA/PM caches par Abrak
+- 9276 Troolomage Kromatique : PV/PA/PM caches par Abrak
+- 9277 Tigefeuille Kromatique : PV/PA/PM caches par Abrak
+- 9278 Tetunel Kromatique : PV/PA/PM caches par Abrak
+- 9279 Miniplosif Kromatique : PV/PA/PM caches par Abrak
+- 9280 Maxiplosif Kromatique : PV/PA/PM caches par Abrak
+- 9281 Scandale Kromatique : PV/PA/PM caches par Abrak
+- 9282 Ratacharge Kromatique : PV/PA/PM caches par Abrak
+- 9283 Dinosseux Kromatique : PV/PA/PM caches par Abrak
+- 9284 Poissitrouille Kromatique : PV/PA/PM caches par Abrak
+- 9285 Toxitrouille Kromatique : PV/PA/PM caches par Abrak
+- 9286 Kangarnage Kromatique : PV/PA/PM caches par Abrak
+- 9287 Moulouche Kromatique : PV/PA/PM caches par Abrak
+- 9288 Troolache Kromatique : PV/PA/PM caches par Abrak
+- 9289 Mixomascotte Kromatique : PV/PA/PM caches par Abrak
+- 9290 Mixomastoc Kromatique : PV/PA/PM caches par Abrak
+- 9291 Yitire Kromatique : PV/PA/PM caches par Abrak
+- 9292 Minimaillet Kromatique : PV/PA/PM caches par Abrak
+- 9293 Scorpince Kromatique : PV/PA/PM caches par Abrak
+- 9294 Krokille Kromatique : PV/PA/PM caches par Abrak
+- 9295 Dragoflamme Kromatique : PV/PA/PM caches par Abrak
+- 9296 Safarieur Kromatique : PV/PA/PM caches par Abrak
+- 9297 Krokogneur Kromatique : PV/PA/PM caches par Abrak
+- 9298 Hurlepoil Kromatique : PV/PA/PM caches par Abrak
+- 9299 Durandal Kromatique : PV/PA/PM caches par Abrak
+- 9300 Excalibur Kromatique : PV/PA/PM caches par Abrak
+- 9301 Bougrimace Kromatique : PV/PA/PM caches par Abrak
+- 9302 Koagivre Kromatique : PV/PA/PM caches par Abrak
+- 9303 Sapristigre Kromatique : PV/PA/PM caches par Abrak
+- 9304 Scaramure Kromatique : PV/PA/PM caches par Abrak
+- 9305 Scaraforge Kromatique : PV/PA/PM caches par Abrak
+- 9306 Mimiduze Kromatique : PV/PA/PM caches par Abrak
+- 9307 Kwacougnar Kromatique : PV/PA/PM caches par Abrak
+- 9308 Crapoisseux Kromatique : PV/PA/PM caches par Abrak
+- 9309 Grainissot Kromatique : PV/PA/PM caches par Abrak
+- 9310 Foliflamme Kromatique : PV/PA/PM caches par Abrak
+- 9311 Tados Kromatique : PV/PA/PM caches par Abrak
+- 9312 Poilonge Kromatique : PV/PA/PM caches par Abrak
+- 9313 Magmacaque Kromatique : PV/PA/PM caches par Abrak
+- 9314 Grufon Kromatique : PV/PA/PM caches par Abrak
+- 9315 Tadbou Kromatique : PV/PA/PM caches par Abrak
+- 9316 Noxine Kromatique : PV/PA/PM caches par Abrak
+- 9317 Cabroche Kromatique : PV/PA/PM caches par Abrak
+- 9318 Cybourgs Kromatique : PV/PA/PM caches par Abrak
+- 9319 Demonstre Kromatique : PV/PA/PM caches par Abrak
+- 9320 Demonange Kromatique : PV/PA/PM caches par Abrak
+- 9321 Malotrunes Kromatique : PV/PA/PM caches par Abrak
+- 9322 Mutabouf Kromatique : PV/PA/PM caches par Abrak
+- 9324 Altere : PV/PA/PM caches par Abrak
+- 9325 Altere : PV/PA/PM caches par Abrak
+- 9326 Altere : PV/PA/PM caches par Abrak
+- 9327 Altere : PV/PA/PM caches par Abrak
+- 9328 Altere : PV/PA/PM caches par Abrak
+- 9329 Altere : PV/PA/PM caches par Abrak
+- 9330 Altere : PV/PA/PM caches par Abrak
+- 9331 Altere : PV/PA/PM caches par Abrak
+- 9332 Altere : PV/PA/PM caches par Abrak
+- 9333 Altere : PV/PA/PM caches par Abrak
+- 9334 Altere : PV/PA/PM caches par Abrak
+- 9335 Altere : PV/PA/PM caches par Abrak
+- 9336 Altere : PV/PA/PM caches par Abrak
+- 9337 Altere : PV/PA/PM caches par Abrak
+- 9338 Altere : PV/PA/PM caches par Abrak
+- 9339 Altere : PV/PA/PM caches par Abrak
+- 9340 Altere : PV/PA/PM caches par Abrak
+- 9341 Altere : PV/PA/PM caches par Abrak
+- 9342 Altere : PV/PA/PM caches par Abrak
+- 9343 Altere : PV/PA/PM caches par Abrak
+- 9344 Altere : PV/PA/PM caches par Abrak
+- 9345 Altere : PV/PA/PM caches par Abrak
+- 9346 Altere : PV/PA/PM caches par Abrak
+- 9347 Altere : PV/PA/PM caches par Abrak
+- 9348 Altere : PV/PA/PM caches par Abrak
+- 9349 Altere : PV/PA/PM caches par Abrak
+- 9350 Altere : PV/PA/PM caches par Abrak
+- 9351 Altere : PV/PA/PM caches par Abrak
+- 9352 Altere : PV/PA/PM caches par Abrak
+- 9353 Altere : PV/PA/PM caches par Abrak
+- 9354 Altere : PV/PA/PM caches par Abrak
+- 9355 Altere : PV/PA/PM caches par Abrak
+- 9356 Altere : PV/PA/PM caches par Abrak
+- 9357 Altere : PV/PA/PM caches par Abrak
+- 9358 Altere : PV/PA/PM caches par Abrak
+- 9359 Altere : PV/PA/PM caches par Abrak
+- 9360 Altere : PV/PA/PM caches par Abrak
+- 9361 Altere : PV/PA/PM caches par Abrak
+- 9362 Altere : PV/PA/PM caches par Abrak
+- 9363 Altere : PV/PA/PM caches par Abrak
+- 9364 Altere : PV/PA/PM caches par Abrak
+- 9365 Altere : PV/PA/PM caches par Abrak
+- 9366 Altere : PV/PA/PM caches par Abrak
+- 9367 Altere : PV/PA/PM caches par Abrak
+- 9368 Altere : PV/PA/PM caches par Abrak
+- 9369 Altere : PV/PA/PM caches par Abrak
+- 9370 Altere : PV/PA/PM caches par Abrak
+- 9371 Altere : PV/PA/PM caches par Abrak
+- 9372 Altere : PV/PA/PM caches par Abrak
+- 9373 Altere : PV/PA/PM caches par Abrak
+- 9374 Altere : PV/PA/PM caches par Abrak
+- 9375 Altere : PV/PA/PM caches par Abrak
+- 9376 Altere : PV/PA/PM caches par Abrak
+- 9377 Altere : PV/PA/PM caches par Abrak
+- 9378 Altere : PV/PA/PM caches par Abrak
+- 9379 Altere : PV/PA/PM caches par Abrak
+- 9380 Altere : PV/PA/PM caches par Abrak
+- 9381 Altere : PV/PA/PM caches par Abrak
+- 9382 Altere : PV/PA/PM caches par Abrak
+- 9383 Altere : PV/PA/PM caches par Abrak
+- 9384 Altere : PV/PA/PM caches par Abrak
+- 9385 Altere : PV/PA/PM caches par Abrak
+- 9386 Altere : PV/PA/PM caches par Abrak
+- 9387 Altere : PV/PA/PM caches par Abrak
+- 9388 Altere : PV/PA/PM caches par Abrak
+- 9389 Altere : PV/PA/PM caches par Abrak
+- 9390 Altere : PV/PA/PM caches par Abrak
+- 9391 Altere : PV/PA/PM caches par Abrak
+- 9392 Altere : PV/PA/PM caches par Abrak
+- 9393 Altere : PV/PA/PM caches par Abrak
+- 9394 Altere : PV/PA/PM caches par Abrak
+- 9395 Altere : PV/PA/PM caches par Abrak
+- 9396 Altere : PV/PA/PM caches par Abrak
+- 9397 Altere : PV/PA/PM caches par Abrak
+- 9398 Altere : PV/PA/PM caches par Abrak
+- 9399 Altere : PV/PA/PM caches par Abrak
+- 9400 Altere : PV/PA/PM caches par Abrak
+- 9401 Altere : PV/PA/PM caches par Abrak
+- 9402 Altere : PV/PA/PM caches par Abrak
+- 9403 Altere : PV/PA/PM caches par Abrak
+- 9404 Altere : PV/PA/PM caches par Abrak
+- 9405 Altere : PV/PA/PM caches par Abrak
+- 9406 Altere : PV/PA/PM caches par Abrak
+- 9407 Altere : PV/PA/PM caches par Abrak
+- 9408 Altere : PV/PA/PM caches par Abrak
+- 9409 Altere : PV/PA/PM caches par Abrak
+- 9410 Altere : PV/PA/PM caches par Abrak
+- 9411 Altere : PV/PA/PM caches par Abrak
+- 9412 Altere : PV/PA/PM caches par Abrak
+- 9413 Altere : PV/PA/PM caches par Abrak
+- 9414 Altere : PV/PA/PM caches par Abrak
+- 9415 Altere : PV/PA/PM caches par Abrak
+- 9416 Altere : PV/PA/PM caches par Abrak
+- 9417 Altere : PV/PA/PM caches par Abrak
+- 9418 Altere : PV/PA/PM caches par Abrak
+- 9419 Altere : PV/PA/PM caches par Abrak
+- 9420 Altere : PV/PA/PM caches par Abrak
+- 9421 Altere : PV/PA/PM caches par Abrak
+- 9422 Altere : PV/PA/PM caches par Abrak
+- 9423 Altere : PV/PA/PM caches par Abrak
+- 9424 Altere : PV/PA/PM caches par Abrak
+- 9425 Altere : PV/PA/PM caches par Abrak
+- 9426 Altere : PV/PA/PM caches par Abrak
+- 9427 Altere : PV/PA/PM caches par Abrak
+- 9428 Altere : PV/PA/PM caches par Abrak
+- 9429 Altere : PV/PA/PM caches par Abrak
+- 9430 Altere : PV/PA/PM caches par Abrak
+- 9431 Altere : PV/PA/PM caches par Abrak
+- 9432 Altere : PV/PA/PM caches par Abrak
+- 9433 Altere : PV/PA/PM caches par Abrak
+- 9434 Altere : PV/PA/PM caches par Abrak
+- 9435 Altere : PV/PA/PM caches par Abrak
+- 9436 Altere : PV/PA/PM caches par Abrak
+- 9437 Altere : PV/PA/PM caches par Abrak
+- 9438 Altere : PV/PA/PM caches par Abrak
+- 9439 Altere : PV/PA/PM caches par Abrak
+- 9440 Altere : PV/PA/PM caches par Abrak
+- 9441 Altere : PV/PA/PM caches par Abrak
+- 9442 Altere : PV/PA/PM caches par Abrak
+- 9443 Altere : PV/PA/PM caches par Abrak
+- 9444 Altere : PV/PA/PM caches par Abrak
+- 9445 Altere : PV/PA/PM caches par Abrak
+- 9446 Altere : PV/PA/PM caches par Abrak
+- 9447 Altere : PV/PA/PM caches par Abrak
+- 9448 Altere : PV/PA/PM caches par Abrak
+- 9449 Altere : PV/PA/PM caches par Abrak
+- 9450 Altere : PV/PA/PM caches par Abrak
+- 9451 Altere : PV/PA/PM caches par Abrak
+- 9452 Altere : PV/PA/PM caches par Abrak
+- 9453 Altere : PV/PA/PM caches par Abrak
+- 9454 Altere : PV/PA/PM caches par Abrak
+- 9455 Altere : PV/PA/PM caches par Abrak
+- 9456 Altere : PV/PA/PM caches par Abrak
+- 9457 Altere : PV/PA/PM caches par Abrak
+- 9458 Altere : PV/PA/PM caches par Abrak
+- 9459 Altere : PV/PA/PM caches par Abrak
+- 9460 Altere : PV/PA/PM caches par Abrak
+- 9461 Altere : PV/PA/PM caches par Abrak
+- 9462 Altere : PV/PA/PM caches par Abrak
+- 9463 Altere : PV/PA/PM caches par Abrak
+- 9464 Altere : PV/PA/PM caches par Abrak
+- 9465 Altere : PV/PA/PM caches par Abrak
+- 9466 Altere : PV/PA/PM caches par Abrak
+- 9467 Altere : PV/PA/PM caches par Abrak
+- 9468 Altere : PV/PA/PM caches par Abrak
+- 9469 Altere : PV/PA/PM caches par Abrak
+- 9470 Altere : PV/PA/PM caches par Abrak
+- 9471 Altere : PV/PA/PM caches par Abrak
+- 9472 Altere : PV/PA/PM caches par Abrak
+- 9473 Altere : PV/PA/PM caches par Abrak
+- 9474 Altere : PV/PA/PM caches par Abrak
+- 9475 Jeune Garcon : PV/PA/PM caches par Abrak
+- 9476 Maitre d'Arene : Nelabas : PV/PA/PM caches par Abrak
+- 9477 Bofur Minetunnel : PV/PA/PM caches par Abrak
+- 9478 Minotoboule de Nowel : meme nom deja chez moi
+- 9634 Altere : PV/PA/PM caches par Abrak
+- 9635 Altere : PV/PA/PM caches par Abrak
+- 9636 Altere : PV/PA/PM caches par Abrak
+- 9637 Altere : PV/PA/PM caches par Abrak
+- 9638 Altere : PV/PA/PM caches par Abrak
+- 9639 Altere : PV/PA/PM caches par Abrak
+- 9640 Altere : PV/PA/PM caches par Abrak
+- 9641 Altere : PV/PA/PM caches par Abrak
+- 9642 Altere : PV/PA/PM caches par Abrak
+- 9643 Altere : PV/PA/PM caches par Abrak
+- 9644 Altere : PV/PA/PM caches par Abrak
+- 9645 Altere : PV/PA/PM caches par Abrak
+- 9646 Altere : PV/PA/PM caches par Abrak
+- 9647 Altere : PV/PA/PM caches par Abrak
+- 9648 Altere : PV/PA/PM caches par Abrak
+- 9649 Altere : PV/PA/PM caches par Abrak
+- 9650 Altere : PV/PA/PM caches par Abrak
+- 9651 Altere : PV/PA/PM caches par Abrak
+- 9652 Altere : PV/PA/PM caches par Abrak
+- 9653 Altere : PV/PA/PM caches par Abrak
+- 9654 Altere : PV/PA/PM caches par Abrak
+- 9655 Altere : PV/PA/PM caches par Abrak
+- 9656 Altere : PV/PA/PM caches par Abrak
+- 9657 Altere : PV/PA/PM caches par Abrak
+- 9658 Altere : PV/PA/PM caches par Abrak
+- 9659 Altere : PV/PA/PM caches par Abrak
+- 9660 Altere : PV/PA/PM caches par Abrak
+- 9661 Altere : PV/PA/PM caches par Abrak
+- 9662 Altere : PV/PA/PM caches par Abrak
+- 9663 Altere : PV/PA/PM caches par Abrak
+- 9664 Altere : PV/PA/PM caches par Abrak
+- 9665 Altere : PV/PA/PM caches par Abrak
+- 9666 Altere : PV/PA/PM caches par Abrak
+- 9667 Altere : PV/PA/PM caches par Abrak
+- 9668 Altere : PV/PA/PM caches par Abrak
+- 9669 Altere : PV/PA/PM caches par Abrak
+- 9670 Altere : PV/PA/PM caches par Abrak
+- 9671 Altere : PV/PA/PM caches par Abrak
+- 9672 Altere : PV/PA/PM caches par Abrak
+- 9673 Altere : PV/PA/PM caches par Abrak
+- 9674 Altere : PV/PA/PM caches par Abrak
+- 9675 Altere : PV/PA/PM caches par Abrak
+- 9676 Altere : PV/PA/PM caches par Abrak
+- 9677 Altere : PV/PA/PM caches par Abrak
+- 9678 Altere : PV/PA/PM caches par Abrak
+- 9679 Altere : PV/PA/PM caches par Abrak
+- 9680 Altere : PV/PA/PM caches par Abrak
+- 9681 Altere : PV/PA/PM caches par Abrak
+- 9682 Altere : PV/PA/PM caches par Abrak
+- 9683 Altere : PV/PA/PM caches par Abrak
+- 9684 Altere : PV/PA/PM caches par Abrak
+- 9685 Altere : PV/PA/PM caches par Abrak
+- 9686 Altere : PV/PA/PM caches par Abrak
+- 9687 Altere : PV/PA/PM caches par Abrak
+- 9688 Altere : PV/PA/PM caches par Abrak
+- 9689 Altere : PV/PA/PM caches par Abrak
+- 9690 Altere : PV/PA/PM caches par Abrak
+- 9691 Altere : PV/PA/PM caches par Abrak
+- 9692 Altere : PV/PA/PM caches par Abrak
+- 9693 Altere : PV/PA/PM caches par Abrak
+- 9694 Altere : PV/PA/PM caches par Abrak
+- 9695 Altere : PV/PA/PM caches par Abrak
+- 9696 Altere : PV/PA/PM caches par Abrak
+- 9697 Altere : PV/PA/PM caches par Abrak
+- 9698 Altere : PV/PA/PM caches par Abrak
+- 9699 Altere : PV/PA/PM caches par Abrak
+- 9700 Altere : PV/PA/PM caches par Abrak
+- 9701 Altere : PV/PA/PM caches par Abrak
+- 9702 Altere : PV/PA/PM caches par Abrak
+- 9703 Altere : PV/PA/PM caches par Abrak
+- 9704 Altere : PV/PA/PM caches par Abrak
+- 9705 Altere : PV/PA/PM caches par Abrak
+- 9706 Altere : PV/PA/PM caches par Abrak
+- 9707 Altere : PV/PA/PM caches par Abrak
+- 9708 Altere : PV/PA/PM caches par Abrak
+- 9709 Altere : PV/PA/PM caches par Abrak
+- 9710 Altere : PV/PA/PM caches par Abrak
+- 9711 Altere : PV/PA/PM caches par Abrak
+- 9712 Altere : PV/PA/PM caches par Abrak
+- 9713 Altere : PV/PA/PM caches par Abrak
+- 9714 Altere : PV/PA/PM caches par Abrak
+- 9715 Altere : PV/PA/PM caches par Abrak
+- 9716 Altere : PV/PA/PM caches par Abrak
+- 9717 Altere : PV/PA/PM caches par Abrak
+- 9718 Altere : PV/PA/PM caches par Abrak
+- 9719 Altere : PV/PA/PM caches par Abrak
+- 9720 Altere : PV/PA/PM caches par Abrak
+- 9721 Altere : PV/PA/PM caches par Abrak
+- 9722 Altere : PV/PA/PM caches par Abrak
+- 9723 Altere : PV/PA/PM caches par Abrak
+- 9724 Altere : PV/PA/PM caches par Abrak
+- 9725 Altere : PV/PA/PM caches par Abrak
+- 9726 Altere : PV/PA/PM caches par Abrak
+- 9727 Altere : PV/PA/PM caches par Abrak
+- 9728 Altere : PV/PA/PM caches par Abrak
+- 9729 Altere : PV/PA/PM caches par Abrak
+- 9730 Altere : PV/PA/PM caches par Abrak
+- 9731 Altere : PV/PA/PM caches par Abrak
+- 9732 Altere : PV/PA/PM caches par Abrak
+- 9733 Altere : PV/PA/PM caches par Abrak
+- 9734 Altere : PV/PA/PM caches par Abrak
+- 9735 Altere : PV/PA/PM caches par Abrak
+- 9736 Altere : PV/PA/PM caches par Abrak
+- 9737 Altere : PV/PA/PM caches par Abrak
+- 9738 Altere : PV/PA/PM caches par Abrak
+- 9739 Altere : PV/PA/PM caches par Abrak
+- 9740 Altere : PV/PA/PM caches par Abrak
+- 9741 Altere : PV/PA/PM caches par Abrak
+- 9742 Altere : PV/PA/PM caches par Abrak
+- 9743 Altere : PV/PA/PM caches par Abrak
+- 9744 Altere : PV/PA/PM caches par Abrak
+- 9745 Altere : PV/PA/PM caches par Abrak
+- 9746 Altere : PV/PA/PM caches par Abrak
+- 9747 Altere : PV/PA/PM caches par Abrak
+- 9748 Altere : PV/PA/PM caches par Abrak
+- 9749 Altere : PV/PA/PM caches par Abrak
+- 9750 Altere : PV/PA/PM caches par Abrak
+- 10053 Altere Sauvage : PV/PA/PM caches par Abrak
+- 10054 Fillette Erika : PV/PA/PM caches par Abrak
+- 10055 Dresseur Nolan : PV/PA/PM caches par Abrak
+- 10056 Gamin Jason : PV/PA/PM caches par Abrak
+- 10057 Scout Dorian : PV/PA/PM caches par Abrak
+- 10058 Fillette Iris : PV/PA/PM caches par Abrak
+- 10059 Montagnard Bastien : PV/PA/PM caches par Abrak
+- 10060 Dresseuse Sylvia : PV/PA/PM caches par Abrak
+- 10061 Dresseur Rene : PV/PA/PM caches par Abrak
+- 10062 Dresseuse Clara : PV/PA/PM caches par Abrak
+- 10063 Dresseur Marc : PV/PA/PM caches par Abrak
+- 10064 Dresseur Leo : PV/PA/PM caches par Abrak
+- 10065 Dresseuse Helene : PV/PA/PM caches par Abrak
+- 10066 Dresseur Pierre : PV/PA/PM caches par Abrak
+- 10067 Dresseuse Julia : PV/PA/PM caches par Abrak
+- 10068 Dresseur Theo : PV/PA/PM caches par Abrak
+- 10069 Dresseuse Noemie : PV/PA/PM caches par Abrak
+- 10070 Dresseur Alex : PV/PA/PM caches par Abrak
+- 10071 Dresseuse Fiona : PV/PA/PM caches par Abrak
+- 10072 Dresseur Bruno : PV/PA/PM caches par Abrak
+- 10073 Dresseuse Lucie : PV/PA/PM caches par Abrak
+- 10074 Dresseur Maxime : PV/PA/PM caches par Abrak
+- 10075 Dresseuse Chloe : PV/PA/PM caches par Abrak
+- 10076 Dresseur Remi : PV/PA/PM caches par Abrak
+- 10077 Dresseuse Anna : PV/PA/PM caches par Abrak
+- 10078 Dresseur Samuel : PV/PA/PM caches par Abrak
+- 10079 Dresseuse Lea : PV/PA/PM caches par Abrak
+- 10080 Dresseur Thomas : PV/PA/PM caches par Abrak
+- 10081 Dresseuse Sophie : PV/PA/PM caches par Abrak
+- 10082 Dresseur Nicolas : PV/PA/PM caches par Abrak
+- 10083 Dresseuse Marie : PV/PA/PM caches par Abrak
+- 10084 Dresseur Vincent : PV/PA/PM caches par Abrak
+- 10085 Dresseuse Emilie : PV/PA/PM caches par Abrak
+- 10086 Paul Rocherlune : PV/PA/PM caches par Abrak
+- 10087 Sbire Laura : PV/PA/PM caches par Abrak
+- 10088 Sbire Romaric : PV/PA/PM caches par Abrak
+- 10089 Sbire Melanie : PV/PA/PM caches par Abrak
+- 10090 Gamin Jerome : PV/PA/PM caches par Abrak
+- 10091 Fillette Celia : PV/PA/PM caches par Abrak
+- 10092 Intello Elise : PV/PA/PM caches par Abrak
+- 10093 Fillette Charlotte : PV/PA/PM caches par Abrak
+- 10094 Gamin Antoine : PV/PA/PM caches par Abrak
+- 10095 Fillette Justine : PV/PA/PM caches par Abrak
+- 10096 Scout Quentin : PV/PA/PM caches par Abrak
+- 10097 Scout Guillaume : PV/PA/PM caches par Abrak
+- 10098 Montagnard Raphael : PV/PA/PM caches par Abrak
+- 10099 Fillette Mathilde : PV/PA/PM caches par Abrak
+- 10100 Gamin Cyril : PV/PA/PM caches par Abrak
+- 10101 Fillette Elodie : PV/PA/PM caches par Abrak
+- 10102 Intello Laura : PV/PA/PM caches par Abrak
+- 10103 Intello Caroline : PV/PA/PM caches par Abrak
+- 10104 Scout Maxime : PV/PA/PM caches par Abrak
+- 10106 Bouftou Ballotin : PV/PA/PM caches par Abrak
+- 10117 Nel Abas : PV/PA/PM caches par Abrak
+- 10118 Joe le rival : PV/PA/PM caches par Abrak
+- 10122 Tristan Douille : PV/PA/PM caches par Abrak
+- 10123 Sam Diswar : PV/PA/PM caches par Abrak
+- 10124 Emma Karena : PV/PA/PM caches par Abrak
+- 10125 Terry Kiki : PV/PA/PM caches par Abrak
+- 10126 John Duff : PV/PA/PM caches par Abrak
+- 10127 Pierre Afeu : PV/PA/PM caches par Abrak
+- 10128 Tim Faiyeche : PV/PA/PM caches par Abrak
+- 10131 Brita : PV/PA/PM caches par Abrak
+- 10132 Scoto : PV/PA/PM caches par Abrak
+- 10133 Maciata : PV/PA/PM caches par Abrak
+- 10134 Noah : PV/PA/PM caches par Abrak
+- 10135 Nuage : PV/PA/PM caches par Abrak
+- 10136 Sbire de la team croquette : PV/PA/PM caches par Abrak
+- 10137 Sbire de la team croquette : PV/PA/PM caches par Abrak
+- 10138 Sbire de la team croquette : PV/PA/PM caches par Abrak
+- 10139 Sbire de la team croquette : PV/PA/PM caches par Abrak
+- 10140 Sbire de la team croquette : PV/PA/PM caches par Abrak
+- 10141 Sbire de la team croquette : PV/PA/PM caches par Abrak
+- 10142 Sbire de la team croquette : PV/PA/PM caches par Abrak
+- 10143 Sbire de la team croquette : PV/PA/PM caches par Abrak
+- 10144 Sbire de la team croquette : PV/PA/PM caches par Abrak
+- 10145 Sbire de la team croquette : PV/PA/PM caches par Abrak
+- 10146 Sbire de la team croquette : PV/PA/PM caches par Abrak
+- 10147 Sbire de la team croquette : PV/PA/PM caches par Abrak
+- 10148 Sbire de la team croquette : PV/PA/PM caches par Abrak
+- 10149 Sbire de la team croquette : PV/PA/PM caches par Abrak
+- 10150 Sbire de la team croquette : PV/PA/PM caches par Abrak
+- 10151 Dresseur Einon : PV/PA/PM caches par Abrak
+- 10152 Dresseur Paralass : PV/PA/PM caches par Abrak
+- 10153 Malfrat Zet : PV/PA/PM caches par Abrak
+- 10154 Malfrat Nev : PV/PA/PM caches par Abrak
+- 10155 Malfrat Unik : PV/PA/PM caches par Abrak
+- 10156 Malfrat Eroz : PV/PA/PM caches par Abrak
+- 10157 Malfrat Karapuce : PV/PA/PM caches par Abrak
+- 10158 Malfrat Kanopa : PV/PA/PM caches par Abrak
+- 10159 Malfrat Cata-Maran : PV/PA/PM caches par Abrak
+- 10160 Malfrat Jitey : PV/PA/PM caches par Abrak
+- 10161 Malfrat Jokii : PV/PA/PM caches par Abrak
+- 10162 Malfrat Prestigious : PV/PA/PM caches par Abrak
+- 10163 Edinc : PV/PA/PM caches par Abrak
+- 10164 Dresseur Apolyon : PV/PA/PM caches par Abrak
+- 10165 Dresseur Metaleux : PV/PA/PM caches par Abrak
+- 10175 Animateur piege : PV/PA/PM caches par Abrak
+- 10184 Raval le terrible : PV/PA/PM caches par Abrak
+- 10185 Solar : PV/PA/PM caches par Abrak
+- 10186 Bethel : PV/PA/PM caches par Abrak
+- 10187 Centoror : PV/PA/PM caches par Abrak
+- 10192 Boufmouth : meme nom deja chez moi
+- 10193 Royalmouth : meme nom deja chez moi
+- 10194 Boufmouth de guerre : meme nom deja chez moi
+- 10195 Boufmouth legendaire : meme nom deja chez moi
+- 10196 Bouftonmouth : meme nom deja chez moi
+- 10197 Gobosteur : meme nom deja chez moi
+- 10198 Sapeur : meme nom deja chez moi
+- 10199 Ouilleur : meme nom deja chez moi
+- 10200 Marodeur : meme nom deja chez moi
+- 10201 Perku : meme nom deja chez moi
+- 10202 Courtilieur : meme nom deja chez moi
+- 10203 Grolloum : meme nom deja chez moi
+- 10204 Gobus : meme nom deja chez moi
+- 10206 Kanniboul Ebil : zone exclue (L'île de Moon / Village Kanniboul)
+- 10208 Kwakwa : zone exclue (Amakna / La montagne des Craqueleurs)
+- 10210 Poulet : PV/PA/PM caches par Abrak
+- 10212 test : PV/PA/PM caches par Abrak
+- 10214 Harpo : meme nom deja chez moi
+- 10215 Krabouilleur : meme nom deja chez moi
+- 10216 Eskoglyphe : meme nom deja chez moi
+- 10217 Pikoleur : meme nom deja chez moi
+- 10218 Merkator : meme nom deja chez moi
+- 10221 Cyclophandre : meme nom deja chez moi
+- 10237 Nervoes Brakdoun : meme nom deja chez moi
+- 10238 Uk'Not'Allag : meme nom deja chez moi
+- 10253 Lapin : meme nom deja chez moi
+- 10269 Granitor le Craqueleur Insatiable : PV/PA/PM caches par Abrak
+- 10270 Klepsydre le Chafer Eternel : PV/PA/PM caches par Abrak
+- 10271 Bwoglaive le Bwork Enchaineur : PV/PA/PM caches par Abrak
+- 10272 Groinfeu le Dragon Cochon Vorace : PV/PA/PM caches par Abrak
+- 10273 Taurax le Minotoror Implacable : PV/PA/PM caches par Abrak
+- 10274 Ecorcius l'Abraknyde Millenaire : PV/PA/PM caches par Abrak
+- 10275 Wakarott le Wabbit Fourbe : PV/PA/PM caches par Abrak
+- 10276 Krokmeul le Meulou Sanguinaire : PV/PA/PM caches par Abrak
+- 10277 Plumax le Tofu Ravageur : PV/PA/PM caches par Abrak
+- 10278 Koulgrim le Koulosse Ebranle : PV/PA/PM caches par Abrak
+- 10279 Puantor le Skeunk Pestilentiel : PV/PA/PM caches par Abrak
+- 10280 Moongrol le Moon Lunatique : PV/PA/PM caches par Abrak
+- 10281 Acidulo la Gelee Corrosive : PV/PA/PM caches par Abrak
+- 10282 Larvok la Shin Larve Mere : PV/PA/PM caches par Abrak
+- 10283 Kitsufeu le Yokai Flamboyant : PV/PA/PM caches par Abrak
+- 10284 Tanukrash le Tanukoui Enrage : PV/PA/PM caches par Abrak
+- 10285 Egoutor le Sphincter Cell Putride : PV/PA/PM caches par Abrak
+- 10286 Blopzilla le Blop Prismatique : PV/PA/PM caches par Abrak
+- 10298 Aperiglours : meme nom deja chez moi
+- 10299 Boulglours : meme nom deja chez moi
+- 10300 Gloursaya : meme nom deja chez moi
+- 10301 Glourseleste : meme nom deja chez moi
+- 10302 Glourmand : meme nom deja chez moi
+- 10303 Glouragan : meme nom deja chez moi
+- 10304 Meliglours : meme nom deja chez moi
+- 10321 Blerauve : meme nom deja chez moi
+- 10322 Blerom : meme nom deja chez moi
+- 10323 Wolvero : meme nom deja chez moi
+- 10324 Croleur : meme nom deja chez moi
+- 10325 Fleuro : meme nom deja chez moi
+- 10326 Blerice : meme nom deja chez moi
+- 10327 Kolosso : meme nom deja chez moi
+- 10328 Professeur Xa : meme nom deja chez moi
+- 30058 Gelee Royale Bleue Corrompu : PV/PA/PM caches par Abrak
+- 30085 Gelee Royale Menthe Corrompu : PV/PA/PM caches par Abrak
+- 30086 Gelee Royale Fraise Corrompu : PV/PA/PM caches par Abrak
+- 30107 Dark Vlad Corrompu : PV/PA/PM caches par Abrak
+- 30113 Dragon Cochon Corrompu : PV/PA/PM caches par Abrak
+- 30121 Minotoror Corrompu : PV/PA/PM caches par Abrak
+- 30147 Bouftou Royal Corrompu : PV/PA/PM caches par Abrak
+- 30173 Abraknyde Ancestral Corrompu : PV/PA/PM caches par Abrak
+- 30180 Wa Wabbit Corrompu : PV/PA/PM caches par Abrak
+- 30226 Moon Corrompu : PV/PA/PM caches par Abrak
+- 30232 Meulou Corrompu : PV/PA/PM caches par Abrak
+- 30252 Coffre au tresor Corrompu : PV/PA/PM caches par Abrak
+- 30257 Chene Mou Corrompu : PV/PA/PM caches par Abrak
+- 30289 Maitre Corbac Corrompu : PV/PA/PM caches par Abrak
+- 30382 Tofu Royal Corrompu : PV/PA/PM caches par Abrak
+- 30423 Kralamoure Geant Corrompu : PV/PA/PM caches par Abrak
+- 30430 Gelee Royale Citron Corrompu : PV/PA/PM caches par Abrak
+- 30457 Shin Larve Corrompu : PV/PA/PM caches par Abrak
+- 30478 Bworker Corrompu : PV/PA/PM caches par Abrak
+- 30519 Bulbig Corrompu : PV/PA/PM caches par Abrak
+- 30568 Tanukoui San Corrompu : PV/PA/PM caches par Abrak
+- 30605 Peki Peki Corrompu : PV/PA/PM caches par Abrak
+- 30612 Maitre Pandore Corrompu : PV/PA/PM caches par Abrak
+- 30669 Craqueleur Legendaire Corrompu : PV/PA/PM caches par Abrak
+- 30670 Koulosse Corrompu : PV/PA/PM caches par Abrak
+- 30780 Skeunk Corrompu : PV/PA/PM caches par Abrak
+- 30792 Bworkette Corrompu : PV/PA/PM caches par Abrak
+- 30797 Scarabosse Dore  Corrompu : PV/PA/PM caches par Abrak
+- 30799 Tournesol Affame  Corrompu : PV/PA/PM caches par Abrak
+- 30800 Batofu Corrompu : PV/PA/PM caches par Abrak
+- 30827 Minotot Corrompu : PV/PA/PM caches par Abrak
+- 30854 Crocabulia Corrompu : PV/PA/PM caches par Abrak
+- 30865 Grozilla Corrompu : PV/PA/PM caches par Abrak
+- 30928 Mob l\'Eponge Corrompu : PV/PA/PM caches par Abrak
+- 30929 Peki Garou Corrompu : PV/PA/PM caches par Abrak
+- 30939 Rat Noir Corrompu : PV/PA/PM caches par Abrak
+- 30940 Rat Blanc Corrompu : PV/PA/PM caches par Abrak
+- 30943 Sphincter Cell Corrompu : PV/PA/PM caches par Abrak
+- 31027 Corailleur Magistral Corrompu : PV/PA/PM caches par Abrak
+- 31045 Kimbo Corrompu : PV/PA/PM caches par Abrak
+- 31051 Gourlo le Terrible Corrompu : PV/PA/PM caches par Abrak
+- 31071 Silf le Rasboul Majeur Corrompu : PV/PA/PM caches par Abrak
+- 31087 Tynril Ahuri Corrompu : PV/PA/PM caches par Abrak
+- 31159 Ougah Corrompu : PV/PA/PM caches par Abrak
+- 31170 Ilyzaelle Corrompu : PV/PA/PM caches par Abrak
+- 31184 Blop Coco Royal Corrompu : PV/PA/PM caches par Abrak
+- 31185 Blop Griotte Royal Corrompu : PV/PA/PM caches par Abrak
+- 31186 Blop Indigo Royal Corrompu : PV/PA/PM caches par Abrak
+- 31187 Blop Reinette Royal Corrompu : PV/PA/PM caches par Abrak
+- 31188 Blop Multicolore Royal Corrompu : PV/PA/PM caches par Abrak
+- 31195 Qu\'Tan Corrompu : PV/PA/PM caches par Abrak
+- 32975 Boostache Corrompu : PV/PA/PM caches par Abrak
+- 32997 Fantome de Peki Garou Corrompu : PV/PA/PM caches par Abrak
+- 35788 Citwouille Geante Corrompu : PV/PA/PM caches par Abrak
+- 38327 Drakina la Bruleuse Corrompu : PV/PA/PM caches par Abrak
+- 38331 Patoche Corrompu : PV/PA/PM caches par Abrak
+- 38818 Bworkinia la Reine des Malices Corrompu : PV/PA/PM caches par Abrak
+- 38822 Patissandra la Masse Patissiere Corrompu : PV/PA/PM caches par Abrak
+- 38826 Pandaline la Matriarche des Plages Corrompu : PV/PA/PM caches par Abrak
+- 40170 Vulkanien Crocara Corrompu : PV/PA/PM caches par Abrak
+- 40176 Kardorim Corrompu : PV/PA/PM caches par Abrak
+- 40203 Grolloum Corrompu : PV/PA/PM caches par Abrak
+- 40206 Kanniboul Ebil Corrompu : zone exclue (Kanniboul Ebil Corrompu)
+- 40208 Kwakwa Corrompu : zone exclue (Kwakwa Corrompu)
+- 40218 Merkator Corrompu : PV/PA/PM caches par Abrak
+- 40222 Wa Wobot Corrompu : PV/PA/PM caches par Abrak
+- 40224 Hell Mina Corrompu : PV/PA/PM caches par Abrak
+- 40225 Daigoro Corrompu : PV/PA/PM caches par Abrak
+- 40262 Kanigroula Corrompu : PV/PA/PM caches par Abrak
+- 100113 Dragon Cochon corrompu : PV/PA/PM caches par Abrak
+- 100123 Cochon de Lait corrompu : PV/PA/PM caches par Abrak
+- 100515 Bulbiflore corrompu : PV/PA/PM caches par Abrak
+- 100518 Bulbuisson corrompu : PV/PA/PM caches par Abrak
+- 100519 Bulbig corrompu : PV/PA/PM caches par Abrak
+- 100548 Bulbambou corrompu : PV/PA/PM caches par Abrak
+- 100600 Don Duss Ang corrompu : PV/PA/PM caches par Abrak
+- 100601 Don Dorgan corrompu : PV/PA/PM caches par Abrak
+- 100603 Cochon de Farle corrompu : PV/PA/PM caches par Abrak
+- 100670 Koulosse corrompu : PV/PA/PM caches par Abrak
+- 100671 Bouftou des cavernes corrompu : PV/PA/PM caches par Abrak
+- 100935 Rat de Marais corrompu : PV/PA/PM caches par Abrak
+- 100936 Rat Batteur corrompu : PV/PA/PM caches par Abrak
+- 100937 Rat Klure corrompu : PV/PA/PM caches par Abrak
+- 100939 Rat Noir corrompu : PV/PA/PM caches par Abrak
+- 101068 Mufafah corrompu : PV/PA/PM caches par Abrak
+- 101069 Kido corrompu : PV/PA/PM caches par Abrak
+- 101070 Kilibriss corrompu : PV/PA/PM caches par Abrak
+- 101071 Silf le Rasboul Majeur corrompu : PV/PA/PM caches par Abrak
+- 101084 Rasboul Mineur corrompu : PV/PA/PM caches par Abrak
+
+## Sorts : effets retires
+
+- sort 10010 (Fournee) : plus aucun effet, non importe
+- sort 10022 : effet 5192 retire (inconnu de mon serveur)
+- sort 10022 : effet 5193 retire (inconnu de mon serveur)
+- sort 10042 : effet 5194 retire (inconnu de mon serveur)
+- sort 10042 : effet 5195 retire (inconnu de mon serveur)
+- sort 10045 : effet 5196 retire (inconnu de mon serveur)
+- sort 10045 : effet 5197 retire (inconnu de mon serveur)
+- sort 10069 : effet 5202 retire (inconnu de mon serveur)
+- sort 10069 : effet 5203 retire (inconnu de mon serveur)
+- sort 10071 (Demere) : plus aucun effet, non importe
+- sort 10071 : effet 5204 retire (inconnu de mon serveur)
+- sort 10071 : effet 5205 retire (inconnu de mon serveur)
+- sort 10077 (Soufre douleur) : plus aucun effet, non importe
+- sort 10077 : effet 5206 retire (inconnu de mon serveur)
+- sort 10080 (Bouhay) : plus aucun effet, non importe
+- sort 10080 : effet 5207 retire (inconnu de mon serveur)
+- sort 10080 : effet 5208 retire (inconnu de mon serveur)
+- sort 10089 (Hure) : plus aucun effet, non importe
+- sort 10089 : effet 5209 retire (inconnu de mon serveur)
+- sort 10089 : effet 5210 retire (inconnu de mon serveur)
+- sort 10092 (Boule) : plus aucun effet, non importe
+- sort 10092 : effet 5211 retire (inconnu de mon serveur)
+- sort 10142 (Ancre Harton) : plus aucun effet, non importe
+- sort 10142 : effet 5229 retire (inconnu de mon serveur)
+- sort 10142 : effet 5230 retire (inconnu de mon serveur)
+- sort 10145 (Ch'bam) : plus aucun effet, non importe
+- sort 10145 : effet 5231 retire (inconnu de mon serveur)
+- sort 10156 (Fourniture) : plus aucun effet, non importe
+- sort 10156 : effet 5232 retire (inconnu de mon serveur)
+- sort 10156 : effet 5233 retire (inconnu de mon serveur)
+- sort 10162 (Foux de la fortune) : plus aucun effet, non importe
+- sort 10162 : effet 5234 retire (inconnu de mon serveur)
+- sort 10162 : effet 5235 retire (inconnu de mon serveur)
+- sort 10162 : effet 5236 retire (inconnu de mon serveur)
+- sort 10162 : effet 5237 retire (inconnu de mon serveur)
+- sort 10168 (Spore Teille) : plus aucun effet, non importe
+- sort 10172 (Spore Higami) : plus aucun effet, non importe
+- sort 10174 (Spore Taporte) : plus aucun effet, non importe
+- sort 10174 : effet 5238 retire (inconnu de mon serveur)
+- sort 10174 : effet 5239 retire (inconnu de mon serveur)
+- sort 10180 (Hairpay) : plus aucun effet, non importe
+- sort 10180 : effet 5240 retire (inconnu de mon serveur)
+- sort 10180 : effet 5241 retire (inconnu de mon serveur)
+- sort 10231 (Shushubalba) : plus aucun effet, non importe
+- sort 10235 (Explosion de Shushboul) : plus aucun effet, non importe
+- sort 10332 (Explosion d'oeil) : plus aucun effet, non importe
+- sort 2238 (Inspiration) : plus aucun effet, non importe
+- sort 2238 : effet 5068 retire (inconnu de mon serveur)
+- sort 2249 : effet 5069 retire (inconnu de mon serveur)
+- sort 2394 (Flux demoniaque) : plus aucun effet, non importe
+- sort 2394 : effet 2126 retire (inconnu de mon serveur)
+- sort 2396 (Frappe de gout) : plus aucun effet, non importe
+- sort 2396 : effet 2126 retire (inconnu de mon serveur)
+- sort 2397 (Corruption de l'ame) : plus aucun effet, non importe
+- sort 2397 : effet 2126 retire (inconnu de mon serveur)
+- sort 2399 (Crocus) : plus aucun effet, non importe
+- sort 2399 : effet 2126 retire (inconnu de mon serveur)
+- sort 2443 : invocation du monstre 2927 retiree (absent)
+- sort 2443 : invocation du monstre 2947 retiree (absent)
+- sort 2444 : effet 300 retire (inconnu de mon serveur)
+- sort 2499 : effet 2136 retire (inconnu de mon serveur)
+- sort 2499 : effet 300 retire (inconnu de mon serveur)
+- sort 3025 (Invocation de Bouate de Fantome Maitre Pandore) : plus aucun effet, non importe
+- sort 3025 : invocation du monstre 2977 retiree (absent)
+- sort 3064 : effet 300 retire (inconnu de mon serveur)
+- sort 3066 : effet 2182 retire (inconnu de mon serveur)
+- sort 3702 : effet 2008 retire (inconnu de mon serveur)
+- sort 4408 : effet 2008 retire (inconnu de mon serveur)
+- sort 4420 (Lame Divine) : plus aucun effet, non importe
+- sort 4425 : effet 2008 retire (inconnu de mon serveur)
+- sort 4485 : effet 2008 retire (inconnu de mon serveur)
+- sort 4487 : effet 2008 retire (inconnu de mon serveur)
+- sort 4651 : effet 2008 retire (inconnu de mon serveur)
+- sort 4854 (Invocation d\'arakne) : plus aucun effet, non importe
+- sort 4854 : invocation du monstre 9017 retiree (absent)
+- sort 9525 (Cho Cacao) : plus aucun effet, non importe
+- sort 9525 : invocation du monstre 8247 retiree (absent)
+- sort 9525 : invocation du monstre 8248 retiree (absent)
+- sort 9525 : invocation du monstre 8249 retiree (absent)
+- sort 9525 : invocation du monstre 8250 retiree (absent)
+- sort 9525 : invocation du monstre 8251 retiree (absent)
+- sort 9634 (Frenesie Moonesque) : plus aucun effet, non importe
+- sort 9634 : effet 5016 retire (inconnu de mon serveur)
+- sort 9653 : effet 5024 retire (inconnu de mon serveur)
+- sort 9742 : effet 2008 retire (inconnu de mon serveur)
+- sort 9756 (Marche des goules) : plus aucun effet, non importe
+- sort 9756 : effet 5047 retire (inconnu de mon serveur)
+- sort 9759 (Resilience vampyrique) : plus aucun effet, non importe
+- sort 9759 : effet 3014 retire (inconnu de mon serveur)
+- sort 9759 : effet 5047 retire (inconnu de mon serveur)
+- sort 9762 : effet 3014 retire (inconnu de mon serveur)
+- sort 9805 : effet 2008 retire (inconnu de mon serveur)
+- sort 9805 : effet 2009 retire (inconnu de mon serveur)
+- sort 9834 (Qu'on lui coupe la tete !) : plus aucun effet, non importe
+- sort 9834 : effet 5080 retire (inconnu de mon serveur)
+- sort 9858 : effet 5085 retire (inconnu de mon serveur)
+- sort 9863 : effet 5083 retire (inconnu de mon serveur)
+- sort 9898 (Furie des Kanigs) : plus aucun effet, non importe
+- sort 9898 : effet 2008 retire (inconnu de mon serveur)
+- sort 9990 : effet 5189 retire (inconnu de mon serveur)
+- sort 9994 (Nombre de La Bete) : plus aucun effet, non importe
+- sort 9994 : effet 5190 retire (inconnu de mon serveur)
+- sort 9996 (La Belle) : plus aucun effet, non importe
+- sort 9996 : effet 5191 retire (inconnu de mon serveur)
+
+## Monstres : details
+
+- 2857 Moyen demon : sort 2394 absent, retire
+- 2857 Moyen demon : sort 2394 absent, retire
+- 2857 Moyen demon : sort 2394 absent, retire
+- 2858 Grand demon : sort 2396 absent, retire
+- 2858 Grand demon : sort 2397 absent, retire
+- 2858 Grand demon : sort 2396 absent, retire
+- 2858 Grand demon : sort 2397 absent, retire
+- 2858 Grand demon : sort 2396 absent, retire
+- 2858 Grand demon : sort 2397 absent, retire
+- 2859 Colossal Demon : sort 2399 absent, retire
+- 2859 Colossal Demon : sort 2399 absent, retire
+- 2859 Colossal Demon : sort 2399 absent, retire
+- 2929 Chef de Guerre Boufmouth : sort 2439 absent, retire
+- 2929 Chef de Guerre Boufmouth : sort 2440 absent, retire
+- 2929 Chef de Guerre Boufmouth : sort 2439 absent, retire
+- 2929 Chef de Guerre Boufmouth : sort 2440 absent, retire
+- 2929 Chef de Guerre Boufmouth : sort 2439 absent, retire
+- 2929 Chef de Guerre Boufmouth : sort 2440 absent, retire
+- 2929 Chef de Guerre Boufmouth : sort 2439 absent, retire
+- 2929 Chef de Guerre Boufmouth : sort 2440 absent, retire
+- 2929 Chef de Guerre Boufmouth : sort 2439 absent, retire
+- 2929 Chef de Guerre Boufmouth : sort 2440 absent, retire
+- 2930 Jiva la Sage : sort 2493 absent, retire
+- 2930 Jiva la Sage : sort 2493 absent, retire
+- 2930 Jiva la Sage : sort 2493 absent, retire
+- 2930 Jiva la Sage : sort 2493 absent, retire
+- 2930 Jiva la Sage : sort 2493 absent, retire
+- 2930 Jiva la Sage : sort 2493 absent, retire
+- 2932 Ulgrude du Tonnerre : sort 2458 absent, retire
+- 2932 Ulgrude du Tonnerre : sort 2458 absent, retire
+- 2932 Ulgrude du Tonnerre : sort 2458 absent, retire
+- 2932 Ulgrude du Tonnerre : sort 2458 absent, retire
+- 2932 Ulgrude du Tonnerre : sort 2458 absent, retire
+- 2932 Ulgrude du Tonnerre : sort 2458 absent, retire
+- 2954 Bosko : sort 2238 absent, retire
+- 2954 Bosko : sort 2238 absent, retire
+- 2954 Bosko : sort 2238 absent, retire
+- 2954 Bosko : sort 2238 absent, retire
+- 2954 Bosko : sort 2238 absent, retire
+- 2955 Pirate des Mers : sort 2488 absent, retire
+- 2955 Pirate des Mers : sort 2488 absent, retire
+- 2955 Pirate des Mers : sort 2488 absent, retire
+- 2955 Pirate des Mers : sort 2488 absent, retire
+- 2955 Pirate des Mers : sort 2488 absent, retire
+- 2964 Sanglier d'Halouine : sort 101036 absent, retire
+- 2964 Sanglier d'Halouine : sort 101036 absent, retire
+- 2964 Sanglier d'Halouine : sort 101036 absent, retire
+- 2964 Sanglier d'Halouine : sort 101036 absent, retire
+- 2964 Sanglier d'Halouine : sort 101036 absent, retire
+- 2964 Sanglier d'Halouine : sort 101036 absent, retire
+- 2967 Chafer Fantassin d'Halouine : sort 101037 absent, retire
+- 2967 Chafer Fantassin d'Halouine : sort 101037 absent, retire
+- 2967 Chafer Fantassin d'Halouine : sort 101037 absent, retire
+- 2967 Chafer Fantassin d'Halouine : sort 101037 absent, retire
+- 2967 Chafer Fantassin d'Halouine : sort 101037 absent, retire
+- 2967 Chafer Fantassin d'Halouine : sort 101037 absent, retire
+- 2974 Fantome Pandawa Ivre : sort 2698 absent, retire
+- 2974 Fantome Pandawa Ivre : sort 2703 absent, retire
+- 2974 Fantome Pandawa Ivre : sort 2698 absent, retire
+- 2974 Fantome Pandawa Ivre : sort 2703 absent, retire
+- 2974 Fantome Pandawa Ivre : sort 2698 absent, retire
+- 2974 Fantome Pandawa Ivre : sort 2703 absent, retire
+- 2974 Fantome Pandawa Ivre : sort 2698 absent, retire
+- 2974 Fantome Pandawa Ivre : sort 2703 absent, retire
+- 2974 Fantome Pandawa Ivre : sort 2698 absent, retire
+- 2974 Fantome Pandawa Ivre : sort 2703 absent, retire
+- 2975 Boostache : sort 100536 absent, retire
+- 2975 Boostache : sort 100536 absent, retire
+- 2975 Boostache : sort 100536 absent, retire
+- 2975 Boostache : sort 100536 absent, retire
+- 2975 Boostache : sort 100536 absent, retire
+- 2976 Ashi-magari : sort 3025 absent, retire
+- 2976 Ashi-magari : sort 3025 absent, retire
+- 2976 Ashi-magari : sort 3025 absent, retire
+- 2976 Ashi-magari : sort 3025 absent, retire
+- 2976 Ashi-magari : sort 3025 absent, retire
+- 2978 Fantome Pandalette Ivre : sort 2698 absent, retire
+- 2978 Fantome Pandalette Ivre : sort 2703 absent, retire
+- 2978 Fantome Pandalette Ivre : sort 2698 absent, retire
+- 2978 Fantome Pandalette Ivre : sort 2703 absent, retire
+- 2978 Fantome Pandalette Ivre : sort 2698 absent, retire
+- 2978 Fantome Pandalette Ivre : sort 2703 absent, retire
+- 2978 Fantome Pandalette Ivre : sort 2698 absent, retire
+- 2978 Fantome Pandalette Ivre : sort 2703 absent, retire
+- 2978 Fantome Pandalette Ivre : sort 2698 absent, retire
+- 2978 Fantome Pandalette Ivre : sort 2703 absent, retire
+- 3018 Ganos : sort 101027 absent, retire
+- 3018 Ganos : sort 101028 absent, retire
+- 3018 Ganos : sort 101029 absent, retire
+- 3018 Ganos : sort 101027 absent, retire
+- 3018 Ganos : sort 101028 absent, retire
+- 3018 Ganos : sort 101029 absent, retire
+- 3018 Ganos : sort 101027 absent, retire
+- 3018 Ganos : sort 101028 absent, retire
+- 3018 Ganos : sort 101029 absent, retire
+- 3018 Ganos : sort 101027 absent, retire
+- 3018 Ganos : sort 101028 absent, retire
+- 3018 Ganos : sort 101029 absent, retire
+- 3018 Ganos : sort 101027 absent, retire
+- 3018 Ganos : sort 101028 absent, retire
+- 3018 Ganos : sort 101029 absent, retire
+- 3019 Jack'O Lent et Terne : sort 101030 absent, retire
+- 3019 Jack'O Lent et Terne : sort 101031 absent, retire
+- 3019 Jack'O Lent et Terne : sort 101032 absent, retire
+- 3019 Jack'O Lent et Terne : sort 101033 absent, retire
+- 3019 Jack'O Lent et Terne : sort 101038 absent, retire
+- 3033 Dragounette Doree : sort 101079 absent, retire
+- 8161 Odrome le lache : sort 7230 absent, retire
+- 8161 Odrome le lache : sort 7231 absent, retire
+- 8161 Odrome le lache : sort 7232 absent, retire
+- 8163 Belin le cogneur : sort 4420 absent, retire
+- 8210 Fantome Maitre Pandore : sort 3025 absent, retire
+- 8210 Fantome Maitre Pandore : sort 3025 absent, retire
+- 8210 Fantome Maitre Pandore : sort 3025 absent, retire
+- 8210 Fantome Maitre Pandore : sort 3025 absent, retire
+- 8210 Fantome Maitre Pandore : sort 3025 absent, retire
+- 8847 Goule : sort 9756 absent, retire
+- 8847 Goule : sort 9756 absent, retire
+- 8847 Goule : sort 9756 absent, retire
+- 8847 Goule : sort 9756 absent, retire
+- 8847 Goule : sort 9756 absent, retire
+- 8861 Vampyro : sort 9759 absent, retire
+- 9012 Carcassebrak l'Effroyable : sort 4854 absent, retire
+- 9012 Carcassebrak l'Effroyable : sort 4854 absent, retire
+- 9012 Carcassebrak l'Effroyable : sort 4854 absent, retire
+- 9012 Carcassebrak l'Effroyable : sort 4854 absent, retire
+- 9012 Carcassebrak l'Effroyable : sort 4854 absent, retire
+- 10130 Wonko : sort 9525 absent, retire
+- 10207 Poupee Aycetroy : sort 9634 absent, retire
+- 10233 La Bete : sort 9994 absent, retire
+- 10233 La Bete : sort 9996 absent, retire
+- 10233 La Bete : sort 9994 absent, retire
+- 10233 La Bete : sort 9996 absent, retire
+- 10233 La Bete : sort 9994 absent, retire
+- 10233 La Bete : sort 9996 absent, retire
+- 10233 La Bete : sort 9994 absent, retire
+- 10233 La Bete : sort 9996 absent, retire
+- 10233 La Bete : sort 9994 absent, retire
+- 10233 La Bete : sort 9996 absent, retire
+- 10252 La Reine de Coeur : sort 9834 absent, retire
+- 10262 Kanigroula : sort 9898 absent, retire
+- 10307 Mofette : sort 10071 absent, retire
+- 10307 Mofette : sort 10071 absent, retire
+- 10307 Mofette : sort 10071 absent, retire
+- 10307 Mofette : sort 10071 absent, retire
+- 10307 Mofette : sort 10071 absent, retire
+- 10309 Solfatare : sort 10077 absent, retire
+- 10309 Solfatare : sort 10077 absent, retire
+- 10309 Solfatare : sort 10077 absent, retire
+- 10309 Solfatare : sort 10077 absent, retire
+- 10309 Solfatare : sort 10077 absent, retire
+- 10312 Fancrome : sort 10142 absent, retire
+- 10312 Fancrome : sort 10142 absent, retire
+- 10312 Fancrome : sort 10142 absent, retire
+- 10312 Fancrome : sort 10142 absent, retire
+- 10312 Fancrome : sort 10142 absent, retire
+- 10313 Fantomalamere : sort 10080 absent, retire
+- 10313 Fantomalamere : sort 10080 absent, retire
+- 10313 Fantomalamere : sort 10080 absent, retire
+- 10313 Fantomalamere : sort 10080 absent, retire
+- 10313 Fantomalamere : sort 10080 absent, retire
+- 10316 Harpirate : sort 10089 absent, retire
+- 10316 Harpirate : sort 10089 absent, retire
+- 10316 Harpirate : sort 10089 absent, retire
+- 10316 Harpirate : sort 10089 absent, retire
+- 10316 Harpirate : sort 10089 absent, retire
+- 10317 Fantomat : sort 10092 absent, retire
+- 10317 Fantomat : sort 10092 absent, retire
+- 10317 Fantomat : sort 10092 absent, retire
+- 10317 Fantomat : sort 10092 absent, retire
+- 10317 Fantomat : sort 10092 absent, retire
+- 10319 Pitraille : sort 10145 absent, retire
+- 10319 Pitraille : sort 10145 absent, retire
+- 10319 Pitraille : sort 10145 absent, retire
+- 10319 Pitraille : sort 10145 absent, retire
+- 10319 Pitraille : sort 10145 absent, retire
+- 10330 Maho Givrefoux : sort 10010 absent, retire
+- 10330 Maho Givrefoux : sort 10010 absent, retire
+- 10330 Maho Givrefoux : sort 10010 absent, retire
+- 10330 Maho Givrefoux : sort 10010 absent, retire
+- 10330 Maho Givrefoux : sort 10010 absent, retire
+- 10331 Soryo Givrefoux : sort 10156 absent, retire
+- 10331 Soryo Givrefoux : sort 10156 absent, retire
+- 10331 Soryo Givrefoux : sort 10156 absent, retire
+- 10331 Soryo Givrefoux : sort 10156 absent, retire
+- 10331 Soryo Givrefoux : sort 10156 absent, retire
+- 10334 Kami Givrefoux : sort 10162 absent, retire
+- 10334 Kami Givrefoux : sort 10162 absent, retire
+- 10334 Kami Givrefoux : sort 10162 absent, retire
+- 10334 Kami Givrefoux : sort 10162 absent, retire
+- 10334 Kami Givrefoux : sort 10162 absent, retire
+- 10336 Dramanite : sort 10168 absent, retire
+- 10336 Dramanite : sort 10168 absent, retire
+- 10336 Dramanite : sort 10168 absent, retire
+- 10336 Dramanite : sort 10168 absent, retire
+- 10336 Dramanite : sort 10168 absent, retire
+- 10338 Fongeur : sort 10172 absent, retire
+- 10338 Fongeur : sort 10172 absent, retire
+- 10338 Fongeur : sort 10172 absent, retire
+- 10338 Fongeur : sort 10172 absent, retire
+- 10338 Fongeur : sort 10172 absent, retire
+- 10339 Abrazif : sort 10174 absent, retire
+- 10339 Abrazif : sort 10174 absent, retire
+- 10339 Abrazif : sort 10174 absent, retire
+- 10339 Abrazif : sort 10174 absent, retire
+- 10339 Abrazif : sort 10174 absent, retire
+- 10342 Korriandre : sort 10180 absent, retire
+- 10342 Korriandre : sort 10180 absent, retire
+- 10342 Korriandre : sort 10180 absent, retire
+- 10342 Korriandre : sort 10180 absent, retire
+- 10342 Korriandre : sort 10180 absent, retire
+- 10345 Ul'Khan : sort 10231 absent, retire
+- 10345 Ul'Khan : sort 10231 absent, retire
+- 10345 Ul'Khan : sort 10231 absent, retire
+- 10345 Ul'Khan : sort 10231 absent, retire
+- 10346 Shushboul Terre : sort 10235 absent, retire
+- 10346 Shushboul Terre : sort 10235 absent, retire
+- 10346 Shushboul Terre : sort 10235 absent, retire
+- 10346 Shushboul Terre : sort 10235 absent, retire
+- 10347 Shushboul Eau : sort 10235 absent, retire
+- 10347 Shushboul Eau : sort 10235 absent, retire
+- 10347 Shushboul Eau : sort 10235 absent, retire
+- 10347 Shushboul Eau : sort 10235 absent, retire
+- 10348 Shushboul Feu : sort 10235 absent, retire
+- 10348 Shushboul Feu : sort 10235 absent, retire
+- 10348 Shushboul Feu : sort 10235 absent, retire
+- 10348 Shushboul Feu : sort 10235 absent, retire
+- 10353 Oeil de lave ardent : sort 10332 absent, retire
+- 10353 Oeil de lave ardent : sort 10332 absent, retire
+- 10353 Oeil de lave ardent : sort 10332 absent, retire
+- 10353 Oeil de lave ardent : sort 10332 absent, retire
+- 10354 Oeil de lave vif : sort 10332 absent, retire
+- 10354 Oeil de lave vif : sort 10332 absent, retire
+- 10354 Oeil de lave vif : sort 10332 absent, retire
+- 10354 Oeil de lave vif : sort 10332 absent, retire
+- 10355 Oeil de lave de braise : sort 10332 absent, retire
+- 10355 Oeil de lave de braise : sort 10332 absent, retire
+- 10355 Oeil de lave de braise : sort 10332 absent, retire
+- 10355 Oeil de lave de braise : sort 10332 absent, retire
