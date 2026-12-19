@@ -1,0 +1,6 @@
+16010 <- D3 55050240 Première salle       decalage 6, 123 cases marchables, placements 12/12, equipes reliees : oui
+16011 <- D3 55050242 Deuxième salle       decalage 6,  91 cases marchables, placements 12/12, equipes reliees : oui
+16012 <- D3 55052290 Troisième salle      decalage 2,  88 cases marchables, placements 10/10, equipes reliees : oui
+16013 <- D3 55052288 Quatrième salle      decalage 6, 151 cases marchables, placements 12/12, equipes reliees : oui
+16014 <- D3 55053312 Salle du Royalmouth  decalage 6, 135 cases marchables, placements 12/12, equipes reliees : oui
+16015 <- D3 55054336 Sortie               135 cases marchables, sorties vers 16002 : [470, 471, 472, 473]

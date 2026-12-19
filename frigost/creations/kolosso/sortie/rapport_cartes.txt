@@ -1,0 +1,6 @@
+16030 <- D3 61865984 Première salle            decalage 6, 210 cases marchables, placements 12/12, equipes reliees : oui
+16031 : cases de depart isolees retirees (p_j) : [210]
+16031 <- D3 61867008 Deuxième salle            decalage 4, 182 cases marchables, placements 11/12, equipes reliees : oui
+16032 <- D3 61868032 Troisième salle           decalage 6,  94 cases marchables, placements 12/12, equipes reliees : oui
+16033 <- D3 61868034 Quatrième salle           decalage 6, 132 cases marchables, placements 12/12, equipes reliees : oui
+16034 <- D3 61868036 Cinquième salle           decalage 4, 258 cases marchables, placements 12/12, equipes reliees : oui

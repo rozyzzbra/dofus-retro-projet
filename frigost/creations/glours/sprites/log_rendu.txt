@@ -1,0 +1,30 @@
+== glourseleste
+images : {'static': 72, 'walk': 48, 'run': 46, 'anim0': 48, 'anim1': 53, 'anim2': 53, 'hit': 29, 'die': 41, 'bonus': 36}
+9172.swf 3.3 Mo
+gif 176
+== aperiglours
+images : {'static': 72, 'walk': 48, 'run': 46, 'anim0': 50, 'anim1': 48, 'anim2': 48, 'hit': 22, 'die': 41, 'bonus': 36}
+9166.swf 2.4 Mo
+gif 171
+== boulglours
+images : {'static': 72, 'walk': 46, 'run': 34, 'anim0': 48, 'anim1': 53, 'anim2': 50, 'hit': 38, 'die': 53, 'bonus': 36}
+9167.swf 3.2 Mo
+gif 174
+== gloursaya
+images : {'static': 72, 'walk': 48, 'run': 46, 'anim0': 67, 'anim1': 62, 'anim2': 50, 'hit': 17, 'die': 62, 'bonus': 36}
+9168.swf 1.7 Mo
+gif 188
+== glourmand
+images : {'static': 72, 'walk': 46, 'run': 34, 'anim0': 53, 'anim1': 65, 'anim2': 48, 'hit': 43, 'die': 38, 'bonus': 36}
+9169.swf 2.8 Mo
+gif 176
+== glouragan
+images : {'static': 72, 'walk': 48, 'run': 46, 'anim0': 55, 'anim1': 55, 'anim2': 48, 'hit': 14, 'die': 43, 'bonus': 36}
+9170.swf 1.8 Mo
+gif 174
+== meliglours
+  AnimAttaque1_1 illisible (drapeau inconnu 9d a 9b0) : remplacee par AnimAttaque0_1
+images : {'static': 72, 'walk': 48, 'run': 46, 'anim0': 41, 'anim1': 41, 'anim2': 58, 'hit': 14, 'die': 48, 'bonus': 36}
+9171.swf 1.9 Mo
+gif 169
+FINI

@@ -1,0 +1,1 @@
+[{"classe": "HouseData", "id": null, "trouves": [[".nameId", 2355]], "data": {"typeId": 338, "defaultPrice": 5000000, "nameId": 2355, "descriptionId": 0, "gfxId": 42, "roomCount": 4}}, {"classe": "HouseData", "id": null, "trouves": [[".nameId", 2356]], "data": {"typeId": 341, "defaultPrice": 1000000, "nameId": 2356, "descriptionId": 0, "gfxId": 43, "roomCount": 1}}]

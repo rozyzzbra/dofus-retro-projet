@@ -1,0 +1,249 @@
+{
+ "11933": {
+  "nom": "Vomer d'Apériglours",
+  "desc": "Cassé plusieurs fois à grands coups de poing sur le nez, mais toujours solidement en place dans la tête de l'Apériglours, cet os réduit en poudre a de nombreuses propriétés curatives.",
+  "type": 47,
+  "niv": 180,
+  "poids": 1
+ },
+ "11934": {
+  "nom": "Oreille d'Apériglours",
+  "desc": "A force d'être placées entre des glaçons, les oreilles de l'Apériglours ont fini par se doubler de fourrure au fil des années. C'est pourquoi les Frigostiens continuent encore de fabriquer de nombreux cache-oreilles en oreille d'Apériglours.",
+  "type": 106,
+  "niv": 180,
+  "poids": 1
+ },
+ "11935": {
+  "nom": "Iris de Boulglours",
+  "desc": "Vous vous êtes tellement acharné sur cette pauvre créature qu'il ne vous reste plus que cet iris, sans même le corps vitré. Quelle brute vous faites !",
+  "type": 109,
+  "niv": 190,
+  "poids": 1
+ },
+ "11936": {
+  "nom": "Poils de Boulglours",
+  "desc": "Ces poils pourraient être revendus une fortune à Boulgloursville. Malheureusement, cette cité n'existe pas. Enfin, c'est ce qu'on raconte... La simple évocation d'un endroit rempli de gloursons euphoriques vous fait sourire. Allez donc savoir pourquoi.",
+  "type": 54,
+  "niv": 190,
+  "poids": 1
+ },
+ "11941": {
+  "nom": "Aile de Gloursaya",
+  "desc": "La mortalité chez les jeunes Gloursayas est très importante, leurs ailes recouvertes de miel ont tendance à se coller les unes aux autres en plein vol. À défaut de voler correctement, ils font de très bons Kamikazes.",
+  "type": 104,
+  "niv": 190,
+  "poids": 1
+ },
+ "11942": {
+  "nom": "Antenne de Gloursaya",
+  "desc": "Cette grosse antenne ne permet pas aux Gloursayas de communiquer, mais offre à leurs ennemis la possibilité de les tenir en laisse facilement.",
+  "type": 15,
+  "niv": 190,
+  "poids": 1
+ },
+ "11939": {
+  "nom": "Incisive de Glourmand",
+  "desc": "Encore couverte de miel, cette incisive doit être cariée jusqu'à la moelle.",
+  "type": 47,
+  "niv": 190,
+  "poids": 1
+ },
+ "11940": {
+  "nom": "Étoffe de Glourmand",
+  "desc": "Certains ont l'étoffe d'un héros. Vous avez l'étoffe d'un Glourmand.",
+  "type": 55,
+  "niv": 190,
+  "poids": 2
+ },
+ "11937": {
+  "nom": "Laine de Glouragan",
+  "desc": "Le Glouragan est connu pour ne pas avoir l'haleine fraîche. Il sera dorénavant connu pour ne pas avoir la laine fraîche.",
+  "type": 57,
+  "niv": 190,
+  "poids": 2
+ },
+ "11938": {
+  "nom": "Cuir de Glouragan",
+  "desc": "À chaque fois que vous regardez ce cuir, vous ne pouvez pas vous empêcher de fredonner la célèbre chanson de Stéphanie de Kokoko : « Comme un Glouragan qui passait sur toi, le Kralamoure a tout emporté. T'es restée l'envie et l'accent du Village enseveli qu'on ne peut plus arrêter. Comme un Glouragan, la tempête sur toi a balayé le glacier, allumé l'épée Nice, c'est un nain sans dix qu'on ne peut plus arrêter... »",
+  "type": 56,
+  "niv": 190,
+  "poids": 3
+ },
+ "11945": {
+  "nom": "Queue de Meliglours",
+  "desc": "La queue du Meliglours se gonfle lorsqu'il est contrarié. Aucun frigostien n'a eu la chance d'en voir une dégonflée.",
+  "type": 65,
+  "niv": 190,
+  "poids": 1
+ },
+ "11946": {
+  "nom": "Calcanéus de Meliglours",
+  "desc": "À force de s'entraîner à faire des claquettes, les calcanéus du Meliglours sont devenus incroyablement résistants.",
+  "type": 47,
+  "niv": 190,
+  "poids": 1
+ },
+ "11943": {
+  "nom": "Queue de Glourséleste",
+  "desc": "Si la queue du Glourséleste ne reste pas d'un blanc immaculé et si elle touche le sol ou du miel, l'île de Frigost risque d'être engloutie cinq fois sous la glace. C'est du moins la seule excuse qu'il a trouvée pour justifier d'être porté en permanence par un esclave.",
+  "type": 65,
+  "niv": 190,
+  "poids": 1
+ },
+ "11944": {
+  "nom": "Hamatum de Glourséleste",
+  "desc": "Cet os s'est fracturé plusieurs fois lors des nombreuses parties de Groulf du Glourséleste. Le Groulf est un jeu inventé par les Gloursons qui consiste à frapper un ennemi de petite taille à l'aide d'un sceptre pour l'envoyer dans un trou. Le Glourson qui réussit cet exploit avec le moins de coups remporte le droit de prendre un bain de miel.",
+  "type": 47,
+  "niv": 190,
+  "poids": 1
+ },
+ "11181": {
+  "nom": "Clef de l'Antichambre des Gloursons",
+  "desc": "Tout Frigostien qui se respecte pourrait vous vanter les vertus du miel pendant plusieurs semaines. Mais plutôt que d'écouter de longs discours, utilisez cette clef pour découvrir la ruche de l'intérieur. Vous aurez peut-être la chance de découvrir également l'intérieur de l'estomac d'un Glourson.",
+  "type": 84,
+  "niv": 190,
+  "poids": 1
+ },
+ "11718": {
+  "nom": "Masque du Glourséleste",
+  "desc": "Lorsque le Glourséleste veut se déplacer discrètement à l'extérieur de sa ruche, il se coiffe d'un masque afin de se faire passer pour un Meliglours. Parfois son ventre le trahit.",
+  "type": 16,
+  "niv": 199,
+  "poids": 10
+ },
+ "11719": {
+  "nom": "Cape du Glourséleste",
+  "desc": "Lorsqu'il n'y a plus rien à faire dans la ruche des Gloursons, ces derniers n'hésitent pas à s'offrir un peu de bon temps et à utiliser ce type de cape en guise de luge. Une étude Frigostienne approfondie de leur faciès et de leur moeurs semble avoir démontré qu'ils sont très mauvais pour éviter les obstacles et qu'ils protègent généralement leurs mains avec leur tête.",
+  "type": 17,
+  "niv": 197,
+  "poids": 10
+ },
+ "11720": {
+  "nom": "Amulette du Glourséleste",
+  "desc": "De cette amulette s'écoule un miel délicieux mais plutôt collant. Si vous la portez autour du cou, vous bénéficierez d'une épilation gratuite et progressive du torse. A moins d'aimer les recettes à base de poils, il est conseillé de la mettre dans votre bouche avant de la mettre autour du cou.",
+  "type": 1,
+  "niv": 198,
+  "poids": 10
+ },
+ "11721": {
+  "nom": "Ceinture du Glourséleste",
+  "desc": "Des chasseurs frigostiens racontent avoir déjà vu le Glourséleste réussir à enfiler cette ceinture autour de ses hanches. Il s'agit sûrement des mêmes chasseurs qui affirment avoir croisé un Yech'Ti sur Frigost.",
+  "type": 10,
+  "niv": 195,
+  "poids": 10
+ },
+ "11722": {
+  "nom": "Bottes du Glourséleste",
+  "desc": "Générations après générations, les Gloursons ont travaillé pour obtenir la semelle parfaite, celle qui ne colle pas sur le miel.",
+  "type": 11,
+  "niv": 196,
+  "poids": 10
+ },
+ "set": "Panoplie du Glourséleste",
+ "m2861": "Apériglours",
+ "m2862": "Boulglours",
+ "m2863": "Gloursaya",
+ "m2864": "Glourséleste",
+ "m2987": "Glourmand",
+ "m2988": "Glouragan",
+ "m2989": "Meliglours",
+ "s2250": [
+  "Miellat",
+  ""
+ ],
+ "s2251": [
+  "Nectar",
+  ""
+ ],
+ "s2252": [
+  "Pollen",
+  ""
+ ],
+ "s2253": [
+  "Fructose",
+  ""
+ ],
+ "s2254": [
+  "Glucause perdue",
+  ""
+ ],
+ "s2255": [
+  "Saccharose",
+  ""
+ ],
+ "s2256": [
+  "Butinage",
+  ""
+ ],
+ "s2257": [
+  "Trophallaxie",
+  ""
+ ],
+ "s2258": [
+  "Propolis",
+  ""
+ ],
+ "s2499": [
+  "Glourmandale",
+  ""
+ ],
+ "s2509": [
+  "Glourmandise",
+  ""
+ ],
+ "s2510": [
+  "Gloursbi-boulga",
+  ""
+ ],
+ "s2487": [
+  "Gloursonde",
+  ""
+ ],
+ "s2488": [
+  "Glourdavu",
+  ""
+ ],
+ "s2489": [
+  "Glours poursuite",
+  ""
+ ],
+ "s2491": [
+  "Glours contre la montre",
+  ""
+ ],
+ "s2492": [
+  "Gloursombilical",
+  ""
+ ],
+ "s2493": [
+  "Glourson de cloche",
+  ""
+ ],
+ "s2259": [
+  "Gloursondulation",
+  ""
+ ],
+ "s2260": [
+  "Gloursombre",
+  ""
+ ],
+ "s2261": [
+  "Rattrapage",
+  ""
+ ],
+ "s2516": [
+  "Petit Glours Brun",
+  ""
+ ],
+ "salles": {
+  "62130696": "Antichambre des Gloursons - Première salle",
+  "62131720": "Antichambre des Gloursons - Deuxième salle",
+  "62132744": "Antichambre des Gloursons - Troisième salle",
+  "62133768": "Antichambre des Gloursons - Quatrième salle",
+  "62134792": "Antichambre des Gloursons- Cinquième salle",
+  "62135816": "Antichambre des Gloursons - Chambre du Glourséleste"
+ },
+ "sa752": "Antichambre des Gloursons",
+ "sa611": "Mont Torrideau",
+ "sa753": "Ruche des Gloursons"
+}

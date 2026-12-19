@@ -1,0 +1,422 @@
+{
+ "10917": {
+  "nom": "\u0018Petite caisse de cadeaux",
+  "type": 141,
+  "niveau": 1,
+  "panoplie": null
+ },
+ "10918": {
+  "nom": "\u0011Caisse de cadeaux",
+  "type": 141,
+  "niveau": 1,
+  "panoplie": null
+ },
+ "10919": {
+  "nom": "\u0018Grosse caisse de cadeaux",
+  "type": 141,
+  "niveau": 1,
+  "panoplie": null
+ },
+ "11117": {
+  "nom": "\u0012Laine de Boufmouth",
+  "type": 57,
+  "niveau": 112,
+  "panoplie": null
+ },
+ "11118": {
+  "nom": "\u0016Clavicule de Boufmouth",
+  "type": 47,
+  "niveau": 112,
+  "panoplie": null
+ },
+ "11119": {
+  "nom": "\u0017Oreille de Bouftonmouth",
+  "type": 106,
+  "niveau": 112,
+  "panoplie": null
+ },
+ "11120": {
+  "nom": "\u0014Cuir de Bouftonmouth",
+  "type": 56,
+  "niveau": 112,
+  "panoplie": null
+ },
+ "11121": {
+  "nom": "\u001bŒil de Boufmouth de guerre",
+  "type": 109,
+  "niveau": 112,
+  "panoplie": null
+ },
+ "11122": {
+  "nom": "\u001cCorne de Boufmouth de guerre",
+  "type": 47,
+  "niveau": 112,
+  "panoplie": null
+ },
+ "11123": {
+  "nom": "\u001cDent de sagesse de Boufmouth",
+  "type": 139,
+  "niveau": 1,
+  "panoplie": null
+ },
+ "11135": {
+  "nom": "\u001eQueue du Boufmouth légendaire",
+  "type": 65,
+  "niveau": 112,
+  "panoplie": null
+ },
+ "11136": {
+  "nom": "\u001eLaine de Boufmouth légendaire",
+  "type": 57,
+  "niveau": 112,
+  "panoplie": null
+ },
+ "11138": {
+  "nom": "\u000eGraine de Pois",
+  "type": 139,
+  "niveau": 1,
+  "panoplie": null
+ },
+ "11156": {
+  "nom": "\fYucca Lélé",
+  "type": 139,
+  "niveau": 1,
+  "panoplie": null
+ },
+ "11174": {
+  "nom": "\u001eClef de la serre du Royalmouth",
+  "type": 84,
+  "niveau": 120,
+  "panoplie": null
+ },
+ "11182": {
+  "nom": "\u0016Moumoute du Royalmouth",
+  "type": 139,
+  "niveau": 1,
+  "panoplie": null
+ },
+ "11195": {
+  "nom": "\u0007Le rube",
+  "type": 30,
+  "niveau": 1,
+  "panoplie": null
+ },
+ "11197": {
+  "nom": "\u000bLa Zinuzide",
+  "type": 30,
+  "niveau": 1,
+  "panoplie": null
+ },
+ "11201": {
+  "nom": " Echantillon de sang de Boufmouth",
+  "type": 139,
+  "niveau": 1,
+  "panoplie": null
+ },
+ "11213": {
+  "nom": "\u0013Tiques de Boufmouth",
+  "type": 139,
+  "niveau": 1,
+  "panoplie": null
+ },
+ "11214": {
+  "nom": "\u001bSang de Boufmouth parasité",
+  "type": 139,
+  "niveau": 1,
+  "panoplie": null
+ },
+ "11215": {
+  "nom": "%Sang de Boufmouth de guerre parasité",
+  "type": 139,
+  "niveau": 1,
+  "panoplie": null
+ },
+ "11216": {
+  "nom": "'Sang de Boufmouth légendaire parasité",
+  "type": 139,
+  "niveau": 1,
+  "panoplie": null
+ },
+ "11217": {
+  "nom": "\u001eSang de Bouftonmouth parasité",
+  "type": 139,
+  "niveau": 1,
+  "panoplie": null
+ },
+ "11219": {
+  "nom": "\u0013Queue du Royalmouth",
+  "type": 65,
+  "niveau": 120,
+  "panoplie": null
+ },
+ "11221": {
+  "nom": "\u0013Laine du Royalmouth",
+  "type": 57,
+  "niveau": 120,
+  "panoplie": null
+ },
+ "11268": {
+  "nom": "\u0015Vieille peluche Féca",
+  "type": 139,
+  "niveau": 1,
+  "panoplie": null
+ },
+ "11475": {
+  "nom": "\tEau calme",
+  "type": 228,
+  "niveau": 1,
+  "panoplie": null
+ },
+ "11571": {
+  "nom": "\u0014Coiffe du Royalmouth",
+  "type": 16,
+  "niveau": 125,
+  "panoplie": null
+ },
+ "11575": {
+  "nom": "\u0016Amulette du Royalmouth",
+  "type": 1,
+  "niveau": 128,
+  "panoplie": null
+ },
+ "11582": {
+  "nom": "\u0014Bottes du Royalmouth",
+  "type": 11,
+  "niveau": 118,
+  "panoplie": null
+ },
+ "11584": {
+  "nom": "\u0016Ceinture du Royalmouth",
+  "type": 10,
+  "niveau": 130,
+  "panoplie": null
+ },
+ "11697": {
+  "nom": "!Echantillon de Sang du Royalmouth",
+  "type": 139,
+  "niveau": 1,
+  "panoplie": null
+ },
+ "12084": {
+  "nom": "\tMourtheau",
+  "type": 7,
+  "niveau": 122,
+  "panoplie": null
+ },
+ "12085": {
+  "nom": "\u000fAnneau Moutheur",
+  "type": 9,
+  "niveau": 127,
+  "panoplie": null
+ },
+ "12086": {
+  "nom": "\u000fBague Moutheuze",
+  "type": 9,
+  "niveau": 121,
+  "panoplie": null
+ },
+ "12087": {
+  "nom": "\u000eCape Mouthante",
+  "type": 17,
+  "niveau": 124,
+  "panoplie": null
+ },
+ "12233": {
+  "nom": "\u0017Énorme Boîte de Cœur",
+  "type": 131,
+  "niveau": 1,
+  "panoplie": null
+ },
+ "13112": {
+  "nom": "\u000fViande fraîche",
+  "type": 139,
+  "niveau": 100,
+  "panoplie": null
+ },
+ "13526": {
+  "nom": "\u0018Barre Rabmarac au Nougat",
+  "type": 42,
+  "niveau": 1,
+  "panoplie": null
+ },
+ "16819": {
+  "nom": "\u0013Sachet d'Aubergines",
+  "type": 184,
+  "niveau": 1,
+  "panoplie": null
+ },
+ "17144": {
+  "nom": "\u0010Viande Saignante",
+  "type": 63,
+  "niveau": 120,
+  "panoplie": null
+ },
+ "17145": {
+  "nom": "\u0011Bidoche Saignante",
+  "type": 63,
+  "niveau": 120,
+  "panoplie": null
+ },
+ "20052": {
+  "nom": "\bMinowang",
+  "type": 249,
+  "niveau": 1,
+  "panoplie": null
+ },
+ "20136": {
+  "nom": "\u0013Bouloute d'Halouine",
+  "type": 249,
+  "niveau": 1,
+  "panoplie": null
+ },
+ "20739": {
+  "nom": "\u0014Couwonne du Wa Dunow",
+  "type": 246,
+  "niveau": 1,
+  "panoplie": null
+ },
+ "21147": {
+  "nom": "\u000bLagon-dinde",
+  "type": 324,
+  "niveau": 60,
+  "panoplie": null
+ },
+ "21148": {
+  "nom": "\u000bMuldo d'eau",
+  "type": 324,
+  "niveau": 60,
+  "panoplie": null
+ },
+ "21171": {
+  "nom": "\u000bPollenectar",
+  "type": 131,
+  "niveau": 1,
+  "panoplie": null
+ },
+ "21618": {
+  "nom": "\u0007Oueille",
+  "type": 131,
+  "niveau": 1,
+  "panoplie": null
+ },
+ "22318": {
+  "nom": "\fFève Woyale",
+  "type": 131,
+  "niveau": 1,
+  "panoplie": null
+ },
+ "22322": {
+  "nom": "\u0010Cape du Wa Dunow",
+  "type": 247,
+  "niveau": 1,
+  "panoplie": null
+ },
+ "24188": {
+  "nom": "\u0012Épée du Wa Dunow",
+  "type": 251,
+  "niveau": 1,
+  "panoplie": null
+ },
+ "26256": {
+  "nom": "\u0014Boucliew du Wa Dunow",
+  "type": 248,
+  "niveau": 1,
+  "panoplie": null
+ },
+ "26870": {
+  "nom": "\u0013Fragment d'anomalie",
+  "type": 266,
+  "niveau": 1,
+  "panoplie": null
+ },
+ "27848": {
+  "nom": "\u001bBoucliew de la Weine Dussud",
+  "type": 248,
+  "niveau": 1,
+  "panoplie": null
+ },
+ "27962": {
+  "nom": "\u001cPorte-signe du Riktus Archer",
+  "type": 287,
+  "niveau": 30,
+  "panoplie": null
+ },
+ "29498": {
+  "nom": "\u001bCouwonne de la Weine Dussud",
+  "type": 246,
+  "niveau": 1,
+  "panoplie": null
+ },
+ "31042": {
+  "nom": "\u0017Cape de la Weine Dussud",
+  "type": 247,
+  "niveau": 1,
+  "panoplie": null
+ },
+ "31439": {
+  "nom": "\rRoyalmouclier",
+  "type": 248,
+  "niveau": 1,
+  "panoplie": null
+ },
+ "32295": {
+  "nom": "\"Fragment de carte de Bouflouth 1/5",
+  "type": 175,
+  "niveau": 120,
+  "panoplie": null
+ },
+ "32296": {
+  "nom": "\"Fragment de carte de Bouflouth 2/5",
+  "type": 175,
+  "niveau": 120,
+  "panoplie": null
+ },
+ "32297": {
+  "nom": "\"Fragment de carte de Bouflouth 3/5",
+  "type": 175,
+  "niveau": 120,
+  "panoplie": null
+ },
+ "32298": {
+  "nom": "\"Fragment de carte de Bouflouth 4/5",
+  "type": 175,
+  "niveau": 120,
+  "panoplie": null
+ },
+ "32299": {
+  "nom": "\"Fragment de carte de Bouflouth 5/5",
+  "type": 175,
+  "niveau": 120,
+  "panoplie": null
+ },
+ "32378": {
+  "nom": "\u0016Trésor archéologique",
+  "type": 148,
+  "niveau": 1,
+  "panoplie": null
+ },
+ "32985": {
+  "nom": "\u001bBaguette de la Weine Dussud",
+  "type": 251,
+  "niveau": 1,
+  "panoplie": null
+ },
+ "33734": {
+  "nom": "\u001bÂme capturée : Royalmouth",
+  "type": 327,
+  "niveau": 120,
+  "panoplie": null
+ },
+ "34618": {
+  "nom": "\u000bBaume Okeur",
+  "type": 94,
+  "niveau": 1,
+  "panoplie": null
+ },
+ "35058": {
+  "nom": "\u000fArc du Wa Dunow",
+  "type": 251,
+  "niveau": 1,
+  "panoplie": null
+ }
+}

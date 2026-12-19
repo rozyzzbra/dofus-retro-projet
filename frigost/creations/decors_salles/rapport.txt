@@ -1,0 +1,17 @@
+16010 <- D3 55050240 : 123 cases marchables, decor Nowel retire, 0 soleil(s) garde(s), elements D3 manquants 0
+16011 <- D3 55050242 : 91 cases marchables, decor Nowel retire, 0 soleil(s) garde(s), elements D3 manquants 0
+16012 <- D3 55052290 : 88 cases marchables, decor Nowel retire, 0 soleil(s) garde(s), elements D3 manquants 0
+16013 <- D3 55052288 : 151 cases marchables, decor Nowel retire, 0 soleil(s) garde(s), elements D3 manquants 0
+16014 <- D3 55053312 : 135 cases marchables, decor Nowel retire, 0 soleil(s) garde(s), elements D3 manquants 0
+16015 <- D3 55054336 : 135 cases marchables, decor Nowel retire, 1 soleil(s) garde(s), elements D3 manquants 0
+16020 <- D3 62130696 : 131 cases marchables, decor Nowel retire, 0 soleil(s) garde(s), elements D3 manquants 0
+16021 <- D3 62131720 : 149 cases marchables, decor Nowel retire, 0 soleil(s) garde(s), elements D3 manquants 0
+16022 <- D3 62132744 : 129 cases marchables, decor Nowel retire, 0 soleil(s) garde(s), elements D3 manquants 0
+16023 <- D3 62133768 : 135 cases marchables, decor Nowel retire, 0 soleil(s) garde(s), elements D3 manquants 0
+16024 <- D3 62134792 : 138 cases marchables, decor Nowel retire, 0 soleil(s) garde(s), elements D3 manquants 0
+16025 <- D3 62135816 : 148 cases marchables, decor Nowel retire, 0 soleil(s) garde(s), elements D3 manquants 0
+16030 <- D3 61865984 : 210 cases marchables, decor Nowel retire, 0 soleil(s) garde(s), elements D3 manquants 0
+16031 <- D3 61867008 : 182 cases marchables, decor Nowel retire, 0 soleil(s) garde(s), elements D3 manquants 0
+16032 <- D3 61868032 : 94 cases marchables, decor Nowel retire, 0 soleil(s) garde(s), elements D3 manquants 0
+16033 <- D3 61868034 : 132 cases marchables, decor Nowel retire, 0 soleil(s) garde(s), elements D3 manquants 0
+16034 <- D3 61868036 : 258 cases marchables, decor Nowel retire, 0 soleil(s) garde(s), elements D3 manquants 0

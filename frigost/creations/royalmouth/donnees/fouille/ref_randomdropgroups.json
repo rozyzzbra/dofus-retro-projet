@@ -1,0 +1,1 @@
+[{"classe": "RandomDropGroupData", "id": 509, "trouves": [[".randomDropItems[0].itemId", 32603]], "data": {"id": 509, "randomDropItems": [{"id": 7760, "itemId": 32603, "probability": -1.0, "minQuantity": 1, "maxQuantity": 1}, {"id": 7761, "itemId": 17019, "probability": -1.0, "minQuantity": 2, "maxQuantity": 2}], "displayChances": 0}}]

@@ -1,0 +1,83 @@
+{
+ "m2883": "Blérauve",
+ "m2884": "Blérom",
+ "m2885": "Wolvero",
+ "m2886": "Croleur",
+ "m2965": "Fleuro",
+ "m2966": "Blérice",
+ "m2986": "Kolosso",
+ "m2992": "Professeur Xa",
+ "11180": {
+  "nom": "Clef des cavernes du Kolosso",
+  "desc": "En regardant cette clef, vous n'obtenez qu'une seule réponse, ce n'est pas elle qui vous ouvrira les portes du paradis.",
+  "niv": 190,
+  "type": 84,
+  "icone": 84714
+ },
+ "11750": {
+  "nom": "Bâton Brageut",
+  "desc": "Si vous avez décidé d'être un justicier assassin furtif noctambule, c'est le bâton qu'il vous faut. Assorti aux regards noirs et profonds, ce bâton possède l'extraordinaire pouvoir magique d'être invisible dans le noir total.",
+  "niv": 195,
+  "type": 4,
+  "icone": 4102
+ },
+ "11931": {
+  "nom": "Griffe de Kolosso",
+  "desc": "Les vieux Frigostiens racontent que pour casser cette griffe, il faut la chauffer à blanc et ensuite rapidement la plonger dans la neige.",
+  "niv": 190,
+  "type": 47,
+  "icone": 47683
+ },
+ "11932": {
+  "nom": "Étoffe de Kolosso",
+  "desc": "Autrefois connu sous le nom de Piautre, Kolosso était réputé pour avoir des poils aussi solides que l'acier. Malheureusement personne n'a jamais trouvé la moindre trace de plomb dans sa cervelle.",
+  "niv": 190,
+  "type": 55,
+  "icone": 55735
+ },
+ "11924": {
+  "nom": "Poil de Blérauve",
+  "desc": "Les poils du Blérauve sont tellement abondants que certains Frigostiens y ont vu une bonne occasion pour remplir des matelas, et par là même, leurs poches. Ils ne sont aujourd'hui plus là pour en parler.",
+  "niv": 180,
+  "type": 54,
+  "icone": 54681
+ },
+ "11930": {
+  "nom": "Omoplate de Blérom",
+  "desc": "Depuis que vous vous êtes assis sur cet os sans faire attention, il porte bien son nom.",
+  "niv": 180,
+  "type": 47,
+  "icone": 47682
+ },
+ "11922": {
+  "nom": "Manubrium de Wolvero",
+  "desc": "Cet os extrêmement solide et résilient est capable de supporter tout le poids de la cage thoracique et des griffes du Wolvero.",
+  "niv": 180,
+  "type": 47,
+  "icone": 47679
+ },
+ "11925": {
+  "nom": "Étoffe de Croleur",
+  "desc": "Cette étoffe est très vaporeuse. Attention à ce qu'elle ne s'évanouisse pas dans les airs.",
+  "niv": 180,
+  "type": 55,
+  "icone": 55734
+ },
+ "11919": {
+  "nom": "Œil de Fleuro",
+  "desc": "Un grand œil humide et tellement mignon... Comment avez-vous pu faire ça à cette pauvre bête ?",
+  "niv": 180,
+  "type": 109,
+  "icone": 109597
+ },
+ "11927": {
+  "nom": "Molaire de Blérice",
+  "desc": "L'un des avantages du Blérice, c'est qu'il peut vous manger et garder l'haleine fraîche malgré tout.",
+  "niv": 180,
+  "type": 47,
+  "icone": 47681
+ },
+ "sa608": "Crocs de verre",
+ "sa624": "Cavernes du Kolosso",
+ "donjon": "Cavernes du Kolosso"
+}

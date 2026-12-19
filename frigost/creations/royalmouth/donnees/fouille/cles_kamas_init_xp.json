@@ -1,0 +1,80 @@
+{
+ "achievementrewards:AchievementRewardData": [
+  "experienceRatio",
+  "kamasRatio",
+  "kamasScaleWithPlayerLevel"
+ ],
+ "breachworldmapcoordinates:BreachWorldMapCoordinateData": [
+  "exploredMapIcon",
+  "unexploredMapIcon"
+ ],
+ "breedlineages:BreedLineageData": [
+  "xpFormulaId"
+ ],
+ "characterxpmappings:CharacterXpMappingData": [
+  "experiencePoints"
+ ],
+ "evolutiveitemtypes:EvolutiveItemTypeData": [
+  "experienceBoost",
+  "experienceByLevel"
+ ],
+ "guildmissionmilestones:GuildMissionMilestoneData": [
+  "xp"
+ ],
+ "guildraids:GuildRaidData": [
+  "maxPlayers"
+ ],
+ "guildraidsgroups:GuildRaidsGroupData": [
+  "maxPlayers"
+ ],
+ "guildraidsladdersrewards:GuildRaidsLaddersRewardData": [
+  "guildExperience"
+ ],
+ "guildraidsrewards:GuildRaidsReward": [
+  "experienceRatio",
+  "kamasRatio"
+ ],
+ "infinitedreamintensities:InfiniteDreamIntensityData": [
+  "xpBonus"
+ ],
+ "items:WeaponData": [
+  "craftXpRatio"
+ ],
+ "items:ItemData": [
+  "craftXpRatio"
+ ],
+ "itemtypes:ItemTypeData": [
+  "craftXpRatio"
+ ],
+ "legendarytreasurehunts:LegendaryTreasureHuntData": [
+  "xpRatio"
+ ],
+ "monsters:MonsterData": [
+  "initiativeBonus",
+  "maxPercentDrop",
+  "mpLostDodge",
+  "paLostDodge",
+  "xp"
+ ],
+ "namingrules:NamingRuleData": [
+  "regexp"
+ ],
+ "queststeprewards:QuestStepRewardData": [
+  "experienceRatio",
+  "kamasRatio",
+  "kamasScaleWithPlayerLevel"
+ ],
+ "rides:RidesData": [
+  "breedingExperienceRewardQuantity"
+ ],
+ "spellbombs:SpellBombData": [
+  "explodSpellId"
+ ],
+ "subareas:SubAreaData": [
+  "exploreAchievementId"
+ ],
+ "worldeventsrewards:WorldEventRewardData": [
+  "experience",
+  "kamas"
+ ]
+}

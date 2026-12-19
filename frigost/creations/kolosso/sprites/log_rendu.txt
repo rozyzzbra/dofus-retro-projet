@@ -1,0 +1,33 @@
+== kolosso
+images : {'static': 72, 'walk': 48, 'run': 34, 'anim0': 43, 'anim1': 62, 'anim2': 46, 'hit': 36, 'die': 58, 'bonus': 36}
+9179.swf 7.9 Mo
+gif 176
+== xa
+images : {'static': 72, 'walk': 14, 'run': 14, 'anim0': 60, 'anim1': 46, 'anim2': 48, 'hit': 36, 'die': 38, 'bonus': 36}
+9180.swf 1.9 Mo
+gif 133
+== blerauve
+images : {'static': 72, 'walk': 48, 'run': 46, 'anim0': 53, 'anim1': 50, 'anim2': 46, 'hit': 14, 'die': 48, 'bonus': 36}
+9173.swf 2.1 Mo
+gif 172
+== blerom
+images : {'static': 72, 'walk': 48, 'run': 46, 'anim0': 55, 'anim1': 55, 'anim2': 60, 'hit': 14, 'die': 46, 'bonus': 36}
+9174.swf 2.5 Mo
+gif 179
+== wolvero
+images : {'static': 72, 'walk': 48, 'run': 36, 'anim0': 41, 'anim1': 41, 'anim2': 46, 'hit': 36, 'die': 36, 'bonus': 36}
+9175.swf 2.2 Mo
+gif 160
+== croleur
+images : {'static': 72, 'walk': 48, 'run': 46, 'anim0': 43, 'anim1': 34, 'anim2': 34, 'hit': 36, 'die': 43, 'bonus': 36}
+9176.swf 1.2 Mo
+gif 166
+== fleuro
+images : {'static': 72, 'walk': 46, 'run': 24, 'anim0': 60, 'anim1': 43, 'anim2': 43, 'hit': 14, 'die': 50, 'bonus': 36}
+9177.swf 3.4 Mo
+gif 156
+== blerice
+images : {'static': 72, 'walk': 48, 'run': 19, 'anim0': 38, 'anim1': 43, 'anim2': 43, 'hit': 36, 'die': 43, 'bonus': 36}
+9178.swf 1.6 Mo
+gif 152
+FINI

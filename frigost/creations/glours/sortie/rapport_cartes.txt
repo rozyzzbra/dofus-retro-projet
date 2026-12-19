@@ -1,0 +1,6 @@
+16020 <- D3 62130696 Première salle            decalage 4, 131 cases marchables, placements 12/12, equipes reliees : oui
+16021 <- D3 62131720 Deuxième salle            decalage 6, 149 cases marchables, placements 12/12, equipes reliees : oui
+16022 <- D3 62132744 Troisième salle           decalage 6, 129 cases marchables, placements 12/12, equipes reliees : oui
+16023 <- D3 62133768 Quatrième salle           decalage 6, 135 cases marchables, placements 12/12, equipes reliees : oui
+16024 <- D3 62134792 Cinquième salle           decalage 6, 138 cases marchables, placements 12/11, equipes reliees : oui
+16025 <- D3 62135816 Chambre du Glourséleste   decalage 6, 148 cases marchables, placements 12/8, equipes reliees : oui
