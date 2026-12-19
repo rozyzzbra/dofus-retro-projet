@@ -1,0 +1,13 @@
+  version_str = config.get_fallback_version()
+  string_version = config.get_fallback_version()
+  version_str = config.get_fallback_version()
+  string_version = config.get_fallback_version()
+1321 ['1321_AnimMarche_1.bin', '1321_AnimMarche_5.bin', '1321_AnimStatique_1.bin', '1321_AnimStatique_5.bin']
+1323 ['1323_AnimMarche_1.bin', '1323_AnimMarche_5.bin', '1323_AnimStatique_1.bin', '1323_AnimStatique_5.bin']
+1324 ['1324_AnimMarche_1.bin', '1324_AnimMarche_5.bin', '1324_AnimStatique_1.bin', '1324_AnimStatique_5.bin']
+1325 ['1325_AnimCourse_to_AnimStatique_1.bin', '1325_AnimCourse_to_AnimStatique_5.bin', '1325_AnimMarche_1.bin', '1325_AnimMarche_5.bin', '1325_AnimMarche_to_AnimStatique_1.bin', '1325_AnimMarche_to_AnimStatique_5.bin', '1325_AnimStatique_1.bin', '1325_AnimStatique_5.bin', '1325_AnimStatique_to_AnimCourse_1.bin', '1325_AnimStatique_to_AnimCourse_5.bin', '1325_AnimStatique_to_AnimMarche_1.bin', '1325_AnimStatique_to_AnimMarche_5.bin']
+1326 ['1326_AnimHitStatique_1.bin', '1326_AnimHitStatique_5.bin', '1326_AnimMarche_1.bin', '1326_AnimMarche_5.bin', '1326_AnimStatique_1.bin', '1326_AnimStatique_5.bin']
+1327 ['1327_AnimMarche_1.bin', '1327_AnimMarche_5.bin', '1327_AnimStatique_1.bin', '1327_AnimStatique_5.bin']
+1328 ['1328_AnimMarche_1.bin', '1328_AnimMarche_5.bin', '1328_AnimStatique_1.bin', '1328_AnimStatique_5.bin']
+1329 ['1329_AnimMarche_1.bin', '1329_AnimMarche_5.bin', '1329_AnimStatique_1.bin', '1329_AnimStatique_5.bin']
+== grolloum

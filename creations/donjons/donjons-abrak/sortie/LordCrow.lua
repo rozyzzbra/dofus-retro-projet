@@ -1,0 +1,2 @@
+-- Bibliotheque du Maitre Corbac, comme Abrak : 8 salles a la suite, Maitre Corbac fixe dans la derniere (9595).
+-- Salles, groupes et sorties : data/AbrakDonjons.lua (genere par creations\donjons\donjons-abrak\generer.py).

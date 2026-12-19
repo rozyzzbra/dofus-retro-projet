@@ -1,0 +1,10 @@
+  16040 : decor peint Dofus 3 -> clips/fonds/16040.swf
+16040 <- D3 57935617 Première salle            decalage 6, 124 cases marchables, placements 10/10, equipes reliees : oui
+  16041 : decor peint Dofus 3 -> clips/fonds/16041.swf
+16041 <- D3 57936641 Deuxième salle            decalage 6, 151 cases marchables, placements 10/10, equipes reliees : oui
+  16042 : decor peint Dofus 3 -> clips/fonds/16042.swf
+16042 <- D3 57937665 Troisième salle           decalage 6, 150 cases marchables, placements 8/8, equipes reliees : oui
+  16043 : decor peint Dofus 3 -> clips/fonds/16043.swf
+16043 <- D3 57938689 Quatrième salle           decalage 6, 162 cases marchables, placements 10/13, equipes reliees : oui
+  16044 : decor peint Dofus 3 -> clips/fonds/16044.swf
+16044 <- D3 57934593 Antre du Grolloum         decalage 6, 127 cases marchables, placements 10/10, equipes reliees : oui

@@ -1,0 +1,135 @@
+4010 Torpillage de glace : 
+  niv 1 : 5 PA, PO 1-1, 2/tour, 1/cible, relance 0, crit 20%
+      [96] #1{{~1~2 à }}#2 dommages Eau 121/140 cibles A
+      [1048] -#1{{~1~2 à -}}#2% PV 50 1 tours cibles A
+      [950] État #3 7 1 tours cibles A,*e56
+     crit [96] #1{{~1~2 à }}#2 dommages Eau 151/170 cibles A
+     crit [1048] -#1{{~1~2 à -}}#2% PV 60 1 tours cibles A
+     crit [950] État #3 7 1 tours cibles A,*e56
+4011 Sondage de Bronze : 
+  niv 1 : 5 PA, PO 1-3, 1/tour, 0/cible, relance 0, crit 20%
+      [97] #1{{~1~2 à }}#2 dommages Terre 101/120 cibles A
+     crit [97] #1{{~1~2 à }}#2 dommages Terre 121/140 cibles A
+4013 Baphe Thysca : 
+  niv 1 : 5 PA, PO 0-0, 0/tour, 0/cible, relance 2, crit 0%
+      [792] #1 4012/1 delai 1 cibles a,A
+      [293] #1 : +#3 dégâts de base 4011/30 1 tours cibles a,A
+4014 Bouche-à-Bouche : 
+  niv 1 : 5 PA, PO 1-6, 0/tour, 0/cible, relance 5, crit 0%
+      [780] Invoque le dernier allié mort avec #1{{~1~2 à }}#2 % de sa v 50 cibles a,A
+4016 Par ici : 
+  niv 1 : 5 PA, PO 1-6, 0/tour, 0/cible, relance 2, crit 0%
+      [1023] Échange de positions (forcé)  cibles A,a
+      [6] Attire de #1 case{{~ps}} 9 cibles A
+      [950] État #3 7 1 tours cibles A
+      [1080] -#1{{~1~2 à -}}#2 PM 4 1 tours cibles A
+      [793] #1 4015/1 delai 1 cibles C
+      [950] État #3 97 1 tours cibles C
+4017 Perforage : 
+  niv 1 : 6 PA, PO 0-0, 1/tour, 0/cible, relance 0, crit 20%
+      [277] Dommages Air : #1{{~1~2 à }}#2% <sprite name="erosion">PV ma 30 cibles A
+     crit [277] Dommages Air : #1{{~1~2 à }}#2% <sprite name="erosion">PV ma 35 cibles A
+4018 Moule Chote : 
+  niv 1 : 4 PA, PO 5-12, 2/tour, 1/cible, relance 0, crit 20%
+      [96] #1{{~1~2 à }}#2 dommages Eau 71/90 cibles a,A
+      [116] -#1{{~1~2 à -}}#2 Portée 3 2 tours cibles a,A
+     crit [96] #1{{~1~2 à }}#2 dommages Eau 91/110 cibles a,A
+     crit [116] -#1{{~1~2 à -}}#2 Portée 3 2 tours cibles a,A
+4019 Tireur Franc : 
+  niv 1 : 4 PA, PO 4-6, 2/tour, 1/cible, relance 0, crit 20%
+      [92] #1{{~1~2 à }}#2 vol Terre 71/90 cibles a,A
+      [5] Repousse de #1 case{{~ps}} 1 cibles a,A
+     crit [92] #1{{~1~2 à }}#2 vol Terre 91/110 cibles a,A
+     crit [5] Repousse de #1 case{{~ps}} 1 cibles a,A
+4021 Campeur et sans reproches : 
+  niv 1 : 4 PA, PO 0-0, 0/tour, 0/cible, relance 3, crit 0%
+      [293] #1 : +#3 dégâts de base 4018/210 1 tours delai 1 cibles a,A
+      [414] #1{{~1~2 à }}#2 Dommage{{~ps}}{{~zs}} Poussée 1000 1 tours delai 1 cibles a,A
+      [792] #1 4020/1/2 cibles a,A
+      [169] -#1{{~1~2 à -}}#2 PM 10 1 tours delai 1 cibles C
+      [5] Repousse de #1 case{{~ps}} 4 cibles A
+4025 K.O : 
+  niv 1 : 1 PA, PO 1-1, 0/tour, 0/cible, relance 0, crit 0%
+      [141] Tue la cible 1 cibles A
+4026 Contre-Courant : 
+  niv 1 : 5 PA, PO 0-0, 0/tour, 0/cible, relance 3, crit 0%
+      [169] -#1{{~1~2 à -}}#2 PM 2 1 tours cibles A
+      [950] État #3 7 2 tours delai 1 cibles A
+4028 Poulpe : Invocation de Poulpor
+  niv 1 : 4 PA, PO 1-63, 0/tour, 0/cible, relance 63, crit 0%
+      [149] Change l'apparence 1115 -1 tours cibles C
+      [181] Invoque : #1 3540/1 cibles a,A
+      [950] État #3 7 -1 tours cibles A
+      [141] Tue la cible 1 delai 11 cibles C
+      [128] #1{{~1~2 à }}#2 PM 1 10 tours cibles C
+      [128] #1{{~1~2 à }}#2 PM 1 10 tours delai 4 cibles C
+      [128] #1{{~1~2 à }}#2 PM 1 10 tours delai 8 cibles C
+      [1045] #1 : relance fixée à #3 <sprite name="tour"> 4029/1 cibles C
+      [1045] #1 : relance fixée à #3 <sprite name="tour"> 4030/2 cibles C
+      [1045] #1 : relance fixée à #3 <sprite name="tour"> 4029/1 delai 2 cibles C
+      [1045] #1 : relance fixée à #3 <sprite name="tour"> 4030/1 delai 3 cibles C
+      [1045] #1 : relance fixée à #3 <sprite name="tour"> 4029/1 delai 4 cibles C
+      [1045] #1 : relance fixée à #3 <sprite name="tour"> 4030/1 delai 5 cibles C
+      [1045] #1 : relance fixée à #3 <sprite name="tour"> 4029/1 delai 6 cibles C
+      [1045] #1 : relance fixée à #3 <sprite name="tour"> 4030/1 delai 7 cibles C
+      [1045] #1 : relance fixée à #3 <sprite name="tour"> 4029/1 delai 8 cibles C
+      [1045] #1 : relance fixée à #3 <sprite name="tour"> 4030/1 delai 9 cibles C
+      [1045] #1 : relance fixée à #3 <sprite name="tour"> 4029/1 delai 10 cibles C
+4029 Lakazam : 
+  niv 1 : 4 PA, PO 6-10, 0/tour, 0/cible, relance 2, crit 0%
+      [1075] Durée des effets : -#1{{~1~2 à -}}#2 1 cibles a,A,*E177
+      [1080] -#1{{~1~2 à -}}#2 PM 3 1 tours cibles a,A,*e177
+      [98] #1{{~1~2 à }}#2 dommages Air 160 cibles a,A,*E177
+4030 Connier : 
+  niv 1 : 4 PA, PO 1-5, 0/tour, 0/cible, relance 2, crit 0%
+      [1075] Durée des effets : -#1{{~1~2 à -}}#2 1 cibles a,A,*E177
+      [1079] -#1{{~1~2 à -}}#2 PA 5 1 tours cibles a,A,*e177
+      [96] #1{{~1~2 à }}#2 dommages Eau 160 cibles a,A,*E177
+4032 Double Tranchant : 
+  niv 1 : 4 PA, PO 1-7, 1/tour, 0/cible, relance 0, crit 0%
+      [1022] Attire de #1 case{{~ps}} (forcé) 6 cibles a,A
+      [1109] Soin : #1{{~1~2 à }}#2% des PV max 25 cibles a,A
+4035 Pince d'or : 
+  niv 1 : 4 PA, PO 1-3, 2/tour, 1/cible, relance 0, crit 20%
+      [92] #1{{~1~2 à }}#2 vol Terre 71/90 cibles a,A
+      [950] État #3 7 1 tours cibles a,A
+     crit [92] #1{{~1~2 à }}#2 vol Terre 91/110 cibles a,A
+     crit [950] État #3 7 1 tours cibles a,A
+4036 Pincendie : 
+  niv 1 : 4 PA, PO 2-5, 2/tour, 1/cible, relance 0, crit 20%
+      [6] Attire de #1 case{{~ps}} 3 cibles a,A
+      [99] #1{{~1~2 à }}#2 dommages Feu 71/90 cibles a,A
+     crit [6] Attire de #1 case{{~ps}} 3 cibles a,A
+     crit [99] #1{{~1~2 à }}#2 dommages Feu 91/110 cibles a,A
+4038 Flou de mer : 
+  niv 1 : 4 PA, PO 0-0, 0/tour, 0/cible, relance 3, crit 0%
+      [792] #1 4037/1/5 cibles a,A
+4040 Maraude à la Joie : 
+  niv 1 : 4 PA, PO 1-3, 2/tour, 1/cible, relance 0, crit 20%
+      [93] #1{{~1~2 à }}#2 vol Air 71/90 cibles a,A
+      [276] Dommages Terre : #1{{~1~2 à }}#2% <sprite name="erosion"> PV 10 cibles a,A
+     crit [93] #1{{~1~2 à }}#2 vol Air 91/110 cibles a,A
+     crit [276] Dommages Terre : #1{{~1~2 à }}#2% <sprite name="erosion"> PV 12 cibles a,A
+4042 Glycol Roulé : 
+  niv 1 : 4 PA, PO 0-0, 1/tour, 0/cible, relance 0, crit 0%
+      [402] Pose un glyphe de fin de tour 4041/1/488 3 tours cibles a,A
+      [94] #1{{~1~2 à }}#2 vol Feu 51/70 cibles A
+4044 Prédateur de gloire : 
+  niv 1 : 4 PA, PO 0-0, 0/tour, 0/cible, relance 3, crit 0%
+      [128] #1{{~1~2 à }}#2 PM 2 2 tours cibles C
+      [792] #1 4043/1/3 cibles C
+4045 Apnée Crochue : 
+  niv 1 : 4 PA, PO 1-1, 2/tour, 1/cible, relance 0, crit 20%
+      [776] #1{{~1~2 à }}#2% Érosion 30 1 tours cibles a,A
+      [96] #1{{~1~2 à }}#2 dommages Eau 101/120 cibles a,A
+     crit [776] #1{{~1~2 à }}#2% Érosion 30 1 tours cibles a,A
+     crit [96] #1{{~1~2 à }}#2 dommages Eau 121/140 cibles a,A
+4046 Gras de marée : 
+  niv 1 : 4 PA, PO 1-6, 2/tour, 1/cible, relance 0, crit 0%
+      [278] Dommages Feu : #1{{~1~2 à }}#2% <sprite name="erosion"> PV m 20 cibles a,A
+      [6] Attire de #1 case{{~ps}} 4 cibles a,A
+      [5] Repousse de #1 case{{~ps}} 4 cibles a,A
+4048 Relou de mer : 
+  niv 1 : 4 PA, PO 0-0, 0/tour, 0/cible, relance 3, crit 0%
+      [792] #1 4047/1 cibles C
+      [414] #1{{~1~2 à }}#2 Dommage{{~ps}}{{~zs}} Poussée 1000 2 tours cibles C

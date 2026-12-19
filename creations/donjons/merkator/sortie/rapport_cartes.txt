@@ -1,0 +1,5 @@
+16200 <- D3 119276033 Première salle            decalage 0, 309 cases marchables, placements 8/8, equipes reliees : oui
+16201 <- D3 119277057 Deuxième salle            decalage 0, 340 cases marchables, placements 8/8, equipes reliees : oui
+16202 <- D3 119278081 Troisième salle           decalage 0, 311 cases marchables, placements 8/8, equipes reliees : oui
+16203 <- D3 119276035 Quatrième salle           decalage 0, 278 cases marchables, placements 8/8, equipes reliees : oui
+16204 <- D3 119277059 Antre de Merkator         decalage 0, 354 cases marchables, placements 11/13, equipes reliees : oui

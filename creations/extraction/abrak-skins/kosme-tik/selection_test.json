@@ -1,0 +1,218 @@
+[
+ {
+  "id": 43748,
+  "t": 16,
+  "g": 50135,
+  "n": "Couronne du Wa Wobot",
+  "type": "chapeau",
+  "key": "16_50135",
+  "atlas_ok": true
+ },
+ {
+  "id": 43934,
+  "t": 16,
+  "g": 16320,
+  "n": "Coiffe de Daïgoro",
+  "type": "chapeau",
+  "key": "16_16320",
+  "atlas_ok": true
+ },
+ {
+  "id": 44277,
+  "t": 16,
+  "g": 40243,
+  "n": "Coiffe de Kanigroula",
+  "type": "chapeau",
+  "key": "16_40243",
+  "atlas_ok": true
+ },
+ {
+  "id": 43609,
+  "t": 17,
+  "g": 17218,
+  "n": "Cape du Boostache",
+  "type": "cape",
+  "key": "17_17218",
+  "atlas_ok": true
+ },
+ {
+  "id": 43747,
+  "t": 17,
+  "g": 50140,
+  "n": "Cape du Wa Wobot",
+  "type": "cape",
+  "key": "17_50140",
+  "atlas_ok": true
+ },
+ {
+  "id": 43957,
+  "t": 17,
+  "g": 40100,
+  "n": "Cape du Temple Pandawa",
+  "type": "cape",
+  "key": "17_40100",
+  "atlas_ok": true
+ },
+ {
+  "id": 44641,
+  "t": 17,
+  "g": 17342,
+  "n": "Cape de la Reine Nyée",
+  "type": "cape",
+  "key": "17_17342",
+  "atlas_ok": true
+ },
+ {
+  "id": 44237,
+  "t": 18,
+  "g": 40237,
+  "n": "Krokille rouge",
+  "type": "familier",
+  "key": "18_40237",
+  "atlas_ok": true
+ },
+ {
+  "id": 44239,
+  "t": 18,
+  "g": 40240,
+  "n": "Krokille noir",
+  "type": "familier",
+  "key": "18_40240",
+  "atlas_ok": true
+ },
+ {
+  "id": 18660,
+  "t": 82,
+  "g": 82084,
+  "n": "Coupe de Dragokart",
+  "type": "bouclier",
+  "key": "82_82084",
+  "atlas_ok": true
+ },
+ {
+  "id": 18692,
+  "t": 82,
+  "g": 82167,
+  "n": "Bouclier précieux",
+  "type": "bouclier",
+  "key": "82_82167",
+  "atlas_ok": true
+ },
+ {
+  "id": 18694,
+  "t": 82,
+  "g": 82165,
+  "n": "Roncier",
+  "type": "bouclier",
+  "key": "82_82165",
+  "atlas_ok": true
+ },
+ {
+  "id": 18695,
+  "t": 82,
+  "g": 82164,
+  "n": "La Rondelle",
+  "type": "bouclier",
+  "key": "82_82164",
+  "atlas_ok": true
+ },
+ {
+  "id": 18696,
+  "t": 82,
+  "g": 82159,
+  "n": "Ambrouclier",
+  "type": "bouclier",
+  "key": "82_82159",
+  "atlas_ok": true
+ },
+ {
+  "id": 18698,
+  "t": 82,
+  "g": 82148,
+  "n": "Bouclier du serrurier",
+  "type": "bouclier",
+  "key": "82_82148",
+  "atlas_ok": true
+ },
+ {
+  "id": 18699,
+  "t": 82,
+  "g": 82149,
+  "n": "Carapar",
+  "type": "bouclier",
+  "key": "82_82149",
+  "atlas_ok": true
+ },
+ {
+  "id": 18701,
+  "t": 82,
+  "g": 82151,
+  "n": "Sept ans de malheur",
+  "type": "bouclier",
+  "key": "82_82151",
+  "atlas_ok": true
+ },
+ {
+  "id": 18702,
+  "t": 82,
+  "g": 82152,
+  "n": "Détourné ",
+  "type": "bouclier",
+  "key": "82_82152",
+  "atlas_ok": true
+ },
+ {
+  "id": 18703,
+  "t": 82,
+  "g": 82160,
+  "n": "Bivalve",
+  "type": "bouclier",
+  "key": "82_82160",
+  "atlas_ok": true
+ },
+ {
+  "id": 18709,
+  "t": 82,
+  "g": 82161,
+  "n": "Bouclier à hélice",
+  "type": "bouclier",
+  "key": "82_82161",
+  "atlas_ok": true
+ },
+ {
+  "id": 18711,
+  "t": 82,
+  "g": 82162,
+  "n": "Bouclier cubiste",
+  "type": "bouclier",
+  "key": "82_82162",
+  "atlas_ok": true
+ },
+ {
+  "id": 18712,
+  "t": 82,
+  "g": 82163,
+  "n": "Bouclier alvéolé ",
+  "type": "bouclier",
+  "key": "82_82163",
+  "atlas_ok": true
+ },
+ {
+  "id": 18715,
+  "t": 82,
+  "g": 82156,
+  "n": "Bouclier du Stalak",
+  "type": "bouclier",
+  "key": "82_82156",
+  "atlas_ok": true
+ },
+ {
+  "id": 18718,
+  "t": 82,
+  "g": 82157,
+  "n": "Bouclier du Cycloïde",
+  "type": "bouclier",
+  "key": "82_82157",
+  "atlas_ok": true
+ }
+]

@@ -1,0 +1,1213 @@
+﻿id;date;zone_officielle;actives;marchables;fond;fond_ok;musique;exterieur;sols_manquants;objets_manquants;compatible
+0;2608032336;;479;479;0;oui;0;oui;;;oui
+1;kenzhu;Dimension MJ / le cube MJ;479;479;0;oui;0;oui;;;oui
+2;00000;Amakna / //Amakna;479;475;51;oui;0;non;;;oui
+17;2609151720;Plaine de Cania / Kolizéum;479;182;0;oui;0;oui;725 726 727;;non
+18;2609151720;Plaine de Cania / Kolizéum;479;178;0;oui;0;oui;728 729 730;;non
+93;2608051155;Incarnam / Départ;479;204;585;oui;0;oui;;9951;non
+94;2608051156;Incarnam / Départ;479;195;585;oui;0;oui;;9951 9952;non
+95;2608051156;Incarnam / Départ;479;199;585;oui;0;oui;;9951;non
+96;2608051156;Incarnam / Départ;479;225;585;oui;0;oui;;9951;non
+97;2608052329;Amakna / //Amakna;479;191;585;oui;0;oui;;9951 9952;non
+1412;0504060940;;49;22;0;oui;115;non;;;oui
+1425;0407221634;;77;36;0;oui;115;non;;;oui
+1426;0407221638;;77;35;0;oui;115;non;;;oui
+1427;0407221649;;77;40;0;oui;115;non;;;oui
+1428;0511151837;;78;38;0;oui;115;non;;;oui
+1486;AME;Amakna / //Amakna;479;185;71;oui;0;non;;;oui
+1487;AME;Amakna / //Amakna;833;220;0;oui;0;non;;;oui
+1849;0602231332;;126;46;0;oui;40;non;;;oui
+1874;0505020934;;172;60;0;oui;115;non;;;oui
+2190;0604241756;;479;348;114;oui;118;oui;;;oui
+4075;0505020905;;159;106;0;oui;115;non;;;oui
+4076;0505020904;;197;167;0;oui;115;non;;;oui
+4084;0504191243;;479;326;56;oui;0;oui;;;oui
+4113;0603271107;Plaine de Cania / Forêt de Cania;479;352;71;oui;118;oui;;;oui
+4175;0504070926;Plaine de Cania / Forêt de Cania;217;136;0;oui;118;non;;;oui
+4176;0510251516;Plaine de Cania / Forêt de Cania;247;165;0;oui;118;non;;;oui
+4803;0504190937;Plaine de Cania / Cimetière de Bonta;479;284;114;oui;118;oui;;;oui
+4904;0601191019;Plaine de Cania / Cimetière de Bonta;216;127;0;oui;118;non;;;oui
+5059;0504141628;;57;35;0;oui;0;non;;;oui
+5083;0504141150;;56;35;0;oui;0;non;;;oui
+5084;0504141629;;101;60;0;oui;0;non;;;oui
+5086;0504141633;;101;67;0;oui;0;non;;;oui
+5087;0504141150;;55;27;0;oui;0;non;;;oui
+5107;0504181410;;100;79;0;oui;0;non;;;oui
+5114;0504141147;;100;69;0;oui;0;non;;;oui
+5115;0504141148;;100;80;0;oui;0;non;;;oui
+5689;0504291100;;131;87;0;oui;116;non;;;oui
+5699;0601191018;Plaine de Cania / Cimetière de Bonta;40;27;0;oui;118;non;;;oui
+6176;0505201114;;126;27;0;oui;0;non;;;oui
+6177;0505201114;;113;22;0;oui;0;non;;;oui
+6179;0505021118;;132;28;0;oui;0;oui;;;oui
+6180;0505021449;;112;37;0;oui;0;non;;;oui
+6182;0505021120;;120;26;0;oui;0;non;;;oui
+6183;0505021122;;136;30;0;oui;0;non;;;oui
+6184;0505021112;;118;38;0;oui;0;non;;;oui
+6186;0505021121;;129;27;0;oui;0;non;;;oui
+6187;0510211611;;109;44;0;oui;0;non;;;oui
+6189;0505021115;;106;42;0;oui;0;non;;;oui
+6192;0505021123;;79;28;0;oui;0;non;;;oui
+6193;0505021125;;107;46;0;oui;0;non;;;oui
+6304;0505021108;;113;22;0;oui;0;non;;;oui
+6715;0510211600;;305;147;0;oui;117;non;;;oui
+6718;0605040926;;479;310;71;oui;0;oui;;;oui
+6724;0506081043;;479;477;212;oui;0;oui;;;oui
+6865;0507041746;;479;369;0;oui;0;oui;;;oui
+6870;0604241304;;479;479;230;oui;0;oui;;;oui
+6872;0604241304;;479;476;0;oui;0;oui;;;oui
+6873;0604241304;;479;476;0;oui;0;oui;;;oui
+6874;0604241305;;479;307;71;oui;0;oui;;;oui
+7168;0511161123;;479;357;71;oui;0;oui;;;oui
+7169;0511161124;;479;397;0;oui;0;oui;;;oui
+7279;0510131137;;479;419;0;oui;115;non;;;oui
+7284;0509201144;;479;396;188;oui;0;oui;;;oui
+7287;0509271157;;479;399;71;oui;0;oui;;;oui
+7500;0604261230;;479;388;71;oui;0;non;;;oui
+7517;0510101440;;479;419;230;oui;0;oui;;;oui
+7540;0511161116;;227;227;0;oui;0;oui;;;oui
+7541;0511161058;;227;227;0;oui;0;oui;;;oui
+7567;0510171355;;479;479;0;oui;0;oui;;;oui
+7585;0511161113;;102;45;0;oui;115;non;;;oui
+7586;0511161115;;119;44;0;oui;115;non;;;oui
+7587;0511161115;;72;25;0;oui;115;non;;;oui
+7588;0511161113;;72;22;0;oui;115;non;;;oui
+7589;0511161113;;72;22;0;oui;115;non;;;oui
+7590;0511161113;;64;24;0;oui;115;non;;;oui
+7591;0511161112;;72;22;0;oui;115;non;;;oui
+7592;0511161112;;132;53;0;oui;115;non;;;oui
+7593;0511161112;;132;54;0;oui;115;non;;;oui
+7594;0511161111;;99;41;0;oui;115;non;;;oui
+7597;0511161110;;68;23;0;oui;115;non;;;oui
+7787;0601191021;;180;153;0;oui;0;non;;;oui
+7797;0606261124;;479;479;0;oui;0;oui;;;oui
+7824;0511291829;;479;479;0;oui;0;oui;;;oui
+7825;0511291829;;479;479;0;oui;0;oui;;;oui
+7827;0512070939;;5;5;0;oui;0;oui;;;oui
+7828;0512070953;;5;5;0;oui;0;oui;;;oui
+7848;0512161008;;479;479;71;oui;0;oui;;;oui
+7849;0512161008;;479;479;71;oui;0;oui;;;oui
+7854;0602221731;;479;419;230;oui;0;oui;;;oui
+7859;0601091802;;220;168;0;oui;0;non;;;oui
+7860;0604250934;;479;157;0;oui;0;non;;;oui
+7861;0601061902;;125;69;0;oui;0;non;;;oui
+7862;0601061804;;220;168;0;oui;0;non;;;oui
+7863;0601061805;;220;168;0;oui;0;non;;;oui
+7864;0601091719;;88;49;0;oui;0;non;;;oui
+7865;0601091720;;88;49;0;oui;0;non;;;oui
+7866;0601091718;;90;49;0;oui;0;non;;;oui
+7867;0601091721;;90;49;0;oui;0;non;;;oui
+7868;0601091718;;220;168;0;oui;0;non;;;oui
+7869;0601091719;;220;168;0;oui;0;non;;;oui
+7870;0601091720;;220;168;0;oui;0;non;;;oui
+7871;0601091721;;220;168;0;oui;0;non;;;oui
+7872;0601091749;;220;168;0;oui;0;non;;;oui
+7873;0601091753;;220;168;0;oui;0;non;;;oui
+7874;0601091756;;220;168;0;oui;0;non;;;oui
+7875;0601091800;;220;168;0;oui;0;non;;;oui
+7876;0601091800;;220;168;0;oui;0;non;;;oui
+7877;0601091759;;220;168;0;oui;0;non;;;oui
+7878;0601091804;;220;168;0;oui;0;non;;;oui
+7879;0601111546;;479;479;0;oui;0;oui;;;oui
+7880;0601191001;;479;478;261;oui;0;non;;;oui
+7881;0601181634;;479;369;253;oui;0;oui;;;oui
+7886;0601191632;;479;419;0;oui;0;oui;;;oui
+8013;0602161622;;479;361;71;oui;0;oui;;;oui
+8178;0601201757;;479;467;0;oui;0;oui;;;oui
+8183;0601231457;;479;479;0;oui;0;oui;;;oui
+8188;0601231826;;479;469;0;oui;0;oui;;;oui
+8189;0602231135;;75;27;0;oui;0;non;;;oui
+8190;0602231135;;75;26;0;oui;0;non;;;oui
+8191;0602231135;;75;23;0;oui;0;non;;;oui
+8192;0602080948;;479;74;0;oui;0;oui;;;oui
+8193;0601251441;;479;475;0;oui;0;oui;;;oui
+8194;0602231134;;79;24;0;oui;0;non;;;oui
+8197;0602231133;;167;75;0;oui;0;non;;;oui
+8198;0602231133;;111;41;0;oui;0;non;;;oui
+8280;0602101009;;479;428;268;oui;0;oui;;;oui
+8281;0602101217;;479;477;283;oui;0;oui;;;oui
+8283;0602101527;;479;446;0;oui;0;oui;;;oui
+8284;0602131421;;479;477;0;oui;123;oui;;;oui
+8287;0602131609;;479;472;0;oui;0;oui;;;oui
+8288;0602231807;Pandala Neutre / Grenier-Cachot de Pandala Air;479;62;0;oui;123;non;;;oui
+8299;0602161230;;479;479;268;oui;0;oui;;;oui
+8301;0612061548;;479;479;284;oui;0;oui;;;oui
+8363;0603081606;;479;136;0;oui;123;non;;;oui
+8374;0602231110;;119;43;0;oui;0;non;;;oui
+8382;0612141229;;479;306;73;oui;116;non;;;oui
+8474;0603311758;;479;296;268;oui;117;non;;;oui
+8476;0602281410;;286;111;0;oui;116;non;;;oui
+8481;0602271408;;479;327;73;oui;116;non;;;oui
+8483;0602271410;;479;303;73;oui;116;non;;;oui
+8485;0608281041;;479;300;73;oui;116;non;;;oui
+8486;0602221048;;479;293;268;oui;123;oui;;;oui
+8488;0609051742;;479;308;268;oui;117;non;;;oui
+8491;0603311758;;479;303;268;oui;117;non;;;oui
+8492;0607281639;;479;307;268;oui;117;non;;;oui
+8532;0603091020;;1105;965;0;oui;0;oui;;;oui
+8533;0603091217;;1105;999;0;oui;0;oui;;;oui
+8535;0603091217;;1105;971;0;oui;0;oui;;;oui
+8537;0604131448;;1105;1030;0;oui;0;oui;;;oui
+8720;0608111509;;479;300;0;oui;0;non;;;oui
+8728;0606061820;;479;321;284;oui;0;oui;;;oui
+8766;0606221142;;479;422;71;oui;0;oui;;;oui
+8985;0607240935;Montagne des Koalaks / Lacs enchantés;479;198;71;oui;126;oui;;;oui
+9176;0504061231;;796;468;71;oui;116;oui;;;oui
+9293;0505231705;;796;591;71;oui;116;oui;;;oui
+9371;0612011206;Le labyrinthe du Dragon Cochon / //Labyrinthe du Dragon Cochon;479;186;0;oui;0;non;;;oui
+9372;0612011217;Le labyrinthe du Dragon Cochon / //Labyrinthe du Dragon Cochon;479;191;0;oui;0;non;;;oui
+9373;0612011214;Le labyrinthe du Dragon Cochon / //Labyrinthe du Dragon Cochon;479;150;0;oui;0;non;;;oui
+9374;0612011209;Le labyrinthe du Dragon Cochon / //Labyrinthe du Dragon Cochon;479;186;0;oui;0;non;;;oui
+9375;0612011442;Le labyrinthe du Dragon Cochon / //Labyrinthe du Dragon Cochon;479;184;0;oui;0;non;;;oui
+9376;0612011443;Le labyrinthe du Dragon Cochon / //Labyrinthe du Dragon Cochon;479;184;0;oui;0;non;;;oui
+9377;0612011425;Le labyrinthe du Dragon Cochon / //Labyrinthe du Dragon Cochon;479;184;0;oui;0;non;;;oui
+9378;0612071543;Le labyrinthe du Dragon Cochon / //Labyrinthe du Dragon Cochon;479;184;0;oui;0;non;;;oui
+9379;0612011434;Le labyrinthe du Dragon Cochon / //Labyrinthe du Dragon Cochon;479;184;0;oui;0;non;;;oui
+9380;0612011236;Le labyrinthe du Dragon Cochon / //Labyrinthe du Dragon Cochon;479;191;0;oui;0;non;;;oui
+9381;0612011410;Le labyrinthe du Dragon Cochon / //Labyrinthe du Dragon Cochon;479;191;0;oui;0;non;;;oui
+9382;0612011416;Le labyrinthe du Dragon Cochon / //Labyrinthe du Dragon Cochon;479;191;0;oui;0;non;;;oui
+9383;0612011447;Le labyrinthe du Dragon Cochon / //Labyrinthe du Dragon Cochon;479;191;0;oui;0;non;;;oui
+9384;0612011440;Le labyrinthe du Dragon Cochon / //Labyrinthe du Dragon Cochon;479;191;0;oui;0;non;;;oui
+9385;0612011554;Le labyrinthe du Dragon Cochon / //Labyrinthe du Dragon Cochon;479;150;0;oui;0;non;;;oui
+9386;0612081454;Le labyrinthe du Dragon Cochon / //Labyrinthe du Dragon Cochon;479;150;0;oui;0;non;;;oui
+9387;0612011413;Le labyrinthe du Dragon Cochon / //Labyrinthe du Dragon Cochon;479;149;0;oui;0;non;;;oui
+9388;0612071544;Le labyrinthe du Dragon Cochon / //Labyrinthe du Dragon Cochon;479;152;0;oui;0;non;;;oui
+9389;0612181814;Le labyrinthe du Dragon Cochon / //Labyrinthe du Dragon Cochon;479;151;0;oui;0;non;;;oui
+9390;0612011229;Le labyrinthe du Dragon Cochon / //Labyrinthe du Dragon Cochon;479;186;0;oui;0;non;;;oui
+9391;0612011406;Le labyrinthe du Dragon Cochon / //Labyrinthe du Dragon Cochon;479;186;0;oui;0;non;;;oui
+9392;0612011420;Le labyrinthe du Dragon Cochon / //Labyrinthe du Dragon Cochon;479;186;0;oui;0;non;;;oui
+9393;0612011432;Le labyrinthe du Dragon Cochon / //Labyrinthe du Dragon Cochon;479;186;0;oui;0;non;;;oui
+9394;0612011448;Le labyrinthe du Dragon Cochon / //Labyrinthe du Dragon Cochon;479;186;0;oui;0;non;;;oui
+9718;0610041623;;479;206;0;oui;0;oui;;;oui
+9719;0611061745;;479;419;268;oui;0;oui;;;oui
+9720;0610050957;;479;419;268;oui;0;oui;;;oui
+9721;0611061745;;479;419;268;oui;0;oui;;;oui
+9722;0611061746;;479;419;268;oui;0;oui;;;oui
+9861;0611071628;;479;479;0;oui;0;oui;;;oui
+9892;0609111012;;479;340;71;oui;0;oui;;;oui
+9980;0612111732;;479;155;0;oui;0;non;;;oui
+10033;AME;;479;339;341;oui;0;non;;;oui
+10034;AME;;479;339;341;oui;0;non;;;oui
+10035;AME;;479;206;341;oui;0;non;;;oui
+10036;AME;;479;332;341;oui;0;non;;;oui
+10123;0612062049;;479;370;71;oui;115;oui;;;oui
+10128;0612081140;;479;381;73;oui;116;non;;;oui
+10130;0612130947;;479;460;341;oui;0;oui;;;oui
+10350;0703091025;;479;376;441;oui;0;non;;;oui
+10366;0703261157;;479;479;1;oui;0;oui;;;oui
+10367;0704041529;;479;479;289;oui;0;oui;;;oui
+10372;0704031034;;479;210;0;oui;0;oui;;;oui
+10416;0704191703;;479;424;445;oui;0;oui;;;oui
+10536;0705021203;;479;419;411;oui;0;oui;;;oui
+10538;0705021204;;479;419;411;oui;0;oui;;;oui
+10539;0705021205;;479;419;411;oui;0;oui;;;oui
+10543;0705021206;;479;419;411;oui;0;oui;;;oui
+10545;0705021207;;479;419;411;oui;0;oui;;;oui
+10546;0705021207;;479;419;411;oui;0;oui;;;oui
+10551;0705021209;;479;419;411;oui;0;oui;;;oui
+10553;0705021210;;479;419;411;oui;0;oui;;;oui
+10555;0705021210;;479;419;411;oui;0;oui;;;oui
+10562;0705021213;;479;419;411;oui;0;oui;;;oui
+10567;0705021215;;479;419;411;oui;0;oui;;;oui
+10568;0705021215;;479;419;411;oui;0;oui;;;oui
+10656;0705021505;;479;419;411;oui;0;oui;;;oui
+10657;0705021506;;479;419;411;oui;0;oui;;;oui
+10658;0705021506;;479;419;411;oui;0;oui;;;oui
+10659;0705021507;;479;419;411;oui;0;oui;;;oui
+10660;0705021508;;479;419;411;oui;0;oui;;;oui
+10661;0705021508;;479;419;411;oui;0;oui;;;oui
+10663;0705021509;;479;419;411;oui;0;oui;;;oui
+10665;0705021509;;479;419;411;oui;0;oui;;;oui
+10666;0705021510;;479;419;411;oui;0;oui;;;oui
+10668;0705021510;;479;419;411;oui;0;oui;;;oui
+10670;0705021511;;479;419;411;oui;0;oui;;;oui
+10671;0705021511;;479;419;411;oui;0;oui;;;oui
+10673;0705021512;;479;419;411;oui;0;oui;;;oui
+10675;0705021512;;479;419;411;oui;0;oui;;;oui
+10681;0705021515;;479;419;411;oui;0;oui;;;oui
+10682;0705021515;;479;419;411;oui;0;oui;;;oui
+10694;0705071701;;479;419;113;oui;0;oui;;;oui
+10785;0705041452;;479;79;411;oui;0;oui;;;oui
+10786;0705041608;;479;419;113;oui;0;oui;;;oui
+10787;0705071019;;479;419;113;oui;0;oui;;;oui
+10788;0705071019;;479;419;113;oui;0;oui;;;oui
+10789;0705091045;;479;201;113;oui;0;oui;;;oui
+10792;0705091037;;479;266;113;oui;0;oui;;;oui
+10793;0705091038;;479;303;113;oui;0;oui;;;oui
+10794;0705091039;;479;235;113;oui;0;oui;;;oui
+10795;0705091040;;479;220;113;oui;0;oui;;;oui
+10796;0705091040;;479;274;113;oui;0;oui;;;oui
+10797;0705071024;;479;419;113;oui;0;oui;;;oui
+10798;0705091042;;479;151;113;oui;0;oui;;;oui
+10799;0705091043;;479;212;113;oui;0;oui;;;oui
+14000;AMESSS;Cimes de Cania / Hall des Valeureux;479;151;633;oui;0;non;;;oui
+14002;AMESSS;Cimes de Cania / Hall des Valeureux;479;119;584;oui;130;non;;;oui
+15151;LDCS1;Le labyrinthe du Dragon Cochon / //Labyrinthe du Dragon Cochon;479;159;0;oui;0;non;;;oui
+15152;LDCS2;Le labyrinthe du Dragon Cochon / //Labyrinthe du Dragon Cochon;479;132;0;oui;17;non;;;oui
+15153;LDCS3;Le labyrinthe du Dragon Cochon / //Labyrinthe du Dragon Cochon;479;110;0;oui;17;non;;;oui
+15154;LDCS4;Le labyrinthe du Dragon Cochon / //Labyrinthe du Dragon Cochon;479;152;0;oui;17;non;;;oui
+15155;LDCS5;Le labyrinthe du Dragon Cochon / //Labyrinthe du Dragon Cochon;479;142;0;oui;17;non;;;oui
+15156;LDCS6;Le labyrinthe du Dragon Cochon / //Labyrinthe du Dragon Cochon;479;151;0;oui;17;non;;;oui
+15157;LDCS7;Le labyrinthe du Dragon Cochon / //Labyrinthe du Dragon Cochon;479;145;0;oui;17;non;;;oui
+15158;LDCS8;Le labyrinthe du Dragon Cochon / //Labyrinthe du Dragon Cochon;479;119;0;oui;17;non;;;oui
+15159;LDCS9;Le labyrinthe du Dragon Cochon / //Labyrinthe du Dragon Cochon;479;115;0;oui;17;non;;;oui
+15160;LDCSS;Le labyrinthe du Dragon Cochon / //Labyrinthe du Dragon Cochon;479;127;0;oui;17;non;;;oui
+15161;LDCSP;Le labyrinthe du Dragon Cochon / //Labyrinthe du Dragon Cochon;479;19;0;oui;34;non;;;oui
+16500;AME;;479;148;2039;NON;275;oui;2036 2037 2038;12004 12007;non
+16501;AME;;479;142;2040;NON;275;oui;2036 2037 2038;12005;non
+16502;AME;;479;149;1939;NON;275;oui;2036 2037 2038;12002 12005;non
+16503;AME;;479;232;2041;NON;275;oui;2036;;non
+16504;AME;;479;95;2042;NON;275;oui;;;non
+17205;17110011;Amakna / //Amakna;479;84;0;oui;0;non;;9856 9857 9858 9859 9860 9861 9862 9863 9864 9865 9866;non
+17206;AME;Amakna / //Amakna;479;109;0;oui;0;non;721;9860 9863 9865 9867 9868 9869;non
+17207;AME;Amakna / //Amakna;479;98;0;oui;0;non;721;9858 9859 9864 9865 9867 9869 9870 9871 9872;non
+17208;AME;Amakna / //Amakna;479;108;0;oui;0;non;;9862 9873 9874 9875;non
+17209;AME;Amakna / //Amakna;479;93;0;oui;0;non;;9858 9859 9860 9861 9863 9865 9870 9876 9877 9878;non
+17301;AME;Forêt des Abraknydes / Antre de la Reine Nyée;479;102;0;oui;273;non;;;oui
+17302;AME;Forêt des Abraknydes / Antre de la Reine Nyée;479;74;0;oui;273;non;;;oui
+17303;AME;Forêt des Abraknydes / Antre de la Reine Nyée;479;89;0;oui;273;non;;;oui
+17304;AME;Forêt des Abraknydes / Antre de la Reine Nyée;479;124;0;oui;273;non;;;oui
+17305;AME;Forêt des Abraknydes / Antre de la Reine Nyée;479;152;0;oui;273;non;;16380;non
+19292;Nowel3;Zone arctique / L'île de Nowel;479;139;341;oui;10;non;;;oui
+19293;Nowel3;Zone arctique / L'île de Nowel;479;314;341;oui;10;non;;;oui
+19294;AME;Zone arctique / L'île de Nowel;479;123;0;oui;128;non;;;oui
+19295;AME;Zone arctique / L'île de Nowel;479;150;0;oui;128;non;;;oui
+19296;AME;Zone arctique / L'île de Nowel;479;207;0;oui;128;non;;;oui
+19297;AMES;Zone arctique / L'île de Nowel;479;291;0;oui;128;non;;;oui
+20000;31122019;Amakna / //Amakna;479;183;1001;NON;0;non;;;non
+20200;Interieur_1;;479;419;9006;NON;0;non;;9007;non
+20425;DELLTUSS;Ile d'Otomaï / Ascension;479;121;0;oui;0;non;;;oui
+21210;AME;Le labyrinthe du Minotoror / Le labyrinthe du Minotoror;479;164;0;oui;9;non;;;oui
+21211;Totror2;Le labyrinthe du Minotoror / Le labyrinthe du Minotoror;479;95;0;oui;9;non;;;oui
+21212;Totror3;Le labyrinthe du Minotoror / Le labyrinthe du Minotoror;479;158;0;oui;9;non;;;oui
+21213;Totror4;Le labyrinthe du Minotoror / Le labyrinthe du Minotoror;479;146;0;oui;9;non;;;oui
+22390;DELLTUSSSA;Amakna / //Amakna;796;189;230;oui;0;non;;;oui
+22400;DELLTUS;Amakna / //Amakna;796;519;73;oui;0;non;;;oui
+22410;DELLTUSSS;Amakna / //Amakna;479;53;567;oui;0;non;;;oui
+22450;DELLTUS;Amakna / //Amakna;796;51;71;oui;0;non;;;oui
+22716;5425897724;Amakna / //Amakna;479;127;0;oui;0;non;703;9233 9234 9235 9236 9237 9238 9239 9244 9245;non
+24700;DELLTUS;;479;419;19999;NON;0;non;;;non
+24701;DELLTUS;;796;252;0;oui;0;non;;;oui
+24702;DELLTUS;;479;218;433;oui;0;non;;;oui
+24703;DELLTUS;;479;185;433;oui;0;non;;;oui
+25000;06122019;Ligue d'Osatopia / //Hall de la Ligue;479;245;0;oui;0;non;1485 1489 1490 1491;13126 13136 13139 13140 13145 13147 13149 13150 13151 13152 13153 13157;non
+25001;AME;Ligue d'Osatopia / //Hall de la Ligue;479;278;0;oui;0;non;1485 1490;13137 13139 13140 13142 13144 13145 13149 13151 13152 13153 13159 13160 13161 13162 13164 13165 13166 13167;non
+25002;AME;Ligue d'Osatopia / //Hall de la Ligue;479;200;0;oui;0;non;1485 1490;13137 13138 13139 13151 13152 13153 13160 13161 13163 13164 13166 13168 13172 13173 13174 13175;non
+25003;AME;Ligue d'Osatopia / //Hall de la Ligue;479;184;0;oui;0;non;1485 1490;13139 13142 13144 13150 13151 13152 13153 13158 13159 13160 13161 13163 13164 13165 13168 13169 13171 13174 13175 13176;non
+25004;AME;Ligue d'Osatopia / //Hall de la Ligue;479;184;0;oui;0;non;1485 1490;13139 13142 13144 13150 13151 13152 13153 13158 13159 13160 13161 13163 13164 13165 13168 13169 13171 13174 13175 13176;non
+25005;AME;Ligue d'Osatopia / //Hall de la Ligue;479;171;0;oui;0;non;1485 1490;13125 13136 13140 13145 13151 13160 13161 13162 13163 13164 13165 13166 13167 13174 13175 13176;non
+25006;AME;Ligue d'Osatopia / //Hall de la Ligue;479;171;0;oui;0;non;1485 1490;13125 13136 13140 13145 13151 13160 13161 13162 13163 13164 13165 13166 13167 13174 13175 13176;non
+25007;AME;Pandala Neutre / Sanctuaire de Pandala;479;93;260;oui;0;non;;;oui
+25008;AME;Pandala Neutre / Sanctuaire de Pandala;479;116;283;oui;0;non;;;oui
+25009;AME;Pandala Neutre / Sanctuaire de Pandala;479;185;283;oui;0;non;;;oui
+25015;AME;Refuge / //Chambre;479;275;411;oui;0;non;;;oui
+25016;AME;Refuge / //Chambre;479;313;411;oui;150;non;;;oui
+25017;AME;Tainéla / //Arène de Tainela;479;313;71;oui;0;non;;;oui
+25018;AME;Tainéla / //Arène de Tainela;479;313;71;oui;150;non;;;oui
+25019;AME;Lande de Sidimote / //Arène de Sidimote;479;283;71;oui;0;non;;;oui
+25020;AME;Plaine de Cania / //Arène de Cania;479;360;71;oui;150;non;;;oui
+25021;AME;Plaine de Cania / //Arène de Cania;479;379;71;oui;150;non;;;oui
+25022;AME;Tainéla / //Arène de Tainela;479;329;71;oui;150;non;;;oui
+25023;AME;Tainéla / //Arène de Tainela;479;293;71;oui;150;non;;;oui
+25024;AME;Lande de Sidimote / //Arène de Sidimote;479;296;71;oui;150;non;;;oui
+25025;AME;Plaine de Cania / //Arène de Cania;479;303;71;oui;0;non;;;oui
+25026;AME;Plaine de Cania / //Arène de Cania;479;247;71;oui;150;non;;;oui
+25027;AME;Tainéla / //Arène de Tainela;479;328;71;oui;150;non;;;oui
+25028;AME;Tainéla / //Arène de Tainela;479;313;71;oui;150;non;;;oui
+25029;AME;Lande de Sidimote / //Arène de Sidimote;479;271;71;oui;0;non;;;oui
+25030;AME;Sufokia / //Arène de Sufokia;479;281;71;oui;150;non;;;oui
+25031;AME;Sufokia / //Arène de Sufokia;479;233;71;oui;150;non;;;oui
+25032;AME;Pandala Terre / //Arène de Pandala;479;398;71;oui;150;non;;;oui
+25033;AME;Pandala Terre / //Arène de Pandala;479;378;71;oui;150;non;;;oui
+25034;AME;Pandala Terre / //Arène de Pandala;479;268;71;oui;150;non;;;oui
+25035;AME;Sufokia / //Arène de Sufokia;479;231;71;oui;0;non;;;oui
+25036;AME;Sufokia / //Arène de Sufokia;479;204;71;oui;150;non;;;oui
+25037;AME;Pandala Terre / //Arène de Pandala;479;315;71;oui;0;non;;;oui
+25038;AME;Pandala Terre / //Arène de Pandala;479;290;71;oui;150;non;;;oui
+25039;AME;Pandala Terre / //Arène de Pandala;479;234;71;oui;150;non;;;oui
+25040;AME;Tainéla / //Arène de Tainela;479;120;71;oui;150;non;;;oui
+25041;AME;Sufokia / //Arène de Sufokia;479;119;0;oui;150;non;;;oui
+25042;AME;Sufokia / //Arène de Sufokia;479;80;0;oui;150;non;;;oui
+25043;AME;Sufokia / //Arène de Sufokia;479;103;0;oui;150;non;;;oui
+25044;AME;Sufokia / //Arène de Sufokia;479;148;0;oui;150;non;;;oui
+25045;AME;Sufokia / //Arène de Sufokia;479;154;0;oui;150;non;;;oui
+25046;AME;Tainéla / //Arène de Tainela;479;105;0;oui;150;non;;;oui
+25047;AME;Tainéla / //Arène de Tainela;479;93;0;oui;150;non;;;oui
+25048;AME;Tainéla / //Arène de Tainela;479;30;0;oui;150;non;;;oui
+25049;AME;Tainéla / //Arène de Tainela;479;95;0;oui;150;non;;;oui
+25050;AME;Tainéla / //Arène de Tainela;479;110;0;oui;150;non;;;oui
+25051;AME;Tainéla / //Arène de Tainela;363;55;0;oui;150;non;;;oui
+25052;AME;Tainéla / //Arène de Tainela;363;50;0;oui;150;non;;;oui
+25053;AME;Tainéla / //Arène de Tainela;363;45;0;oui;150;non;;;oui
+25054;AME;Tainéla / //Arène de Tainela;479;76;0;oui;150;non;;;oui
+25055;AME;Plaine de Cania / //Arène de Cania;284;46;0;oui;150;non;;;oui
+25056;AME;Plaine de Cania / //Arène de Cania;363;52;0;oui;150;non;;;oui
+25057;AME;Sufokia / //Arène de Sufokia;284;55;0;oui;150;non;;;oui
+25058;AME;Pandala Terre / //Arène de Pandala;479;47;0;oui;150;non;;;oui
+25059;AME;Tainéla / //Arène de Tainela;363;51;0;oui;150;non;;;oui
+25060;AME;Amakna / //Arène du Village;479;239;411;oui;150;non;;;oui
+25061;AME;Montagne des Koalaks / //Arène de la Forêt de Kaliptus;479;177;0;oui;150;non;;;oui
+25062;AME;;479;129;71;oui;150;non;;;oui
+25063;AME;Amakna / //Arène de la fôret maléfique;479;130;71;oui;150;non;;;oui
+25064;AME;Ligue d'Osatopia / //Ligue d'Osatopia;479;205;0;oui;0;non;;;oui
+25065;AME;Ligue d'Osatopia / //Maître de la Ligue;479;126;71;oui;150;non;;;oui
+25066;AME;Tainéla / //Arène de Tainela;479;93;0;oui;0;non;;;oui
+25100;DELLTUS;;479;214;0;oui;0;non;;;oui
+25101;DELLTUS;;479;219;0;oui;0;non;;;oui
+25102;DELLTUS;;479;244;0;oui;0;non;;;oui
+25103;DELLTUS;;479;235;0;oui;0;non;;;oui
+25104;AME;;479;243;0;oui;0;non;;;oui
+25105;DELLTUS;;479;214;0;oui;0;non;;;oui
+25106;DELLTUS;;479;219;0;oui;0;non;;;oui
+25107;DELLTUS;;479;244;0;oui;0;non;;;oui
+25108;DELLTUS;;479;235;0;oui;0;non;;;oui
+25109;DELLTUS;;479;243;0;oui;0;non;;;oui
+25110;AME;Astrub / Champs d'Astrub;479;57;0;oui;0;non;;;oui
+25111;AME;Plaine de Cania / Les Champs de Cania;479;68;0;oui;0;non;;;oui
+25112;AME;Brâkmar / //Brâkmar;479;76;0;oui;0;non;;;oui
+25113;AME;Astrub / Forêt d'Astrub;479;57;0;oui;0;non;;;oui
+25114;AME;Amakna / //Amakna;479;57;0;oui;0;non;;;oui
+25115;AME;Astrub / Cité d'Astrub;479;57;0;oui;0;non;;;oui
+25116;AME;Astrub / Cité d'Astrub;479;57;0;oui;0;non;;;oui
+25117;AME;Astrub / Cité d'Astrub;479;57;0;oui;0;non;;;oui
+25118;AME;Astrub / Cité d'Astrub;479;57;0;oui;0;non;;;oui
+25119;AME;Plaine de Cania / //Plaine de Cania;479;68;0;oui;0;non;;;oui
+25120;AME;Bonta / Quartier des Boulangers;479;68;0;oui;0;non;;;oui
+25121;AME;Bonta / //Bonta;479;68;0;oui;0;non;;;oui
+25122;AME;Bonta / Quartier des Forgerons;479;68;0;oui;0;non;;;oui
+25123;AME;Bonta / Quartier des Bouchers;479;68;0;oui;0;non;;;oui
+25124;AME;Bonta / //Bonta;479;68;0;oui;0;non;;;oui
+25125;AME;Brâkmar / //Brâkmar;479;76;0;oui;0;non;;;oui
+25126;AME;Brâkmar / //Brâkmar;479;76;0;oui;0;non;;;oui
+25127;AME;Brâkmar / //Brâkmar;479;76;0;oui;0;non;;;oui
+25128;AME;Brâkmar / //Brâkmar;479;76;0;oui;0;non;;;oui
+25129;AME;Brâkmar / //Brâkmar;479;76;0;oui;0;non;;;oui
+25130;AME;Bonta / //Bonta;479;68;0;oui;0;non;;;oui
+25131;AME;Amakna / //Amakna;479;76;0;oui;0;non;;;oui
+25132;AME;Amakna / Nid du Kwakwa;479;158;441;oui;0;non;;;oui
+25133;AME;Amakna / Nid du Kwakwa;479;144;441;oui;0;non;;;oui
+25134;AME;Amakna / Nid du Kwakwa;479;151;441;oui;0;non;;;oui
+25135;AME;Amakna / Nid du Kwakwa;479;118;441;oui;0;non;;;oui
+25136;AME;Amakna / Nid du Kwakwa;479;146;441;oui;0;non;;9279;non
+25137;AME;Amakna / Nid du Kwakwa;479;146;441;oui;0;non;;9279;non
+25138;AME;Amakna / La montagne des Craqueleurs;479;212;71;oui;0;non;;;oui
+25139;AME;Bonta / //Bonta;479;68;0;oui;0;non;;;oui
+25140;AME;Plaine de Cania / Plaines Rocheuses;479;234;212;oui;0;non;;;oui
+25141;AME;Plaine de Cania / Plaines Rocheuses;479;200;212;oui;0;non;;;oui
+25142;AME;Plaine de Cania / Plaines Rocheuses;479;202;212;oui;0;non;;;oui
+25143;AME;Plaine de Cania / Plaines Rocheuses;479;191;0;oui;0;non;;;oui
+25144;AME;Plaine de Cania / Plaines Rocheuses;479;130;212;oui;0;non;;13201 13202 13203 13204;non
+25145;AME;Plaine de Cania / Plaines Rocheuses;479;130;212;oui;0;non;;13201 13202 13203 13204;non
+25148;AME;;479;176;105;oui;0;non;;;oui
+25149;AME;Amakna / //Amakna;479;176;260;oui;0;non;;;oui
+25150;AME;Amakna / Le village;479;170;1;oui;0;non;;;oui
+25151;AME;Amakna / //Amakna;796;325;2405;NON;0;non;;;non
+25152;AME;Amakna / Le village;479;194;71;oui;0;non;;;oui
+25153;AME;Foire du Trool / Gladiatrool;796;284;0;oui;0;non;;;oui
+25154;AME;Foire du Trool / Gladiatrool;796;284;0;oui;122;non;;;oui
+25155;AME;Foire du Trool / Gladiatrool;796;284;0;oui;122;non;;;oui
+25156;AME;Foire du Trool / Gladiatrool;796;284;0;oui;122;non;;;oui
+25159;AME;Amakna / //Amakna;479;177;71;oui;0;non;;;oui
+25160;AMEE;Ligue d'Osatopia / //Pantheon;479;193;71;oui;0;non;;13809 13812 13819 13821 13827 13831 13860 13922;non
+25161;AME;Ligue d'Osatopia / //Pantheon;479;224;71;oui;0;non;;13800 13803 13811 13814 13818 13821 13828 13829 13831;non
+25162;AME;Tainéla / //Maître de Tainela;479;186;71;oui;0;non;;13806 13809 13810 13815 13816 13817 13819 13820 13825 13829 13830;non
+25163;AME;Tainéla / //Maître de Tainela;479;348;71;oui;0;non;;13811 13818 13819 13827 13830 13831;non
+25164;AME;Tainéla / //Maître de Tainela;479;138;71;oui;0;non;;13801 13806 13809 13810 13820 13828 13831;non
+25165;AME;Tainéla / //Maître de Tainela;479;312;71;oui;0;non;;13803 13809 13811 13813 13814 13817 13818 13819 13820 13832 13836 13838;non
+25166;AME;Tainéla / //Maître de Tainela;479;177;71;oui;0;non;;13806 13810 13814 13818 13819 13835 13838;non
+25167;AME;Lande de Sidimote / //Maître de Sidimote;479;199;71;oui;0;non;;13809 13814 13817 13819 13820 13821 13825 13830 13831 13834 13835 13836 13841;non
+25168;AME;Lande de Sidimote / //Maître de Sidimote;479;266;71;oui;0;non;;13807 13813 13814 13818 13819 13820 13821 13828 13831 13835 13837 13844 13851 13856 13859;non
+25169;AME;Lande de Sidimote / //Maître de Sidimote;479;387;71;oui;0;non;;13809 13814 13815 13818 13820 13821 13830 13837 13856 13858 13859 13860;non
+25170;AME;Lande de Sidimote / //Maître de Sidimote;479;221;71;oui;0;non;;13806 13814 13818 13819 13820 13821 13823 13828 13831 13835 13836 13844 13852 13859;non
+25171;AME;Lande de Sidimote / //Maître de Sidimote;479;239;71;oui;0;non;;13801 13809 13817 13819 13820 13830 13831 13832 13836 13838 13851 13860;non
+25172;AME;Lande de Sidimote / //Maître de Sidimote;479;293;71;oui;0;non;;13810 13814 13820 13833 13835 13838 13856 13860;non
+25173;AME;Ligue d'Osatopia / //Pantheon;479;327;71;oui;0;non;;13814 13821 13826 13830 13831 13832 13837 13838 13844 13845 13846 13856 13860;non
+25174;AME;Ligue d'Osatopia / //Pantheon;479;161;71;oui;0;non;;13800 13817 13818 13820 13821 13828 13831 13838 13856 13859 13860;non
+25175;AME;Tainéla / //Maître de Tainela;479;317;71;oui;0;non;;13811 13814 13815 13819 13821 13828 13830 13831 13834 13838 13842 13843 13860;non
+25176;AME;Ligue d'Osatopia / //Pantheon;479;347;71;oui;0;non;;13809 13814 13820 13821 13824 13828 13830 13831 13837 13839 13844 13859 13860;non
+25177;AME;Ligue d'Osatopia / //Pantheon;479;350;71;oui;0;non;;13811 13814 13815 13819 13820 13826 13828 13830 13831 13836 13845 13856 13859 13860;non
+25178;AME;Ligue d'Osatopia / //Pantheon;479;157;71;oui;0;non;;13806 13808 13810 13814 13817 13820 13821 13822 13825 13830 13831 13835 13838 13844 13860;non
+25179;AME;Tainéla / //Maître de Tainela;479;169;0;oui;0;non;1523 1524 1525;13806 13818 13860 13862 13863 13866 13889 13890 13893 13894 13895 13898 13900 13920;non
+25180;AME;Tainéla / //Maître de Tainela;479;138;0;oui;0;non;1523 1524 1525;13863 13864 13865 13866 13880 13891 13892 13893 13896 13897 13900 13903 13907 13914 13920 13921 13922 13923 13925 13929 13930 13932;non
+25181;AME;Tainéla / //Maître de Tainela;479;86;0;oui;0;non;1523;13860 13864 13881 13882 13885 13896 13897 13904 13911 13913 13918 13920 13922 13923 13924 13929 13932;non
+25182;AMEE;Tainéla / //Maître de Tainela;479;138;0;oui;0;non;1523 1524 1525;13862 13863 13865 13866 13875 13883 13884 13886 13892 13893 13894 13895 13896 13900 13906 13914 13920 13922 13926 13930 13931;non
+25183;AME;Tainéla / //Maître de Tainela;479;177;0;oui;0;non;1523 1524 1525;13860 13865 13866 13879 13880 13881 13883 13884 13891 13893 13895 13897 13900 13910 13914 13915 13917 13922 13923 13925 13926 13927 13928 13929 13930 13931 13932;non
+25184;AME;Tainéla / //Maître de Tainela;479;177;0;oui;0;non;1523 1524 1525;13860 13865 13866 13879 13880 13881 13883 13884 13891 13893 13895 13897 13900 13910 13914 13915 13917 13922 13923 13925 13926 13927 13928 13929 13930 13931 13932;non
+25185;AME;Tainéla / //Maître de Tainela;479;169;0;oui;0;non;1523 1524 1525;13806 13818 13860 13862 13863 13866 13889 13890 13893 13894 13895 13898 13900 13920;non
+25186;AME;Tainéla / //Maître de Tainela;479;138;0;oui;0;non;1523 1524 1525;13863 13864 13865 13866 13880 13891 13892 13893 13896 13897 13900 13903 13907 13914 13920 13921 13922 13923 13925 13929 13930 13932;non
+25187;AME;Tainéla / //Maître de Tainela;479;86;0;oui;0;non;1523;13860 13864 13881 13882 13885 13896 13897 13904 13911 13913 13918 13920 13922 13923 13924 13929 13932;non
+25188;AMEE;Tainéla / //Maître de Tainela;479;138;0;oui;0;non;1523 1524 1525;13862 13863 13865 13866 13875 13883 13884 13886 13892 13893 13894 13895 13896 13900 13906 13914 13920 13922 13926 13930 13931;non
+25189;AME;Tainéla / //Maître de Tainela;479;177;0;oui;0;non;1523 1524 1525;13860 13865 13866 13879 13880 13881 13883 13884 13891 13893 13895 13897 13900 13910 13914 13915 13917 13922 13923 13925 13926 13927 13928 13929 13930 13931 13932;non
+25190;AME;Tainéla / //Maître de Tainela;479;177;0;oui;0;non;1523 1524 1525;13860 13865 13866 13879 13880 13881 13883 13884 13891 13893 13895 13897 13900 13910 13914 13915 13917 13922 13923 13925 13926 13927 13928 13929 13930 13931 13932;non
+25191;AME;Tainéla / //Maître de Tainela;479;169;0;oui;0;non;1523 1524 1525;13806 13818 13860 13862 13863 13866 13889 13890 13893 13894 13895 13898 13900 13920;non
+25192;AME;Tainéla / //Maître de Tainela;479;138;0;oui;0;non;1523 1524 1525;13863 13864 13865 13866 13880 13891 13892 13893 13896 13897 13900 13903 13907 13914 13920 13921 13922 13923 13925 13929 13930 13932;non
+25193;AME;Tainéla / //Maître de Tainela;479;86;0;oui;0;non;1523;13860 13864 13881 13882 13885 13896 13897 13904 13911 13913 13918 13920 13922 13923 13924 13929 13932;non
+25194;AMEE;Tainéla / //Maître de Tainela;479;138;0;oui;0;non;1523 1524 1525;13862 13863 13865 13866 13875 13883 13884 13886 13892 13893 13894 13895 13896 13900 13906 13914 13920 13922 13926 13930 13931;non
+25195;AME;Tainéla / //Maître de Tainela;479;177;0;oui;0;non;1523 1524 1525;13860 13865 13866 13879 13880 13881 13883 13884 13891 13893 13895 13897 13900 13910 13914 13915 13917 13922 13923 13925 13926 13927 13928 13929 13930 13931 13932;non
+25196;AME;Tainéla / //Maître de Tainela;479;177;0;oui;0;non;1523 1524 1525;13860 13865 13866 13879 13880 13881 13883 13884 13891 13893 13895 13897 13900 13910 13914 13915 13917 13922 13923 13925 13926 13927 13928 13929 13930 13931 13932;non
+25197;AMEE;Lande de Sidimote / //Maître de Sidimote;479;120;0;oui;0;non;1523;13864 13873 13874 13875 13881 13882 13883 13884 13886 13890 13891 13892 13895 13920 13926 13929 13932;non
+25208;AME;;479;255;2413;NON;0;non;;13573 13579 13581 13582 13583 13584 13586 13595 13596 13597 13598 13600 13601 13602 13604 13605 13606 13607 13614 13618 13619 13656 13657 13658 13663;non
+25218;AME;;479;244;2413;NON;0;non;1530;13510 13511 13512 13513 13514 13516 13517 13518 13520 13521 13522 13524 13528 13529 13530 13531 13532 13533 13536 13537 13539 13540 13543 13544 13685;non
+25300;AME;Foire du Trool / //Foire du Trool;796;197;0;oui;0;non;;;oui
+25400;AME;L'île de Moon / Le bateau pirate;479;194;0;oui;0;non;;;oui
+25401;AME;L'île de Moon / Le bateau pirate;479;194;0;oui;0;non;;;oui
+25402;AME;Plaine de Cania / Kolizéum;479;117;0;oui;0;non;;;oui
+25403;AME;Plaine de Cania / Kolizéum;479;120;0;oui;0;non;;;oui
+25404;AME;Plaine de Cania / Kolizéum;479;113;0;oui;0;non;;;oui
+25405;0610191452;Donjon des Tofus / //Donjon des Tofus;479;74;0;oui;0;non;;;oui
+25406;AME;Astrub / Cité d'Astrub;479;57;0;oui;0;non;;;oui
+25407;AME;Amakna / La forêt maléfique;479;253;0;oui;0;non;;;oui
+25408;AME;Amakna / La forêt maléfique;479;231;0;oui;0;non;;;oui
+25409;AME;Amakna / La forêt maléfique;479;195;0;oui;0;non;;;oui
+25410;AME;Amakna / La forêt maléfique;479;225;0;oui;0;non;;;oui
+25411;AME;Amakna / La forêt maléfique;479;235;0;oui;0;non;;;oui
+25412;AME;Amakna / La forêt maléfique;479;235;0;oui;0;non;;;oui
+25415;AME;Pandala Terre / Village du Pichon Frétillant;479;195;260;oui;0;non;;14170 14171 14172 14173 14174 14175;non
+25416;AME;Pandala Terre / Village du Pichon Frétillant;479;142;260;oui;0;non;;14007 14170 14171 14172 14173 14174 14176 14177;non
+25417;AME;Pandala Terre / Village du Pichon Frétillant;479;142;260;oui;0;non;;14170 14172 14173 14174 14176;non
+25418;DAIG;Pandala Terre / Village du Pichon Frétillant;479;202;260;oui;0;non;;14171 14172 14173 14175 14176;non
+25419;AME;Pandala Terre / Village du Pichon Frétillant;479;214;260;oui;0;non;;14170 14172 14173 14174 14175;non
+25420;AME;Pandala Terre / Village du Pichon Frétillant;479;205;260;oui;0;non;;14172 14173 14174 14176;non
+25421;AME;Pandala Terre / Village du Pichon Frétillant;479;264;260;oui;0;non;;14170 14171 14172 14173 14174 14176;non
+25422;AME;Pandala Terre / Village du Pichon Frétillant;479;291;71;oui;0;non;;14170 14173 14174 14175 14176;non
+25423;AME;Pandala Terre / Village du Pichon Frétillant;479;227;260;oui;0;non;;14170 14171 14174;non
+25424;AME;Pandala Terre / Village du Pichon Frétillant;479;115;260;oui;0;non;;14171 14173 14174 14176;non
+25425;AME;Pandala Terre / Village du Pichon Frétillant;479;205;260;oui;0;non;;14170 14171 14172 14173 14174 14176;non
+25426;AME;Pandala Terre / Village du Pichon Frétillant;479;191;260;oui;0;non;;14170 14171 14172 14173 14174 14176;non
+25427;AMEEE;Pandala Terre / Repaire frétillant;479;121;0;oui;0;non;;;oui
+25428;AME;Pandala Terre / Repaire frétillant;479;119;0;oui;0;non;;13142 13147 13149 13153 14173 14174;non
+25429;AMEE;Pandala Terre / Repaire frétillant;479;80;0;oui;0;non;;;oui
+25430;AMEE;Pandala Terre / Repaire frétillant;479;94;0;oui;0;non;;;oui
+25431;AMEEE;Pandala Terre / Repaire frétillant;479;147;0;oui;0;non;;;oui
+25432;AMEE;Pandala Terre / Village du Pichon Frétillant;479;147;0;oui;0;non;;;oui
+25435;AME;Amakna / //Amakna;796;378;71;oui;0;non;;;oui
+25436;AME;Foire du Trool / Maison Fantôme;479;158;0;oui;0;non;;;oui
+25437;AME;Foire du Trool / Maison Fantôme;479;155;0;oui;0;non;;;oui
+25438;AME;Foire du Trool / Maison Fantôme;479;158;0;oui;0;non;;;oui
+25439;AME;Foire du Trool / Maison Fantôme;479;121;0;oui;0;non;;;oui
+25440;AME;Foire du Trool / Maison Fantôme;479;182;0;oui;0;non;;;oui
+25441;AME;Amakna / La forêt maléfique;796;351;0;oui;0;non;;;oui
+25442;AME;Foire du Trool / //Foire du Trool;479;203;0;oui;0;non;;;oui
+25443;AME;Amakna / La forêt maléfique;479;203;0;oui;0;non;;;oui
+25444;AME;Amakna / La forêt maléfique;796;351;0;oui;0;non;;;oui
+25450;AME;Amakna / //Amakna;479;156;0;oui;0;non;;;oui
+25451;AME;Amakna / //Amakna;479;133;0;oui;0;non;;;oui
+25452;AME;Amakna / //Amakna;479;193;0;oui;0;non;;;oui
+25453;AME;Amakna / //Amakna;479;193;0;oui;0;non;;;oui
+25500;AME;Pandala Neutre / l'île de Grobe (Péki Garou);479;166;0;oui;0;non;;;oui
+25501;0701202555;;479;178;581;oui;120;non;;;oui
+25502;0701202555;Astrub / Donjon Ensablé;479;178;581;oui;120;non;;;oui
+25503;0701202555;Tainéla / Donjon des Bouftous;479;125;581;oui;120;non;;;oui
+25504;0701202555;Donjon des Tofus / //Donjon des Tofus;479;125;581;oui;120;non;;;oui
+25505;0701202555;Donjon des Scarafeuilles / //Donjon des Scarafeuilles;479;180;0;oui;120;non;;;oui
+25506;0701202555;Donjon des Craqueleurs / //Donjon des Craqueleurs;479;180;0;oui;120;non;;;oui
+25508;blop;Plaine de Cania / Donjon des Blops;479;265;71;oui;0;non;;;oui
+25509;blop;Plaine de Cania / Donjon des Blops;479;265;71;oui;0;non;;;oui
+25510;blop;Plaine de Cania / Donjon des Blops;479;265;71;oui;0;non;;;oui
+25512;0612071702;Amakna / //La gelaxième dimension (royale);479;246;71;oui;115;oui;;;oui
+25513;0612071702;Amakna / //La gelaxième dimension (royale);479;246;71;oui;115;oui;;;oui
+25514;0612071702;Amakna / //La gelaxième dimension (royale);479;246;71;oui;115;oui;;;oui
+25515;0612071702;Amakna / //La gelaxième dimension (royale);479;246;71;oui;115;oui;;;oui
+25516;0612071636;Pandala Donjon / Caverne des Bulbes;479;259;0;oui;123;non;;;oui
+25517;0612071658;Amakna / Donjon des Larves;479;243;0;oui;115;non;;;oui
+25519;07021917501;Donjon Abraknyde / //Donjon Abraknyde;479;373;114;oui;0;non;;;oui
+25520;0704111512;Amakna / La forêt maléfique;479;389;0;oui;119;oui;;;oui
+25521;0708131143;Ile d'Otomaï / Cale de l'arche d'Otomaï;479;171;0;oui;0;non;;;oui
+25524;0611081012;La bibliothèque du Maître Corbac / La bibliothèque du Maître Corbac;479;317;172;oui;0;non;;;oui
+25525;0612071639;Caverne du Koulosse / //Caverne du Koulosse;479;231;0;oui;0;non;;;oui
+25526;0706131721;Amakna / //Amakna;479;317;172;oui;0;non;;;oui
+25527;0612071624;L'île de Moon / La jungle profonde de Moon;479;341;0;oui;120;oui;;;oui
+25529;0702121419;Bonta / Donjon des Rats de Bonta;479;171;284;oui;131;non;;;oui
+25532;0612071626;Donjon des Tofus / //Donjon des Tofus;479;239;0;oui;0;non;;;oui
+25536;0603271512;Pandala Donjon / Repaire des Pandikazes;479;96;283;oui;125;non;;;oui
+25539;0702121414;Amakna / Donjon des Rats du Château d'Amakna;479;287;188;oui;131;non;;;oui
+25540;0702191751;Donjon Abraknyde / //Donjon Abraknyde;479;354;114;oui;0;non;;;oui
+25544;0612071646;Lande de Sidimote / Donjon du Bworker;288;151;0;oui;119;non;;;oui
+25545;0701041451;Pandala Donjon / Donjon des Firefoux;479;212;284;oui;123;non;;;oui
+25550;0701202555;L'île de Moon / Village Kanniboul;479;178;581;oui;120;non;;;oui
+25551;0701202555;L'île de Moon / Village Kanniboul;479;178;581;oui;120;non;;;oui
+25552;0701202555;L'île de Moon / Village Kanniboul;479;202;0;oui;0;non;;;oui
+25553;0701202555;L'île de Moon / Village Kanniboul;479;125;581;oui;120;non;;;oui
+25554;0701202555;L'île de Moon / Village Kanniboul;479;180;0;oui;120;non;;;oui
+25555;0701202555;L'île de Moon / Village Kanniboul;479;180;0;oui;120;non;;;oui
+26000;Miht;Amakna / //Amakna;479;264;341;oui;0;non;;;oui
+26010;AME;Vulkania / Vulkania;479;234;411;oui;0;non;;;oui
+26011;AME;Vulkania / Vulkania;479;47;411;oui;0;non;;;oui
+26012;AME;Vulkania / Vulkania;479;380;411;oui;0;non;;;oui
+26013;AME;Vulkania / Vulkania;479;205;411;oui;0;non;;;oui
+26014;AME;Vulkania / Vulkania;479;306;411;oui;0;non;;;oui
+26015;AME;Vulkania / Vulkania;479;298;411;oui;0;non;;;oui
+26016;AME;Vulkania / Vulkania;479;242;411;oui;0;non;;;oui
+26017;AME;Vulkania / Vulkania;479;299;71;oui;0;non;;;oui
+26018;AME;Vulkania / Vulkania;479;297;411;oui;0;non;;;oui
+26019;AME;Vulkania / Vulkania;479;111;411;oui;0;non;;;oui
+26020;AME;Vulkania / Vulkania;479;272;411;oui;0;non;;;oui
+26021;AME;Vulkania / Vulkania;479;258;411;oui;0;non;;;oui
+26022;AME;Vulkania / Vulkania;479;211;411;oui;0;non;;;oui
+26025;AME;;479;188;71;oui;0;non;;;oui
+26026;AME;;479;124;71;oui;0;non;;;oui
+26027;AME;;479;160;71;oui;0;non;;;oui
+26028;AME;;479;129;0;oui;0;non;;12000 12001 12003 12022;non
+26029;AME;;479;53;0;oui;0;non;;12000 12001 12002 12003 12004 12005 12007 12009 12010 12013 12014 12015 12016 12022 12023 12024 12029 12035 12036 12037;non
+26030;06122021;Zone arctique / Le donjon de Nowel;479;190;0;oui;0;non;;;oui
+26050;AME;Amakna / //Amakna;796;235;56;oui;0;non;;;oui
+26052;AME;Pandala Neutre / Village de Pandala;479;142;260;oui;123;non;;;oui
+26053;AME;Amakna / Le marécage;479;145;113;oui;118;non;;;oui
+26054;AME;Amakna / Le marécage;479;198;113;oui;0;non;;;oui
+26055;AME;Amakna / Le marécage;479;213;113;oui;118;non;;;oui
+26056;AME;Amakna / Le marécage;479;204;113;oui;118;non;;;oui
+26057;AME;Amakna / Le marécage;479;162;113;oui;118;non;;;oui
+26058;AME;;479;162;113;oui;115;non;;;oui
+26059;AME;Lande de Sidimote / Cimetière des Torturés;479;340;188;oui;119;non;;;oui
+26060;AME;Ile d'Otomaï / Jungle obscure;796;209;612;oui;0;non;;;oui
+26061;AME;Foire du Trool / //Foire du Trool;479;247;630;oui;119;non;;;oui
+26400;DELLTUS;Pandala Neutre / Sanctuaire de Pandala;479;231;253;oui;0;non;;;oui
+26401;DELLTUS;Pandala Neutre / Sanctuaire de Pandala;479;274;253;oui;0;non;;;oui
+26402;DELLTUS;Pandala Neutre / Sanctuaire de Pandala;479;227;253;oui;0;non;;;oui
+26403;DELLTUS;Pandala Neutre / Sanctuaire de Pandala;479;275;253;oui;0;non;;;oui
+26404;DELLTUS;Pandala Neutre / Sanctuaire de Pandala;479;213;253;oui;0;non;;;oui
+26405;DELLTUS;Pandala Neutre / Sanctuaire de Pandala;479;213;253;oui;0;non;;;oui
+26406;DELLTUS;Pandala Neutre / Sanctuaire de Pandala;479;213;253;oui;0;non;;;oui
+26504;0612071628;Donjon des Tofus / //Donjon des Tofus;479;247;0;oui;0;non;;;oui
+26506;0610091135;Donjon des Craqueleurs / //Donjon des Craqueleurs;479;107;212;oui;0;non;;;oui
+26512;0612071702;Amakna / //La gelaxième dimension (royale);479;246;71;oui;115;oui;;;oui
+26513;0612071702;Amakna / //La gelaxième dimension (royale);479;246;71;oui;115;oui;;;oui
+26514;0612071702;Amakna / //La gelaxième dimension (royale);479;246;71;oui;115;oui;;;oui
+26515;0612071702;Amakna / //La gelaxième dimension (royale);479;246;71;oui;115;oui;;;oui
+26516;0612071636;Pandala Donjon / Caverne des Bulbes;479;259;0;oui;123;non;;;oui
+26517;0612071658;Amakna / Donjon des Larves;479;243;0;oui;115;non;;;oui
+26519;0702191750;Donjon Abraknyde / //Donjon Abraknyde;479;373;114;oui;0;non;;;oui
+26520;0704111512;Amakna / La forêt maléfique;479;389;0;oui;119;oui;;;oui
+26521;0708131143;Ile d'Otomaï / Cale de l'arche d'Otomaï;479;171;0;oui;0;non;;;oui
+26524;0611081012;La bibliothèque du Maître Corbac / La bibliothèque du Maître Corbac;479;317;172;oui;0;non;;;oui
+26525;0612071639;Caverne du Koulosse / //Caverne du Koulosse;479;231;0;oui;0;non;;;oui
+26527;0612071624;L'île de Moon / La jungle profonde de Moon;479;341;0;oui;120;oui;;;oui
+26529;0702121419;Bonta / Donjon des Rats de Bonta;479;171;284;oui;131;non;;;oui
+26532;0612071626;Donjon des Tofus / //Donjon des Tofus;479;239;0;oui;0;non;;;oui
+26536;0603271512;Pandala Donjon / Repaire des Pandikazes;479;96;283;oui;125;non;;;oui
+26539;0702121414;Amakna / Donjon des Rats du Château d'Amakna;479;287;188;oui;131;non;;;oui
+26540;0702191751;Donjon Abraknyde / //Donjon Abraknyde;479;354;114;oui;0;non;;;oui
+26544;0612071646;Lande de Sidimote / Donjon du Bworker;288;151;0;oui;119;non;;;oui
+26545;0701041451;Pandala Donjon / Donjon des Firefoux;479;212;284;oui;123;non;;;oui
+27000;5608976548;Ligue d'Osatopia / //Ligue d'Osatopia;479;142;0;oui;0;non;;9026 9027 9028 9029;non
+27001;8567854932;Ligue d'Osatopia / //Ligue d'Osatopia;479;419;0;oui;0;non;;9036;non
+27002;8564201598;Ligue d'Osatopia / //Ligue d'Osatopia;479;419;0;oui;0;non;;9036;non
+27003;ByDelltus;Ligue d'Osatopia / //Ligue d'Osatopia;796;306;0;oui;0;non;;;oui
+27004;9852365478;Ligue d'Osatopia / //Ligue d'Osatopia;479;48;0;oui;0;non;;9034 9035 9085;non
+27005;4521458796;Ligue d'Osatopia / //Ligue d'Osatopia;479;42;0;oui;0;non;;9034 9035 9047;non
+27006;7845698756;Ligue d'Osatopia / //Ligue d'Osatopia;479;41;0;oui;0;non;;9034 9035 9047;non
+27007;ByDelltus;Ligue d'Osatopia / //Ligue d'Osatopia;796;306;0;oui;0;non;;;oui
+27008;ByDelltus;Ligue d'Osatopia / //Ligue d'Osatopia;796;306;0;oui;0;non;;;oui
+27009;ByDelltus;Ligue d'Osatopia / //Ligue d'Osatopia;796;306;0;oui;0;non;;;oui
+27010;ByDelltus;Ligue d'Osatopia / //Ligue d'Osatopia;796;306;0;oui;0;non;;;oui
+27011;ByDelltus;Ligue d'Osatopia / //Ligue d'Osatopia;796;306;0;oui;0;non;;;oui
+27012;ByDelltus;Ligue d'Osatopia / //Ligue d'Osatopia;796;306;0;oui;0;non;;;oui
+27013;ByDelltus;Ligue d'Osatopia / //Ligue d'Osatopia;796;306;0;oui;0;non;;;oui
+27014;ByDelltus;Ligue d'Osatopia / //Ligue d'Osatopia;796;306;0;oui;0;non;;;oui
+27015;ByDelltus;Ligue d'Osatopia / //Ligue d'Osatopia;796;306;0;oui;0;non;;;oui
+27016;ByDelltus;Ligue d'Osatopia / //Ligue d'Osatopia;796;306;0;oui;0;non;;;oui
+27017;ByDelltus;Ligue d'Osatopia / //Ligue d'Osatopia;796;306;0;oui;0;non;;;oui
+27018;ByDelltus;Ligue d'Osatopia / //Ligue d'Osatopia;796;306;0;oui;0;non;;;oui
+27019;2546895247;Ligue d'Osatopia / //Ligue d'Osatopia;479;118;0;oui;210;non;;9021 9022 9059 9066;non
+27020;9578532657;Ligue d'Osatopia / //Ligue d'Osatopia;479;120;0;oui;210;non;;9021 9022 9060 9066;non
+27021;9856248579;Ligue d'Osatopia / //Ligue d'Osatopia;479;119;0;oui;210;non;;9021 9022 9061 9066;non
+27022;7854662598;Ligue d'Osatopia / //Ligue d'Osatopia;479;118;0;oui;210;non;;9021 9022 9062 9066;non
+27023;7854986542;Ligue d'Osatopia / //Ligue d'Osatopia;479;191;0;oui;208;non;;9021 9022 9063;non
+27024;ByDelltus;Ligue d'Osatopia / //Ligue d'Osatopia;796;306;0;oui;0;non;;;oui
+27025;ByDelltus;Ligue d'Osatopia / //Ligue d'Osatopia;796;306;0;oui;0;non;;;oui
+27026;ByDelltus;Ligue d'Osatopia / //Ligue d'Osatopia;796;306;0;oui;0;non;;;oui
+27027;ByDelltus;Ligue d'Osatopia / //Ligue d'Osatopia;796;306;0;oui;0;non;;;oui
+27028;ByDelltus;Ligue d'Osatopia / //Ligue d'Osatopia;796;306;0;oui;0;non;;;oui
+27029;ByDelltus;Ligue d'Osatopia / //Ligue d'Osatopia;796;306;0;oui;0;non;;;oui
+27030;ByDelltus;Ligue d'Osatopia / //Ligue d'Osatopia;796;306;0;oui;0;non;;;oui
+27031;AME;Amakna / La forêt maléfique;796;351;0;oui;0;non;;;oui
+27032;AME;Amakna / La forêt maléfique;796;351;0;oui;0;non;;;oui
+27033;AME;Amakna / La forêt maléfique;796;351;0;oui;0;non;;;oui
+27034;AME;Amakna / La forêt maléfique;796;351;0;oui;0;non;;;oui
+27035;AME;Ile d'Otomaï / Ascension;796;351;0;oui;0;non;;;oui
+27036;AME;Amakna / La forêt maléfique;796;351;0;oui;0;non;;;oui
+27037;AME;Amakna / La forêt maléfique;796;351;0;oui;0;non;;;oui
+27038;AME;Amakna / La forêt maléfique;796;351;0;oui;0;non;;;oui
+27039;AME;Amakna / La forêt maléfique;796;351;0;oui;0;non;;;oui
+27045;AME;;479;163;0;oui;0;non;1530;14000 14002 14006 14007 14008 14009 14010 14011 14014 14015 14016 14017 14018 14022 14023 14024 14025 14026 14027 14028 14030 14032 14033 14034 14035 14036 14037 14038 14039 14040 14041 14042 14043 14044 14047 14141;non
+27080;AME;;479;419;0;oui;0;non;;;oui
+27085;AMES;Île de l'Ascension / Ascension;479;361;411;oui;0;non;;;oui
+27086;AME;Île de l'Ascension / Ascension;479;378;411;oui;0;non;;;oui
+27087;AME;Île de l'Ascension / Ascension;479;347;411;oui;0;non;;;oui
+27088;AME;Île de l'Ascension / Ascension;479;361;411;oui;0;non;;;oui
+27089;AME;Île de l'Ascension / Ascension;479;378;411;oui;0;non;;;oui
+27090;AME;Île de l'Ascension / Ascension;479;347;411;oui;0;non;;;oui
+27091;AME;Île de l'Ascension / Ascension;479;361;411;oui;0;non;;;oui
+27092;AME;Île de l'Ascension / Ascension;479;378;411;oui;0;non;;;oui
+27093;AME;Île de l'Ascension / Ascension;479;347;411;oui;0;non;;;oui
+27094;AME;Île de l'Ascension / Ascension;479;361;411;oui;0;non;;;oui
+27095;AME;Île de l'Ascension / Ascension;479;378;411;oui;0;non;;;oui
+27096;AME;Île de l'Ascension / Ascension;479;347;411;oui;0;non;;;oui
+27097;AME;Île de l'Ascension / Ascension;479;361;411;oui;0;non;;;oui
+27098;AME;Île de l'Ascension / Ascension;479;378;411;oui;0;non;;;oui
+27099;AME;Île de l'Ascension / Ascension;479;347;411;oui;0;non;;;oui
+27100;DELLTUS;Île de l'Ascension / Ascension;796;519;73;oui;0;non;;;oui
+27101;AME;Île de l'Ascension / Ascension;479;378;411;oui;0;non;;;oui
+27102;AME;Île de l'Ascension / Ascension;479;347;411;oui;0;non;;;oui
+27103;AME;Île de l'Ascension / Ascension;479;361;411;oui;0;non;;;oui
+27104;AME;Île de l'Ascension / Ascension;479;378;411;oui;0;non;;;oui
+27105;AME;Île de l'Ascension / Ascension;479;347;411;oui;0;non;;;oui
+27106;AME;Île de l'Ascension / Ascension;479;361;411;oui;0;non;;;oui
+27107;AME;Île de l'Ascension / Ascension;479;378;411;oui;0;non;;;oui
+27108;AME;Île de l'Ascension / Ascension;479;347;411;oui;0;non;;;oui
+27109;AME;Île de l'Ascension / Ascension;479;361;411;oui;0;non;;;oui
+27110;AME;Île de l'Ascension / Ascension;479;378;411;oui;0;non;;;oui
+27111;AME;Île de l'Ascension / Ascension;479;347;411;oui;0;non;;;oui
+27112;AME;Île de l'Ascension / Ascension;479;361;411;oui;0;non;;;oui
+27113;AME;Île de l'Ascension / Ascension;479;378;411;oui;0;non;;;oui
+27114;AME;Île de l'Ascension / Ascension;479;347;411;oui;0;non;;;oui
+27115;AME;Île de l'Ascension / Ascension;479;361;411;oui;0;non;;;oui
+27116;AME;Île de l'Ascension / Ascension;479;378;411;oui;0;non;;;oui
+27117;AME;Île de l'Ascension / Ascension;479;347;411;oui;0;non;;;oui
+27118;AME;Île de l'Ascension / Ascension;479;361;411;oui;0;non;;;oui
+27119;AME;Île de l'Ascension / Ascension;479;378;411;oui;0;non;;;oui
+27120;AME;Île de l'Ascension / Ascension;479;347;411;oui;0;non;;;oui
+27121;AME;Île de l'Ascension / Ascension;479;361;411;oui;0;non;;;oui
+27122;AME;Île de l'Ascension / Ascension;479;378;411;oui;0;non;;;oui
+27123;AME;Île de l'Ascension / Ascension;479;347;411;oui;0;non;;;oui
+27124;AME;Île de l'Ascension / Ascension;479;361;411;oui;0;non;;;oui
+27125;AME;Île de l'Ascension / Ascension;479;378;411;oui;0;non;;;oui
+27126;AME;Île de l'Ascension / Ascension;479;347;411;oui;0;non;;;oui
+27127;AME;Île de l'Ascension / Ascension;479;361;411;oui;0;non;;;oui
+27128;AME;Île de l'Ascension / Ascension;479;378;411;oui;0;non;;;oui
+27129;AME;Île de l'Ascension / Ascension;479;347;411;oui;0;non;;;oui
+27130;AME;Île de l'Ascension / Ascension;479;361;411;oui;0;non;;;oui
+27131;AME;Île de l'Ascension / Ascension;479;378;411;oui;0;non;;;oui
+27132;AME;Île de l'Ascension / Ascension;479;347;411;oui;0;non;;;oui
+27133;AME;Île de l'Ascension / Ascension;479;361;411;oui;0;non;;;oui
+27134;AME;Île de l'Ascension / Ascension;479;378;411;oui;0;non;;;oui
+27135;AME;Ile d'Otomaï / Ascension;479;347;411;oui;0;non;;;oui
+27136;AME;Ile d'Otomaï / Ascension;479;361;411;oui;0;non;;;oui
+27137;AME;Ile d'Otomaï / Ascension;479;378;411;oui;0;non;;;oui
+27138;AME;Ile d'Otomaï / Ascension;479;347;411;oui;0;non;;;oui
+27139;AME;Ile d'Otomaï / Ascension;479;361;411;oui;0;non;;;oui
+27140;AME;Ile d'Otomaï / Ascension;479;378;411;oui;0;non;;;oui
+27141;AME;Ile d'Otomaï / Ascension;479;347;411;oui;0;non;;;oui
+27142;AME;Ile d'Otomaï / Ascension;479;361;411;oui;0;non;;;oui
+27143;AME;Ile d'Otomaï / Ascension;479;378;411;oui;0;non;;;oui
+27144;AME;Ile d'Otomaï / Ascension;479;347;411;oui;0;non;;;oui
+27145;AME;Ile d'Otomaï / Ascension;479;361;411;oui;0;non;;;oui
+27146;AME;Ile d'Otomaï / Ascension;479;378;411;oui;0;non;;;oui
+27147;AME;Ile d'Otomaï / Ascension;479;347;411;oui;0;non;;;oui
+27148;AME;Ile d'Otomaï / Ascension;479;361;411;oui;0;non;;;oui
+27149;AME;Ile d'Otomaï / Ascension;479;378;411;oui;0;non;;;oui
+27150;AME;Ile d'Otomaï / Ascension;479;347;411;oui;0;non;;;oui
+27151;AME;Ile d'Otomaï / Ascension;479;361;411;oui;0;non;;;oui
+27152;AME;Ile d'Otomaï / Ascension;479;378;411;oui;0;non;;;oui
+27153;AME;Ile d'Otomaï / Ascension;479;347;411;oui;0;non;;;oui
+27154;AME;Ile d'Otomaï / Ascension;479;361;411;oui;0;non;;;oui
+27155;AME;Ile d'Otomaï / Ascension;479;378;411;oui;0;non;;;oui
+27156;AME;Ile d'Otomaï / Ascension;479;347;411;oui;0;non;;;oui
+27157;AME;Ile d'Otomaï / Ascension;479;361;411;oui;0;non;;;oui
+27158;AME;Ile d'Otomaï / Ascension;479;378;411;oui;0;non;;;oui
+27159;AME;Ile d'Otomaï / Ascension;479;347;411;oui;0;non;;;oui
+27160;AME;Ile d'Otomaï / Ascension;479;361;411;oui;0;non;;;oui
+27161;AME;Ile d'Otomaï / Ascension;479;378;411;oui;0;non;;;oui
+27162;AME;Ile d'Otomaï / Ascension;479;347;411;oui;0;non;;;oui
+27163;AME;Ile d'Otomaï / Ascension;479;361;411;oui;0;non;;;oui
+27164;AME;Ile d'Otomaï / Ascension;479;378;411;oui;0;non;;;oui
+27165;AME;Ile d'Otomaï / Ascension;479;347;411;oui;0;non;;;oui
+27166;AME;Ile d'Otomaï / Ascension;479;361;411;oui;0;non;;;oui
+27167;AME;Ile d'Otomaï / Ascension;479;378;411;oui;0;non;;;oui
+27168;AME;Ile d'Otomaï / Ascension;479;347;411;oui;0;non;;;oui
+27169;AME;Ile d'Otomaï / Ascension;479;361;411;oui;0;non;;;oui
+27170;AME;Ile d'Otomaï / Ascension;479;378;411;oui;0;non;;;oui
+27171;AME;Ile d'Otomaï / Ascension;479;347;411;oui;0;non;;;oui
+27172;AME;Ile d'Otomaï / Ascension;479;361;411;oui;0;non;;;oui
+27173;AME;Ile d'Otomaï / Ascension;479;378;411;oui;0;non;;;oui
+27174;AME;Ile d'Otomaï / Ascension;479;347;411;oui;0;non;;;oui
+27175;AME;Ile d'Otomaï / Ascension;479;361;411;oui;0;non;;;oui
+27176;AME;Ile d'Otomaï / Ascension;479;378;411;oui;0;non;;;oui
+27177;AME;Ile d'Otomaï / Ascension;479;347;411;oui;0;non;;;oui
+27178;AME;Ile d'Otomaï / Ascension;479;361;411;oui;0;non;;;oui
+27179;AME;Ile d'Otomaï / Ascension;479;378;411;oui;0;non;;;oui
+27180;AME;Ile d'Otomaï / Ascension;479;347;411;oui;0;non;;;oui
+27181;AME;Ile d'Otomaï / Ascension;479;361;411;oui;0;non;;;oui
+27182;AME;Ile d'Otomaï / Ascension;479;378;411;oui;0;non;;;oui
+27183;AME;Ile d'Otomaï / Ascension;479;347;411;oui;0;non;;;oui
+27184;AME;Ile d'Otomaï / Ascension;479;361;411;oui;0;non;;;oui
+27185;AME;Ile d'Otomaï / Ascension;479;378;411;oui;0;non;;;oui
+27186;AME;Ile d'Otomaï / Ascension;479;105;0;oui;0;non;;;oui
+27187;AME;Ile d'Otomaï / Ascension;479;389;411;oui;0;non;;;oui
+27191;AME;Amakna / //Amakna;796;560;0;oui;0;non;;;oui
+27193;AME;Amakna / //Amakna;796;717;0;oui;0;non;;;oui
+27194;AME;Amakna / //Amakna;796;315;0;oui;0;non;;;oui
+27197;AME;Amakna / //Amakna;479;217;0;oui;119;non;;;oui
+27198;AME;Amakna / //Amakna;796;614;0;oui;0;non;;;oui
+27200;AME;Amakna / //Amakna;421;189;630;oui;0;non;;;oui
+27500;130120233;Cimes de Cania / Hall des Valeureux;796;437;71;oui;0;non;;;oui
+28000;AME;Incarnam / Donjon;479;102;0;oui;0;non;;;oui
+28001;Squid_Game;Amakna / //Amakna;421;136;172;oui;0;non;;;oui
+28002;AME;;479;89;0;oui;0;non;;;oui
+28003;Piege_equipe;Amakna / //Amakna;479;246;0;oui;0;non;;;oui
+28004;AME;;479;153;0;oui;0;non;;;oui
+28005;Defis_des_dopeuls;Amakna / //Amakna;479;396;71;oui;0;non;;;oui
+28010;0612071625;Donjon des Champs / //Donjon des Champs;479;329;71;oui;0;non;;;oui
+28011;0612071628;Donjon des Tofus / //Donjon des Tofus;479;247;0;oui;0;non;;;oui
+28012;0612071625;Tainéla / Donjon des Bouftous;335;195;0;oui;115;non;;;oui
+28015;0610091135;Donjon des Craqueleurs / //Donjon des Craqueleurs;479;107;212;oui;0;non;;;oui
+28018;0708131143;Ile d'Otomaï / Cale de l'arche d'Otomaï;479;171;0;oui;0;non;;;oui
+28019;0702191750;Donjon Abraknyde / //Donjon Abraknyde;479;373;114;oui;0;non;;;oui
+28020;0704111512;Amakna / La forêt maléfique;479;389;0;oui;119;oui;;;oui
+28022;0612071639;Caverne du Koulosse / //Caverne du Koulosse;479;231;0;oui;0;non;;;oui
+28023;0612071626;Donjon des Tofus / //Donjon des Tofus;479;239;0;oui;0;non;;;oui
+28025;0603271512;Pandala Donjon / Repaire des Pandikazes;479;96;283;oui;125;non;;;oui
+28033;AME;Refuge / //Hall;479;117;230;oui;0;non;;;oui
+28034;0612071624;L'île de Moon / La jungle profonde de Moon;479;341;0;oui;120;oui;;;oui
+28035;0501271121;Amakna / Le cimetière;229;162;0;oui;115;non;;;oui
+28036;0612071658;Amakna / Donjon des Larves;479;243;0;oui;115;non;;;oui
+28037;0701041430;Pandala Donjon / Donjon des Firefoux;479;180;284;oui;123;non;;;oui
+28038;0701041451;Pandala Donjon / Donjon des Firefoux;479;212;284;oui;123;non;;;oui
+28039;0702191751;Donjon Abraknyde / //Donjon Abraknyde;479;354;114;oui;0;non;;;oui
+28040;0702121414;Amakna / Donjon des Rats du Château d'Amakna;479;287;188;oui;131;non;;;oui
+28100;AMES;Amakna / //Amakna;479;361;411;oui;0;non;;;oui
+28510;0612071625;Donjon des Champs / //Donjon des Champs;479;329;71;oui;0;non;;;oui
+28511;0612071628;Donjon des Tofus / //Donjon des Tofus;479;247;0;oui;0;non;;;oui
+28512;0612071625;Tainéla / Donjon des Bouftous;335;195;0;oui;115;non;;;oui
+28515;0610091135;Donjon des Craqueleurs / //Donjon des Craqueleurs;479;107;212;oui;0;non;;;oui
+28518;0708131143;Ile d'Otomaï / Cale de l'arche d'Otomaï;479;171;0;oui;0;non;;;oui
+28519;0702191750;Donjon Abraknyde / //Donjon Abraknyde;479;373;114;oui;0;non;;;oui
+28520;0704111512;Amakna / La forêt maléfique;479;389;0;oui;119;oui;;;oui
+28522;0612071639;Caverne du Koulosse / //Caverne du Koulosse;479;231;0;oui;0;non;;;oui
+28523;0612071626;Donjon des Tofus / //Donjon des Tofus;479;239;0;oui;0;non;;;oui
+28525;0603271512;Pandala Donjon / Repaire des Pandikazes;479;96;283;oui;125;non;;;oui
+29000;0612071625;Tainéla / Donjon des Bouftous;335;195;0;oui;115;non;;;oui
+29501;0612071625;Donjon des Champs / //Donjon des Champs;479;329;71;oui;0;non;;;oui
+29600;0505020912;Tainéla / Donjon des Bouftous;334;204;0;oui;115;non;;;oui
+29602;0610201921;Donjon des Champs / //Donjon des Champs;479;329;71;oui;0;non;;;oui
+29700;AME;Sufokia / Aquadôme de Merkator;796;309;0;oui;0;non;;9500 9501 9502 9508 9509 9510 9511 9512;non
+29701;AME;Sufokia / Aquadôme de Merkator;796;340;0;oui;0;non;;9501 9502 9503 9507 9508 9509 9510 9511 9512 9513;non
+29702;AME;Sufokia / Aquadôme de Merkator;796;311;0;oui;0;non;;9501 9502 9504 9508 9509 9510 9511 9512;non
+29703;AME;Sufokia / Aquadôme de Merkator;796;278;0;oui;0;non;;9501 9502 9505 9508 9509 9510 9511 9512;non
+29704;AME;Sufokia / Aquadôme de Merkator;796;354;0;oui;0;non;;9501 9502 9506 9508 9509 9510 9511 9512;non
+29705;Titind;Sufokia / //Sufokia;479;68;56;oui;0;non;;;oui
+29785;AME;;479;419;0;oui;0;non;;;oui
+30000;AME;Mer de Fuschia / Mer de Fuschia;479;285;262;oui;150;non;;;oui
+30001;AME;;479;68;0;oui;0;non;;;oui
+30002;AME;Astrub / Cité d'Astrub;479;57;0;oui;0;non;;;oui
+30003;AME;Astrub / Cité d'Astrub;479;57;0;oui;0;non;;;oui
+31000;0612071625;Tainéla / Donjon des Bouftous;335;195;0;oui;115;non;;;oui
+31001;0612071625;Tainéla / Donjon des Bouftous;335;195;0;oui;115;non;;;oui
+31007;0702191751;Donjon Abraknyde / //Donjon Abraknyde;479;354;114;oui;0;non;;;oui
+31008;0702191751;Donjon Abraknyde / //Donjon Abraknyde;479;354;114;oui;0;non;;;oui
+31009;0610091135;Donjon des Craqueleurs / //Donjon des Craqueleurs;479;107;212;oui;0;non;;;oui
+31010;0610091135;Donjon des Craqueleurs / //Donjon des Craqueleurs;479;107;212;oui;0;non;;;oui
+31017;0702191750;Donjon Abraknyde / //Donjon Abraknyde;479;373;114;oui;0;non;;;oui
+31018;0702191750;Donjon Abraknyde / //Donjon Abraknyde;479;373;114;oui;0;non;;;oui
+31023;0612071646;Lande de Sidimote / Donjon du Bworker;288;151;0;oui;119;non;;;oui
+31024;0612071646;Lande de Sidimote / Donjon du Bworker;288;151;0;oui;119;non;;;oui
+31030;AME;Amakna / La campagne;479;33;0;oui;0;non;;;oui
+31031;AME;Amakna / La campagne;479;123;0;oui;0;non;;;oui
+31032;AME;Amakna / La campagne;479;76;0;oui;0;non;;;oui
+31033;AME;Amakna / La campagne;479;102;0;oui;0;non;;;oui
+31034;AME;Amakna / La campagne;479;103;0;oui;0;non;;;oui
+32000;AMEE;Vulkania / Port de Vulkania;479;63;0;oui;200;non;;;oui
+32001;AMEE;Vulkania / Port de Vulkania;479;164;0;oui;200;non;;;oui
+32002;AMEE;Vulkania / Port de Vulkania;479;109;0;oui;200;non;;;oui
+32003;AMEE;Vulkania / Ancien village de Vulkania;479;225;0;oui;200;non;638;;non
+32004;AMEE;Vulkania / Ancien village de Vulkania;479;191;0;oui;200;non;637;;non
+32005;AMEE;Vulkania / Plage de l'Aube Écarlate;479;251;0;oui;200;non;639;;non
+32006;AMEE;Vulkania / Plage de l'Aube Écarlate;479;242;0;oui;200;non;639;;non
+32007;AMEE;Vulkania / Ancien village de Vulkania;479;309;0;oui;200;non;;;oui
+32008;AMEE;Vulkania / Plage de l'Aube Écarlate;479;315;0;oui;200;non;;;oui
+32009;AMEE;Vulkania / Plage de l'Aube Écarlate;479;310;0;oui;200;non;637;;non
+32010;AMEE;Vulkania / Plage de l'Aube Écarlate;479;334;0;oui;200;non;;;oui
+32011;AMEE;Vulkania / Plage de l'Aube Écarlate;479;308;0;oui;200;non;;;oui
+32012;AMEE;Vulkania / Plage de l'Aube Écarlate;479;302;0;oui;200;non;;;oui
+32013;AMEE;Vulkania / Plage de l'Aube Écarlate;479;191;0;oui;200;non;637;;non
+32014;AMEE;Vulkania / Forêt des Rugissements;479;54;0;oui;200;non;;;oui
+32015;AMEEE;Vulkania / Forêt des Rugissements;479;127;0;oui;202;non;;;oui
+32016;AMEE;Vulkania / Forêt des Rugissements;479;216;0;oui;202;non;;;oui
+32017;AMEE;Vulkania / Forêt des Rugissements;479;351;0;oui;202;non;;;oui
+32018;AMEE;Vulkania / Forêt des Rugissements;479;202;0;oui;202;non;;;oui
+32019;AMEE;Vulkania / Forêt des Rugissements;479;352;0;oui;202;non;;;oui
+32020;AMEE;Vulkania / Jungle Vélocité;479;320;0;oui;202;non;;;oui
+32021;AMEE;Vulkania / Jungle Vélocité;479;267;0;oui;202;non;;;oui
+32022;AMEE;Vulkania / Jungle Vélocité;479;267;0;oui;202;non;;;oui
+32023;AMEE;Vulkania / Jungle Vélocité;479;293;0;oui;202;non;;;oui
+32024;AMEE;Vulkania / Jungle Vélocité;479;152;0;oui;202;non;;;oui
+32025;AMEE;Vulkania / Jungle Vélocité;479;136;0;oui;202;non;;;oui
+32026;AMEE;Vulkania / Jungle Vélocité;479;162;0;oui;202;non;;;oui
+32027;AMEE;Vulkania / Jungle Vélocité;479;10;0;oui;202;non;;;oui
+32028;AMEE;Vulkania / Sylve des Grands Reptiles;479;79;0;oui;202;non;;;oui
+32029;AMEE;Vulkania / Sylve des Grands Reptiles;479;391;0;oui;202;non;;;oui
+32030;AMEE;Vulkania / Jungle Vélocité;479;386;0;oui;202;non;;;oui
+32031;AMEE;Vulkania / Jungle Vélocité;479;398;0;oui;202;non;;;oui
+32032;AMEE;Vulkania / Jungle Vélocité;479;396;0;oui;202;non;;;oui
+32033;AMEE;Vulkania / Jungle Vélocité;479;288;0;oui;202;non;;9000;non
+32034;AMEE;Vulkania / Forêt des Rugissements;479;397;0;oui;202;non;;;oui
+32035;AMEE;Vulkania / Jungle Vélocité;479;388;0;oui;202;non;;;oui
+32036;AMEE;Vulkania / Sylve des Grands Reptiles;479;372;0;oui;202;non;;;oui
+32037;AMEE;Vulkania / Sylve des Grands Reptiles;479;310;0;oui;202;non;;9000;non
+32038;AMEE;Vulkania / Sylve des Grands Reptiles;479;399;0;oui;202;non;;;oui
+32039;AMEE;Vulkania / Sylve des Grands Reptiles;479;150;0;oui;202;non;;;oui
+32040;AMEE;Vulkania / Forêt des Crocs Suspendus;479;185;0;oui;202;non;;;oui
+32041;AMEE;Vulkania / Forêt des Crocs Suspendus;479;393;0;oui;202;non;;;oui
+32042;AMEE;Vulkania / Forêt des Crocs Suspendus;479;383;0;oui;202;non;;;oui
+32043;AMEE;Vulkania / Forêt des Crocs Suspendus;479;401;0;oui;202;non;;;oui
+32044;AMEE;Vulkania / Forêt des Crocs Suspendus;479;295;0;oui;202;non;;9000;non
+32045;AMEE;Vulkania / Forêt des Rugissements;479;398;0;oui;202;non;;;oui
+32046;AMEE;Vulkania / Forêt des Rugissements;479;385;0;oui;202;non;;;oui
+32047;AMEEE;Vulkania / Forêt des Rugissements;479;349;0;oui;202;non;;;oui
+32048;AMEE;Vulkania / Forêt des Rugissements;479;105;0;oui;202;non;;;oui
+32049;974658901572;Vulkania / Forêt des Rugissements;479;226;0;oui;202;non;;9138 9139;non
+32050;AMEE;Vulkania / Forêt des Rugissements;479;297;0;oui;202;non;;9000;non
+32051;AMEE;Vulkania / Forêt des Rugissements;479;384;0;oui;202;non;;;oui
+32052;AMEE;Vulkania / Sylve des Grands Reptiles;479;379;0;oui;202;non;;;oui
+32053;AMEE;Vulkania / Sylve des Grands Reptiles;479;398;0;oui;202;non;;;oui
+32054;AMEE;Vulkania / Sylve des Grands Reptiles;479;394;0;oui;202;non;;;oui
+32055;AMEE;Vulkania / Forêt des Crocs Suspendus;479;386;0;oui;202;non;;;oui
+32056;AMEE;Vulkania / Forêt des Crocs Suspendus;479;192;0;oui;202;non;;;oui
+32057;AMEE;Vulkania / Forêt des Crocs Suspendus;479;248;0;oui;202;non;;;oui
+32058;AMEE;Vulkania / Forêt des Crocs Suspendus;479;308;0;oui;202;non;;9000;non
+32059;AMEE;Vulkania / Sylve des Grands Reptiles;479;393;0;oui;202;non;;;oui
+32060;AMEE;Vulkania / Sylve des Grands Reptiles;479;384;0;oui;202;non;;;oui
+32061;AMEE;Vulkania / Sylve des Grands Reptiles;479;385;0;oui;202;non;;;oui
+32062;AMEE;Vulkania / Jungle Vélocité;479;374;0;oui;202;non;;;oui
+32063;AMEE;Vulkania / Jungle Vélocité;479;144;0;oui;202;non;;;oui
+32064;AMEE;Vulkania / Sylve des Grands Reptiles;479;165;0;oui;202;non;;;oui
+32065;AMEE;Vulkania / Sylve des Grands Reptiles;479;166;0;oui;202;non;;;oui
+32066;AMEE;Vulkania / Sylve des Grands Reptiles;479;196;0;oui;202;non;;;oui
+32067;AMEE;Vulkania / Sylve des Grands Reptiles;479;121;0;oui;202;non;;;oui
+32068;AMEE;Vulkania / Sylve des Grands Reptiles;479;256;0;oui;202;non;;;oui
+32069;9746589542;Vulkania / Sylve des Grands Reptiles;479;151;0;oui;202;non;;;oui
+32070;AMEE;Vulkania / Plage de l'Aube Écarlate;479;202;0;oui;200;non;637;;non
+32071;AMEE;Vulkania / Plage de l'Aube Écarlate;479;283;0;oui;200;non;637;;non
+32072;AMEEE;Vulkania / Plage de l'Aube Écarlate;479;250;0;oui;200;non;;;oui
+32073;AMEE;Vulkania / Forêt des Rugissements;479;140;0;oui;202;non;;;oui
+32074;AMEE;Vulkania / Forêt des Rugissements;479;205;0;oui;202;non;;;oui
+32075;AMEE;Vulkania / Forêt des Rugissements;479;160;0;oui;202;non;;;oui
+32076;AMEE;Vulkania / Jungle Vélocité;479;183;0;oui;202;non;;;oui
+32077;AMEE;Vulkania / Jungle Vélocité;479;188;0;oui;202;non;;;oui
+32078;AMEE;Vulkania / Jungle Vélocité;479;156;0;oui;202;non;;;oui
+32079;AMEE;Vulkania / Sylve des Grands Reptiles;479;130;0;oui;202;non;;;oui
+32080;AMEE;Vulkania / Sylve des Grands Reptiles;479;134;0;oui;202;non;;;oui
+32081;AMEE;Vulkania / Sylve des Grands Reptiles;479;135;0;oui;202;non;;;oui
+32082;AMEE;Vulkania / Forêt des Crocs Suspendus;479;124;0;oui;202;non;;;oui
+32083;AMEE;Vulkania / Forêt des Crocs Suspendus;479;127;0;oui;202;non;;;oui
+32084;AMEE;Vulkania / Forêt des Crocs Suspendus;479;105;0;oui;202;non;;;oui
+32085;AMEE;Vulkania / Forêt des Crocs Suspendus;479;157;0;oui;202;non;;;oui
+32086;AMEE;Vulkania / Forêt des Crocs Suspendus;479;145;0;oui;202;non;;;oui
+32087;AMEE;Vulkania / Forêt des Crocs Suspendus;479;193;0;oui;202;non;;;oui
+32088;AMEE;Vulkania / Ancien village de Vulkania;479;78;0;oui;200;non;;;oui
+32089;9748569045;Vulkania / Ancien village de Vulkania;479;90;0;oui;0;non;;;oui
+32091;9740573946;Vulkania / Plage Secrete;479;313;0;oui;200;non;637;9142;non
+32092;AMEE;Vulkania / Port de Vulkania;479;132;0;oui;200;non;;;oui
+32099;AMEEE;Vulkania / Plage de l'Aube Écarlate;479;250;0;oui;200;non;;;oui
+32100;AMEE;Vulkania / Forêt des Rugissements;479;205;0;oui;202;non;;;oui
+32101;AMEE;Vulkania / Jungle Vélocité;479;156;0;oui;202;non;;;oui
+32102;AMEE;Vulkania / Sylve des Grands Reptiles;479;135;0;oui;202;non;;;oui
+32103;AMEE;Vulkania / Forêt des Crocs Suspendus;479;105;0;oui;202;non;;;oui
+32104;AMEEE;Vulkania / Forêt des Crocs Suspendus;479;193;0;oui;202;non;;;oui
+32200;Nowel;Amakna / //Amakna;479;340;341;oui;115;oui;;;oui
+32201;Nowel;Amakna / //Amakna;479;289;341;oui;115;oui;;;oui
+32202;Nowel;Amakna / //Amakna;479;344;341;oui;115;oui;;;oui
+32203;Nowel;Amakna / //Amakna;479;364;341;oui;115;oui;;;oui
+32204;Nowel;Amakna / //Amakna;479;214;341;oui;115;oui;;;oui
+32205;AME;Amakna / //Amakna;479;356;0;oui;115;oui;;;oui
+32206;AME;Amakna / //Amakna;479;215;0;oui;0;non;;;oui
+32207;Nowel;Amakna / //Amakna;479;349;341;oui;115;oui;;;oui
+32208;Nowel;Amakna / //Amakna;479;390;341;oui;115;oui;;;oui
+32209;Nowel;Amakna / //Amakna;479;340;341;oui;115;oui;;;oui
+32210;Nowel;Amakna / //Amakna;479;384;341;oui;115;oui;;;oui
+32211;AME;Amakna / //Amakna;479;174;0;oui;118;oui;;;oui
+32212;Nowel;Amakna / //Amakna;479;342;341;oui;115;oui;;;oui
+32213;Nowel;Amakna / //Amakna;479;373;341;oui;115;oui;;;oui
+32214;Nowel;Amakna / //Amakna;479;360;341;oui;115;oui;;3630;non
+32215;Nowel;Amakna / //Amakna;479;354;341;oui;115;oui;;;oui
+32216;AME;Amakna / //Amakna;363;228;0;oui;115;oui;;;oui
+32217;AME;Amakna / //Amakna;479;83;0;oui;0;non;;;oui
+32218;Nowel;Amakna / //Amakna;479;179;341;oui;118;oui;;;oui
+32219;Nowel;Amakna / //Amakna;479;134;341;oui;118;oui;;;oui
+32220;Nowel;Amakna / //Amakna;479;250;341;oui;118;oui;;;oui
+32221;Nowel;Amakna / //Amakna;479;95;341;oui;118;oui;;;oui
+32222;AME;Amakna / //Amakna;479;126;0;oui;115;oui;;;oui
+32223;Nowel;Amakna / //Amakna;479;332;0;oui;115;oui;734;;non
+32224;Nowel;Amakna / //Amakna;479;177;341;oui;126;oui;;;oui
+32225;Nowel;Amakna / //Amakna;479;299;341;oui;126;oui;;;oui
+32226;Nowel;Amakna / //Amakna;479;260;341;oui;126;oui;;;oui
+32227;Nowel;Amakna / //Amakna;479;206;341;oui;126;oui;;;oui
+32228;Nowel;Amakna / //Amakna;479;242;341;oui;126;oui;;;oui
+32229;AME;Amakna / //Amakna;479;212;0;oui;0;oui;;;oui
+32230;Nowel;Amakna / //Amakna;479;384;341;oui;115;oui;;;oui
+32231;Nowel;Amakna / //Amakna;479;296;341;oui;115;oui;;;oui
+32232;Nowel;Amakna / //Amakna;479;322;341;oui;115;oui;;;oui
+32233;Nowel;Amakna / //Amakna;479;290;341;oui;115;oui;;;oui
+32234;AME;Amakna / //Amakna;479;308;0;oui;111;oui;;;oui
+32235;AME;Amakna / //Amakna;479;55;0;oui;115;oui;;;oui
+32236;0412141729;Amakna / Les cryptes;479;88;0;oui;115;non;;;oui
+32237;0612071702;Amakna / //La gelaxième dimension (royale);479;246;71;oui;115;oui;;;oui
+32238;AME;Amakna / //Amakna;796;168;0;oui;0;non;640 641;9001;non
+32239;0612071702;Amakna / //La gelaxième dimension (royale);479;246;71;oui;115;oui;;;oui
+32250;AME;Amakna / //Amakna;479;419;0;oui;0;non;642;9002;non
+32251;AMESE;Lande de Sidimote / Gisgoul, le village devasté;796;68;0;oui;0;non;642;9002;non
+32252;AME;Plaine de Cania / Antre de la mort;479;149;0;oui;203;non;642;9008;non
+32253;AMEEE;Plaine de Cania / Antre de la mort;479;86;0;oui;203;non;644;9005 9006 9007;non
+32254;AMESE;Plaine de Cania / Antre de la mort;479;212;0;oui;0;non;645;9009 9010 9011 9012;non
+32255;AMEEE;Plaine de Cania / Antre de la mort;479;212;0;oui;205;non;645;9009 9010 9011 9012;non
+32256;AME;Plaine de Cania / Antre de la mort;479;121;0;oui;206;non;;9014;non
+32257;AMEEEE;Plaine de Cania / Antre de la mort;479;212;0;oui;203;non;645;9009 9010 9011 9012;non
+32258;AME;Amakna / //Amakna;479;80;0;oui;0;oui;;;oui
+32259;0603311752;Refuge / //Hall;479;160;0;oui;217;non;;9015 9016 9083;non
+32260;0684621752;? / ?;479;93;0;oui;213;non;;9017 9018;non
+32261;4684864354;Tainéla / //Arène de Tainela;479;138;0;oui;210;non;;9020 9021 9022 9023;non
+32262;434354534;Tainéla / //Maître de Tainela;479;104;0;oui;210;non;;9021 9022 9024 9025;non
+32263;8549849;Amakna / //Arène de la fôret maléfique;479;419;0;oui;0;non;;9026 9027 9028 9029;non
+32264;7895482365;Amakna / //Arène de la fôret maléfique;479;112;0;oui;210;non;;9031;non
+32265;7895625841;Amakna / //Arène de la fôret maléfique;479;97;0;oui;210;non;;9032;non
+32266;7894258798;Ile de Pwak / Fonderie Waddicts - Sortie;796;146;0;oui;210;non;;9033 9034 9035;non
+32267;1258632025;Amakna / //Arène du Village;479;90;0;oui;210;non;;9037 9039 9040;non
+32268;7516982045;Ile de Pwak / Fonderie des Waddicts - Salle 4;796;65;0;oui;210;non;;9038 9039 9040;non
+32269;9658425621;Montagne des Koalaks / //Arène de la Forêt de Kaliptus;479;65;0;oui;210;non;;9041;non
+32270;0152879635;Ile de Pwak / Fonderie des Waddicts - Salle 5;479;65;0;oui;210;non;;9042;non
+32271;1587496358;Plaine de Cania / //Arène de Cania;479;80;0;oui;210;non;;9043 9045 9046;non
+32272;4785963258;Ile de Pwak / Fonderie des Waddicts - Salle 1;479;63;0;oui;210;non;;9044 9045;non
+32273;7898563248;Pandala Terre / //Arène de Pandala;479;76;0;oui;210;non;;9021 9022 9057;non
+32274;7896325410;Ile de Pwak / Fonderie des Waddicts - Salle 3;479;92;0;oui;210;non;;9021 9022 9058;non
+32275;4526845987;Lande de Sidimote / //Arène de Sidimote;479;41;0;oui;210;non;;9056;non
+32276;4158796358;Lande de Sidimote / //Maître de Sidimote;479;65;0;oui;210;non;;9021 9055;non
+32277;7584695324;Sufokia / //Arène de Sufokia;479;55;0;oui;210;non;;9049 9050 9051 9052 9053;non
+32278;4528635796;Ile de Pwak / Fonderie des Waddicts - Salle 2;479;75;0;oui;210;non;;9021 9022 9054;non
+32279;7851459875;Amakna / //Arène de la fôret maléfique;479;31;0;oui;210;non;;9034 9035 9047;non
+32280;4521458796;Amakna / //Arène de la fôret maléfique;479;42;0;oui;210;non;;9034 9035 9047;non
+32281;9852365478;Amakna / //Arène de la fôret maléfique;479;48;0;oui;0;non;;9034 9035 9085;non
+32282;9854526897;Amakna / //Arène de la fôret maléfique;479;38;0;oui;210;non;;9034 9035 9047;non
+32283;7845698751;Amakna / //Arène de la fôret maléfique;479;34;0;oui;210;non;;9034 9035 9047;non
+32284;7845698756;Amakna / //Arène de la fôret maléfique;479;48;0;oui;0;non;;9034 9035 9085;non
+32285;7857963258;Plaine de Cania / //Arène de Cania;479;63;0;oui;210;non;;9045 9048;non
+32287;2546895247;Ligue d'Osatopia / //Ligue d'Osatopia;479;118;0;oui;210;non;;9021 9022 9059 9066;non
+32288;9578532657;Ligue d'Osatopia / //Ligue d'Osatopia;479;120;0;oui;210;non;;9021 9022 9060 9066;non
+32289;9856248579;Ligue d'Osatopia / //Ligue d'Osatopia;479;119;0;oui;210;non;;9021 9022 9061 9066;non
+32290;7854662598;Ligue d'Osatopia / //Ligue d'Osatopia;479;118;0;oui;210;non;;9021 9022 9062 9066;non
+32291;7854986542;Ligue d'Osatopia / //Ligue d'Osatopia;479;191;0;oui;208;non;;9021 9022 9063;non
+32292;9856548756;Ligue d'Osatopia / //Pantheon;479;89;0;oui;207;non;;9064 9067;non
+32293;9856458765;Ligue d'Osatopia / //Pantheon;479;56;0;oui;207;non;;9065 9086;non
+32294;0257896354;? / ?;479;76;0;oui;209;non;;9076 9077 9078 9079 9080;non
+32295;7854562015;Refuge / //Chambre;479;19;0;oui;212;non;;9075;non
+32296;7854216523;Ile de Pwak / Croquanterie - Salle 1;479;194;0;oui;0;non;;9081 9082;non
+32298;9876543548;Chocolaterie de Wonka / Chocolaterie de Wonka;479;241;0;oui;218;non;;9087 9088 9089 9090 9091 9092 9093 9094 9095 9097;non
+32299;2140365984;Chocolaterie de Wonka / Chocolaterie de Wonka;479;291;0;oui;218;non;;9098 9099;non
+32300;0125498756;Chocolaterie de Wonka / Chocolaterie de Wonka;479;254;0;oui;218;non;;9100 9101 9102 9103 9104;non
+32301;9875140257;Chocolaterie de Wonka / Chocolaterie de Wonka;479;51;0;oui;218;non;;9105;non
+32302;5412578456;Chocolaterie de Wonka / Chocolaterie de Wonka;479;131;0;oui;0;non;;9106;non
+32303;7584625987;Ile de Pwak / Croquanterie - Salle 1;479;376;0;oui;0;non;;9107 9108;non
+32304;7584625987;Ile de Pwak / Croquanterie - Salle 2;479;185;0;oui;0;non;;9107 9108;non
+32305;9746597081;Vulkania / Volcan Kakratao;479;58;0;oui;0;non;;9129;non
+32306;9746521548;Vulkania / Volcan Kakratao;479;123;0;oui;0;non;;9128;non
+32307;9745869520;Vulkania / Volcan Kakratao;479;117;0;oui;0;non;;9127;non
+32308;9746528790;Vulkania / Volcan Kakratao;479;218;0;oui;0;non;;9109;non
+32309;9746524105;Vulkania / Volcan Kakratao;479;88;0;oui;0;non;;9110;non
+32310;9740125476;Vulkania / Cratère Kakratao;479;147;0;oui;0;non;;9111;non
+32311;9746201578;Vulkania / Cratère Kakratao;479;268;0;oui;0;non;;9112;non
+32312;9741250430;Vulkania / Village de Vulkania;479;159;0;oui;0;non;;9113 9130;non
+32313;9746201801;Vulkania / Village de Vulkania;479;215;0;oui;0;non;;9114 9130;non
+32314;974652013980;Vulkania / Village de Vulkania;479;188;0;oui;0;non;;9115 9130;non
+32315;9741801650;Vulkania / Village de Vulkania;479;333;0;oui;0;non;;9116 9130 9131 9132 9133;non
+32316;9745166879;Vulkania / Village de Vulkania;479;143;0;oui;0;non;;9117;non
+32317;9740648950;Vulkania / Village de Vulkania;479;69;0;oui;0;non;;9122;non
+32318;9740235871;Vulkania / Village de Vulkania;479;26;0;oui;0;non;;9123 9134 9135 9136;non
+32319;9740125497308;Vulkania / Musée de Vulkania;479;194;0;oui;0;non;;9118;non
+32320;9741205483;Vulkania / Musée de Vulkania;479;201;0;oui;0;non;;9119 9137;non
+32321;9742684120;Vulkania / Musée de Vulkania;479;168;0;oui;0;non;;9121;non
+32322;9741548706;Vulkania / Musée de Vulkania;479;204;0;oui;0;non;;9120;non
+32323;9741203579;Vulkania / Village de Vulkania;479;146;0;oui;0;non;;9124;non
+32324;9745126875;Vulkania / Village de Vulkania;479;92;0;oui;116;non;;;oui
+32325;9740840613;Vulkania / Village de Vulkania;479;94;0;oui;0;non;;9126 9141;non
+32326;9741205483;Vulkania / Musée de Vulkania;479;201;0;oui;0;non;;9119 9137;non
+32332;9740125476;Vulkania / Cratère Kakratao;479;147;0;oui;0;non;;9111;non
+32333;9746201578;Vulkania / Cratère Kakratao;479;268;0;oui;0;non;;9112;non
+32334;5230845017;Astrub / Cité d'Astrub;479;95;0;oui;0;non;;9143 9144;non
+32335;9740179465;Brèche dimensionnelle / //Brèche dimensionnel;796;527;0;oui;0;non;;9145 9146 9147;non
+32336;8813788502;Amakna / //Amakna;796;718;0;oui;0;non;;9149;non
+32337;9740179465;Incarnam / Crypte de Kardorim;796;528;0;oui;0;non;;9027 9145 9146 9147 9150;non
+32338;9540519280;Incarnam / Crypte de Kardorim;479;118;0;oui;0;non;;9153;non
+32339;9540519280;Incarnam / Crypte de Kardorim;479;118;0;oui;0;non;;9153;non
+32340;6150916796;Amakna / //Amakna;796;479;0;oui;0;non;;9156 9157 9158 9159 9160 9162 9163 9164 9165 9166;non
+32341;5238559541;Amakna / //Amakna;479;198;0;oui;0;non;;9154 9155 9156 9157 9158 9159 9160 9161 9162 9163;non
+32342;0647038709;Amakna / //Amakna;479;117;0;oui;0;non;;9155 9167 9168 9169;non
+32343;1869330993;Amakna / //Amakna;479;30;0;oui;0;non;;9155 9170 9171 9172;non
+32344;0765375057;Amakna / //Amakna;479;273;114;oui;126;oui;;9173;non
+32345;3533299938;Amakna / Le cimetière;479;135;0;oui;0;non;;9174 9175 9176 9177 9178;non
+32346;3088558029;Astrub / Cité d'Astrub;479;372;71;oui;115;oui;;9150 9179 9180 9181 9182 9183;non
+32347;5555233364;Astrub / Astrub à l'envers;479;327;71;oui;115;oui;;9150 9179 9180 9181 9182 9183;non
+32348;6877925029;Astrub / Astrub à l'envers;479;358;71;oui;115;oui;;9150 9179 9180 9181 9183;non
+32349;9922121527;Astrub / Astrub à l'envers;479;367;71;oui;115;oui;;9150 9179 9180 9181 9183;non
+32350;0795336509;Astrub / Astrub à l'envers;479;162;71;oui;115;oui;;9150 9181 9183;non
+32351;2486443200;Astrub / Astrub à l'envers;479;364;71;oui;115;oui;;9150 9179 9180 9181 9182 9183;non
+32352;6319500685;Astrub / Astrub à l'envers;479;408;71;oui;115;oui;;9150 9179 9180 9182 9183;non
+32353;7260343399;Astrub / Astrub à l'envers;479;407;71;oui;115;oui;;9150 9179 9180 9181 9182 9183;non
+32354;1878783194;Astrub / Astrub à l'envers;479;361;71;oui;115;oui;;9150 9179 9180 9181 9182 9183;non
+32355;6523289005;Astrub / Astrub à l'envers;479;385;71;oui;115;oui;;9150 9179 9180 9181 9182 9183;non
+32356;5453298222;Astrub / Astrub à l'envers;479;333;71;oui;115;oui;;9150 9179 9180 9182 9183;non
+32357;4810218149;Astrub / Astrub à l'envers;479;408;71;oui;115;oui;;9150 9179 9180 9181 9182 9183;non
+32358;1307345114;Astrub / Astrub à l'envers;479;328;71;oui;115;oui;;9150 9179 9180 9181 9182 9183;non
+32359;5407715616;Astrub / Astrub à l'envers;479;318;71;oui;115;oui;;9150 9179 9180 9181 9182 9183;non
+32360;2999514144;Astrub / Astrub à l'envers;479;359;71;oui;115;oui;;9150 9179 9180 9181 9182 9183;non
+32361;4346933354;Astrub / Astrub à l'envers;479;381;71;oui;115;oui;;9150 9180 9181 9182 9183;non
+32362;7156439522;Astrub / Astrub à l'envers;479;369;71;oui;115;oui;;9150 9179 9180 9181 9182 9183;non
+32363;7482141557;Astrub / Astrub à l'envers;479;300;71;oui;115;oui;;9150 9179 9180 9181 9182 9183;non
+32365;5824761097;Astrub / Astrub à l'envers;479;297;71;oui;115;oui;;9150 9180 9181 9182 9183;non
+32366;3461477384;Île de Sakaï / Plaine de Sakaï;479;15;0;oui;219;non;;9198 9199 9200;non
+32367;6443240021;Île de Sakaï / Plaine de Sakaï;479;177;0;oui;219;non;;9200 9201 9202 9203 9204 9205 9207 9211;non
+32368;8593581399;Île de Sakaï / Plaine de Sakaï;479;261;0;oui;219;non;;9200 9204 9205 9206 9209 9210 9211 9212 9213 9214 9215;non
+32369;5819172452;Île de Sakaï / Plaine de Sakaï;479;206;0;oui;219;non;;9200 9204 9216 9248;non
+32370;2985991852;Île de Sakaï / Plaine de Sakaï;479;263;0;oui;219;non;;9200 9204 9207 9211 9215 9217 9246 9248;non
+32371;3019633331;Île de Sakaï / Plaine de Sakaï;479;313;0;oui;219;non;;9200 9204 9206 9212 9213 9218 9249;non
+32372;2718730551;Île de Sakaï / Plaine de Sakaï;479;289;0;oui;219;non;;9204 9213 9219 9247 9248;non
+32373;4947152291;Île de Sakaï / Plaine de Sakaï;479;257;0;oui;219;non;;9200 9204 9207 9209 9220 9238 9240 9248;non
+32374;9311984806;Île de Sakaï / Plaine de Sakaï;479;288;0;oui;219;non;;9200 9204 9207 9221 9237 9238 9240 9248;non
+32375;1785231239;Île de Sakaï / Plaine de Sakaï;479;281;0;oui;219;non;;9200 9204 9213 9222 9249;non
+32376;6840199657;Île de Sakaï / Forêt enneigée;479;311;0;oui;219;non;;9223 9233 9238 9240 9241 9242 9243 9244;non
+32377;9949045522;Île de Sakaï / Forêt enneigée;479;356;0;oui;219;non;;9208 9215 9224 9234 9235 9236 9237 9239;non
+32378;2404536785;Île de Sakaï / Forêt enneigée;479;230;0;oui;219;non;;9215 9225 9232 9233 9234 9235 9238 9239 9240 9241;non
+32379;2191952825;Île de Sakaï / Forêt enneigée;479;310;0;oui;219;non;;9226 9233 9235 9236 9237 9238 9240 9241 9245;non
+32380;5600496907;Île de Sakaï / Forêt enneigée;479;286;0;oui;219;non;;9227 9234 9236 9237 9238 9241 9250;non
+32381;1629726303;Île de Sakaï / Forêt enneigée;479;324;0;oui;219;non;;9207 9228 9232 9233 9234 9238 9239 9240 9241 9251;non
+32382;5562319499;Île de Sakaï / Forêt enneigée;479;278;0;oui;219;non;;9215 9229 9234 9237 9238 9240 9241 9252;non
+32383;5518531648;Île de Sakaï / Forêt enneigée;479;278;0;oui;219;non;;9230 9232 9233 9234 9236 9237 9238 9240 9241;non
+32384;2754887073;Île de Sakaï / Forêt enneigée;479;205;0;oui;219;non;;9215 9231 9232 9235 9237 9238 9240 9241 9245;non
+32385;1467788600;Île de Sakaï / Donjon de la mine de Sakaï;479;120;0;oui;219;non;700;9209 9236 9253 9254 9255 9257 9258 9259 9260 9261 9263 9264 9265 9266 9267;non
+32386;6943216285;Île de Sakaï / Donjon de la mine de Sakaï;479;134;0;oui;219;non;700;9253 9254 9255 9256 9263 9264 9266 9267 9268;non
+32387;9569615875;Île de Sakaï / Donjon de la mine de Sakaï;479;169;0;oui;219;non;700;9209 9253 9254 9255 9257 9258 9262 9263 9266 9267 9268;non
+32388;9348693595;Île de Sakaï / Donjon de la mine de Sakaï;479;177;0;oui;219;non;700;9253 9254 9255 9256 9257 9263 9264 9265 9266 9267 9268;non
+32389;4810867403;Île de Sakaï / Donjon de la mine de Sakaï;479;213;0;oui;219;non;700;9209 9253 9254 9255 9258 9266 9267 9268 9269 9270 9271 9272;non
+32390;8262482529;Île de Sakaï / Donjon de la mine de Sakaï;479;213;0;oui;219;non;700;9209 9254 9255 9258 9266 9267 9268 9269 9270 9271 9272;non
+32391;8428452403;Île de Sakaï / Grotte Arcie;479;156;0;oui;219;non;;9278;non
+32392;2101001922;Île de Sakaï / Mine Uskule;479;98;0;oui;0;non;;9278;non
+32393;2762948117;Île de Sakaï / Mine Uskule;479;91;0;oui;219;non;;9278;non
+32394;7332372019;Île de Sakaï / Mine Uskule;479;79;0;oui;0;non;;;oui
+32395;9200420519;Île de Sakaï / Taverne de Sakaï;479;83;0;oui;219;non;;9273 9275 9276 9277;non
+32401;AME;Astrub / Astrub à l'envers;479;197;630;oui;0;non;;;oui
+32402;0609111108;Shukrute / Royaume de Rushu;259;208;0;oui;118;non;;;oui
+32403;0609111108;Shukrute / Royaume de Rushu;259;208;0;oui;118;non;;;oui
+32404;0609111108;Shukrute / Royaume de Rushu;259;208;0;oui;118;non;;;oui
+32405;0609111108;Shukrute / Royaume de Rushu;259;208;0;oui;118;non;;;oui
+32406;0609111108;Shukrute / Royaume de Rushu;259;208;0;oui;118;non;;;oui
+32407;0609111108;Shukrute / Royaume de Rushu;259;208;0;oui;118;non;;;oui
+32408;0609111108;Shukrute / Royaume de Rushu;259;208;0;oui;118;non;;;oui
+32409;0609111108;Shukrute / Royaume de Rushu;259;208;0;oui;118;non;;;oui
+32410;0609111108;Shukrute / Royaume de Rushu;259;208;0;oui;118;non;;;oui
+32411;0609111108;Shukrute / Royaume de Rushu;259;208;0;oui;118;non;;;oui
+32412;0609111108;Shukrute / Royaume de Rushu;259;208;0;oui;118;non;;;oui
+32413;0609111108;Shukrute / Royaume de Rushu;259;208;0;oui;118;non;;;oui
+32414;0609111108;Shukrute / Royaume de Rushu;259;208;0;oui;118;non;;;oui
+32415;0609111108;Shukrute / Royaume de Rushu;259;208;0;oui;118;non;;;oui
+32416;0609111108;Shukrute / Royaume de Rushu;259;208;0;oui;118;non;;;oui
+32417;0609111108;Shukrute / Royaume de Rushu;259;208;0;oui;118;non;;;oui
+32418;0609111108;Amakna / //Amakna;259;208;0;oui;118;non;;;oui
+32419;0609111108;Amakna / //Amakna;259;208;0;oui;118;non;;;oui
+32420;0609111108;Amakna / //Amakna;259;208;0;oui;118;non;;;oui
+32421;0609111108;Amakna / //Amakna;259;208;0;oui;118;non;;;oui
+32422;0609111108;Amakna / //Amakna;259;208;0;oui;118;non;;;oui
+32423;0609111108;Amakna / //Amakna;259;208;0;oui;118;non;;;oui
+32424;0609111108;Amakna / //Amakna;259;208;0;oui;118;non;;;oui
+32425;0609111108;Amakna / //Amakna;259;208;0;oui;118;non;;;oui
+32426;0609111108;Amakna / //Amakna;259;208;0;oui;118;non;;;oui
+32427;0609111108;Amakna / //Amakna;259;208;0;oui;118;non;;;oui
+32428;0609111108;Amakna / //Amakna;259;208;0;oui;118;non;;;oui
+32429;0609111108;Amakna / //Amakna;259;208;0;oui;118;non;;;oui
+32430;0609111108;Amakna / //Amakna;259;208;0;oui;118;non;;;oui
+32431;0609111108;Amakna / //Amakna;259;208;0;oui;118;non;;;oui
+32432;0609111108;Amakna / //Amakna;259;208;0;oui;118;non;;;oui
+32433;AME;Amakna / //Amakna;479;193;284;oui;0;non;;;oui
+32434;AME;Amakna / //Amakna;479;201;284;oui;0;non;;;oui
+32435;AME;Amakna / //Amakna;479;199;284;oui;0;non;;;oui
+32436;AME;Amakna / //Amakna;479;201;284;oui;0;non;;;oui
+32437;AME;Amakna / //Amakna;479;218;284;oui;0;non;;;oui
+32439;AME;Sufokia / //Sufokia;479;47;0;oui;0;non;;;oui
+32440;AME;Amakna / Antre d'Hell Mina;479;263;0;oui;0;non;;;oui
+32441;AME;Amakna / Antre d'Hell Mina;479;236;0;oui;0;non;;;oui
+32442;AME;Amakna / Antre d'Hell Mina;479;188;0;oui;0;non;;;oui
+32443;AME;Amakna / Antre d'Hell Mina;479;225;0;oui;0;non;;;oui
+32444;AME;Amakna / Antre d'Hell Mina;479;251;0;oui;0;non;;;oui
+32452;AME;L'île de Moon / La plage de Moon;796;294;56;oui;0;non;;;oui
+32574;AME;Zone Chocolaté / Ile de Pwak;479;94;0;oui;0;non;703 704 705 707 708 709 710 711 712;9539 9562 9563 9575 9576 9577 9581 9583 9585 9592 9595 9596 9613;non
+32575;AME;Zone Chocolaté / Ile de Pwak;479;244;0;oui;0;non;703 704 705 708 709 710 711 714;9533 9535 9539 9574 9577 9581 9583 9584 9585 9588 9594 9597;non
+32576;AME;Zone Chocolaté / Ile de Pwak;479;206;0;oui;0;non;703 704 705 706 708 709 711 712 713;9532 9539 9562 9563 9574 9576 9577 9579 9583 9584 9585 9587 9591 9594 9595 9598 9613;non
+32577;AME;Zone Chocolaté / Ile de Pwak;479;359;0;oui;0;non;703;9533 9538 9539 9540 9562 9572 9576 9577 9578 9581 9582 9583 9584 9585 9587 9589 9594 9595;non
+32578;AME;Zone Chocolaté / Ile de Pwak;479;371;0;oui;0;non;703;9532 9533 9539 9562 9563 9570 9574 9576 9577 9580 9582 9583 9584 9585 9586 9587 9592 9594;non
+32579;AME;Zone Chocolaté / Ile de Pwak;479;152;0;oui;0;non;704 705 708 709 711 712;9534 9562 9563 9576 9577 9580 9581 9582 9583 9584 9586 9594 9595 9601;non
+32580;AME;Zone Chocolaté / Ile de Pwak;479;147;0;oui;0;non;704 705 708 709 710 711 712;9562 9575 9576 9577 9582 9584 9588 9591 9595 9602;non
+32581;AME;Zone Chocolaté / Ile de Pwak;479;218;0;oui;0;non;704 705 708 709 710 711 712;9539 9562 9563 9574 9576 9577 9581 9582 9583 9585 9587 9595 9603;non
+32582;AME;Zone Chocolaté / Ile de Pwak;479;151;0;oui;0;non;704 705 708 709 710 711 712 713;9562 9563 9576 9577 9580 9581 9582 9583 9585 9589 9592 9594 9595 9621;non
+32583;AME;Zone Chocolaté / Ile de Pwak;479;206;0;oui;0;non;704 705;9539 9562 9563 9570 9575 9576 9577 9581 9582 9583 9589 9591 9592 9594 9595 9609;non
+32584;AME;Zone Chocolaté / Ile de Pwak;479;131;0;oui;0;non;701 702 704 705 708 709 710 711 712;9539 9562 9566 9567 9576 9577 9579 9581 9585 9587 9595 9605;non
+32585;AME;Zone Chocolaté / Ile de Pwak;479;217;0;oui;0;non;704 705 708 709 710 711 712;9537 9576 9577 9580 9581 9582 9583 9584 9585 9590 9591 9592 9595 9613 9620;non
+32586;AME;Zone Chocolaté / Ile de Pwak;479;200;0;oui;0;non;704 706 708 709 710 711 712;9538 9539 9562 9563 9570 9573 9576 9577 9581 9582 9583 9584 9585 9586 9591 9592 9612;non
+32587;AME;Zone Chocolaté / Ile de Pwak;479;223;0;oui;0;non;704 705;9534 9539 9563 9566 9576 9577 9581 9582 9583 9584 9585 9586 9592 9594 9608 9610 9613;non
+32588;AME;Zone Chocolaté / Ile de Pwak;479;297;0;oui;0;non;703;9534 9566 9568 9572 9574 9576 9577 9579 9581 9582 9585 9588 9591 9594 9595 9599 9600 9606;non
+32589;AME;Zone Chocolaté / Ile de Pwak;479;282;0;oui;0;non;703;9538 9562 9566 9567 9575 9576 9577 9580 9581 9582 9585 9589 9591 9592 9595 9599 9600 9607;non
+32590;AME;Zone Chocolaté / Ile de Pwak;479;391;0;oui;0;non;703;9535 9562 9563 9576 9577 9581 9582 9583 9584 9590 9591 9592 9594 9595;non
+32591;AME;Zone Chocolaté / Ile de Pwak;479;378;0;oui;0;non;703;9533 9539 9562 9563 9566 9573 9575 9576 9577 9581 9582 9584 9587 9591 9592 9594 9599 9613;non
+32592;AME;Zone Chocolaté / Ile de Pwak;479;390;0;oui;0;non;703 715;9539 9562 9563 9573 9576 9577 9581 9582 9583 9584 9585 9586 9587 9588 9594 9595 9613;non
+32593;AME;Zone Chocolaté / Ile de Pwak;479;391;0;oui;0;non;703;9562 9563 9570 9576 9577 9582 9583 9584 9587 9588 9590 9591 9592 9595 9613 9614 9615;non
+32595;AME;Zone Chocolaté / Le Pays des Merveilles;479;97;0;oui;0;non;;9622 9623 9624 9625 9626 9627 9628;non
+32596;AME;Zone Chocolaté / Le Pays des Merveilles;479;390;0;oui;0;non;;;oui
+32597;AME;Zone Chocolaté / Le Pays des Merveilles;479;352;0;oui;0;non;;;oui
+32598;AME;Zone Chocolaté / Le Pays des Merveilles;479;352;0;oui;0;non;;;oui
+32599;AME;Zone Chocolaté / Le Pays des Merveilles;479;180;0;oui;0;non;;;oui
+32600;s1;Plaine de Cania / Grotte de Kanigroula;479;188;0;oui;0;non;;9938 9939 9940 9941 9942 9943 9944 9945 9946 9947;non
+32601;s2;Plaine de Cania / Grotte de Kanigroula;479;166;0;oui;0;non;;9936 9937;non
+32602;s3;Plaine de Cania / Grotte de Kanigroula;479;188;0;oui;0;non;;9931 9932 9933 9934 9935;non
+32603;s4;Plaine de Cania / Grotte de Kanigroula;479;184;0;oui;0;non;;9918 9919 9920 9921 9922 9923 9924;non
+32604;s5;Plaine de Cania / Grotte de Kanigroula;479;202;0;oui;0;non;;9925 9926 9927 9928 9929 9930;non
+32670;AME;Astrub / Calanques d'Astrub;479;157;411;oui;0;non;;;oui
+32681;AME;Foire du Trool / //Foire du Trool;796;173;113;oui;0;non;;;oui
+32682;AME;Foire du Trool / //Foire du Trool;796;173;113;oui;0;non;;;oui
+32683;AME;Foire du Trool / //Foire du Trool;796;173;113;oui;0;non;;;oui
+32684;AME;Foire du Trool / //Foire du Trool;796;173;113;oui;0;non;;;oui
+32685;AME;Foire du Trool / //Foire du Trool;796;173;113;oui;0;non;;;oui
+32686;AME;Foire du Trool / //Foire du Trool;796;173;113;oui;0;non;;;oui
+32687;AME;Foire du Trool / //Foire du Trool;796;173;113;oui;0;non;;;oui
+32688;AME;Foire du Trool / //Foire du Trool;796;173;113;oui;0;non;;;oui
+32689;AME;Foire du Trool / //Foire du Trool;796;173;113;oui;0;non;;;oui
+32690;AME;Foire du Trool / //Foire du Trool;796;173;113;oui;0;non;;;oui
+32691;AME;Foire du Trool / //Foire du Trool;796;169;337;oui;0;non;;;oui
+32692;AME;Foire du Trool / //Foire du Trool;796;169;337;oui;0;non;;;oui
+32693;AME;Foire du Trool / //Foire du Trool;796;169;337;oui;0;non;;;oui
+32694;AME;Foire du Trool / //Foire du Trool;796;169;337;oui;0;non;;;oui
+32695;AME;Foire du Trool / //Foire du Trool;796;169;337;oui;0;non;;;oui
+32696;AME;Foire du Trool / //Foire du Trool;796;169;337;oui;0;non;;;oui
+32697;AME;Foire du Trool / //Foire du Trool;796;169;337;oui;0;non;;;oui
+32698;AME;Foire du Trool / //Foire du Trool;796;169;337;oui;0;non;;;oui
+32699;AME;Foire du Trool / //Foire du Trool;796;169;337;oui;0;non;;;oui
+32700;AME;Foire du Trool / //Foire du Trool;796;169;337;oui;0;non;;;oui
+32701;AME;Foire du Trool / //Foire du Trool;796;189;230;oui;0;non;;;oui
+32702;AME;Foire du Trool / //Foire du Trool;796;189;230;oui;0;non;;;oui
+32703;AME;Foire du Trool / //Foire du Trool;796;189;230;oui;0;non;;;oui
+32704;AME;Foire du Trool / //Foire du Trool;796;189;230;oui;0;non;;;oui
+32705;AME;Foire du Trool / //Foire du Trool;796;189;230;oui;0;non;;;oui
+32706;AME;Foire du Trool / //Foire du Trool;796;189;230;oui;0;non;;;oui
+32707;AME;Foire du Trool / //Foire du Trool;796;189;230;oui;0;non;;;oui
+32708;AME;Foire du Trool / //Foire du Trool;796;189;230;oui;0;non;;;oui
+32709;AME;Foire du Trool / //Foire du Trool;796;189;230;oui;0;non;;;oui
+32710;AME;Foire du Trool / //Foire du Trool;796;189;230;oui;0;non;;;oui
+32711;AME;Foire du Trool / //Foire du Trool;796;169;38;oui;0;non;;9880 9881;non
+32712;AME;Foire du Trool / //Foire du Trool;796;169;38;oui;0;non;;9880 9881;non
+32713;AME;Foire du Trool / //Foire du Trool;796;169;38;oui;0;non;;9880 9881;non
+32714;AME;Foire du Trool / //Foire du Trool;796;169;38;oui;0;non;;9880 9881;non
+32715;AME;Foire du Trool / //Foire du Trool;796;169;38;oui;0;non;;9880 9881;non
+32716;AME;Foire du Trool / //Foire du Trool;796;169;38;oui;0;non;;9880 9881;non
+32717;AME;Foire du Trool / //Foire du Trool;796;169;38;oui;0;non;;9880 9881;non
+32718;AME;Foire du Trool / //Foire du Trool;796;169;38;oui;0;non;;9880 9881;non
+32719;AME;Foire du Trool / //Foire du Trool;796;169;38;oui;0;non;;9880 9881;non
+32720;AME;Foire du Trool / //Foire du Trool;796;169;38;oui;0;non;;9880 9881;non
+33000;0701202555;;479;178;581;oui;0;non;;;oui
+33001;0701202555;;479;193;581;oui;0;non;;;oui
+33002;0701202555;;479;202;0;oui;0;non;;;oui
+33003;0701202555;;479;119;581;oui;0;non;;;oui
+33004;0701202555;;479;180;0;oui;0;non;;;oui
+33005;0701202555;;479;180;0;oui;0;non;;;oui
+34018;AME;;479;200;71;oui;118;oui;;;oui
+50000;AME;;479;102;0;oui;0;non;;;oui
+50001;Squid_Game;;421;136;172;oui;0;non;;;oui
+50002;AME;;479;89;0;oui;0;non;;;oui
+50003;Piege_equipe;;479;246;135;oui;0;non;;;oui
+50004;AME;;479;153;0;oui;0;non;;;oui
+50005;Defis_des_dopeuls;;479;396;71;oui;0;non;;;oui
+200897;AME;;796;442;71;oui;0;non;;;oui

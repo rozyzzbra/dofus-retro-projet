@@ -1,0 +1,54 @@
+  version_str = config.get_fallback_version()
+  string_version = config.get_fallback_version()
+  version_str = config.get_fallback_version()
+  string_version = config.get_fallback_version()
+2432 ['2432_AnimMarche_1.bin', '2432_AnimMarche_5.bin', '2432_AnimStatique_1.bin', '2432_AnimStatique_5.bin']
+1890 ['1890_AnimCourse_to_AnimStatique_1.bin', '1890_AnimCourse_to_AnimStatique_5.bin', '1890_AnimMarche_1.bin', '1890_AnimMarche_5.bin', '1890_AnimMarche_to_AnimStatique_1.bin', '1890_AnimMarche_to_AnimStatique_5.bin', '1890_AnimStatique_1.bin', '1890_AnimStatique_5.bin', '1890_AnimStatique_to_AnimCourse_1.bin', '1890_AnimStatique_to_AnimCourse_5.bin', '1890_AnimStatique_to_AnimMarche_1.bin', '1890_AnimStatique_to_AnimMarche_5.bin']
+1907 ['1907_AnimMarche_1.bin', '1907_AnimMarche_5.bin', '1907_AnimStatique_1.bin', '1907_AnimStatique_5.bin']
+2418 ['2418_AnimMarche_1.bin', '2418_AnimMarche_5.bin', '2418_AnimStatique_1.bin', '2418_AnimStatique_5.bin']
+2438 ['2438_AnimMarche_1.bin', '2438_AnimMarche_5.bin', '2438_AnimStatique_1.bin', '2438_AnimStatique_5.bin']
+2439 ['2439_AnimMarche_1.bin', '2439_AnimMarche_5.bin', '2439_AnimStatique_1.bin', '2439_AnimStatique_5.bin']
+2436 ['2436_AnimMarche_1.bin', '2436_AnimMarche_5.bin', '2436_AnimStatique_1.bin', '2436_AnimStatique_5.bin']
+2437 ['2437_AnimCourse_to_AnimStatique_1.bin', '2437_AnimMarche_1.bin', '2437_AnimMarche_5.bin', '2437_AnimMarche_to_AnimStatique_1.bin', '2437_AnimMarche_to_AnimStatique_5.bin', '2437_AnimStatique2_1.bin', '2437_AnimStatique2_5.bin', '2437_AnimStatique_1.bin', '2437_AnimStatique_5.bin']
+2419 ['2419_AnimMarche_1.bin', '2419_AnimMarche_5.bin', '2419_AnimStatique_1.bin', '2419_AnimStatique_5.bin']
+== merkator
+images : {'static': 72, 'walk': 55, 'run': 43, 'anim0': 74, 'anim1': 130, 'anim2': 77, 'hit': 41, 'die': 62, 'bonus': 36}
+9600.swf 9.8 Mo
+gif 234
+== pikoleur
+  AnimAttaque1_1 illisible (drapeau inconnu 9d a 1f60) : remplacee par AnimAttaque0_1
+images : {'static': 72, 'walk': 12, 'run': 10, 'anim0': 108, 'anim1': 108, 'anim2': 77, 'hit': 38, 'die': 96, 'bonus': 36}
+9601.swf 3.1 Mo
+gif 195
+== harpo
+images : {'static': 72, 'walk': 46, 'run': 31, 'anim0': 70, 'anim1': 84, 'anim2': 96, 'hit': 53, 'die': 108, 'bonus': 36}
+9602.swf 2.1 Mo
+gif 228
+== boskotho
+images : {'static': 72, 'walk': 46, 'run': 31, 'anim0': 91, 'anim1': 120, 'anim2': 84, 'hit': 60, 'die': 108, 'bonus': 36}
+9603.swf 3.0 Mo
+gif 245
+== poulpor
+  File "C:\DofusLocal\creations\donjons\merkator\sprites\anim_d3.py", line 26, in lire
+    d = open(os.path.join(self.d, '%d_%s.bin' % (self.id, nom)), 'rb').read()
+        ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\DofusLocal\\creations\\donjons\\merkator\\sprites\\d3_2438\\2438_AnimAttaque1_1.bin'
+== kralabrah
+  File "C:\DofusLocal\creations\donjons\merkator\sprites\anim_d3.py", line 54, in lire
+    if fl & ~0x3f: raise ValueError('drapeau inconnu %x a %x' % (fl, q))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: drapeau inconnu 97 a 19c
+== krabouilleur
+  File "C:\DofusLocal\creations\donjons\merkator\sprites\anim_d3.py", line 54, in lire
+    if fl & ~0x3f: raise ValueError('drapeau inconnu %x a %x' % (fl, q))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: drapeau inconnu 97 a 20c
+== eskoglyphe
+images : {'static': 72, 'walk': 43, 'run': 34, 'anim0': 70, 'anim1': 89, 'anim2': 67, 'hit': 48, 'die': 77, 'bonus': 36}
+9607.swf 2.1 Mo
+gif 209
+== cyclophandre
+images : {'static': 72, 'walk': 46, 'run': 31, 'anim0': 65, 'anim1': 84, 'anim2': 84, 'hit': 65, 'die': 156, 'bonus': 36}
+9608.swf 3.0 Mo
+gif 242
+FINI

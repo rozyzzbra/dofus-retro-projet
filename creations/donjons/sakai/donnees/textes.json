@@ -1,0 +1,3247 @@
+{
+ "objets": {
+  "-313": {
+   "nom": "Or",
+   "desc": "L'or est un métal rare et précieux, ses qualités intrinsèques en font un métal de choix pour la conception d'armes ou d'objets particulièrement puissants et d'esthétique raffinée.",
+   "type": 39,
+   "niv": 160,
+   "poids": 5,
+   "icone": 39022,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "-350": {
+   "nom": "Argent",
+   "desc": "L'argent est un métal brillant très apprécié des bijoutiers, contrairement à ce que certaines personnes essaient de vous faire croire, il n'a aucun effet particulier sur les vampires.",
+   "type": 39,
+   "niv": 120,
+   "poids": 5,
+   "icone": 39028,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "-444": {
+   "nom": "Étain",
+   "desc": "L'Étain est un métal mou et lourd, un peu comme le Wo Wabbit, mais en pire.",
+   "type": 39,
+   "niv": 100,
+   "poids": 5,
+   "icone": 39078,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "-446": {
+   "nom": "Bauxite",
+   "desc": "Ce métal est très apprécié pour sa couleur originale et pour son tranchant lorsqu'il est correctement aiguisé.",
+   "type": 39,
+   "niv": 140,
+   "poids": 5,
+   "icone": 39076,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "-449": {
+   "nom": "Bois d'Ébène",
+   "desc": "Ce bois tient son nom d'un malentendu : Il y a bien longtemps, la seule famille de Bûcherons qui savait où se trouvaient ces arbres s'appelait Baine, et on parlait partout du « Bois des Baine ». À force d'écrire n'importe comment, voilà ce qui arrive.",
+   "type": 38,
+   "niv": 140,
+   "poids": 5,
+   "icone": 38073,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "-470": {
+   "nom": "Bois d'Orme",
+   "desc": "Le Bois d'Orme est un des bois les plus recherchés. Courant autrefois, il a été décimé il y a des lustres par la Grafioze, une sorte d'envoûtement terrible lancé par un Puissant Bwork Mage des Cavernes de la pire espèce.",
+   "type": 38,
+   "niv": 180,
+   "poids": 5,
+   "icone": 38140,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "-472": {
+   "nom": "Bois de Charme",
+   "desc": "Le Bois de Charme doit son nom aux Sadidas, qui s'accouplent toujours sous les Charmes, pour des raisons qui ne sont révélées que dans le livre du Bwork Mage.",
+   "type": 38,
+   "niv": 160,
+   "poids": 5,
+   "icone": 38138,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "-474": {
+   "nom": "Bois de Merisier",
+   "desc": "Ce bois est recherché en ébénisterie du fait de sa texture compacte et de sa couleur brun rougeâtre qu'il acquiert avec le temps.",
+   "type": 38,
+   "niv": 120,
+   "poids": 5,
+   "icone": 38139,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "-7013": {
+   "nom": "Bois de Bambou",
+   "desc": "Contrairement aux roseaux, le bambou plie et casse. Heureusement, ce sont souvent les dents des aventuriers imprudents qui cassent sous les coups de bambous. Parfois, même la nature se met au service des dentistes sans scrupules.",
+   "type": 38,
+   "niv": 110,
+   "poids": 5,
+   "icone": 38673,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "-7014": {
+   "nom": "Bois de Bambou Sacré",
+   "desc": "Seuls les Pandawas les plus méritants ont normalement accès à la coupe de ce bois, mais il arrive parfois que des touristes bûcherons ne se gênent pas pour repartir avec un souvenir de leur voyage sur l'île de Pandala. On parle alors de « sacrés touristes ».",
+   "type": 38,
+   "niv": 190,
+   "poids": 5,
+   "icone": 38671,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "-7016": {
+   "nom": "Bois de Bambou Sombre",
+   "desc": "Galthouze le jeune Pandawa avait un jour demandé à son père : « Quelle est la différence entre le Bambou et le Bambou Sombre, Papa ? ». Il se prit une bonne claque bien méritée pour avoir posé une question aussi stupide. Tout le monde sait que ce qui différencie le Bambou du Bambou Sombre, c'est la taille de leurs graines.",
+   "type": 38,
+   "niv": 170,
+   "poids": 5,
+   "icone": 38672,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "-7032": {
+   "nom": "Silicate",
+   "desc": "Ce minerai provient sûrement des rochers de Terrdala. On dit que Gardan Framine est tombé éperdument amoureux du fantôme d'une Pandawa tandis qu'il faisait son trou dans la région. Comme quoi, l'amour ne connaît aucune limite.",
+   "type": 39,
+   "niv": 100,
+   "poids": 5,
+   "icone": 39111,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "-7033": {
+   "nom": "Dolomite",
+   "desc": "« Toujours dur, et incassable », telles étaient les paroles d'Irko le Mineur Sombre à propos de la dolomite.",
+   "type": 39,
+   "niv": 180,
+   "poids": 5,
+   "icone": 39110,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "-7035": {
+   "nom": "Pyrute",
+   "desc": "Cet alliage était utilisé pour forger des lames qui ne rouillaient pas au contact du sang et de la bave des ennemis.",
+   "type": 40,
+   "niv": 180,
+   "poids": 90,
+   "icone": 40708,
+   "pano": -1,
+   "effets": [],
+   "recette": {
+    "metier": 24,
+    "skill": 32,
+    "ing": [
+     [
+      -313,
+      10
+     ],
+     [
+      -446,
+      10
+     ],
+     [
+      -443,
+      10
+     ],
+     [
+      -7033,
+      5
+     ],
+     [
+      -27621,
+      5
+     ],
+     [
+      -444,
+      5
+     ],
+     [
+      -7032,
+      5
+     ],
+     [
+      -350,
+      10
+     ]
+    ]
+   }
+  },
+  "-7385": {
+   "nom": "Braises bleutées",
+   "desc": "Ces braises brûlent aussi bien dans le monde des esprits que dans notre monde. Le nombre d'accidents de fantômes brûlés par des Douziens dégustant une bonne brochette autour d'un feu de camp explose en période estivale.",
+   "type": 15,
+   "niv": 170,
+   "poids": 1,
+   "icone": 164740,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "-7925": {
+   "nom": "Bois de Kaliptus",
+   "desc": "Ce bois parfumé permet de construire des maisons qui sentent bon, même si leurs propriétaires sentent mauvais. Malheureusement, ce bois n'est pas assez souple pour la confection des sous-vêtements.",
+   "type": 38,
+   "niv": 150,
+   "poids": 5,
+   "icone": 38001,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "20500": {
+   "nom": "Clef de la mine de Sakaï",
+   "desc": "Qui voudrait posséder la clef d'une mine désaffectée sur une île gelée, perdue et gardée par d'étranges Gobelins qui recherchent désespérément une pépite introuvable ?",
+   "type": 84,
+   "niv": 190,
+   "poids": 1,
+   "icone": 84256,
+   "pano": -1,
+   "effets": [],
+   "recette": {
+    "metier": 65,
+    "skill": 171,
+    "ing": [
+     [
+      20502,
+      2
+     ],
+     [
+      20505,
+      2
+     ],
+     [
+      20504,
+      2
+     ],
+     [
+      20503,
+      2
+     ],
+     [
+      -17158,
+      2
+     ],
+     [
+      -16471,
+      2
+     ],
+     [
+      -16389,
+      3
+     ],
+     [
+      -16456,
+      3
+     ]
+    ]
+   }
+  },
+  "-10917": {
+   "nom": "Petite caisse de cadeaux",
+   "desc": "Cette petite caisse provient de l'entrepôt du Père Nowel. La restituer à son propriétaire fera de vous un héros.",
+   "type": 141,
+   "niv": 1,
+   "poids": 0,
+   "icone": 24044,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "-10918": {
+   "nom": "Caisse de cadeaux",
+   "desc": "Cette caisse provient de l'entrepôt du Père Nowel. La restituer à son propriétaire fera de vous un héros.",
+   "type": 141,
+   "niv": 1,
+   "poids": 0,
+   "icone": 24044,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "-10919": {
+   "nom": "Grosse caisse de cadeaux",
+   "desc": "Cette grosse caisse provient de l'entrepôt du Père Nowel. La restituer à son propriétaire fera de vous un héros.",
+   "type": 141,
+   "niv": 1,
+   "poids": 0,
+   "icone": 24044,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "-11107": {
+   "nom": "Bois de Tremble",
+   "desc": "Cette essence de bois semble frissonner sous vos doigts. Après tous les coups de hache que vous lui avez assénés, il est normal qu'elle ait peur de vous.",
+   "type": 38,
+   "niv": 200,
+   "poids": 5,
+   "icone": 38677,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "20519": {
+   "nom": "Obsidienne",
+   "desc": "Assez dure pour rayer le verre et assez sombre pour vous saper le moral, cette roche a tout perdu de la chaleur de la lave dont elle est issue. En tout cas, elle sera parfaite pour une pierre tombale, tant que ce n'est pas la vôtre.",
+   "type": 39,
+   "niv": 200,
+   "poids": 5,
+   "icone": 39112,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "-11341": {
+   "nom": "Laine de Tengu Givrefoux",
+   "desc": "Arrachée directement sur le torse du Tengu Givrefoux, cette laine très chaude permettra de renforcer votre virilité si vous avez une moumoute pectorale trop clairsemée.",
+   "type": 57,
+   "niv": 170,
+   "poids": 2,
+   "icone": 57659,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "-11342": {
+   "nom": "Cuir de Tengu Givrefoux",
+   "desc": "Ce cuir totalement imperméable était utilisé par les Frigostiens pour confectionner des gourdes souples. Certains audacieux prétendaient cependant qu'ils n'en avaient pas besoin, car ils étaient déjà mariés.",
+   "type": 56,
+   "niv": 170,
+   "poids": 3,
+   "icone": 56662,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "20510": {
+   "nom": "Frimamulette",
+   "desc": "Une amulette votive, dédiée au culte d'une déesse oubliée. « Protège tes frères et sœurs » est inscrit dessus. C'est bien les déesses, ça. Toujours à chouchouter les morveux. Et si on a ni frère, ni sœur, qu'est-ce qu'on fait, hein ?",
+   "type": 1,
+   "niv": 192,
+   "poids": 10,
+   "icone": 1165,
+   "pano": 173,
+   "effets": [
+    {
+     "id": 125,
+     "min": 301,
+     "max": 350,
+     "val": 0
+    },
+    {
+     "id": 126,
+     "min": 46,
+     "max": 60,
+     "val": 0
+    },
+    {
+     "id": 119,
+     "min": 46,
+     "max": 60,
+     "val": 0
+    },
+    {
+     "id": 124,
+     "min": 36,
+     "max": 50,
+     "val": 0
+    },
+    {
+     "id": 115,
+     "min": 2,
+     "max": 3,
+     "val": 0
+    },
+    {
+     "id": 112,
+     "min": 7,
+     "max": 10,
+     "val": 0
+    },
+    {
+     "id": 111,
+     "min": 1,
+     "max": 0,
+     "val": 0
+    },
+    {
+     "id": 117,
+     "min": 1,
+     "max": 0,
+     "val": 0
+    },
+    {
+     "id": 174,
+     "min": 151,
+     "max": 200,
+     "val": 0
+    },
+    {
+     "id": 176,
+     "min": 11,
+     "max": 20,
+     "val": 0
+    },
+    {
+     "id": 241,
+     "min": 6,
+     "max": 10,
+     "val": 0
+    },
+    {
+     "id": 212,
+     "min": 6,
+     "max": 10,
+     "val": 0
+    }
+   ],
+   "recette": {
+    "metier": 16,
+    "skill": 12,
+    "ing": [
+     [
+      20504,
+      54
+     ],
+     [
+      20507,
+      13
+     ],
+     [
+      20501,
+      10
+     ],
+     [
+      -13154,
+      3
+     ],
+     [
+      -18568,
+      3
+     ],
+     [
+      -7385,
+      3
+     ],
+     [
+      -16459,
+      2
+     ],
+     [
+      -15271,
+      8
+     ]
+    ]
+   }
+  },
+  "20511": {
+   "nom": "Frimanneau",
+   "desc": "« Notes sur les Dragons : dents (énormes), griffes (acérées), souffle (ardent), cupidité (phénoménale). Certains Dragons pourraient prédire la météo. Mais un Dragon est plus encombrant qu'une grenouille. » Comte Harebourg, mais où allez-vous chercher tout ça ?",
+   "type": 9,
+   "niv": 195,
+   "poids": 10,
+   "icone": 9192,
+   "pano": 173,
+   "effets": [
+    {
+     "id": 125,
+     "min": 201,
+     "max": 250,
+     "val": 0
+    },
+    {
+     "id": 124,
+     "min": 36,
+     "max": 50,
+     "val": 0
+    },
+    {
+     "id": 115,
+     "min": 4,
+     "max": 5,
+     "val": 0
+    },
+    {
+     "id": 112,
+     "min": 9,
+     "max": 12,
+     "val": 0
+    },
+    {
+     "id": 174,
+     "min": 201,
+     "max": 300,
+     "val": 0
+    },
+    {
+     "id": 176,
+     "min": 11,
+     "max": 20,
+     "val": 0
+    },
+    {
+     "id": 244,
+     "min": 7,
+     "max": 10,
+     "val": 0
+    },
+    {
+     "id": 243,
+     "min": 7,
+     "max": 10,
+     "val": 0
+    },
+    {
+     "id": 241,
+     "min": 7,
+     "max": 10,
+     "val": 0
+    },
+    {
+     "id": 210,
+     "min": 7,
+     "max": 10,
+     "val": 0
+    }
+   ],
+   "recette": {
+    "metier": 16,
+    "skill": 12,
+    "ing": [
+     [
+      20503,
+      48
+     ],
+     [
+      20502,
+      51
+     ],
+     [
+      20501,
+      10
+     ],
+     [
+      -13154,
+      3
+     ],
+     [
+      -11896,
+      1
+     ],
+     [
+      -18734,
+      3
+     ],
+     [
+      20520,
+      1
+     ],
+     [
+      -26870,
+      12
+     ]
+    ]
+   }
+  },
+  "20514": {
+   "nom": "Grésilanneau",
+   "desc": "« Le porteur de cet anneau aurait été prisonnier d'un Dragon. De mémoire de sage, on n'a jamais vu un Dragon retenir quelqu'un contre son gré. Pour un Dragon, c'est si simple d'en faire un bon barbecue, pourquoi s'embêter ? » - Pensée du comte Harebourg",
+   "type": 9,
+   "niv": 196,
+   "poids": 10,
+   "icone": 9191,
+   "pano": 174,
+   "effets": [
+    {
+     "id": 125,
+     "min": 201,
+     "max": 250,
+     "val": 0
+    },
+    {
+     "id": 124,
+     "min": 26,
+     "max": 40,
+     "val": 0
+    },
+    {
+     "id": 112,
+     "min": 6,
+     "max": 10,
+     "val": 0
+    },
+    {
+     "id": 138,
+     "min": 26,
+     "max": 40,
+     "val": 0
+    },
+    {
+     "id": 117,
+     "min": 1,
+     "max": 0,
+     "val": 0
+    },
+    {
+     "id": 176,
+     "min": 11,
+     "max": 20,
+     "val": 0
+    },
+    {
+     "id": 243,
+     "min": 6,
+     "max": 10,
+     "val": 0
+    },
+    {
+     "id": 211,
+     "min": 6,
+     "max": 10,
+     "val": 0
+    }
+   ],
+   "recette": {
+    "metier": 16,
+    "skill": 12,
+    "ing": [
+     [
+      -27439,
+      3
+     ],
+     [
+      20508,
+      1
+     ],
+     [
+      20501,
+      10
+     ],
+     [
+      20432,
+      3
+     ],
+     [
+      20506,
+      54
+     ],
+     [
+      20502,
+      53
+     ],
+     [
+      20520,
+      1
+     ],
+     [
+      -12740,
+      2
+     ]
+    ]
+   }
+  },
+  "20515": {
+   "nom": "Grésilobottes",
+   "desc": "« Le porteur de ces bottes était très remonté contre un certain Dragon. Ne pas faire comme lui : toujours penser au respect ancestral qui leur est dû. Et se rappeler qu'un Dragon est grand, très grand. Et qu'il n'a aucun sens de l'humour » - Pensée du comte Harebourg",
+   "type": 11,
+   "niv": 190,
+   "poids": 10,
+   "icone": 11165,
+   "pano": 174,
+   "effets": [
+    {
+     "id": 125,
+     "min": 251,
+     "max": 300,
+     "val": 0
+    },
+    {
+     "id": 118,
+     "min": 46,
+     "max": 60,
+     "val": 0
+    },
+    {
+     "id": 123,
+     "min": 46,
+     "max": 60,
+     "val": 0
+    },
+    {
+     "id": 124,
+     "min": 31,
+     "max": 40,
+     "val": 0
+    },
+    {
+     "id": 115,
+     "min": 2,
+     "max": 3,
+     "val": 0
+    },
+    {
+     "id": 112,
+     "min": 7,
+     "max": 10,
+     "val": 0
+    },
+    {
+     "id": 128,
+     "min": 1,
+     "max": 0,
+     "val": 0
+    },
+    {
+     "id": 176,
+     "min": 11,
+     "max": 20,
+     "val": 0
+    },
+    {
+     "id": 240,
+     "min": 9,
+     "max": 13,
+     "val": 0
+    },
+    {
+     "id": 241,
+     "min": 9,
+     "max": 13,
+     "val": 0
+    }
+   ],
+   "recette": {
+    "metier": 15,
+    "skill": 13,
+    "ing": [
+     [
+      -11341,
+      3
+     ],
+     [
+      20508,
+      1
+     ],
+     [
+      20501,
+      10
+     ],
+     [
+      -14928,
+      3
+     ],
+     [
+      20503,
+      53
+     ],
+     [
+      20506,
+      52
+     ],
+     [
+      -14921,
+      8
+     ],
+     [
+      -26870,
+      12
+     ]
+    ]
+   }
+  },
+  "20516": {
+   "nom": "Grésilocape",
+   "desc": "« Cette cape est censée protéger son porteur des rêves et des illusions de la dimension éthérée. Est-elle réellement efficace ? Il faudrait pouvoir aller et venir à travers les dimensions pour en avoir le cœur net. A part le Mage Ax les jours de grande forme (ou de beuverie), peu s'en sont jamais vantés. » - Pensée du Comte Harebourg.",
+   "type": 17,
+   "niv": 194,
+   "poids": 10,
+   "icone": 17203,
+   "pano": 174,
+   "effets": [
+    {
+     "id": 125,
+     "min": 301,
+     "max": 350,
+     "val": 0
+    },
+    {
+     "id": 118,
+     "min": 46,
+     "max": 60,
+     "val": 0
+    },
+    {
+     "id": 123,
+     "min": 46,
+     "max": 60,
+     "val": 0
+    },
+    {
+     "id": 124,
+     "min": 41,
+     "max": 60,
+     "val": 0
+    },
+    {
+     "id": 112,
+     "min": 6,
+     "max": 10,
+     "val": 0
+    },
+    {
+     "id": 138,
+     "min": 11,
+     "max": 20,
+     "val": 0
+    },
+    {
+     "id": 174,
+     "min": 201,
+     "max": 300,
+     "val": 0
+    },
+    {
+     "id": 182,
+     "min": 2,
+     "max": 0,
+     "val": 0
+    },
+    {
+     "id": 176,
+     "min": 11,
+     "max": 15,
+     "val": 0
+    },
+    {
+     "id": 240,
+     "min": 6,
+     "max": 10,
+     "val": 0
+    },
+    {
+     "id": 242,
+     "min": 6,
+     "max": 10,
+     "val": 0
+    },
+    {
+     "id": 214,
+     "min": 6,
+     "max": 10,
+     "val": 0
+    }
+   ],
+   "recette": {
+    "metier": 27,
+    "skill": 63,
+    "ing": [
+     [
+      -11884,
+      3
+     ],
+     [
+      20508,
+      1
+     ],
+     [
+      20501,
+      10
+     ],
+     [
+      -18734,
+      4
+     ],
+     [
+      20504,
+      61
+     ],
+     [
+      20505,
+      55
+     ],
+     [
+      -16460,
+      1
+     ],
+     [
+      -14635,
+      1500
+     ]
+    ]
+   }
+  },
+  "20512": {
+   "nom": "Frimature",
+   "desc": "Le Comte Harebourg a inscrit sur cette ceinture : « celui qui ceint cette ceinture pourra passer à travers le temps et l'espace ! » Spéculation théorique ? Une chose est sûre : elle retient votre pantalon. Ce n'est déjà pas si mal.",
+   "type": 10,
+   "niv": 197,
+   "poids": 10,
+   "icone": 10176,
+   "pano": 173,
+   "effets": [
+    {
+     "id": 125,
+     "min": 301,
+     "max": 350,
+     "val": 0
+    },
+    {
+     "id": 126,
+     "min": 46,
+     "max": 60,
+     "val": 0
+    },
+    {
+     "id": 119,
+     "min": 46,
+     "max": 60,
+     "val": 0
+    },
+    {
+     "id": 124,
+     "min": 36,
+     "max": 50,
+     "val": 0
+    },
+    {
+     "id": 112,
+     "min": 7,
+     "max": 10,
+     "val": 0
+    },
+    {
+     "id": 182,
+     "min": 2,
+     "max": 0,
+     "val": 0
+    },
+    {
+     "id": 176,
+     "min": 6,
+     "max": 10,
+     "val": 0
+    },
+    {
+     "id": 244,
+     "min": 10,
+     "max": 15,
+     "val": 0
+    },
+    {
+     "id": 240,
+     "min": 10,
+     "max": 15,
+     "val": 0
+    },
+    {
+     "id": 242,
+     "min": 10,
+     "max": 15,
+     "val": 0
+    }
+   ],
+   "recette": {
+    "metier": 15,
+    "skill": 13,
+    "ing": [
+     [
+      20507,
+      12
+     ],
+     [
+      20506,
+      61
+     ],
+     [
+      20501,
+      10
+     ],
+     [
+      -13154,
+      3
+     ],
+     [
+      -14928,
+      3
+     ],
+     [
+      -18734,
+      3
+     ],
+     [
+      -12740,
+      2
+     ],
+     [
+      -16460,
+      1
+     ]
+    ]
+   }
+  },
+  "20513": {
+   "nom": "Frimacoiffe",
+   "desc": "« En cas de perturbations dans l'astral, revêtez d'urgence ce couvre chef ». Une consigne de sécurité gravée par le Comte Harebourg lui-même. Vous ignorez ce qu'est l'astral, mais coiffé de ce chapeau pas ordinaire, vous pourrez foncer vers l'aventure... ou dans le mur !",
+   "type": 16,
+   "niv": 188,
+   "poids": 10,
+   "icone": 16268,
+   "pano": 173,
+   "effets": [
+    {
+     "id": 125,
+     "min": 251,
+     "max": 300,
+     "val": 0
+    },
+    {
+     "id": 126,
+     "min": 56,
+     "max": 70,
+     "val": 0
+    },
+    {
+     "id": 119,
+     "min": 56,
+     "max": 70,
+     "val": 0
+    },
+    {
+     "id": 124,
+     "min": 36,
+     "max": 50,
+     "val": 0
+    },
+    {
+     "id": 115,
+     "min": 4,
+     "max": 6,
+     "val": 0
+    },
+    {
+     "id": 112,
+     "min": 7,
+     "max": 10,
+     "val": 0
+    },
+    {
+     "id": 176,
+     "min": 16,
+     "max": 20,
+     "val": 0
+    },
+    {
+     "id": 243,
+     "min": 8,
+     "max": 12,
+     "val": 0
+    },
+    {
+     "id": 242,
+     "min": 8,
+     "max": 12,
+     "val": 0
+    }
+   ],
+   "recette": {
+    "metier": 27,
+    "skill": 63,
+    "ing": [
+     [
+      20505,
+      60
+     ],
+     [
+      20504,
+      56
+     ],
+     [
+      20501,
+      10
+     ],
+     [
+      -13154,
+      3
+     ],
+     [
+      -11342,
+      1
+     ],
+     [
+      -7385,
+      3
+     ],
+     [
+      -7035,
+      2
+     ],
+     [
+      -33515,
+      8
+     ]
+    ]
+   }
+  },
+  "20517": {
+   "nom": "Grésilosceptre",
+   "desc": "Une fois cette arme au poing, vous crierez vengeance et vous réclamerez justice. Se venger de qui ? Justice pour quoi ? On dirait bien que les réponses à ces questions n'appartiennent pas à cet Âge...",
+   "type": 4,
+   "niv": 192,
+   "poids": 10,
+   "icone": 4094,
+   "pano": 174,
+   "effets": [
+    {
+     "id": 100,
+     "min": 10,
+     "max": 15,
+     "val": 0
+    },
+    {
+     "id": 97,
+     "min": 8,
+     "max": 12,
+     "val": 0
+    },
+    {
+     "id": 96,
+     "min": 8,
+     "max": 12,
+     "val": 0
+    },
+    {
+     "id": 101,
+     "min": 1,
+     "max": 0,
+     "val": 0
+    },
+    {
+     "id": 125,
+     "min": 301,
+     "max": 350,
+     "val": 0
+    },
+    {
+     "id": 118,
+     "min": 41,
+     "max": 60,
+     "val": 0
+    },
+    {
+     "id": 123,
+     "min": 41,
+     "max": 60,
+     "val": 0
+    },
+    {
+     "id": 124,
+     "min": 31,
+     "max": 50,
+     "val": 0
+    },
+    {
+     "id": 112,
+     "min": 5,
+     "max": 7,
+     "val": 0
+    },
+    {
+     "id": 117,
+     "min": 1,
+     "max": 0,
+     "val": 0
+    },
+    {
+     "id": 174,
+     "min": 301,
+     "max": 400,
+     "val": 0
+    },
+    {
+     "id": 176,
+     "min": 21,
+     "max": 30,
+     "val": 0
+    },
+    {
+     "id": 244,
+     "min": 6,
+     "max": 10,
+     "val": 0
+    },
+    {
+     "id": 213,
+     "min": 6,
+     "max": 10,
+     "val": 0
+    }
+   ],
+   "recette": {
+    "metier": 13,
+    "skill": 15,
+    "ing": [
+     [
+      20520,
+      1
+     ],
+     [
+      20508,
+      1
+     ],
+     [
+      -18734,
+      3
+     ],
+     [
+      20502,
+      61
+     ],
+     [
+      20501,
+      10
+     ],
+     [
+      20503,
+      51
+     ],
+     [
+      -11895,
+      3
+     ],
+     [
+      -17864,
+      8
+     ]
+    ]
+   }
+  },
+  "20508": {
+   "nom": "Eclat temporel",
+   "desc": "Un éclat de verre que l'on imagine ordinaire. Mais en y regardant de près, vous voyez défiler des images sur la surface dépolie. Souvenirs ? On dirait des évènements passés de près d'un siècle... Ce qui est sûr, c'est que cet éclat faisait partie d'un ensemble beaucoup plus grand.",
+   "type": 50,
+   "niv": 190,
+   "poids": 5,
+   "icone": 50708,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "20502": {
+   "nom": "Oreille de Gobosteur",
+   "desc": "Moins poilue qu'une oreille de Marôdeur, celle-ci a au moins l'avantage d'être propre.",
+   "type": 106,
+   "niv": 180,
+   "poids": 1,
+   "icone": 106628,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "20503": {
+   "nom": "Œil de Sapeur",
+   "desc": "Cet œil semble indissociable de son verre de lunette. Dommage, vous auriez peut-être pu essayer de le gober.",
+   "type": 109,
+   "niv": 181,
+   "poids": 1,
+   "icone": 109593,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "20501": {
+   "nom": "Fragment de pépite de Sakaï",
+   "desc": "Le comte Harebourg a été très clair : « Elle est sûrement là, sous vos yeux, à quelques coups de pioche de profondeur. Continuez de chercher. » Les Gobelins continuent donc inlassablement de chercher la vraie pépite de Sakaï, réputée être plus grosse que le poing d'un Trooll et plus lourde que l'humour d'un Rattedaugue. Comment un tel caillou pourrait-il passer inaperçu sur une si petite île ?",
+   "type": 51,
+   "niv": 185,
+   "poids": 5,
+   "icone": 51467,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "20505": {
+   "nom": "Péroné du Marôdeur",
+   "desc": "Cet os semble avoir subi plusieurs fractures. Sûrement des coups de pioche de la part des autres Gobelins dont le vocabulaire se résume souvent à « Grüüüp », « Oukk » et dont les phrases sont toutes ponctuées par... des coups de pioche.",
+   "type": 47,
+   "niv": 184,
+   "poids": 1,
+   "icone": 47670,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "20504": {
+   "nom": "Peau d'Ouilleur",
+   "desc": "Sur cette peau vous pouvez lire une liste de courses de Gobelins écrite avec du sang d'aventurier : \"Bière + viande + Bière\". Elle contient tout le nécessaire pour une soirée réussie. Vous devriez la conserver.",
+   "type": 59,
+   "niv": 183,
+   "poids": 1,
+   "icone": 59630,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "20507": {
+   "nom": "Pierre du Courtilieur",
+   "desc": "Le Courtilieur a trouvé cette pierre en forant la roche à longueur de journée. Il est persuadé que son apparence étrange signifie qu'elle vaut plus cher qu'un vulgaire morceau de charbon. Alors il la garde et l'échangera sûrement contre une bière ou peut-être contre une femelle Gobelin, même si la bière risque de lui apporter moins de soucis à long terme.",
+   "type": 51,
+   "niv": 187,
+   "poids": 5,
+   "icone": 51466,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "20506": {
+   "nom": "Œuf de Gobus",
+   "desc": "Il est illusoire de croire que les Gobus sont issus d'œufs puisque ce sont des créatures mécaniques. Si l'on suit la logique des Gobelins, les œufs sont donc eux aussi mécaniques. Vous comprenez soudainement pourquoi les Gobelins sont tout en bas de l'échelle du règne animal, juste à côté des larves.",
+   "type": 105,
+   "niv": 189,
+   "poids": 5,
+   "icone": 105644,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "-11884": {
+   "nom": "Cuir de Fuji Givrefoux",
+   "desc": "Ce cuir très doux est d'une rigidité à toute épreuve. Malheureusement, les phéromones qui s'en dégagent risquent fort de vous attirer de nombreux ennuis.",
+   "type": 56,
+   "niv": 190,
+   "poids": 3,
+   "icone": 56661,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "-11895": {
+   "nom": "Patte de Korriandre",
+   "desc": "Fine, poilue, hideuse et malodorante : cette patte est tout à fait à l'image de son défunt propriétaire.",
+   "type": 103,
+   "niv": 180,
+   "poids": 1,
+   "icone": 103580,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "-11896": {
+   "nom": "Œil de Korriandre",
+   "desc": "Cet œil vitreux est parfait pour accompagner une salade à la vinaigrette de rate d'Haugue. À réserver aux palais les plus coriaces ou à ceux dépourvus de papilles gustatives.",
+   "type": 109,
+   "niv": 180,
+   "poids": 1,
+   "icone": 109596,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "20432": {
+   "nom": "Queue de Glourséleste",
+   "desc": "Si la queue du Glourséleste ne reste pas d'un blanc immaculé et si elle touche le sol ou du miel, l'île de Frigost risque d'être engloutie cinq fois sous la glace. C'est du moins la seule excuse qu'il a trouvée pour justifier d'être porté en permanence par un esclave.",
+   "type": 65,
+   "niv": 190,
+   "poids": 1,
+   "icone": 65761,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "-12234": {
+   "nom": "Gigantesque Boîte de Cœur",
+   "desc": "Cette boîte contient le cœur d'un monstre redoutable pour les vétérans du Monde des Douze.",
+   "type": 131,
+   "niv": 1,
+   "poids": 0,
+   "icone": 24929,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "20520": {
+   "nom": "Ardonite",
+   "desc": "Cet alliage rare dégage une énergie assez puissante pour faire fonctionner les objets magiques les plus exigeants, comme les décapsuleurs asymétriques ou encore les percolateurs sans barycentre pour ne citer que les exemples les plus connus.",
+   "type": 40,
+   "niv": 200,
+   "poids": 100,
+   "icone": 40710,
+   "pano": -1,
+   "effets": [],
+   "recette": {
+    "metier": 24,
+    "skill": 32,
+    "ing": [
+     [
+      20519,
+      10
+     ],
+     [
+      -7032,
+      5
+     ],
+     [
+      -27621,
+      5
+     ],
+     [
+      -446,
+      10
+     ],
+     [
+      -7033,
+      5
+     ],
+     [
+      -350,
+      10
+     ],
+     [
+      -313,
+      10
+     ],
+     [
+      -444,
+      5
+     ]
+    ]
+   }
+  },
+  "-12740": {
+   "nom": "Galet brasillant",
+   "desc": "Ce caillou ressemble à votre crâne dégarni recouvert de purée de lucioles. La ressemblance s'arrête ici car ce caillou est magique.",
+   "type": 152,
+   "niv": 195,
+   "poids": 10,
+   "icone": 15289,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "-13154": {
+   "nom": "Poudre glaciale",
+   "desc": "À déposer directement dans les sous-vêtements de vos compagnons d'aventure un peu trop entreprenants.",
+   "type": 48,
+   "niv": 190,
+   "poids": 1,
+   "icone": 48292,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "-13526": {
+   "nom": "Barre Rabmarac au Nougat",
+   "desc": "Ce bonbon est strictement réservé aux gardiens de donjon. Tout monstre ordinaire qui sera pris à en gober un sera abandonné dans l'arène à la merci d'aventuriers cruels et avides. Avant de trépasser, l'insouciante créature sera autorisée à lire la Rabmablague écrite à l'intérieur de l'emballage, histoire de rire un bon coup une dernière fois.",
+   "type": 42,
+   "niv": 1,
+   "poids": 1,
+   "icone": 42172,
+   "pano": -1,
+   "effets": [
+    {
+     "id": 222,
+     "min": 1,
+     "max": 0,
+     "val": 21
+    },
+    {
+     "id": 110,
+     "min": 20,
+     "max": 0,
+     "val": 0
+    }
+   ],
+   "recette": null
+  },
+  "-14236": {
+   "nom": "Pierre d'Autre Temps",
+   "desc": "Vous avez trouvé cette étrange gemme au fond des poches de Grolloum. Quand vous touchez sa surface brillante, vous êtes pris d'un sentiment de nostalgie, sans vraiment comprendre pourquoi. On dit que les diamants et les regrets sont éternels... mieux vaut cesser de tripoter ce caillou si vous ne voulez pas sombrer dans la déprime.",
+   "type": 139,
+   "niv": 200,
+   "poids": 0,
+   "icone": 40660,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "-14635": {
+   "nom": "Pépite",
+   "desc": "Elle scintille comme les yeux de l'amour de votre vie. Elle crépite comme un boudin qui grille.",
+   "type": 50,
+   "niv": 1,
+   "poids": 0,
+   "icone": 50718,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "-14699": {
+   "nom": "Essence de Grolloum",
+   "desc": "Cette essence renferme une partie du pouvoir d'un gardien de donjon, la crème de la crème des monstres du Monde des Douze. À vous maintenant de lui trouver une utilité à la hauteur de sa puissance.",
+   "type": 167,
+   "niv": 190,
+   "poids": 1,
+   "icone": 167001,
+   "pano": -1,
+   "effets": [
+    {
+     "id": 209,
+     "min": 0,
+     "max": 2,
+     "val": 13154
+    }
+   ],
+   "recette": null
+  },
+  "-14921": {
+   "nom": "Étoffe Mystérieuse",
+   "desc": "Cette étoffe possède des propriétés moulantes et élastiques hors du commun. Les rumeurs les plus folles lui accordent des pouvoirs surhumains, comme se faire temporairement oublier de ses beaux-parents ou penser à récupérer les enfants à la sortie de l'école pendant toute une semaine. Ceci explique pourquoi on l'utilise dans la confection d'équipements plus ou moins puissants.",
+   "type": 55,
+   "niv": 1,
+   "poids": 2,
+   "icone": 15848,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "-14928": {
+   "nom": "Corne d'Ombre",
+   "desc": "Lorsqu'on vous a dit de prendre Ombre par les cornes, il ne fallait peut-être pas le comprendre de cette manière. Cette corne renferme encore un peu du pouvoir d'Ombre mais n'en reste pas moins maléfique : à manipuler avec précaution.",
+   "type": 47,
+   "niv": 190,
+   "poids": 1,
+   "icone": 47833,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "-15271": {
+   "nom": "Tourmaline",
+   "desc": "Plus d'un Enutrof a vendu ses parents pour obtenir son poids en Tourmaline.",
+   "type": 50,
+   "niv": 10,
+   "poids": 0,
+   "icone": 50719,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "-16389": {
+   "nom": "Mandragore",
+   "desc": "Autrefois, cette plante poussait exclusivement aux pieds des pendus. À présent, elle a diversifié son activité et on la trouve un peu partout dans les cimetières.",
+   "type": 36,
+   "niv": 180,
+   "poids": 1,
+   "icone": 36645,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "-16419": {
+   "nom": "Potion des Ancêtres",
+   "desc": "Cette boisson a autant de caractère qu'une bonne bière et que votre grand-père.",
+   "type": 179,
+   "niv": 135,
+   "poids": 2,
+   "icone": 174001,
+   "pano": -1,
+   "effets": [],
+   "recette": {
+    "metier": 26,
+    "skill": 23,
+    "ing": [
+     [
+      -405,
+      10
+     ],
+     [
+      -532,
+      20
+     ]
+    ]
+   }
+  },
+  "-16420": {
+   "nom": "Potion de Glandage",
+   "desc": "Suite à sa consommation abusive, cette potion est interdite à la vente aux zaaps.",
+   "type": 179,
+   "niv": 175,
+   "poids": 2,
+   "icone": 174002,
+   "pano": -1,
+   "effets": [],
+   "recette": {
+    "metier": 26,
+    "skill": 23,
+    "ing": [
+     [
+      -16456,
+      10
+     ],
+     [
+      -16454,
+      20
+     ]
+    ]
+   }
+  },
+  "-16456": {
+   "nom": "Millet",
+   "desc": "Cette graminée a été baptisée du nom de Bernard, ménestrel célèbre pour sa chanson sur les Multiman.",
+   "type": 34,
+   "niv": 180,
+   "poids": 2,
+   "icone": 34555,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "-16459": {
+   "nom": "Substrat de Forêt vierge",
+   "desc": "Les alchimistes se servent de ce substrat pour développer de nouvelles maladies contagieuses et mortelles.",
+   "type": 183,
+   "niv": 180,
+   "poids": 10,
+   "icone": 177002,
+   "pano": -1,
+   "effets": [],
+   "recette": {
+    "metier": 2,
+    "skill": 101,
+    "ing": [
+     [
+      -16419,
+      1
+     ],
+     [
+      -16420,
+      1
+     ],
+     [
+      -16498,
+      1
+     ]
+    ]
+   }
+  },
+  "-16460": {
+   "nom": "Substrat de Sylve",
+   "desc": "L'ingurgiter ne vous rendra ni invisible, ni indestructible, pas plus qu'il ne vous permettra de mettre le feu sur la piste de danse ou d'allonger certaines parties de votre anatomie.",
+   "type": 183,
+   "niv": 200,
+   "poids": 10,
+   "icone": 177003,
+   "pano": -1,
+   "effets": [],
+   "recette": {
+    "metier": 2,
+    "skill": 101,
+    "ing": [
+     [
+      -16419,
+      1
+     ],
+     [
+      -16420,
+      1
+     ],
+     [
+      -16499,
+      1
+     ]
+    ]
+   }
+  },
+  "-16471": {
+   "nom": "Espadon",
+   "desc": "Ce poisson est un duelliste hors pair, capable de se mesurer aux meilleurs bretteurs.",
+   "type": 41,
+   "niv": 190,
+   "poids": 2,
+   "icone": 41417,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "-16488": {
+   "nom": "Bois de Noisetier",
+   "desc": "Il paraît que Fouduglen s'est fabriqué un somptueux palais à partir de planches issues de ce bois... Vous prêtez foi à cette rumeur ? On vous ferait gober n'importe quoi.",
+   "type": 38,
+   "niv": 130,
+   "poids": 5,
+   "icone": 38143,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "-16498": {
+   "nom": "Planche à Dessin",
+   "desc": "Nombre de peintres modifient sciemment l'orthographe de cette planche pour tromper leurs modèles.",
+   "type": 95,
+   "niv": 180,
+   "poids": 10,
+   "icone": 95005,
+   "pano": -1,
+   "effets": [],
+   "recette": {
+    "metier": 2,
+    "skill": 101,
+    "ing": [
+     [
+      -7016,
+      10
+     ],
+     [
+      -449,
+      10
+     ],
+     [
+      -470,
+      10
+     ],
+     [
+      -472,
+      10
+     ],
+     [
+      -7925,
+      10
+     ],
+     [
+      -16488,
+      10
+     ],
+     [
+      -474,
+      10
+     ],
+     [
+      -7013,
+      10
+     ]
+    ]
+   }
+  },
+  "-16499": {
+   "nom": "Planche de Salut",
+   "desc": "On ne compte plus le nombre de vies sauvées grâce cette planche, surtout en mer.",
+   "type": 95,
+   "niv": 200,
+   "poids": 10,
+   "icone": 95023,
+   "pano": -1,
+   "effets": [],
+   "recette": {
+    "metier": 2,
+    "skill": 101,
+    "ing": [
+     [
+      -7016,
+      10
+     ],
+     [
+      -7014,
+      10
+     ],
+     [
+      -472,
+      10
+     ],
+     [
+      -7925,
+      10
+     ],
+     [
+      -470,
+      10
+     ],
+     [
+      -11107,
+      10
+     ],
+     [
+      -449,
+      10
+     ],
+     [
+      -16488,
+      10
+     ]
+    ]
+   }
+  },
+  "-16822": {
+   "nom": "Sachet de Citrons",
+   "desc": "Ce sachet contient plusieurs citrons.",
+   "type": 184,
+   "niv": 1,
+   "poids": 10,
+   "icone": 180004,
+   "pano": -1,
+   "effets": [
+    {
+     "id": 209,
+     "min": 0,
+     "max": 10,
+     "val": 1736
+    }
+   ],
+   "recette": null
+  },
+  "-17158": {
+   "nom": "Viande Noire",
+   "desc": "Seul un chasseur sachant chasser sans son chienchien est suffisamment bon chasseur pour récupérer cette viande.",
+   "type": 63,
+   "niv": 190,
+   "poids": 3,
+   "icone": 63439,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "-17159": {
+   "nom": "Bidoche Noire",
+   "desc": "Si elle était bleue, elle s'appellerait autrement, mais pas Autrement.",
+   "type": 63,
+   "niv": 190,
+   "poids": 3,
+   "icone": 63440,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "-17864": {
+   "nom": "Ambre de muldo",
+   "desc": "Quelqu'un a sacrifié un muldo pour obtenir cet ambre. En conséquence, faites preuve d'un peu de respect avant de vous en servir à des fins inavouables.",
+   "type": 50,
+   "niv": 60,
+   "poids": 1,
+   "icone": 50005,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "-18568": {
+   "nom": "Œil du Père Ver",
+   "desc": "L'œil est l'organe sensoriel le plus développé du Père Ver. Il est donc logique qu'il soit prisé des alchimistes qui essayent d'en reproduire l'efficacité.",
+   "type": 109,
+   "niv": 170,
+   "poids": 1,
+   "icone": 109616,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "-18734": {
+   "nom": "Poils du Comte Razof",
+   "desc": "C'est normal que le Comte Razof n'ait pratiquement plus un poil sur le caillou puisque vous les avez dans la main.",
+   "type": 54,
+   "niv": 190,
+   "poids": 1,
+   "icone": 15961,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "-20052": {
+   "nom": "Minowang",
+   "desc": "Le Minowang possède un pelage sombre et un tempérament fougueux, hérités d'une enfance passée dans l'ombre d'une montagne de feu. Extrêmement têtu, il a préféré vous accompagner plutôt que de se la couler douce, les sabots en éventail, sur les plages sablonneuses de l'île du Minotoror.",
+   "type": 249,
+   "niv": 1,
+   "poids": 1,
+   "icone": 18150,
+   "pano": -1,
+   "effets": [
+    {
+     "id": 1179,
+     "min": 0,
+     "max": 0,
+     "val": 18
+    }
+   ],
+   "recette": null
+  },
+  "-20136": {
+   "nom": "Bouloute d'Halouine",
+   "desc": "Ce Bouloute s'est déguisé par solidarité avec ses amis Bouftous pour qui la période d'Halouine est particulièrement traumatisante : ils sont forcés de porter des casques ridicules en forme de Citwouille afin d'effrayer les Astrubiens.",
+   "type": 249,
+   "niv": 1,
+   "poids": 1,
+   "icone": 18153,
+   "pano": -1,
+   "effets": [
+    {
+     "id": 1179,
+     "min": 0,
+     "max": 0,
+     "val": 18
+    }
+   ],
+   "recette": null
+  },
+  "-21147": {
+   "nom": "Lagon-dinde",
+   "desc": "Avec ce harnachement, votre Dragodinde aura des yeux trop mignons, des écailles d'un bleu profond et la peur constante d'arriver en second.",
+   "type": 324,
+   "niv": 60,
+   "poids": 1,
+   "icone": 182039,
+   "pano": -1,
+   "effets": [
+    {
+     "id": 1179,
+     "min": 0,
+     "max": 0,
+     "val": 121
+    },
+    {
+     "id": 1179,
+     "min": 0,
+     "max": 0,
+     "val": 331
+    },
+    {
+     "id": 1179,
+     "min": 0,
+     "max": 0,
+     "val": 332
+    },
+    {
+     "id": 1179,
+     "min": 0,
+     "max": 0,
+     "val": 333
+    }
+   ],
+   "recette": null
+  },
+  "-21148": {
+   "nom": "Muldo d'eau",
+   "desc": "Les histoires historiques parlent toujours de Dragons draconiques et de héros héroïques. Ecrivez à l'écrit votre propre aventure aventurière avec votre Muldo d'eau.",
+   "type": 324,
+   "niv": 60,
+   "poids": 1,
+   "icone": 182040,
+   "pano": -1,
+   "effets": [
+    {
+     "id": 1179,
+     "min": 0,
+     "max": 0,
+     "val": 121
+    },
+    {
+     "id": 1179,
+     "min": 0,
+     "max": 0,
+     "val": 331
+    },
+    {
+     "id": 1179,
+     "min": 0,
+     "max": 0,
+     "val": 332
+    },
+    {
+     "id": 1179,
+     "min": 0,
+     "max": 0,
+     "val": 333
+    }
+   ],
+   "recette": null
+  },
+  "-21171": {
+   "nom": "Pollenectar",
+   "desc": "Aux premiers jours de juinssidor vous ne cessez d'éternuer ? Vous avez les yeux rougis et des démangeaisons au niveau du nez ? Ne cherchez plus ! Ce pollenectar est sans doute le responsable. Attendez quelques semaines, il perdra toutes ses vertus et ces petits désagréments ne seront plus que de lointains souvenirs...",
+   "type": 131,
+   "niv": 1,
+   "poids": 0,
+   "icone": 60068,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "-21618": {
+   "nom": "Oueille",
+   "desc": "Cette substance a pour effet de donner beaucoup d'énergie et d'augmenter la masse musculaire. Elle est présente dans les organismes de pratiquement toutes les créatures vivantes du Monde des Douze qui sont exposées au soleil, cela explique en partie la force de beaucoup de prédateurs.",
+   "type": 131,
+   "niv": 1,
+   "poids": 0,
+   "icone": 126097,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "-26870": {
+   "nom": "Fragment d'anomalie",
+   "desc": "Ces petites gemmes ressemblant à des miroirs semblent refléter des événements importants ayant pris place au sein d'autres époques. Espérons que les ramener sur le Plan Matériel n'ait aucun impact néfaste sur l'équilibre du Krosmoz.",
+   "type": 266,
+   "niv": 1,
+   "poids": 1,
+   "icone": 176051,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "-27439": {
+   "nom": "Cloche de Barbéryl Clochecuivre",
+   "desc": "Cette cloche est très efficace pour se faire entendre assez rapidement, mais en contrepartie, elle rend sourd votre entourage pendant une bonne heure... On raconte que seuls les Marteaux-Aigris peuvent supporter ce son. Ont-ils vraiment une audition hors du commun, ou tout simplement les oreilles très sales au point d'être bouchées pour ne rien entendre d'autre que cette cloche ?",
+   "type": 15,
+   "niv": 190,
+   "poids": 1,
+   "icone": 165063,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "-27621": {
+   "nom": "Cendrepierre",
+   "desc": "Contrairement à ce que pensent nombre de géologues, ce minerai n'est pas d'origine volcanique : le feu qui lui a donné naissance n'a rien de naturel. Collez un bloc de cendrepierre contre votre oreille, et vous entendrez le bruit lointain de la Mer de poussière... « Poussière tu es, poussière tu redeviendras. » La devise de Redfis résonne comme une sentence.",
+   "type": 39,
+   "niv": 180,
+   "poids": 5,
+   "icone": 39403,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "-32335": {
+   "nom": "Fragment de carte de Docteur Eggob 1/5",
+   "desc": "Ce fragment vous permettra de reconstituer la carte de Docteur Eggob.",
+   "type": 175,
+   "niv": 190,
+   "poids": 1,
+   "icone": 77042,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "-32336": {
+   "nom": "Fragment de carte de Docteur Eggob 2/5",
+   "desc": "Ce fragment vous permettra de reconstituer la carte de Docteur Eggob.",
+   "type": 175,
+   "niv": 190,
+   "poids": 1,
+   "icone": 77042,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "-32337": {
+   "nom": "Fragment de carte de Docteur Eggob 3/5",
+   "desc": "Ce fragment vous permettra de reconstituer la carte de Docteur Eggob.",
+   "type": 175,
+   "niv": 190,
+   "poids": 1,
+   "icone": 77042,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "-32338": {
+   "nom": "Fragment de carte de Docteur Eggob 4/5",
+   "desc": "Ce fragment vous permettra de reconstituer la carte de Docteur Eggob.",
+   "type": 175,
+   "niv": 190,
+   "poids": 1,
+   "icone": 77042,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "-32339": {
+   "nom": "Fragment de carte de Docteur Eggob 5/5",
+   "desc": "Ce fragment vous permettra de reconstituer la carte de Docteur Eggob.",
+   "type": 175,
+   "niv": 190,
+   "poids": 1,
+   "icone": 77042,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "-33515": {
+   "nom": "Neurone de dragodinde",
+   "desc": "La légende raconte qu'une dragodinde nait avec seulement deux neurones. Chirurgicalement extrait, il ne lui en reste malheureusement plus qu'un.",
+   "type": 15,
+   "niv": 60,
+   "poids": 1,
+   "icone": 15295,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "-34223": {
+   "nom": "Perkü",
+   "desc": "Le démolisseur brâkmarien a besoin d'un Perkü pour sa capacité à invoquer des Gobus.",
+   "type": 32,
+   "niv": 1,
+   "poids": 0,
+   "icone": 32154,
+   "pano": -1,
+   "effets": [
+    {
+     "id": 148,
+     "min": 4,
+     "max": 0,
+     "val": 3413
+    },
+    {
+     "id": 811,
+     "min": 0,
+     "max": 0,
+     "val": 1
+    }
+   ],
+   "recette": null
+  }
+ },
+ "panoplies": {
+  "173": {
+   "nom": "Frimanoplie",
+   "objets": [
+    20510,
+    20511,
+    20512,
+    20513
+   ],
+   "bonus": [
+    [],
+    [
+     {
+      "id": 126,
+      "min": 30,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 119,
+      "min": 30,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 176,
+      "min": 20,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 174,
+      "min": 300,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 428,
+      "min": 10,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 424,
+      "min": 10,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 244,
+      "min": 10,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 240,
+      "min": 20,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 243,
+      "min": 10,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 241,
+      "min": 15,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 242,
+      "min": 10,
+      "max": 0,
+      "val": 0
+     }
+    ],
+    [
+     {
+      "id": 111,
+      "min": 1,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 176,
+      "min": 20,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 174,
+      "min": 300,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 428,
+      "min": 10,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 424,
+      "min": 10,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 119,
+      "min": 30,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 126,
+      "min": 30,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 244,
+      "min": 15,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 240,
+      "min": 25,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 243,
+      "min": 15,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 241,
+      "min": 20,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 242,
+      "min": 15,
+      "max": 0,
+      "val": 0
+     }
+    ],
+    [
+     {
+      "id": 244,
+      "min": 25,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 240,
+      "min": 35,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 243,
+      "min": 28,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 241,
+      "min": 30,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 242,
+      "min": 23,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 111,
+      "min": 1,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 176,
+      "min": 20,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 174,
+      "min": 500,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 428,
+      "min": 15,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 424,
+      "min": 15,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 119,
+      "min": 50,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 126,
+      "min": 50,
+      "max": 0,
+      "val": 0
+     }
+    ]
+   ]
+  },
+  "174": {
+   "nom": "Panoplie Grésil",
+   "objets": [
+    20514,
+    20515,
+    20516,
+    20517
+   ],
+   "bonus": [
+    [],
+    [
+     {
+      "id": 118,
+      "min": 30,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 123,
+      "min": 30,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 212,
+      "min": 7,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 213,
+      "min": 7,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 430,
+      "min": 10,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 422,
+      "min": 10,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 426,
+      "min": 10,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 174,
+      "min": 300,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 176,
+      "min": 20,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 410,
+      "min": 10,
+      "max": 0,
+      "val": 0
+     }
+    ],
+    [
+     {
+      "id": 212,
+      "min": 7,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 213,
+      "min": 7,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 118,
+      "min": 30,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 123,
+      "min": 30,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 430,
+      "min": 10,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 422,
+      "min": 10,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 426,
+      "min": 10,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 174,
+      "min": 300,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 176,
+      "min": 20,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 111,
+      "min": 1,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 410,
+      "min": 10,
+      "max": 0,
+      "val": 0
+     }
+    ],
+    [
+     {
+      "id": 212,
+      "min": 7,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 213,
+      "min": 7,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 118,
+      "min": 30,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 123,
+      "min": 30,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 430,
+      "min": 10,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 422,
+      "min": 10,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 426,
+      "min": 10,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 174,
+      "min": 300,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 176,
+      "min": 20,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 111,
+      "min": 1,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 117,
+      "min": 1,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 410,
+      "min": 20,
+      "max": 0,
+      "val": 0
+     }
+    ]
+   ]
+  }
+ },
+ "butin": {
+  "4100": [
+   {
+    "objet": -21618,
+    "pc": [
+     100.0,
+     100.0,
+     100.0,
+     100.0,
+     100.0
+    ],
+    "nom": "Oueille"
+   },
+   {
+    "objet": -21171,
+    "pc": [
+     100.0,
+     100.0,
+     100.0,
+     100.0,
+     100.0
+    ],
+    "nom": "Pollenectar"
+   },
+   {
+    "objet": 20502,
+    "pc": [
+     15.0,
+     15.0,
+     15.0,
+     15.0,
+     15.0
+    ],
+    "nom": "Oreille de Gobosteur"
+   },
+   {
+    "objet": -17158,
+    "pc": [
+     15.0,
+     15.0,
+     15.0,
+     15.0,
+     15.0
+    ],
+    "nom": "Viande Noire"
+   },
+   {
+    "objet": 20501,
+    "pc": [
+     2.44,
+     2.44,
+     2.44,
+     2.44,
+     2.44
+    ],
+    "nom": "Fragment de pépite de Sakaï"
+   },
+   {
+    "objet": -32339,
+    "pc": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "nom": "Fragment de carte de Docteur Eggob 5/5"
+   },
+   {
+    "objet": -16822,
+    "pc": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "nom": "Sachet de Citrons"
+   }
+  ],
+  "4101": [
+   {
+    "objet": -21618,
+    "pc": [
+     100.0,
+     100.0,
+     100.0,
+     100.0,
+     100.0
+    ],
+    "nom": "Oueille"
+   },
+   {
+    "objet": -21171,
+    "pc": [
+     100.0,
+     100.0,
+     100.0,
+     100.0,
+     100.0
+    ],
+    "nom": "Pollenectar"
+   },
+   {
+    "objet": 20503,
+    "pc": [
+     14.0,
+     14.0,
+     14.0,
+     14.0,
+     14.0
+    ],
+    "nom": "Œil de Sapeur"
+   },
+   {
+    "objet": -17158,
+    "pc": [
+     14.0,
+     14.0,
+     14.0,
+     14.0,
+     14.0
+    ],
+    "nom": "Viande Noire"
+   },
+   {
+    "objet": 20501,
+    "pc": [
+     2.4,
+     2.4,
+     2.4,
+     2.4,
+     2.4
+    ],
+    "nom": "Fragment de pépite de Sakaï"
+   },
+   {
+    "objet": -16822,
+    "pc": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "nom": "Sachet de Citrons"
+   },
+   {
+    "objet": -32338,
+    "pc": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "nom": "Fragment de carte de Docteur Eggob 4/5"
+   }
+  ],
+  "4102": [
+   {
+    "objet": -21618,
+    "pc": [
+     100.0,
+     100.0,
+     100.0,
+     100.0,
+     100.0
+    ],
+    "nom": "Oueille"
+   },
+   {
+    "objet": -21171,
+    "pc": [
+     100.0,
+     100.0,
+     100.0,
+     100.0,
+     100.0
+    ],
+    "nom": "Pollenectar"
+   },
+   {
+    "objet": -17158,
+    "pc": [
+     14.0,
+     14.0,
+     14.0,
+     14.0,
+     14.0
+    ],
+    "nom": "Viande Noire"
+   },
+   {
+    "objet": 20504,
+    "pc": [
+     14.0,
+     14.0,
+     14.0,
+     14.0,
+     14.0
+    ],
+    "nom": "Peau d'Ouilleur"
+   },
+   {
+    "objet": 20501,
+    "pc": [
+     2.32,
+     2.32,
+     2.32,
+     2.32,
+     2.32
+    ],
+    "nom": "Fragment de pépite de Sakaï"
+   },
+   {
+    "objet": -32337,
+    "pc": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "nom": "Fragment de carte de Docteur Eggob 3/5"
+   },
+   {
+    "objet": -16822,
+    "pc": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "nom": "Sachet de Citrons"
+   }
+  ],
+  "4103": [
+   {
+    "objet": -21618,
+    "pc": [
+     100.0,
+     100.0,
+     100.0,
+     100.0,
+     100.0
+    ],
+    "nom": "Oueille"
+   },
+   {
+    "objet": -21171,
+    "pc": [
+     100.0,
+     100.0,
+     100.0,
+     100.0,
+     100.0
+    ],
+    "nom": "Pollenectar"
+   },
+   {
+    "objet": 20505,
+    "pc": [
+     14.0,
+     14.0,
+     14.0,
+     14.0,
+     14.0
+    ],
+    "nom": "Péroné du Marôdeur"
+   },
+   {
+    "objet": -17158,
+    "pc": [
+     14.0,
+     14.0,
+     14.0,
+     14.0,
+     14.0
+    ],
+    "nom": "Viande Noire"
+   },
+   {
+    "objet": 20501,
+    "pc": [
+     2.28,
+     2.28,
+     2.28,
+     2.28,
+     2.28
+    ],
+    "nom": "Fragment de pépite de Sakaï"
+   },
+   {
+    "objet": -16822,
+    "pc": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "nom": "Sachet de Citrons"
+   },
+   {
+    "objet": -32336,
+    "pc": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "nom": "Fragment de carte de Docteur Eggob 2/5"
+   }
+  ],
+  "4104": [
+   {
+    "objet": -21618,
+    "pc": [
+     100.0,
+     100.0,
+     100.0,
+     100.0,
+     100.0
+    ],
+    "nom": "Oueille"
+   },
+   {
+    "objet": -34223,
+    "pc": [
+     100.0,
+     100.0,
+     100.0,
+     100.0,
+     100.0
+    ],
+    "nom": "Perkü"
+   },
+   {
+    "objet": -21171,
+    "pc": [
+     100.0,
+     100.0,
+     100.0,
+     100.0,
+     100.0
+    ],
+    "nom": "Pollenectar"
+   },
+   {
+    "objet": 20506,
+    "pc": [
+     13.0,
+     13.0,
+     13.0,
+     13.0,
+     13.0
+    ],
+    "nom": "Œuf de Gobus"
+   },
+   {
+    "objet": -17158,
+    "pc": [
+     13.0,
+     13.0,
+     13.0,
+     13.0,
+     13.0
+    ],
+    "nom": "Viande Noire"
+   },
+   {
+    "objet": 20501,
+    "pc": [
+     2.2,
+     2.2,
+     2.2,
+     2.2,
+     2.2
+    ],
+    "nom": "Fragment de pépite de Sakaï"
+   },
+   {
+    "objet": -16822,
+    "pc": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "nom": "Sachet de Citrons"
+   },
+   {
+    "objet": -32335,
+    "pc": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "nom": "Fragment de carte de Docteur Eggob 1/5"
+   }
+  ],
+  "4105": [
+   {
+    "objet": -21618,
+    "pc": [
+     100.0,
+     100.0,
+     100.0,
+     100.0,
+     100.0
+    ],
+    "nom": "Oueille"
+   },
+   {
+    "objet": -21171,
+    "pc": [
+     100.0,
+     100.0,
+     100.0,
+     100.0,
+     100.0
+    ],
+    "nom": "Pollenectar"
+   },
+   {
+    "objet": 20507,
+    "pc": [
+     13.0,
+     13.0,
+     13.0,
+     13.0,
+     13.0
+    ],
+    "nom": "Pierre du Courtilieur"
+   },
+   {
+    "objet": -17158,
+    "pc": [
+     13.0,
+     13.0,
+     13.0,
+     13.0,
+     13.0
+    ],
+    "nom": "Viande Noire"
+   },
+   {
+    "objet": 20501,
+    "pc": [
+     2.16,
+     2.16,
+     2.16,
+     2.16,
+     2.16
+    ],
+    "nom": "Fragment de pépite de Sakaï"
+   },
+   {
+    "objet": -16822,
+    "pc": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "nom": "Sachet de Citrons"
+   }
+  ],
+  "4106": [],
+  "4107": [
+   {
+    "objet": -10918,
+    "pc": [
+     100.0,
+     100.0,
+     100.0,
+     100.0,
+     100.0
+    ],
+    "nom": "Caisse de cadeaux"
+   },
+   {
+    "objet": -12234,
+    "pc": [
+     100.0,
+     100.0,
+     100.0,
+     100.0,
+     100.0
+    ],
+    "nom": "Gigantesque Boîte de Cœur"
+   },
+   {
+    "objet": -14236,
+    "pc": [
+     100.0,
+     100.0,
+     100.0,
+     100.0,
+     100.0
+    ],
+    "nom": "Pierre d'Autre Temps"
+   },
+   {
+    "objet": -21171,
+    "pc": [
+     100.0,
+     100.0,
+     100.0,
+     100.0,
+     100.0
+    ],
+    "nom": "Pollenectar"
+   },
+   {
+    "objet": -10917,
+    "pc": [
+     100.0,
+     100.0,
+     100.0,
+     100.0,
+     100.0
+    ],
+    "nom": "Petite caisse de cadeaux"
+   },
+   {
+    "objet": -21618,
+    "pc": [
+     100.0,
+     100.0,
+     100.0,
+     100.0,
+     100.0
+    ],
+    "nom": "Oueille"
+   },
+   {
+    "objet": -10919,
+    "pc": [
+     100.0,
+     100.0,
+     100.0,
+     100.0,
+     100.0
+    ],
+    "nom": "Grosse caisse de cadeaux"
+   },
+   {
+    "objet": -13154,
+    "pc": [
+     15.0,
+     15.0,
+     15.0,
+     15.0,
+     15.0
+    ],
+    "nom": "Poudre glaciale"
+   },
+   {
+    "objet": -13526,
+    "pc": [
+     6.0,
+     6.0,
+     6.0,
+     6.0,
+     6.0
+    ],
+    "nom": "Barre Rabmarac au Nougat"
+   },
+   {
+    "objet": -16822,
+    "pc": [
+     3.0,
+     3.0,
+     3.0,
+     3.0,
+     3.0
+    ],
+    "nom": "Sachet de Citrons"
+   },
+   {
+    "objet": 20508,
+    "pc": [
+     2.44,
+     2.44,
+     2.44,
+     2.44,
+     2.44
+    ],
+    "nom": "Eclat temporel"
+   },
+   {
+    "objet": 20501,
+    "pc": [
+     2.4,
+     2.4,
+     2.4,
+     2.4,
+     2.4
+    ],
+    "nom": "Fragment de pépite de Sakaï"
+   },
+   {
+    "objet": -20136,
+    "pc": [
+     0.8,
+     0.8,
+     0.8,
+     0.8,
+     0.8
+    ],
+    "nom": "Bouloute d'Halouine"
+   },
+   {
+    "objet": -17159,
+    "pc": [
+     0.73,
+     0.73,
+     0.73,
+     0.73,
+     0.73
+    ],
+    "nom": "Bidoche Noire"
+   },
+   {
+    "objet": -20052,
+    "pc": [
+     0.004,
+     0.004,
+     0.004,
+     0.004,
+     0.004
+    ],
+    "nom": "Minowang"
+   },
+   {
+    "objet": -21148,
+    "pc": [
+     0.004,
+     0.004,
+     0.004,
+     0.004,
+     0.004
+    ],
+    "nom": "Muldo d'eau"
+   },
+   {
+    "objet": -21147,
+    "pc": [
+     0.004,
+     0.004,
+     0.004,
+     0.004,
+     0.004
+    ],
+    "nom": "Lagon-dinde"
+   }
+  ]
+ },
+ "monstres": {
+  "2932": "Gobosteur",
+  "2933": "Sapeur",
+  "2934": "Ouilleur",
+  "2935": "Marôdeur",
+  "2936": "Perkü",
+  "2937": "Courtilieur",
+  "2941": "Gobus",
+  "2942": "Grolloum"
+ },
+ "sous_zone": "Mine abandonnée de Sakaï"
+}

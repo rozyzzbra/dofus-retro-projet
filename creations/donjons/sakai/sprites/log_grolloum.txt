@@ -1,0 +1,3 @@
+images : {'static': 1, 'walk': 43, 'run': 48, 'anim0': 91, 'anim1': 77, 'anim2': 101, 'hit': 53, 'die': 91, 'bonus': 36}
+9617.swf 5.0 Mo
+gif 215

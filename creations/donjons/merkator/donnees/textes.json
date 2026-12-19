@@ -1,0 +1,3587 @@
+{
+ "objets": {
+  "449": {
+   "nom": "Bois d'Ébène",
+   "desc": "Ce bois tient son nom d'un malentendu : Il y a bien longtemps, la seule famille de Bûcherons qui savait où se trouvaient ces arbres s'appelait Baine, et on parlait partout du « Bois des Baine ». À force d'écrire n'importe comment, voilà ce qui arrive.",
+   "type": 38,
+   "niv": 140,
+   "poids": 5,
+   "icone": 38073,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "470": {
+   "nom": "Bois d'Orme",
+   "desc": "Le Bois d'Orme est un des bois les plus recherchés. Courant autrefois, il a été décimé il y a des lustres par la Grafioze, une sorte d'envoûtement terrible lancé par un Puissant Bwork Mage des Cavernes de la pire espèce.",
+   "type": 38,
+   "niv": 180,
+   "poids": 5,
+   "icone": 38140,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "472": {
+   "nom": "Bois de Charme",
+   "desc": "Le Bois de Charme doit son nom aux Sadidas, qui s'accouplent toujours sous les Charmes, pour des raisons qui ne sont révélées que dans le livre du Bwork Mage.",
+   "type": 38,
+   "niv": 160,
+   "poids": 5,
+   "icone": 38138,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "7014": {
+   "nom": "Bois de Bambou Sacré",
+   "desc": "Seuls les Pandawas les plus méritants ont normalement accès à la coupe de ce bois, mais il arrive parfois que des touristes bûcherons ne se gênent pas pour repartir avec un souvenir de leur voyage sur l'île de Pandala. On parle alors de « sacrés touristes ».",
+   "type": 38,
+   "niv": 190,
+   "poids": 5,
+   "icone": 38671,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "7016": {
+   "nom": "Bois de Bambou Sombre",
+   "desc": "Galthouze le jeune Pandawa avait un jour demandé à son père : « Quelle est la différence entre le Bambou et le Bambou Sombre, Papa ? ». Il se prit une bonne claque bien méritée pour avoir posé une question aussi stupide. Tout le monde sait que ce qui différencie le Bambou du Bambou Sombre, c'est la taille de leurs graines.",
+   "type": 38,
+   "niv": 170,
+   "poids": 5,
+   "icone": 38672,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "7925": {
+   "nom": "Bois de Kaliptus",
+   "desc": "Ce bois parfumé permet de construire des maisons qui sentent bon, même si leurs propriétaires sentent mauvais. Malheureusement, ce bois n'est pas assez souple pour la confection des sous-vêtements.",
+   "type": 38,
+   "niv": 150,
+   "poids": 5,
+   "icone": 38001,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "9280": {
+   "nom": "Épine d'Ougah",
+   "desc": "Ougah ne possède que quatre épines sur la tête, mais elles sont grosses.",
+   "type": 119,
+   "niv": 180,
+   "poids": 1,
+   "icone": 15040,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "11102": {
+   "nom": "Perce-Neige",
+   "desc": "Endurcie au climat de Frigost, cette superbe fleur est plus résistante que son aspect fragile le suppose. Sa récolte est toutefois délicate pour en préserver toutes les propriétés alchimiques.",
+   "type": 35,
+   "niv": 200,
+   "poids": 1,
+   "icone": 35635,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "11106": {
+   "nom": "Poisskaille",
+   "desc": "Des arêtes acérées comme les lames du Bworker, des écailles épaisses comme l'écorce du Chêne Mou, et des yeux noirs comme les plumes d'un Corbac. Ce poisson a un aspect vraiment redoutable, mais pas dans l'assiette où il est tout simplement succulent.",
+   "type": 41,
+   "niv": 200,
+   "poids": 2,
+   "icone": 41403,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "11107": {
+   "nom": "Bois de Tremble",
+   "desc": "Cette essence de bois semble frissonner sous vos doigts. Après tous les coups de hache que vous lui avez assénés, il est normal qu'elle ait peur de vous.",
+   "type": 38,
+   "niv": 200,
+   "poids": 5,
+   "icone": 38677,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "11109": {
+   "nom": "Frostiz",
+   "desc": "Cette céréale est surprenante, en plus de résister au climat extrême de Frigost, elle donne un goût de chocolat au lailait dans lequel elle est plongée.",
+   "type": 34,
+   "niv": 200,
+   "poids": 2,
+   "icone": 34552,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "11931": {
+   "nom": "Griffe de Kolosso",
+   "desc": "Les vieux Frigostiens racontent que pour casser cette griffe, il faut la chauffer à blanc et ensuite rapidement la plonger dans la neige.",
+   "type": 47,
+   "niv": 190,
+   "poids": 1,
+   "icone": 47683,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "12234": {
+   "nom": "Gigantesque Boîte de Cœur",
+   "desc": "Cette boîte contient le cœur d'un monstre redoutable pour les vétérans du Monde des Douze.",
+   "type": 131,
+   "niv": 1,
+   "poids": 0,
+   "icone": 24929,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "12728": {
+   "nom": "Ardonite",
+   "desc": "Cet alliage rare dégage une énergie assez puissante pour faire fonctionner les objets magiques les plus exigeants, comme les décapsuleurs asymétriques ou encore les percolateurs sans barycentre pour ne citer que les exemples les plus connus.",
+   "type": 40,
+   "niv": 200,
+   "poids": 100,
+   "icone": 40710,
+   "pano": -1,
+   "effets": [],
+   "recette": {
+    "metier": 24,
+    "skill": 32,
+    "ing": [
+     [
+      11110,
+      10
+     ],
+     [
+      7032,
+      5
+     ],
+     [
+      27621,
+      5
+     ],
+     [
+      446,
+      10
+     ],
+     [
+      7033,
+      5
+     ],
+     [
+      350,
+      10
+     ],
+     [
+      313,
+      10
+     ],
+     [
+      444,
+      5
+     ]
+    ]
+   }
+  },
+  "12740": {
+   "nom": "Galet brasillant",
+   "desc": "Ce caillou ressemble à votre crâne dégarni recouvert de purée de lucioles. La ressemblance s'arrête ici car ce caillou est magique.",
+   "type": 152,
+   "niv": 195,
+   "poids": 10,
+   "icone": 15289,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "13154": {
+   "nom": "Poudre glaciale",
+   "desc": "À déposer directement dans les sous-vêtements de vos compagnons d'aventure un peu trop entreprenants.",
+   "type": 48,
+   "niv": 190,
+   "poids": 1,
+   "icone": 48292,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "13157": {
+   "nom": "Ongle du Bworker",
+   "desc": "Trop gros pour servir de porte-bonheur, trop sale pour trôner sur votre cheminée : encore un objet qui finira caché sous votre lit avec vos vêtements sales et la quasi-totalité de vos effets personnels.",
+   "type": 47,
+   "niv": 180,
+   "poids": 1,
+   "icone": 47695,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "13526": {
+   "nom": "Barre Rabmarac au Nougat",
+   "desc": "Ce bonbon est strictement réservé aux gardiens de donjon. Tout monstre ordinaire qui sera pris à en gober un sera abandonné dans l'arène à la merci d'aventuriers cruels et avides. Avant de trépasser, l'insouciante créature sera autorisée à lire la Rabmablague écrite à l'intérieur de l'emballage, histoire de rire un bon coup une dernière fois.",
+   "type": 42,
+   "niv": 1,
+   "poids": 1,
+   "icone": 42172,
+   "pano": -1,
+   "effets": [
+    {
+     "id": 222,
+     "min": 1,
+     "max": 0,
+     "val": 21
+    },
+    {
+     "id": 110,
+     "min": 20,
+     "max": 0,
+     "val": 0
+    }
+   ],
+   "recette": null
+  },
+  "13923": {
+   "nom": "Moustache de Klime",
+   "desc": "Difficile de savoir si Klime était plus moustache que cuir, ou plus cuir que moustache.",
+   "type": 54,
+   "niv": 200,
+   "poids": 1,
+   "icone": 54689,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "13924": {
+   "nom": "Scalp de Klime",
+   "desc": "Placé sur votre crâne dégarni, ce scalp vous rajeunit d'environ 3 semaines.",
+   "type": 15,
+   "niv": 200,
+   "poids": 1,
+   "icone": 15823,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "13936": {
+   "nom": "Culotte de Missiz Frizz",
+   "desc": "Toujours fraîche et sentant la rose, cette culotte également connue sous le nom de \"Culotte glaciaire\" fera le bonheur de tous les collectionneurs.",
+   "type": 164,
+   "niv": 200,
+   "poids": 2,
+   "icone": 164011,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "13947": {
+   "nom": "Broderie de Nileza",
+   "desc": "Vous saviez avant ce combat que les sous-vêtements de Nileza étaient brodés. Personne ne veut savoir comment ni pourquoi vous avez obtenu cette information d'une importance capitale.",
+   "type": 164,
+   "niv": 200,
+   "poids": 2,
+   "icone": 164012,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "13948": {
+   "nom": "Braguette de Nileza",
+   "desc": "Cette invention étrange est très pratique pour ceux qui savent s'en servir correctement, mais potentiellement très douloureuse pour les autres.",
+   "type": 164,
+   "niv": 200,
+   "poids": 2,
+   "icone": 164013,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "13982": {
+   "nom": "Laine de Sylargh",
+   "desc": "Cette laine tenait chaud à Sylargh, inventeur de génie qui ne refusait pas les chantiers en extérieur, jusqu'à ce qu'il se mette à avoir peur des flocons.",
+   "type": 57,
+   "niv": 200,
+   "poids": 2,
+   "icone": 57660,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "13995": {
+   "nom": "Bandelette du Comte Harebourg",
+   "desc": "Froide mais encore tiède. Propre mais salie par l'affront. Vous ne savez toujours pas si le Comte méritait tout cela.",
+   "type": 15,
+   "niv": 200,
+   "poids": 1,
+   "icone": 15831,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "14635": {
+   "nom": "Pépite",
+   "desc": "Elle scintille comme les yeux de l'amour de votre vie. Elle crépite comme un boudin qui grille.",
+   "type": 50,
+   "niv": 1,
+   "poids": 0,
+   "icone": 50718,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "14795": {
+   "nom": "Pile Steamer",
+   "desc": "La seule façon de savoir si celle-ci est chargée, consiste à poser ses deux extrémités sur votre langue. Si vous perdez la langue, elle était chargée.",
+   "type": 15,
+   "niv": 200,
+   "poids": 1,
+   "icone": 15839,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "14816": {
+   "nom": "Spécimen de Krabouilleur",
+   "desc": "Estave Guiffel semble en pincer pour les krabouilleurs que l'on trouve dans les couloirs de la base abyssale. Quant à vous, vous préférez les crabes des rivages sufokiens, surtout ceux que vous dégustez en salade.",
+   "type": 155,
+   "niv": 1,
+   "poids": 0,
+   "icone": 18087,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "14817": {
+   "nom": "Pince de Krabouilleur",
+   "desc": "Si un Krabouilleur vous propose de lui serrer la pince, c'est un piège.",
+   "type": 47,
+   "niv": 200,
+   "poids": 1,
+   "icone": 47831,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "14818": {
+   "nom": "Boîte à Outils des Mercemers",
+   "desc": "La plupart des bricoleurs rêveraient de posséder de tels outils : fiables, précis, solides, faciles à prendre en main, ils possèdent toutes les qualités qui vous font défaut.",
+   "type": 155,
+   "niv": 1,
+   "poids": 0,
+   "icone": 15844,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "14819": {
+   "nom": "Carapace de Krabouilleur",
+   "desc": "À l'intérieur du krabouilleur, un moteur à deux temps ronronnait tranquillement. Mais en trois mouvements, vous lui avez détruit la culasse.",
+   "type": 107,
+   "niv": 200,
+   "poids": 2,
+   "icone": 107737,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "14822": {
+   "nom": "Pic de Pikoleur",
+   "desc": "Certains Steamers mal intentionnés s'en servaient pour crever les ballons des enfants qui n'étaient pas assez dociles, ou piquer les fesses de ceux qui étaient un peu trop paresseux.",
+   "type": 47,
+   "niv": 200,
+   "poids": 1,
+   "icone": 47832,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "14823": {
+   "nom": "Huile de Pikoleur",
+   "desc": "La couleur de cette huile semble indiquer que ce Pikoleur n'a pas subi sa vidange annuelle. Opération que les Steamers réalisent généralement pendant leur bain annuel.",
+   "type": 60,
+   "niv": 200,
+   "poids": 1,
+   "icone": 60376,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "14853": {
+   "nom": "Œil de Harpo",
+   "desc": "Cet énorme œil de verre ressemble à un fond de bouteille que l'on aurait poli mais pas nettoyé.",
+   "type": 109,
+   "niv": 200,
+   "poids": 1,
+   "icone": 109606,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "14859": {
+   "nom": "Sang de Harpo",
+   "desc": "L'analyse de ce sang révèle une quantité de fer et de rouille au-dessus de la moyenne. Sûrement un signe de bonne santé quand on travaille pour un géomètre qui grince au moindre mouvement.",
+   "type": 228,
+   "niv": 200,
+   "poids": 1,
+   "icone": 15840,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "14860": {
+   "nom": "Cuir d'Eskoglyphe",
+   "desc": "Ce cuir provient directement de la tenue de l'Eskoglyphe. L'artisan qui l'a tanné puis vendu avait un slogan convaincant : « La fabrication de ce cuir n'a causé qu'une seule victime, son acheteur ».",
+   "type": 56,
+   "niv": 200,
+   "poids": 3,
+   "icone": 56670,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "14861": {
+   "nom": "Broderie d'Eskoglyphe",
+   "desc": "Ce morceau de broderie est tout ce qu'il reste de la féminité de l'Eskoglyphe.",
+   "type": 164,
+   "niv": 200,
+   "poids": 2,
+   "icone": 164027,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "14862": {
+   "nom": "Barbe du Cyclophandre",
+   "desc": "Assez solides pour servir à retirer la rouille des vieux objets métalliques, les poils de cette barbe pourront être utilisés pour nettoyer les vieux fonds de casseroles lorsque vous aurez une fois de plus accumulé un mois de vaisselle non lavée dans votre cuisine.",
+   "type": 54,
+   "niv": 200,
+   "poids": 1,
+   "icone": 54697,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "14863": {
+   "nom": "Chaussette du Cyclophandre",
+   "desc": "Cette chaussette en plomb permettait au Cyclophandre de toujours garder les pieds sur terre.",
+   "type": 164,
+   "niv": 200,
+   "poids": 2,
+   "icone": 164028,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "14864": {
+   "nom": "Barbe de Merkator",
+   "desc": "Cette barbe décolorée a été lavée et usée par le sel de mer et des décennies de tempêtes que seul un explorateur téméraire pourrait affronter. À moins qu'elle n'ait été décolorée avec quelques produits de beauté par Merkator lui-même qui la souhaitait accordée avec son armure.",
+   "type": 54,
+   "niv": 200,
+   "poids": 1,
+   "icone": 54696,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "14865": {
+   "nom": "Cœur de Merkator",
+   "desc": "Ce cœur rouillé n'a pas battu la chamade depuis bien longtemps.",
+   "type": 15,
+   "niv": 200,
+   "poids": 1,
+   "icone": 15841,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "14870": {
+   "nom": "Clef de l'Aquadôme de Merkator",
+   "desc": "Cette clef vous donnera accès à l'Aquadôme de Merkator, l'occasion de prouver à tout le monde que vous n'êtes pas une poule mouillée.",
+   "type": 84,
+   "niv": 200,
+   "poids": 1,
+   "icone": 84729,
+   "pano": -1,
+   "effets": [],
+   "recette": {
+    "metier": 65,
+    "skill": 171,
+    "ing": [
+     [
+      14860,
+      2
+     ],
+     [
+      14819,
+      2
+     ],
+     [
+      14822,
+      2
+     ],
+     [
+      14862,
+      2
+     ],
+     [
+      17160,
+      2
+     ],
+     [
+      11106,
+      1
+     ],
+     [
+      11102,
+      1
+     ],
+     [
+      11109,
+      1
+     ]
+    ]
+   }
+  },
+  "14877": {
+   "nom": "Dorabysses",
+   "desc": "En dehors de Sufokia, le port de ce chapeau risque de vous donner un air un peu trop ahuri et vous aurez beaucoup de mal à être pris au sérieux. Sous l'eau en revanche, il vous donne un air de prédateur. Mais ne vous méprenez pas : ce n'est qu'une question de perception.",
+   "type": 16,
+   "niv": 200,
+   "poids": 10,
+   "icone": 16396,
+   "pano": 320,
+   "effets": [
+    {
+     "id": 125,
+     "min": 351,
+     "max": 400,
+     "val": 0
+    },
+    {
+     "id": 119,
+     "min": 31,
+     "max": 50,
+     "val": 0
+    },
+    {
+     "id": 124,
+     "min": 31,
+     "max": 40,
+     "val": 0
+    },
+    {
+     "id": 115,
+     "min": 3,
+     "max": 4,
+     "val": 0
+    },
+    {
+     "id": 428,
+     "min": 7,
+     "max": 10,
+     "val": 0
+    },
+    {
+     "id": 424,
+     "min": 4,
+     "max": 6,
+     "val": 0
+    },
+    {
+     "id": 426,
+     "min": 4,
+     "max": 6,
+     "val": 0
+    },
+    {
+     "id": 213,
+     "min": 7,
+     "max": 10,
+     "val": 0
+    },
+    {
+     "id": 211,
+     "min": 7,
+     "max": 10,
+     "val": 0
+    },
+    {
+     "id": 212,
+     "min": 7,
+     "max": 10,
+     "val": 0
+    },
+    {
+     "id": 163,
+     "min": 5,
+     "max": 7,
+     "val": 0
+    },
+    {
+     "id": 753,
+     "min": 7,
+     "max": 10,
+     "val": 0
+    },
+    {
+     "id": 416,
+     "min": 21,
+     "max": 30,
+     "val": 0
+    },
+    {
+     "id": 421,
+     "min": 21,
+     "max": 30,
+     "val": 0
+    },
+    {
+     "id": 176,
+     "min": 11,
+     "max": 15,
+     "val": 0
+    }
+   ],
+   "recette": {
+    "metier": 27,
+    "skill": 63,
+    "ing": [
+     [
+      14822,
+      70
+     ],
+     [
+      14861,
+      9
+     ],
+     [
+      14795,
+      12
+     ],
+     [
+      14864,
+      4
+     ],
+     [
+      13924,
+      1
+     ],
+     [
+      13157,
+      4
+     ],
+     [
+      16460,
+      2
+     ],
+     [
+      19975,
+      10
+     ]
+    ]
+   }
+  },
+  "14878": {
+   "nom": "Talisman Glouti",
+   "desc": "Ce talisman a été originellement retrouvé aux fins fonds des eaux Sufokia et permettrait de respirer sous l'eau. Ce qu'on ne vous dit pas en revanche c'est qu'il était placé autour du cou d'une personne noyée lorsqu'il a été repéré. Mais rien ne dit qu'il n'a pas été posé là après coup, non ?",
+   "type": 1,
+   "niv": 200,
+   "poids": 10,
+   "icone": 1248,
+   "pano": 320,
+   "effets": [
+    {
+     "id": 125,
+     "min": 301,
+     "max": 350,
+     "val": 0
+    },
+    {
+     "id": 123,
+     "min": 31,
+     "max": 50,
+     "val": 0
+    },
+    {
+     "id": 124,
+     "min": 26,
+     "max": 35,
+     "val": 0
+    },
+    {
+     "id": 115,
+     "min": 3,
+     "max": 4,
+     "val": 0
+    },
+    {
+     "id": 111,
+     "min": 1,
+     "max": 0,
+     "val": 0
+    },
+    {
+     "id": 117,
+     "min": 1,
+     "max": 0,
+     "val": 0
+    },
+    {
+     "id": 428,
+     "min": 4,
+     "max": 6,
+     "val": 0
+    },
+    {
+     "id": 424,
+     "min": 4,
+     "max": 6,
+     "val": 0
+    },
+    {
+     "id": 426,
+     "min": 7,
+     "max": 10,
+     "val": 0
+    },
+    {
+     "id": 210,
+     "min": 7,
+     "max": 10,
+     "val": 0
+    },
+    {
+     "id": 213,
+     "min": 7,
+     "max": 10,
+     "val": 0
+    },
+    {
+     "id": 416,
+     "min": 21,
+     "max": 30,
+     "val": 0
+    },
+    {
+     "id": 421,
+     "min": 21,
+     "max": 30,
+     "val": 0
+    },
+    {
+     "id": 753,
+     "min": 5,
+     "max": 7,
+     "val": 0
+    }
+   ],
+   "recette": {
+    "metier": 16,
+    "skill": 12,
+    "ing": [
+     [
+      14862,
+      67
+     ],
+     [
+      14823,
+      9
+     ],
+     [
+      14795,
+      12
+     ],
+     [
+      14864,
+      4
+     ],
+     [
+      13948,
+      1
+     ],
+     [
+      13154,
+      4
+     ],
+     [
+      12728,
+      2
+     ],
+     [
+      26870,
+      15
+     ]
+    ]
+   }
+  },
+  "14879": {
+   "nom": "Anneau Tique",
+   "desc": "Cet anneau aurait appartenu à Julie l'Eskoglyphe : on dit d'elle qu'elle faisait régner l'ordre dans la base abyssale lorsque Merkator s'absentait. Elle aurait essayé de remonter à la surface afin de s'essayer à une carrière politique mais personne n'a plus eu de nouvelles d'elle depuis.",
+   "type": 9,
+   "niv": 200,
+   "poids": 10,
+   "icone": 9283,
+   "pano": 320,
+   "effets": [
+    {
+     "id": 125,
+     "min": 251,
+     "max": 300,
+     "val": 0
+    },
+    {
+     "id": 126,
+     "min": 31,
+     "max": 50,
+     "val": 0
+    },
+    {
+     "id": 124,
+     "min": 21,
+     "max": 30,
+     "val": 0
+    },
+    {
+     "id": 115,
+     "min": 2,
+     "max": 3,
+     "val": 0
+    },
+    {
+     "id": 211,
+     "min": 7,
+     "max": 10,
+     "val": 0
+    },
+    {
+     "id": 212,
+     "min": 7,
+     "max": 10,
+     "val": 0
+    },
+    {
+     "id": 753,
+     "min": 4,
+     "max": 5,
+     "val": 0
+    },
+    {
+     "id": 416,
+     "min": 21,
+     "max": 30,
+     "val": 0
+    },
+    {
+     "id": 421,
+     "min": 21,
+     "max": 30,
+     "val": 0
+    },
+    {
+     "id": 117,
+     "min": 1,
+     "max": 0,
+     "val": 0
+    },
+    {
+     "id": 176,
+     "min": 16,
+     "max": 25,
+     "val": 0
+    },
+    {
+     "id": 428,
+     "min": 4,
+     "max": 6,
+     "val": 0
+    },
+    {
+     "id": 424,
+     "min": 7,
+     "max": 10,
+     "val": 0
+    },
+    {
+     "id": 426,
+     "min": 4,
+     "max": 6,
+     "val": 0
+    }
+   ],
+   "recette": {
+    "metier": 16,
+    "skill": 12,
+    "ing": [
+     [
+      14860,
+      65
+     ],
+     [
+      14863,
+      9
+     ],
+     [
+      14795,
+      12
+     ],
+     [
+      14864,
+      4
+     ],
+     [
+      13995,
+      1
+     ],
+     [
+      22246,
+      2
+     ],
+     [
+      12740,
+      3
+     ],
+     [
+      14921,
+      10
+     ]
+    ]
+   }
+  },
+  "14880": {
+   "nom": "Casquipik",
+   "desc": "Cela ne fait plus aucun doute désormais, plus personne n'osera vous approcher. Mais cela ne devrait pour autant pas vous assurer une certaine intimité : il n'est pas exclu que quelques petits rigolos trouvent ce casque à leur goût, et il est fort probable que ces mêmes personnes trouvent un certain amusement à vous envoyer divers fruits et légumes afin de les y empaler. Cela devrait lui donner quelques couleurs !",
+   "type": 16,
+   "niv": 196,
+   "poids": 10,
+   "icone": 16394,
+   "pano": 318,
+   "effets": [
+    {
+     "id": 125,
+     "min": 251,
+     "max": 300,
+     "val": 0
+    },
+    {
+     "id": 118,
+     "min": 21,
+     "max": 30,
+     "val": 0
+    },
+    {
+     "id": 123,
+     "min": 21,
+     "max": 30,
+     "val": 0
+    },
+    {
+     "id": 124,
+     "min": 21,
+     "max": 30,
+     "val": 0
+    },
+    {
+     "id": 117,
+     "min": 1,
+     "max": 0,
+     "val": 0
+    },
+    {
+     "id": 430,
+     "min": 16,
+     "max": 20,
+     "val": 0
+    },
+    {
+     "id": 422,
+     "min": 16,
+     "max": 20,
+     "val": 0
+    },
+    {
+     "id": 426,
+     "min": 16,
+     "max": 20,
+     "val": 0
+    },
+    {
+     "id": 213,
+     "min": 6,
+     "max": 8,
+     "val": 0
+    },
+    {
+     "id": 212,
+     "min": 6,
+     "max": 8,
+     "val": 0
+    },
+    {
+     "id": 412,
+     "min": 6,
+     "max": 8,
+     "val": 0
+    },
+    {
+     "id": 754,
+     "min": 7,
+     "max": 10,
+     "val": 0
+    },
+    {
+     "id": 418,
+     "min": 9,
+     "max": 12,
+     "val": 0
+    },
+    {
+     "id": 176,
+     "min": 16,
+     "max": 20,
+     "val": 0
+    }
+   ],
+   "recette": {
+    "metier": 27,
+    "skill": 63,
+    "ing": [
+     [
+      14822,
+      59
+     ],
+     [
+      14853,
+      2
+     ],
+     [
+      14795,
+      10
+     ],
+     [
+      14865,
+      1
+     ],
+     [
+      13923,
+      3
+     ],
+     [
+      13154,
+      3
+     ],
+     [
+      12728,
+      1
+     ],
+     [
+      14635,
+      1500
+     ]
+    ]
+   }
+  },
+  "14881": {
+   "nom": "Pikottes",
+   "desc": "Voilà qui devrait assurer vos arrières : le moindre adversaire qui aurait l'intention de s'en prendre à vous de dos aura plutôt intérêt à être prudent pour s'en sortir sans dommages. Attention tout de même, vos montures risquent de ne pas énormément apprécier ces bottes.",
+   "type": 11,
+   "niv": 198,
+   "poids": 10,
+   "icone": 11251,
+   "pano": 318,
+   "effets": [
+    {
+     "id": 125,
+     "min": 201,
+     "max": 250,
+     "val": 0
+    },
+    {
+     "id": 118,
+     "min": 31,
+     "max": 40,
+     "val": 0
+    },
+    {
+     "id": 123,
+     "min": 31,
+     "max": 40,
+     "val": 0
+    },
+    {
+     "id": 124,
+     "min": 21,
+     "max": 30,
+     "val": 0
+    },
+    {
+     "id": 128,
+     "min": 1,
+     "max": 0,
+     "val": 0
+    },
+    {
+     "id": 117,
+     "min": 1,
+     "max": 0,
+     "val": 0
+    },
+    {
+     "id": 174,
+     "min": 301,
+     "max": 500,
+     "val": 0
+    },
+    {
+     "id": 430,
+     "min": 11,
+     "max": 15,
+     "val": 0
+    },
+    {
+     "id": 422,
+     "min": 11,
+     "max": 15,
+     "val": 0
+    },
+    {
+     "id": 426,
+     "min": 11,
+     "max": 15,
+     "val": 0
+    },
+    {
+     "id": 243,
+     "min": 9,
+     "max": 12,
+     "val": 0
+    },
+    {
+     "id": 214,
+     "min": 5,
+     "max": 7,
+     "val": 0
+    },
+    {
+     "id": 412,
+     "min": 5,
+     "max": 7,
+     "val": 0
+    },
+    {
+     "id": 754,
+     "min": 5,
+     "max": 7,
+     "val": 0
+    },
+    {
+     "id": 418,
+     "min": 7,
+     "max": 10,
+     "val": 0
+    }
+   ],
+   "recette": {
+    "metier": 15,
+    "skill": 13,
+    "ing": [
+     [
+      14859,
+      13
+     ],
+     [
+      14823,
+      8
+     ],
+     [
+      12728,
+      1
+     ],
+     [
+      14865,
+      1
+     ],
+     [
+      13947,
+      3
+     ],
+     [
+      13154,
+      3
+     ],
+     [
+      14795,
+      10
+     ],
+     [
+      12740,
+      2
+     ]
+    ]
+   }
+  },
+  "14882": {
+   "nom": "Pikano",
+   "desc": "Peu pratique pour certaines tâches, un accident étant vite arrivé, cet anneau peut tout de même s'avérer utile en dehors des champs de bataille. Par exemple pour attraper certains fruits : plus besoin de vous salir les mains ! Où en serions-nous sans ce genre d'outil révolutionnaire ?",
+   "type": 9,
+   "niv": 195,
+   "poids": 10,
+   "icone": 9282,
+   "pano": 318,
+   "effets": [
+    {
+     "id": 125,
+     "min": 201,
+     "max": 250,
+     "val": 0
+    },
+    {
+     "id": 118,
+     "min": 21,
+     "max": 30,
+     "val": 0
+    },
+    {
+     "id": 123,
+     "min": 21,
+     "max": 30,
+     "val": 0
+    },
+    {
+     "id": 124,
+     "min": 16,
+     "max": 25,
+     "val": 0
+    },
+    {
+     "id": 115,
+     "min": 4,
+     "max": 5,
+     "val": 0
+    },
+    {
+     "id": 138,
+     "min": 11,
+     "max": 15,
+     "val": 0
+    },
+    {
+     "id": 182,
+     "min": 1,
+     "max": 0,
+     "val": 0
+    },
+    {
+     "id": 430,
+     "min": 9,
+     "max": 12,
+     "val": 0
+    },
+    {
+     "id": 422,
+     "min": 9,
+     "max": 12,
+     "val": 0
+    },
+    {
+     "id": 426,
+     "min": 9,
+     "max": 12,
+     "val": 0
+    },
+    {
+     "id": 213,
+     "min": 5,
+     "max": 7,
+     "val": 0
+    },
+    {
+     "id": 212,
+     "min": 5,
+     "max": 7,
+     "val": 0
+    },
+    {
+     "id": 412,
+     "min": 4,
+     "max": 5,
+     "val": 0
+    },
+    {
+     "id": 754,
+     "min": 4,
+     "max": 5,
+     "val": 0
+    }
+   ],
+   "recette": {
+    "metier": 16,
+    "skill": 12,
+    "ing": [
+     [
+      14823,
+      9
+     ],
+     [
+      14860,
+      53
+     ],
+     [
+      14795,
+      10
+     ],
+     [
+      14865,
+      1
+     ],
+     [
+      13982,
+      3
+     ],
+     [
+      9280,
+      3
+     ],
+     [
+      16460,
+      1
+     ],
+     [
+      26870,
+      12
+     ]
+    ]
+   }
+  },
+  "14883": {
+   "nom": "Bandeau Culaire",
+   "desc": "Ce bandeau peut également se mettre sur les yeux : il semblerait qu'il facilite l'exploration sous-marine. Quel dommage qu'il ne soit pas efficace dans la base abyssale de Merkator !",
+   "type": 16,
+   "niv": 199,
+   "poids": 10,
+   "icone": 16395,
+   "pano": 319,
+   "effets": [
+    {
+     "id": 125,
+     "min": 251,
+     "max": 300,
+     "val": 0
+    },
+    {
+     "id": 126,
+     "min": 31,
+     "max": 50,
+     "val": 0
+    },
+    {
+     "id": 119,
+     "min": 31,
+     "max": 50,
+     "val": 0
+    },
+    {
+     "id": 124,
+     "min": 31,
+     "max": 40,
+     "val": 0
+    },
+    {
+     "id": 115,
+     "min": 4,
+     "max": 5,
+     "val": 0
+    },
+    {
+     "id": 117,
+     "min": 1,
+     "max": 0,
+     "val": 0
+    },
+    {
+     "id": 424,
+     "min": 9,
+     "max": 12,
+     "val": 0
+    },
+    {
+     "id": 428,
+     "min": 9,
+     "max": 12,
+     "val": 0
+    },
+    {
+     "id": 210,
+     "min": 7,
+     "max": 10,
+     "val": 0
+    },
+    {
+     "id": 241,
+     "min": 11,
+     "max": 15,
+     "val": 0
+    },
+    {
+     "id": 162,
+     "min": 4,
+     "max": 6,
+     "val": 0
+    },
+    {
+     "id": 754,
+     "min": 9,
+     "max": 12,
+     "val": 0
+    },
+    {
+     "id": 416,
+     "min": 16,
+     "max": 25,
+     "val": 0
+    },
+    {
+     "id": 420,
+     "min": 16,
+     "max": 25,
+     "val": 0
+    },
+    {
+     "id": 176,
+     "min": 16,
+     "max": 20,
+     "val": 0
+    }
+   ],
+   "recette": {
+    "metier": 27,
+    "skill": 63,
+    "ing": [
+     [
+      14822,
+      55
+     ],
+     [
+      14853,
+      1
+     ],
+     [
+      14795,
+      10
+     ],
+     [
+      13924,
+      1
+     ],
+     [
+      14864,
+      4
+     ],
+     [
+      18734,
+      3
+     ],
+     [
+      16460,
+      1
+     ],
+     [
+      12740,
+      2
+     ]
+    ]
+   }
+  },
+  "14884": {
+   "nom": "Amulette Ikête",
+   "desc": "Cette amulette de nouvelle génération vous permettra de voir vos quêtes sous un nouvel angle, vous prendrez désormais un plaisir fou à explorer des contrées lointaines et y aider les habitants. Et en plus, elle brille dans le noir !",
+   "type": 1,
+   "niv": 196,
+   "poids": 10,
+   "icone": 1247,
+   "pano": 319,
+   "effets": [
+    {
+     "id": 125,
+     "min": 201,
+     "max": 250,
+     "val": 0
+    },
+    {
+     "id": 126,
+     "min": 31,
+     "max": 40,
+     "val": 0
+    },
+    {
+     "id": 119,
+     "min": 31,
+     "max": 40,
+     "val": 0
+    },
+    {
+     "id": 124,
+     "min": 31,
+     "max": 40,
+     "val": 0
+    },
+    {
+     "id": 178,
+     "min": 9,
+     "max": 12,
+     "val": 0
+    },
+    {
+     "id": 111,
+     "min": 1,
+     "max": 0,
+     "val": 0
+    },
+    {
+     "id": 182,
+     "min": 1,
+     "max": 0,
+     "val": 0
+    },
+    {
+     "id": 424,
+     "min": 9,
+     "max": 12,
+     "val": 0
+    },
+    {
+     "id": 428,
+     "min": 9,
+     "max": 12,
+     "val": 0
+    },
+    {
+     "id": 213,
+     "min": 7,
+     "max": 10,
+     "val": 0
+    },
+    {
+     "id": 416,
+     "min": 21,
+     "max": 30,
+     "val": 0
+    },
+    {
+     "id": 754,
+     "min": 9,
+     "max": 12,
+     "val": 0
+    },
+    {
+     "id": 419,
+     "min": 16,
+     "max": 20,
+     "val": 0
+    },
+    {
+     "id": 420,
+     "min": 11,
+     "max": 15,
+     "val": 0
+    },
+    {
+     "id": 244,
+     "min": 11,
+     "max": 15,
+     "val": 0
+    },
+    {
+     "id": 176,
+     "min": 16,
+     "max": 25,
+     "val": 0
+    }
+   ],
+   "recette": {
+    "metier": 16,
+    "skill": 12,
+    "ing": [
+     [
+      14859,
+      13
+     ],
+     [
+      14863,
+      8
+     ],
+     [
+      14795,
+      10
+     ],
+     [
+      14864,
+      4
+     ],
+     [
+      15721,
+      3
+     ],
+     [
+      13936,
+      1
+     ],
+     [
+      12728,
+      1
+     ],
+     [
+      15271,
+      8
+     ]
+    ]
+   }
+  },
+  "14885": {
+   "nom": "Cape Parition",
+   "desc": "Certains steamers se seraient servi de cette cape pour impressionner la galerie. Il suffisait qu'ils disent « parition » pour ne plus être vus aux yeux de tous. Ils oubliaient naturellement de mentionner qu'ils ne pouvaient alors plus respirer jusqu'à leur réapparition, ce qui a assurément inspiré quelques farces de mauvais goût. Depuis, les nouvelles versions de cette cape n'ont plus cette propriété magique.",
+   "type": 17,
+   "niv": 197,
+   "poids": 10,
+   "icone": 17291,
+   "pano": 319,
+   "effets": [
+    {
+     "id": 125,
+     "min": 301,
+     "max": 350,
+     "val": 0
+    },
+    {
+     "id": 126,
+     "min": 31,
+     "max": 50,
+     "val": 0
+    },
+    {
+     "id": 119,
+     "min": 31,
+     "max": 50,
+     "val": 0
+    },
+    {
+     "id": 124,
+     "min": 31,
+     "max": 40,
+     "val": 0
+    },
+    {
+     "id": 115,
+     "min": 2,
+     "max": 3,
+     "val": 0
+    },
+    {
+     "id": 424,
+     "min": 9,
+     "max": 12,
+     "val": 0
+    },
+    {
+     "id": 428,
+     "min": 9,
+     "max": 12,
+     "val": 0
+    },
+    {
+     "id": 214,
+     "min": 7,
+     "max": 10,
+     "val": 0
+    },
+    {
+     "id": 212,
+     "min": 7,
+     "max": 10,
+     "val": 0
+    },
+    {
+     "id": 754,
+     "min": 9,
+     "max": 12,
+     "val": 0
+    },
+    {
+     "id": 416,
+     "min": 21,
+     "max": 30,
+     "val": 0
+    },
+    {
+     "id": 419,
+     "min": 11,
+     "max": 15,
+     "val": 0
+    },
+    {
+     "id": 420,
+     "min": 11,
+     "max": 20,
+     "val": 0
+    },
+    {
+     "id": 178,
+     "min": 7,
+     "max": 10,
+     "val": 0
+    }
+   ],
+   "recette": {
+    "metier": 27,
+    "skill": 63,
+    "ing": [
+     [
+      14860,
+      55
+     ],
+     [
+      14823,
+      9
+     ],
+     [
+      14795,
+      10
+     ],
+     [
+      14864,
+      4
+     ],
+     [
+      11931,
+      3
+     ],
+     [
+      13948,
+      1
+     ],
+     [
+      16460,
+      1
+     ],
+     [
+      14921,
+      8
+     ]
+    ]
+   }
+  },
+  "14921": {
+   "nom": "Étoffe Mystérieuse",
+   "desc": "Cette étoffe possède des propriétés moulantes et élastiques hors du commun. Les rumeurs les plus folles lui accordent des pouvoirs surhumains, comme se faire temporairement oublier de ses beaux-parents ou penser à récupérer les enfants à la sortie de l'école pendant toute une semaine. Ceci explique pourquoi on l'utilise dans la confection d'équipements plus ou moins puissants.",
+   "type": 55,
+   "niv": 1,
+   "poids": 2,
+   "icone": 15848,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "15271": {
+   "nom": "Tourmaline",
+   "desc": "Plus d'un Enutrof a vendu ses parents pour obtenir son poids en Tourmaline.",
+   "type": 50,
+   "niv": 10,
+   "poids": 0,
+   "icone": 50719,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "15721": {
+   "nom": "Corne de XLII",
+   "desc": "Ses cornes n'étaient initialement pas de la couleur de XLII, il semblerait qu'elles le soient devenues.",
+   "type": 47,
+   "niv": 170,
+   "poids": 1,
+   "icone": 15901,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "16030": {
+   "nom": "Fragment de carte de l'Hyperscampe 8/8",
+   "desc": "Ce fragment vous permettra de reconstituer la carte de l'Hyperscampe.",
+   "type": 175,
+   "niv": 200,
+   "poids": 1,
+   "icone": 77042,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "16031": {
+   "nom": "Fragment de carte de l'Hyperscampe 7/8",
+   "desc": "Ce fragment vous permettra de reconstituer la carte de l'Hyperscampe.",
+   "type": 175,
+   "niv": 200,
+   "poids": 1,
+   "icone": 77042,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "16032": {
+   "nom": "Fragment de carte de l'Hyperscampe 6/8",
+   "desc": "Ce fragment vous permettra de reconstituer la carte de l'Hyperscampe.",
+   "type": 175,
+   "niv": 200,
+   "poids": 1,
+   "icone": 77042,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "16034": {
+   "nom": "Fragment de carte de l'Hyperscampe 5/8",
+   "desc": "Ce fragment vous permettra de reconstituer la carte de l'Hyperscampe.",
+   "type": 175,
+   "niv": 200,
+   "poids": 1,
+   "icone": 77042,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "16035": {
+   "nom": "Fragment de carte de l'Hyperscampe 4/8",
+   "desc": "Ce fragment vous permettra de reconstituer la carte de l'Hyperscampe.",
+   "type": 175,
+   "niv": 200,
+   "poids": 1,
+   "icone": 77042,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "16036": {
+   "nom": "Fragment de carte de l'Hyperscampe 3/8",
+   "desc": "Ce fragment vous permettra de reconstituer la carte de l'Hyperscampe.",
+   "type": 175,
+   "niv": 200,
+   "poids": 1,
+   "icone": 77042,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "16037": {
+   "nom": "Fragment de carte de l'Hyperscampe 2/8",
+   "desc": "Ce fragment vous permettra de reconstituer la carte de l'Hyperscampe.",
+   "type": 175,
+   "niv": 200,
+   "poids": 1,
+   "icone": 77042,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "16038": {
+   "nom": "Fragment de carte de l'Hyperscampe 1/8",
+   "desc": "Ce fragment vous permettra de reconstituer la carte de l'Hyperscampe.",
+   "type": 175,
+   "niv": 200,
+   "poids": 1,
+   "icone": 77042,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "16419": {
+   "nom": "Potion des Ancêtres",
+   "desc": "Cette boisson a autant de caractère qu'une bonne bière et que votre grand-père.",
+   "type": 179,
+   "niv": 135,
+   "poids": 2,
+   "icone": 174001,
+   "pano": -1,
+   "effets": [],
+   "recette": {
+    "metier": 26,
+    "skill": 23,
+    "ing": [
+     [
+      405,
+      10
+     ],
+     [
+      532,
+      20
+     ]
+    ]
+   }
+  },
+  "16420": {
+   "nom": "Potion de Glandage",
+   "desc": "Suite à sa consommation abusive, cette potion est interdite à la vente aux zaaps.",
+   "type": 179,
+   "niv": 175,
+   "poids": 2,
+   "icone": 174002,
+   "pano": -1,
+   "effets": [],
+   "recette": {
+    "metier": 26,
+    "skill": 23,
+    "ing": [
+     [
+      16456,
+      10
+     ],
+     [
+      16454,
+      20
+     ]
+    ]
+   }
+  },
+  "16460": {
+   "nom": "Substrat de Sylve",
+   "desc": "L'ingurgiter ne vous rendra ni invisible, ni indestructible, pas plus qu'il ne vous permettra de mettre le feu sur la piste de danse ou d'allonger certaines parties de votre anatomie.",
+   "type": 183,
+   "niv": 200,
+   "poids": 10,
+   "icone": 177003,
+   "pano": -1,
+   "effets": [],
+   "recette": {
+    "metier": 2,
+    "skill": 101,
+    "ing": [
+     [
+      16419,
+      1
+     ],
+     [
+      16420,
+      1
+     ],
+     [
+      16499,
+      1
+     ]
+    ]
+   }
+  },
+  "16488": {
+   "nom": "Bois de Noisetier",
+   "desc": "Il paraît que Fouduglen s'est fabriqué un somptueux palais à partir de planches issues de ce bois... Vous prêtez foi à cette rumeur ? On vous ferait gober n'importe quoi.",
+   "type": 38,
+   "niv": 130,
+   "poids": 5,
+   "icone": 38143,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "16499": {
+   "nom": "Planche de Salut",
+   "desc": "On ne compte plus le nombre de vies sauvées grâce cette planche, surtout en mer.",
+   "type": 95,
+   "niv": 200,
+   "poids": 10,
+   "icone": 95023,
+   "pano": -1,
+   "effets": [],
+   "recette": {
+    "metier": 2,
+    "skill": 101,
+    "ing": [
+     [
+      7016,
+      10
+     ],
+     [
+      7014,
+      10
+     ],
+     [
+      472,
+      10
+     ],
+     [
+      7925,
+      10
+     ],
+     [
+      470,
+      10
+     ],
+     [
+      11107,
+      10
+     ],
+     [
+      449,
+      10
+     ],
+     [
+      16488,
+      10
+     ]
+    ]
+   }
+  },
+  "16831": {
+   "nom": "Sachet de Sel",
+   "desc": "Ce sachet contient plusieurs mesures de sel.",
+   "type": 184,
+   "niv": 1,
+   "poids": 10,
+   "icone": 180010,
+   "pano": -1,
+   "effets": [
+    {
+     "id": 209,
+     "min": 0,
+     "max": 10,
+     "val": 1730
+    }
+   ],
+   "recette": null
+  },
+  "17160": {
+   "nom": "Viande Goûtue",
+   "desc": "Un soir, vous êtes parti avec vos beaux-parents. Le lendemain, vous êtes revenu seul, le sac rempli de viande qu'ils vous auraient offerte. Depuis, on ne les a jamais revus.",
+   "type": 63,
+   "niv": 200,
+   "poids": 3,
+   "icone": 63487,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "17161": {
+   "nom": "Bidoche Goûtue",
+   "desc": "Un matin, vous êtes parti avec votre vieille monture. Le soir, vous êtes revenu avec une nouvelle monture et de la viande pour préparer le souper.",
+   "type": 63,
+   "niv": 200,
+   "poids": 3,
+   "icone": 63448,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "17222": {
+   "nom": "Fragment de carte de Kongoku 1/8",
+   "desc": "Ce fragment vous permettra de reconstituer la carte de Kongoku.",
+   "type": 175,
+   "niv": 200,
+   "poids": 1,
+   "icone": 77042,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "17223": {
+   "nom": "Fragment de carte de Kongoku 2/8",
+   "desc": "Ce fragment vous permettra de reconstituer la carte de Kongoku.",
+   "type": 175,
+   "niv": 200,
+   "poids": 1,
+   "icone": 77042,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "17224": {
+   "nom": "Fragment de carte de Kongoku 3/8",
+   "desc": "Ce fragment vous permettra de reconstituer la carte de Kongoku.",
+   "type": 175,
+   "niv": 200,
+   "poids": 1,
+   "icone": 77042,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "17225": {
+   "nom": "Fragment de carte de Kongoku 4/8",
+   "desc": "Ce fragment vous permettra de reconstituer la carte de Kongoku.",
+   "type": 175,
+   "niv": 200,
+   "poids": 1,
+   "icone": 77042,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "17226": {
+   "nom": "Fragment de carte de Kongoku 5/8",
+   "desc": "Ce fragment vous permettra de reconstituer la carte de Kongoku.",
+   "type": 175,
+   "niv": 200,
+   "poids": 1,
+   "icone": 77042,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "17227": {
+   "nom": "Fragment de carte de Kongoku 6/8",
+   "desc": "Ce fragment vous permettra de reconstituer la carte de Kongoku.",
+   "type": 175,
+   "niv": 200,
+   "poids": 1,
+   "icone": 77042,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "17228": {
+   "nom": "Fragment de carte de Kongoku 7/8",
+   "desc": "Ce fragment vous permettra de reconstituer la carte de Kongoku.",
+   "type": 175,
+   "niv": 200,
+   "poids": 1,
+   "icone": 77042,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "17229": {
+   "nom": "Fragment de carte de Kongoku 8/8",
+   "desc": "Ce fragment vous permettra de reconstituer la carte de Kongoku.",
+   "type": 175,
+   "niv": 200,
+   "poids": 1,
+   "icone": 77042,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "17801": {
+   "nom": "Bouclier de Merkator",
+   "desc": "Vous n'arriverez pas à vous faire passer pour un steamer de Merkator juste en portant ce bouclier, mais il sera amplement suffisant pour vous protéger des coups de vos ennemis.",
+   "type": 248,
+   "niv": 1,
+   "poids": 1,
+   "icone": 82135,
+   "pano": -1,
+   "effets": [
+    {
+     "id": 983,
+     "min": 0,
+     "max": 0,
+     "val": 0
+    },
+    {
+     "id": 1179,
+     "min": 0,
+     "max": 0,
+     "val": 82
+    }
+   ],
+   "recette": null
+  },
+  "18043": {
+   "nom": "Dofus Abyssal",
+   "desc": "Selon des sources officielles, ce Dofus à l'aspect inhabituel serait une création des Steamers de Sufokia : on peut donc en conclure qu'il ne s'agit pas d'un véritable œuf de dragon. Enfin, c'est ce que les autorités veulent nous faire croire... car qui sait réellement ce qui se cache dans les abysses ?",
+   "type": 23,
+   "niv": 180,
+   "poids": 10,
+   "icone": 23023,
+   "pano": -1,
+   "effets": [
+    {
+     "id": 1175,
+     "min": 6828,
+     "max": 1,
+     "val": 0
+    },
+    {
+     "id": 984,
+     "min": 0,
+     "max": 0,
+     "val": 0
+    },
+    {
+     "id": 983,
+     "min": 0,
+     "max": 0,
+     "val": 124
+    }
+   ],
+   "recette": null
+  },
+  "18734": {
+   "nom": "Poils du Comte Razof",
+   "desc": "C'est normal que le Comte Razof n'ait pratiquement plus un poil sur le caillou puisque vous les avez dans la main.",
+   "type": 54,
+   "niv": 190,
+   "poids": 1,
+   "icone": 15961,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "19975": {
+   "nom": "Corne de volkorne",
+   "desc": "Le département de contrôle et de régulation des créatures contrefaites assure que les cornes de Volkornes repoussent rapidement. La preuve selon eux : on n'a jamais vu un Volkorne sans corne.",
+   "type": 47,
+   "niv": 60,
+   "poids": 1,
+   "icone": 47864,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "20052": {
+   "nom": "Minowang",
+   "desc": "Le Minowang possède un pelage sombre et un tempérament fougueux, hérités d'une enfance passée dans l'ombre d'une montagne de feu. Extrêmement têtu, il a préféré vous accompagner plutôt que de se la couler douce, les sabots en éventail, sur les plages sablonneuses de l'île du Minotoror.",
+   "type": 249,
+   "niv": 1,
+   "poids": 1,
+   "icone": 18150,
+   "pano": -1,
+   "effets": [
+    {
+     "id": 1179,
+     "min": 0,
+     "max": 0,
+     "val": 18
+    }
+   ],
+   "recette": null
+  },
+  "20136": {
+   "nom": "Bouloute d'Halouine",
+   "desc": "Ce Bouloute s'est déguisé par solidarité avec ses amis Bouftous pour qui la période d'Halouine est particulièrement traumatisante : ils sont forcés de porter des casques ridicules en forme de Citwouille afin d'effrayer les Astrubiens.",
+   "type": 249,
+   "niv": 1,
+   "poids": 1,
+   "icone": 18153,
+   "pano": -1,
+   "effets": [
+    {
+     "id": 1179,
+     "min": 0,
+     "max": 0,
+     "val": 18
+    }
+   ],
+   "recette": null
+  },
+  "20162": {
+   "nom": "Métal abyssal",
+   "desc": "Ce métal patiné par le temps ne vient pas du fond des âges, mais plutôt du fond de l'océan. Les Mercemers l'utilisent aussi bien pour leurs scaphandres que pour leurs casseroles.",
+   "type": 15,
+   "niv": 200,
+   "poids": 2,
+   "icone": 107737,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "21147": {
+   "nom": "Lagon-dinde",
+   "desc": "Avec ce harnachement, votre Dragodinde aura des yeux trop mignons, des écailles d'un bleu profond et la peur constante d'arriver en second.",
+   "type": 324,
+   "niv": 60,
+   "poids": 1,
+   "icone": 182039,
+   "pano": -1,
+   "effets": [
+    {
+     "id": 1179,
+     "min": 0,
+     "max": 0,
+     "val": 121
+    },
+    {
+     "id": 1179,
+     "min": 0,
+     "max": 0,
+     "val": 331
+    },
+    {
+     "id": 1179,
+     "min": 0,
+     "max": 0,
+     "val": 332
+    },
+    {
+     "id": 1179,
+     "min": 0,
+     "max": 0,
+     "val": 333
+    }
+   ],
+   "recette": null
+  },
+  "21148": {
+   "nom": "Muldo d'eau",
+   "desc": "Les histoires historiques parlent toujours de Dragons draconiques et de héros héroïques. Ecrivez à l'écrit votre propre aventure aventurière avec votre Muldo d'eau.",
+   "type": 324,
+   "niv": 60,
+   "poids": 1,
+   "icone": 182040,
+   "pano": -1,
+   "effets": [
+    {
+     "id": 1179,
+     "min": 0,
+     "max": 0,
+     "val": 121
+    },
+    {
+     "id": 1179,
+     "min": 0,
+     "max": 0,
+     "val": 331
+    },
+    {
+     "id": 1179,
+     "min": 0,
+     "max": 0,
+     "val": 332
+    },
+    {
+     "id": 1179,
+     "min": 0,
+     "max": 0,
+     "val": 333
+    }
+   ],
+   "recette": null
+  },
+  "21189": {
+   "nom": "Parangon de puissance",
+   "desc": "Cette gemme est le symbole de la perfection, au masculin comme au féminin.",
+   "type": 126,
+   "niv": 1,
+   "poids": 0,
+   "icone": 50733,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "22246": {
+   "nom": "Bonnet de Guerre",
+   "desc": "Certains le mettront sur la tête, d'autres mettront leur tête dedans. En bon érudit, vous avez tout de suite compris que cet objet ferait une parfaite genouillère.",
+   "type": 164,
+   "niv": 200,
+   "poids": 2,
+   "icone": 164640,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "26076": {
+   "nom": "Totem de la joie",
+   "desc": "Cette statuette exprime une émotion aussi vive que l'indignation ressentie par les gardiens des donjons quand ils vous aperçoivent : « Oh non, ça n'en finira donc jamais ! »",
+   "type": 126,
+   "niv": 1,
+   "poids": 0,
+   "icone": 165014,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  },
+  "26870": {
+   "nom": "Fragment d'anomalie",
+   "desc": "Ces petites gemmes ressemblant à des miroirs semblent refléter des événements importants ayant pris place au sein d'autres époques. Espérons que les ramener sur le Plan Matériel n'ait aucun impact néfaste sur l'équilibre du Krosmoz.",
+   "type": 266,
+   "niv": 1,
+   "poids": 1,
+   "icone": 176051,
+   "pano": -1,
+   "effets": [],
+   "recette": null
+  }
+ },
+ "panoplies": {
+  "318": {
+   "nom": "Pikoplie",
+   "objets": [
+    14880,
+    14881,
+    14882
+   ],
+   "bonus": [
+    [],
+    [
+     {
+      "id": 430,
+      "min": 15,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 422,
+      "min": 15,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 412,
+      "min": 7,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 117,
+      "min": 1,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 426,
+      "min": 15,
+      "max": 0,
+      "val": 0
+     }
+    ],
+    [
+     {
+      "id": 111,
+      "min": 1,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 412,
+      "min": 7,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 117,
+      "min": 1,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 426,
+      "min": 15,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 422,
+      "min": 15,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 430,
+      "min": 15,
+      "max": 0,
+      "val": 0
+     }
+    ]
+   ]
+  },
+  "319": {
+   "nom": "Panoplie du Cartographe",
+   "objets": [
+    14883,
+    14884,
+    14885
+   ],
+   "bonus": [
+    [],
+    [
+     {
+      "id": 119,
+      "min": 30,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 126,
+      "min": 30,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 242,
+      "min": 15,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 243,
+      "min": 15,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 240,
+      "min": 15,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 211,
+      "min": 10,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 178,
+      "min": 20,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 125,
+      "min": 150,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 424,
+      "min": 15,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 428,
+      "min": 15,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 420,
+      "min": 20,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 416,
+      "min": 30,
+      "max": 0,
+      "val": 0
+     }
+    ],
+    [
+     {
+      "id": 418,
+      "min": 50,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 752,
+      "min": 60,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 125,
+      "min": 150,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 178,
+      "min": 20,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 211,
+      "min": 10,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 240,
+      "min": 15,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 243,
+      "min": 15,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 242,
+      "min": 15,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 119,
+      "min": 30,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 126,
+      "min": 30,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 424,
+      "min": 15,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 428,
+      "min": 15,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 420,
+      "min": 20,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 416,
+      "min": 30,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 111,
+      "min": 1,
+      "max": 0,
+      "val": 0
+     }
+    ]
+   ]
+  },
+  "320": {
+   "nom": "Panoplie des Abysses",
+   "objets": [
+    14877,
+    14878,
+    14879
+   ],
+   "bonus": [
+    [],
+    [
+     {
+      "id": 119,
+      "min": 30,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 428,
+      "min": 10,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 426,
+      "min": 10,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 424,
+      "min": 10,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 416,
+      "min": 60,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 753,
+      "min": 15,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 123,
+      "min": 30,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 126,
+      "min": 30,
+      "max": 0,
+      "val": 0
+     }
+    ],
+    [
+     {
+      "id": 428,
+      "min": 10,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 426,
+      "min": 10,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 424,
+      "min": 10,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 416,
+      "min": 60,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 753,
+      "min": 15,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 111,
+      "min": 1,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 123,
+      "min": 60,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 126,
+      "min": 60,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 119,
+      "min": 60,
+      "max": 0,
+      "val": 0
+     },
+     {
+      "id": 210,
+      "min": 10,
+      "max": 0,
+      "val": 0
+     }
+    ]
+   ]
+  }
+ },
+ "butin": {
+  "3534": [
+   {
+    "objet": 17801,
+    "pc": [
+     100.0,
+     100.0,
+     100.0,
+     100.0,
+     100.0
+    ],
+    "nom": "Bouclier de Merkator"
+   },
+   {
+    "objet": 12234,
+    "pc": [
+     100.0,
+     100.0,
+     100.0,
+     100.0,
+     100.0
+    ],
+    "nom": "Gigantesque Boîte de Cœur"
+   },
+   {
+    "objet": 26076,
+    "pc": [
+     100.0,
+     100.0,
+     100.0,
+     100.0,
+     100.0
+    ],
+    "nom": "Totem de la joie"
+   },
+   {
+    "objet": 14864,
+    "pc": [
+     12.0,
+     12.0,
+     12.0,
+     12.0,
+     12.0
+    ],
+    "nom": "Barbe de Merkator"
+   },
+   {
+    "objet": 13526,
+    "pc": [
+     6.0,
+     6.0,
+     6.0,
+     6.0,
+     6.0
+    ],
+    "nom": "Barre Rabmarac au Nougat"
+   },
+   {
+    "objet": 16831,
+    "pc": [
+     3.0,
+     3.0,
+     3.0,
+     3.0,
+     3.0
+    ],
+    "nom": "Sachet de Sel"
+   },
+   {
+    "objet": 14865,
+    "pc": [
+     2.0,
+     2.0,
+     2.0,
+     2.0,
+     2.0
+    ],
+    "nom": "Cœur de Merkator"
+   },
+   {
+    "objet": 20136,
+    "pc": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "nom": "Bouloute d'Halouine"
+   },
+   {
+    "objet": 21189,
+    "pc": [
+     0.7,
+     0.7,
+     0.7,
+     0.7,
+     0.7
+    ],
+    "nom": "Parangon de puissance"
+   },
+   {
+    "objet": 17161,
+    "pc": [
+     0.6,
+     0.6,
+     0.6,
+     0.6,
+     0.6
+    ],
+    "nom": "Bidoche Goûtue"
+   },
+   {
+    "objet": 21147,
+    "pc": [
+     0.00475,
+     0.00475,
+     0.00475,
+     0.00475,
+     0.00475
+    ],
+    "nom": "Lagon-dinde"
+   },
+   {
+    "objet": 20052,
+    "pc": [
+     0.00475,
+     0.00475,
+     0.00475,
+     0.00475,
+     0.00475
+    ],
+    "nom": "Minowang"
+   },
+   {
+    "objet": 21148,
+    "pc": [
+     0.00475,
+     0.00475,
+     0.00475,
+     0.00475,
+     0.00475
+    ],
+    "nom": "Muldo d'eau"
+   }
+  ],
+  "3535": [
+   {
+    "objet": 20162,
+    "pc": [
+     25.0,
+     25.0,
+     25.0,
+     25.0,
+     25.0
+    ],
+    "nom": "Métal abyssal"
+   },
+   {
+    "objet": 14822,
+    "pc": [
+     12.0,
+     12.0,
+     12.0,
+     12.0,
+     12.0
+    ],
+    "nom": "Pic de Pikoleur"
+   },
+   {
+    "objet": 17160,
+    "pc": [
+     12.0,
+     12.0,
+     12.0,
+     12.0,
+     12.0
+    ],
+    "nom": "Viande Goûtue"
+   },
+   {
+    "objet": 14795,
+    "pc": [
+     12.0,
+     12.0,
+     12.0,
+     12.0,
+     12.0
+    ],
+    "nom": "Pile Steamer"
+   },
+   {
+    "objet": 14823,
+    "pc": [
+     2.0,
+     2.0,
+     2.0,
+     2.0,
+     2.0
+    ],
+    "nom": "Huile de Pikoleur"
+   },
+   {
+    "objet": 16831,
+    "pc": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "nom": "Sachet de Sel"
+   },
+   {
+    "objet": 16038,
+    "pc": [
+     0.8,
+     0.8,
+     0.8,
+     0.8,
+     0.8
+    ],
+    "nom": "Fragment de carte de l'Hyperscampe 1/8"
+   },
+   {
+    "objet": 16034,
+    "pc": [
+     0.8,
+     0.8,
+     0.8,
+     0.8,
+     0.8
+    ],
+    "nom": "Fragment de carte de l'Hyperscampe 5/8"
+   },
+   {
+    "objet": 17222,
+    "pc": [
+     0.8,
+     0.8,
+     0.8,
+     0.8,
+     0.8
+    ],
+    "nom": "Fragment de carte de Kongoku 1/8"
+   },
+   {
+    "objet": 17226,
+    "pc": [
+     0.8,
+     0.8,
+     0.8,
+     0.8,
+     0.8
+    ],
+    "nom": "Fragment de carte de Kongoku 5/8"
+   }
+  ],
+  "3538": [
+   {
+    "objet": 20162,
+    "pc": [
+     25.0,
+     25.0,
+     25.0,
+     25.0,
+     25.0
+    ],
+    "nom": "Métal abyssal"
+   },
+   {
+    "objet": 14795,
+    "pc": [
+     12.0,
+     12.0,
+     12.0,
+     12.0,
+     12.0
+    ],
+    "nom": "Pile Steamer"
+   },
+   {
+    "objet": 14859,
+    "pc": [
+     12.0,
+     12.0,
+     12.0,
+     12.0,
+     12.0
+    ],
+    "nom": "Sang de Harpo"
+   },
+   {
+    "objet": 17160,
+    "pc": [
+     12.0,
+     12.0,
+     12.0,
+     12.0,
+     12.0
+    ],
+    "nom": "Viande Goûtue"
+   },
+   {
+    "objet": 14853,
+    "pc": [
+     2.0,
+     2.0,
+     2.0,
+     2.0,
+     2.0
+    ],
+    "nom": "Œil de Harpo"
+   },
+   {
+    "objet": 16831,
+    "pc": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "nom": "Sachet de Sel"
+   }
+  ],
+  "3539": [
+   {
+    "objet": 14818,
+    "pc": [
+     100.0,
+     100.0,
+     100.0,
+     100.0,
+     100.0
+    ],
+    "nom": "Boîte à Outils des Mercemers"
+   },
+   {
+    "objet": 17160,
+    "pc": [
+     12.0,
+     12.0,
+     12.0,
+     12.0,
+     12.0
+    ],
+    "nom": "Viande Goûtue"
+   },
+   {
+    "objet": 14795,
+    "pc": [
+     12.0,
+     12.0,
+     12.0,
+     12.0,
+     12.0
+    ],
+    "nom": "Pile Steamer"
+   },
+   {
+    "objet": 16831,
+    "pc": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "nom": "Sachet de Sel"
+   }
+  ],
+  "3540": [],
+  "3541": [
+   {
+    "objet": 14818,
+    "pc": [
+     100.0,
+     100.0,
+     100.0,
+     100.0,
+     100.0
+    ],
+    "nom": "Boîte à Outils des Mercemers"
+   },
+   {
+    "objet": 17160,
+    "pc": [
+     12.0,
+     12.0,
+     12.0,
+     12.0,
+     12.0
+    ],
+    "nom": "Viande Goûtue"
+   },
+   {
+    "objet": 14795,
+    "pc": [
+     12.0,
+     12.0,
+     12.0,
+     12.0,
+     12.0
+    ],
+    "nom": "Pile Steamer"
+   },
+   {
+    "objet": 16831,
+    "pc": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "nom": "Sachet de Sel"
+   }
+  ],
+  "3542": [
+   {
+    "objet": 14816,
+    "pc": [
+     100.0,
+     100.0,
+     100.0,
+     100.0,
+     100.0
+    ],
+    "nom": "Spécimen de Krabouilleur"
+   },
+   {
+    "objet": 20162,
+    "pc": [
+     25.0,
+     25.0,
+     25.0,
+     25.0,
+     25.0
+    ],
+    "nom": "Métal abyssal"
+   },
+   {
+    "objet": 17160,
+    "pc": [
+     12.0,
+     12.0,
+     12.0,
+     12.0,
+     12.0
+    ],
+    "nom": "Viande Goûtue"
+   },
+   {
+    "objet": 14819,
+    "pc": [
+     12.0,
+     12.0,
+     12.0,
+     12.0,
+     12.0
+    ],
+    "nom": "Carapace de Krabouilleur"
+   },
+   {
+    "objet": 14795,
+    "pc": [
+     12.0,
+     12.0,
+     12.0,
+     12.0,
+     12.0
+    ],
+    "nom": "Pile Steamer"
+   },
+   {
+    "objet": 14817,
+    "pc": [
+     2.0,
+     2.0,
+     2.0,
+     2.0,
+     2.0
+    ],
+    "nom": "Pince de Krabouilleur"
+   },
+   {
+    "objet": 16831,
+    "pc": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "nom": "Sachet de Sel"
+   },
+   {
+    "objet": 16032,
+    "pc": [
+     0.8,
+     0.8,
+     0.8,
+     0.8,
+     0.8
+    ],
+    "nom": "Fragment de carte de l'Hyperscampe 6/8"
+   },
+   {
+    "objet": 16037,
+    "pc": [
+     0.8,
+     0.8,
+     0.8,
+     0.8,
+     0.8
+    ],
+    "nom": "Fragment de carte de l'Hyperscampe 2/8"
+   },
+   {
+    "objet": 17227,
+    "pc": [
+     0.8,
+     0.8,
+     0.8,
+     0.8,
+     0.8
+    ],
+    "nom": "Fragment de carte de Kongoku 6/8"
+   },
+   {
+    "objet": 17223,
+    "pc": [
+     0.8,
+     0.8,
+     0.8,
+     0.8,
+     0.8
+    ],
+    "nom": "Fragment de carte de Kongoku 2/8"
+   }
+  ],
+  "3543": [
+   {
+    "objet": 20162,
+    "pc": [
+     25.0,
+     25.0,
+     25.0,
+     25.0,
+     25.0
+    ],
+    "nom": "Métal abyssal"
+   },
+   {
+    "objet": 14795,
+    "pc": [
+     12.0,
+     12.0,
+     12.0,
+     12.0,
+     12.0
+    ],
+    "nom": "Pile Steamer"
+   },
+   {
+    "objet": 14818,
+    "pc": [
+     12.0,
+     12.0,
+     12.0,
+     12.0,
+     12.0
+    ],
+    "nom": "Boîte à Outils des Mercemers"
+   },
+   {
+    "objet": 17160,
+    "pc": [
+     12.0,
+     12.0,
+     12.0,
+     12.0,
+     12.0
+    ],
+    "nom": "Viande Goûtue"
+   },
+   {
+    "objet": 14860,
+    "pc": [
+     12.0,
+     12.0,
+     12.0,
+     12.0,
+     12.0
+    ],
+    "nom": "Cuir d'Eskoglyphe"
+   },
+   {
+    "objet": 14861,
+    "pc": [
+     2.0,
+     2.0,
+     2.0,
+     2.0,
+     2.0
+    ],
+    "nom": "Broderie d'Eskoglyphe"
+   },
+   {
+    "objet": 16831,
+    "pc": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "nom": "Sachet de Sel"
+   },
+   {
+    "objet": 17228,
+    "pc": [
+     0.8,
+     0.8,
+     0.8,
+     0.8,
+     0.8
+    ],
+    "nom": "Fragment de carte de Kongoku 7/8"
+   },
+   {
+    "objet": 16036,
+    "pc": [
+     0.8,
+     0.8,
+     0.8,
+     0.8,
+     0.8
+    ],
+    "nom": "Fragment de carte de l'Hyperscampe 3/8"
+   },
+   {
+    "objet": 16031,
+    "pc": [
+     0.8,
+     0.8,
+     0.8,
+     0.8,
+     0.8
+    ],
+    "nom": "Fragment de carte de l'Hyperscampe 7/8"
+   },
+   {
+    "objet": 17224,
+    "pc": [
+     0.8,
+     0.8,
+     0.8,
+     0.8,
+     0.8
+    ],
+    "nom": "Fragment de carte de Kongoku 3/8"
+   }
+  ],
+  "3544": [
+   {
+    "objet": 20162,
+    "pc": [
+     25.0,
+     25.0,
+     25.0,
+     25.0,
+     25.0
+    ],
+    "nom": "Métal abyssal"
+   },
+   {
+    "objet": 14795,
+    "pc": [
+     12.0,
+     12.0,
+     12.0,
+     12.0,
+     12.0
+    ],
+    "nom": "Pile Steamer"
+   },
+   {
+    "objet": 14818,
+    "pc": [
+     12.0,
+     12.0,
+     12.0,
+     12.0,
+     12.0
+    ],
+    "nom": "Boîte à Outils des Mercemers"
+   },
+   {
+    "objet": 14862,
+    "pc": [
+     12.0,
+     12.0,
+     12.0,
+     12.0,
+     12.0
+    ],
+    "nom": "Barbe du Cyclophandre"
+   },
+   {
+    "objet": 17160,
+    "pc": [
+     12.0,
+     12.0,
+     12.0,
+     12.0,
+     12.0
+    ],
+    "nom": "Viande Goûtue"
+   },
+   {
+    "objet": 14863,
+    "pc": [
+     2.0,
+     2.0,
+     2.0,
+     2.0,
+     2.0
+    ],
+    "nom": "Chaussette du Cyclophandre"
+   },
+   {
+    "objet": 16831,
+    "pc": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "nom": "Sachet de Sel"
+   },
+   {
+    "objet": 16035,
+    "pc": [
+     0.8,
+     0.8,
+     0.8,
+     0.8,
+     0.8
+    ],
+    "nom": "Fragment de carte de l'Hyperscampe 4/8"
+   },
+   {
+    "objet": 16030,
+    "pc": [
+     0.8,
+     0.8,
+     0.8,
+     0.8,
+     0.8
+    ],
+    "nom": "Fragment de carte de l'Hyperscampe 8/8"
+   },
+   {
+    "objet": 17229,
+    "pc": [
+     0.8,
+     0.8,
+     0.8,
+     0.8,
+     0.8
+    ],
+    "nom": "Fragment de carte de Kongoku 8/8"
+   },
+   {
+    "objet": 17225,
+    "pc": [
+     0.8,
+     0.8,
+     0.8,
+     0.8,
+     0.8
+    ],
+    "nom": "Fragment de carte de Kongoku 4/8"
+   }
+  ]
+ },
+ "monstres": {
+  "3534": "Merkator",
+  "3535": "Pikoleur",
+  "3538": "Harpo",
+  "3539": "Bosko Tho",
+  "3540": "Poulpor",
+  "3541": "Kralab Rah",
+  "3542": "Krabouilleur",
+  "3543": "Eskoglyphe",
+  "3544": "Cyclophandre"
+ },
+ "sous_zone": "Aquadôme de Merkator"
+}

@@ -1,0 +1,8 @@
+grille px=51.60 py=26.316 ox=94.0 oy=40.0  (--grille 51.60,26.316,94.0,40.0)
+capture : 383 cases lues, 8 rouges, 13 bleues
+fenetre --fenetre -1,-7 : 325 cases gardees sur 383
+marchables 309 (dont 309 relies), blocs 40
+rouges (equipe 0) [415, 417, 427, 429, 430, 432, 441, 456] | bleues (equipe 1) [152, 155, 180, 186, 193, 225, 227, 246, 249, 252, 258, 318, 323]
+suggestion : arrivee 415, groupe de monstres 226
+fichiers prets dans C:/DofusLocal/creations/monde/cartes\10211
+--essai : rien installe

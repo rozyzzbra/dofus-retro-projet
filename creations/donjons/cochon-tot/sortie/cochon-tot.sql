@@ -1,0 +1,13 @@
+SET NAMES utf8;
+START TRANSACTION;
+DELETE FROM item_template WHERE id=44649;
+INSERT INTO item_template (id,type,name,level,statsTemplate,pod,panoplie,prix,conditions,armesInfos,sold,avgPrice,points,exchangesObject,newPrice) VALUES (44649,84,'Clef du Dragon Cochon',1,'',1,-1,2000,'','',0,0,0,0,0);
+DELETE FROM crafts WHERE id=44649;
+INSERT INTO crafts (id,craft) VALUES (44649,'901*5;2647*2;2516*2;7511*1;8320*1');
+DELETE FROM crafts WHERE id=8320;
+INSERT INTO crafts (id,craft) VALUES (8320,'2515*10;8390*1;8391*1;8392*1');
+UPDATE sorts SET type=3 WHERE id=814;
+UPDATE monsters SET AI_Type=2 WHERE id=827;
+UPDATE sorts SET effectTarget='2;2;2;2;32;2;2:2;2;2;2;32;2;2' WHERE id=812;
+UPDATE sorts SET lvl1=REPLACE(lvl1, ',913;21;30;-1;-1;0;1d10+20,', ',91;141;170;-1;0;0;1d30+140|171;21;30;-1;-1;0;1d10+20,') WHERE id=596;
+COMMIT;

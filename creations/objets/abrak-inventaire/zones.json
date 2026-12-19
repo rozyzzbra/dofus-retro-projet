@@ -1,0 +1,2501 @@
+[
+ {
+  "debut": 0,
+  "fin": 18,
+  "n": 5,
+  "ok": 3,
+  "manq": {
+   "sol 725": 1,
+   "sol 726": 1,
+   "sol 727": 1,
+   "sol 728": 1,
+   "sol 729": 1,
+   "sol 730": 1
+  },
+  "zones": {
+   "Dimension MJ / le cube MJ": 1,
+   "Amakna / //Amakna": 1,
+   "Plaine de Cania / Kolizéum": 2
+  },
+  "vides": 0,
+  "musiques": [
+   [
+    0,
+    5
+   ]
+  ],
+  "dehors": 4
+ },
+ {
+  "debut": 93,
+  "fin": 97,
+  "n": 5,
+  "ok": 0,
+  "manq": {
+   "objet 9951": 5,
+   "objet 9952": 2
+  },
+  "zones": {
+   "Incarnam / Départ": 4,
+   "Amakna / //Amakna": 1
+  },
+  "vides": 0,
+  "musiques": [
+   [
+    0,
+    5
+   ]
+  ],
+  "dehors": 5
+ },
+ {
+  "debut": 1412,
+  "fin": 1428,
+  "n": 5,
+  "ok": 5,
+  "manq": {},
+  "zones": {},
+  "vides": 0,
+  "musiques": [
+   [
+    115,
+    5
+   ]
+  ],
+  "dehors": 0
+ },
+ {
+  "debut": 1486,
+  "fin": 1487,
+  "n": 2,
+  "ok": 2,
+  "manq": {},
+  "zones": {
+   "Amakna / //Amakna": 2
+  },
+  "vides": 0,
+  "musiques": [
+   [
+    0,
+    2
+   ]
+  ],
+  "dehors": 0
+ },
+ {
+  "debut": 1849,
+  "fin": 1874,
+  "n": 2,
+  "ok": 2,
+  "manq": {},
+  "zones": {},
+  "vides": 0,
+  "musiques": [
+   [
+    40,
+    1
+   ],
+   [
+    115,
+    1
+   ]
+  ],
+  "dehors": 0
+ },
+ {
+  "debut": 2190,
+  "fin": 2190,
+  "n": 1,
+  "ok": 1,
+  "manq": {},
+  "zones": {},
+  "vides": 0,
+  "musiques": [
+   [
+    118,
+    1
+   ]
+  ],
+  "dehors": 1
+ },
+ {
+  "debut": 4075,
+  "fin": 4113,
+  "n": 4,
+  "ok": 4,
+  "manq": {},
+  "zones": {
+   "Plaine de Cania / Forêt de Cania": 1
+  },
+  "vides": 0,
+  "musiques": [
+   [
+    115,
+    2
+   ],
+   [
+    0,
+    1
+   ]
+  ],
+  "dehors": 2
+ },
+ {
+  "debut": 4175,
+  "fin": 4176,
+  "n": 2,
+  "ok": 2,
+  "manq": {},
+  "zones": {
+   "Plaine de Cania / Forêt de Cania": 2
+  },
+  "vides": 0,
+  "musiques": [
+   [
+    118,
+    2
+   ]
+  ],
+  "dehors": 0
+ },
+ {
+  "debut": 4803,
+  "fin": 4803,
+  "n": 1,
+  "ok": 1,
+  "manq": {},
+  "zones": {
+   "Plaine de Cania / Cimetière de Bonta": 1
+  },
+  "vides": 0,
+  "musiques": [
+   [
+    118,
+    1
+   ]
+  ],
+  "dehors": 1
+ },
+ {
+  "debut": 4904,
+  "fin": 4904,
+  "n": 1,
+  "ok": 1,
+  "manq": {},
+  "zones": {
+   "Plaine de Cania / Cimetière de Bonta": 1
+  },
+  "vides": 0,
+  "musiques": [
+   [
+    118,
+    1
+   ]
+  ],
+  "dehors": 0
+ },
+ {
+  "debut": 5059,
+  "fin": 5115,
+  "n": 8,
+  "ok": 8,
+  "manq": {},
+  "zones": {},
+  "vides": 0,
+  "musiques": [
+   [
+    0,
+    8
+   ]
+  ],
+  "dehors": 0
+ },
+ {
+  "debut": 5689,
+  "fin": 5699,
+  "n": 2,
+  "ok": 2,
+  "manq": {},
+  "zones": {
+   "Plaine de Cania / Cimetière de Bonta": 1
+  },
+  "vides": 0,
+  "musiques": [
+   [
+    116,
+    1
+   ],
+   [
+    118,
+    1
+   ]
+  ],
+  "dehors": 0
+ },
+ {
+  "debut": 6176,
+  "fin": 6193,
+  "n": 12,
+  "ok": 12,
+  "manq": {},
+  "zones": {},
+  "vides": 0,
+  "musiques": [
+   [
+    0,
+    12
+   ]
+  ],
+  "dehors": 1
+ },
+ {
+  "debut": 6304,
+  "fin": 6304,
+  "n": 1,
+  "ok": 1,
+  "manq": {},
+  "zones": {},
+  "vides": 0,
+  "musiques": [
+   [
+    0,
+    1
+   ]
+  ],
+  "dehors": 0
+ },
+ {
+  "debut": 6715,
+  "fin": 6724,
+  "n": 3,
+  "ok": 3,
+  "manq": {},
+  "zones": {},
+  "vides": 0,
+  "musiques": [
+   [
+    0,
+    2
+   ],
+   [
+    117,
+    1
+   ]
+  ],
+  "dehors": 2
+ },
+ {
+  "debut": 6865,
+  "fin": 6874,
+  "n": 5,
+  "ok": 5,
+  "manq": {},
+  "zones": {},
+  "vides": 0,
+  "musiques": [
+   [
+    0,
+    5
+   ]
+  ],
+  "dehors": 5
+ },
+ {
+  "debut": 7168,
+  "fin": 7169,
+  "n": 2,
+  "ok": 2,
+  "manq": {},
+  "zones": {},
+  "vides": 0,
+  "musiques": [
+   [
+    0,
+    2
+   ]
+  ],
+  "dehors": 2
+ },
+ {
+  "debut": 7279,
+  "fin": 7287,
+  "n": 3,
+  "ok": 3,
+  "manq": {},
+  "zones": {},
+  "vides": 0,
+  "musiques": [
+   [
+    0,
+    2
+   ],
+   [
+    115,
+    1
+   ]
+  ],
+  "dehors": 2
+ },
+ {
+  "debut": 7500,
+  "fin": 7597,
+  "n": 16,
+  "ok": 16,
+  "manq": {},
+  "zones": {},
+  "vides": 0,
+  "musiques": [
+   [
+    115,
+    11
+   ],
+   [
+    0,
+    5
+   ]
+  ],
+  "dehors": 4
+ },
+ {
+  "debut": 7787,
+  "fin": 7886,
+  "n": 33,
+  "ok": 33,
+  "manq": {},
+  "zones": {},
+  "vides": 0,
+  "musiques": [
+   [
+    0,
+    33
+   ]
+  ],
+  "dehors": 11
+ },
+ {
+  "debut": 8013,
+  "fin": 8013,
+  "n": 1,
+  "ok": 1,
+  "manq": {},
+  "zones": {},
+  "vides": 0,
+  "musiques": [
+   [
+    0,
+    1
+   ]
+  ],
+  "dehors": 1
+ },
+ {
+  "debut": 8178,
+  "fin": 8198,
+  "n": 11,
+  "ok": 11,
+  "manq": {},
+  "zones": {},
+  "vides": 0,
+  "musiques": [
+   [
+    0,
+    11
+   ]
+  ],
+  "dehors": 5
+ },
+ {
+  "debut": 8280,
+  "fin": 8301,
+  "n": 8,
+  "ok": 8,
+  "manq": {},
+  "zones": {
+   "Pandala Neutre / Grenier-Cachot de Pandala Air": 1
+  },
+  "vides": 0,
+  "musiques": [
+   [
+    0,
+    6
+   ],
+   [
+    123,
+    2
+   ]
+  ],
+  "dehors": 7
+ },
+ {
+  "debut": 8363,
+  "fin": 8382,
+  "n": 3,
+  "ok": 3,
+  "manq": {},
+  "zones": {},
+  "vides": 0,
+  "musiques": [
+   [
+    123,
+    1
+   ],
+   [
+    0,
+    1
+   ]
+  ],
+  "dehors": 0
+ },
+ {
+  "debut": 8474,
+  "fin": 8492,
+  "n": 9,
+  "ok": 9,
+  "manq": {},
+  "zones": {},
+  "vides": 0,
+  "musiques": [
+   [
+    117,
+    4
+   ],
+   [
+    116,
+    4
+   ]
+  ],
+  "dehors": 1
+ },
+ {
+  "debut": 8532,
+  "fin": 8537,
+  "n": 4,
+  "ok": 4,
+  "manq": {},
+  "zones": {},
+  "vides": 0,
+  "musiques": [
+   [
+    0,
+    4
+   ]
+  ],
+  "dehors": 4
+ },
+ {
+  "debut": 8720,
+  "fin": 8728,
+  "n": 2,
+  "ok": 2,
+  "manq": {},
+  "zones": {},
+  "vides": 0,
+  "musiques": [
+   [
+    0,
+    2
+   ]
+  ],
+  "dehors": 1
+ },
+ {
+  "debut": 8766,
+  "fin": 8766,
+  "n": 1,
+  "ok": 1,
+  "manq": {},
+  "zones": {},
+  "vides": 0,
+  "musiques": [
+   [
+    0,
+    1
+   ]
+  ],
+  "dehors": 1
+ },
+ {
+  "debut": 8985,
+  "fin": 8985,
+  "n": 1,
+  "ok": 1,
+  "manq": {},
+  "zones": {
+   "Montagne des Koalaks / Lacs enchantés": 1
+  },
+  "vides": 0,
+  "musiques": [
+   [
+    126,
+    1
+   ]
+  ],
+  "dehors": 1
+ },
+ {
+  "debut": 9176,
+  "fin": 9176,
+  "n": 1,
+  "ok": 1,
+  "manq": {},
+  "zones": {},
+  "vides": 0,
+  "musiques": [
+   [
+    116,
+    1
+   ]
+  ],
+  "dehors": 1
+ },
+ {
+  "debut": 9293,
+  "fin": 9293,
+  "n": 1,
+  "ok": 1,
+  "manq": {},
+  "zones": {},
+  "vides": 0,
+  "musiques": [
+   [
+    116,
+    1
+   ]
+  ],
+  "dehors": 1
+ },
+ {
+  "debut": 9371,
+  "fin": 9394,
+  "n": 24,
+  "ok": 24,
+  "manq": {},
+  "zones": {
+   "Le labyrinthe du Dragon Cochon / //Labyrinthe du Dragon Cochon": 24
+  },
+  "vides": 0,
+  "musiques": [
+   [
+    0,
+    24
+   ]
+  ],
+  "dehors": 0
+ },
+ {
+  "debut": 9718,
+  "fin": 9722,
+  "n": 5,
+  "ok": 5,
+  "manq": {},
+  "zones": {},
+  "vides": 0,
+  "musiques": [
+   [
+    0,
+    5
+   ]
+  ],
+  "dehors": 5
+ },
+ {
+  "debut": 9861,
+  "fin": 9861,
+  "n": 1,
+  "ok": 1,
+  "manq": {},
+  "zones": {},
+  "vides": 0,
+  "musiques": [
+   [
+    0,
+    1
+   ]
+  ],
+  "dehors": 1
+ },
+ {
+  "debut": 9892,
+  "fin": 9892,
+  "n": 1,
+  "ok": 1,
+  "manq": {},
+  "zones": {},
+  "vides": 0,
+  "musiques": [
+   [
+    0,
+    1
+   ]
+  ],
+  "dehors": 1
+ },
+ {
+  "debut": 9980,
+  "fin": 9980,
+  "n": 1,
+  "ok": 1,
+  "manq": {},
+  "zones": {},
+  "vides": 0,
+  "musiques": [
+   [
+    0,
+    1
+   ]
+  ],
+  "dehors": 0
+ },
+ {
+  "debut": 10033,
+  "fin": 10036,
+  "n": 4,
+  "ok": 4,
+  "manq": {},
+  "zones": {},
+  "vides": 0,
+  "musiques": [
+   [
+    0,
+    4
+   ]
+  ],
+  "dehors": 0
+ },
+ {
+  "debut": 10123,
+  "fin": 10130,
+  "n": 3,
+  "ok": 3,
+  "manq": {},
+  "zones": {},
+  "vides": 0,
+  "musiques": [
+   [
+    115,
+    1
+   ],
+   [
+    116,
+    1
+   ]
+  ],
+  "dehors": 2
+ },
+ {
+  "debut": 10350,
+  "fin": 10372,
+  "n": 4,
+  "ok": 4,
+  "manq": {},
+  "zones": {},
+  "vides": 0,
+  "musiques": [
+   [
+    0,
+    4
+   ]
+  ],
+  "dehors": 3
+ },
+ {
+  "debut": 10416,
+  "fin": 10416,
+  "n": 1,
+  "ok": 1,
+  "manq": {},
+  "zones": {},
+  "vides": 0,
+  "musiques": [
+   [
+    0,
+    1
+   ]
+  ],
+  "dehors": 1
+ },
+ {
+  "debut": 10536,
+  "fin": 10568,
+  "n": 12,
+  "ok": 12,
+  "manq": {},
+  "zones": {},
+  "vides": 0,
+  "musiques": [
+   [
+    0,
+    12
+   ]
+  ],
+  "dehors": 12
+ },
+ {
+  "debut": 10656,
+  "fin": 10694,
+  "n": 17,
+  "ok": 17,
+  "manq": {},
+  "zones": {},
+  "vides": 0,
+  "musiques": [
+   [
+    0,
+    17
+   ]
+  ],
+  "dehors": 17
+ },
+ {
+  "debut": 10785,
+  "fin": 10799,
+  "n": 13,
+  "ok": 13,
+  "manq": {},
+  "zones": {},
+  "vides": 0,
+  "musiques": [
+   [
+    0,
+    13
+   ]
+  ],
+  "dehors": 13
+ },
+ {
+  "debut": 14000,
+  "fin": 14002,
+  "n": 2,
+  "ok": 2,
+  "manq": {},
+  "zones": {
+   "Cimes de Cania / Hall des Valeureux": 2
+  },
+  "vides": 0,
+  "musiques": [
+   [
+    0,
+    1
+   ],
+   [
+    130,
+    1
+   ]
+  ],
+  "dehors": 0
+ },
+ {
+  "debut": 15151,
+  "fin": 15161,
+  "n": 11,
+  "ok": 11,
+  "manq": {},
+  "zones": {
+   "Le labyrinthe du Dragon Cochon / //Labyrinthe du Dragon Cochon": 11
+  },
+  "vides": 0,
+  "musiques": [
+   [
+    17,
+    9
+   ],
+   [
+    0,
+    1
+   ]
+  ],
+  "dehors": 0
+ },
+ {
+  "debut": 16500,
+  "fin": 16504,
+  "n": 5,
+  "ok": 0,
+  "manq": {
+   "sol 2036": 4,
+   "sol 2037": 3,
+   "sol 2038": 3,
+   "objet 12004": 1,
+   "objet 12007": 1,
+   "fond 2039": 1,
+   "objet 12005": 2,
+   "fond 2040": 1,
+   "objet 12002": 1,
+   "fond 1939": 1,
+   "fond 2041": 1,
+   "fond 2042": 1
+  },
+  "zones": {},
+  "vides": 0,
+  "musiques": [
+   [
+    275,
+    5
+   ]
+  ],
+  "dehors": 5
+ },
+ {
+  "debut": 17205,
+  "fin": 17209,
+  "n": 5,
+  "ok": 0,
+  "manq": {
+   "objet 9856": 1,
+   "objet 9857": 1,
+   "objet 9858": 3,
+   "objet 9859": 3,
+   "objet 9860": 3,
+   "objet 9861": 2,
+   "objet 9862": 2,
+   "objet 9863": 3,
+   "objet 9864": 2,
+   "objet 9865": 4,
+   "objet 9866": 1,
+   "sol 721": 2,
+   "objet 9867": 2,
+   "objet 9868": 1,
+   "objet 9869": 2,
+   "objet 9870": 2,
+   "objet 9871": 1,
+   "objet 9872": 1,
+   "objet 9873": 1,
+   "objet 9874": 1,
+   "objet 9875": 1,
+   "objet 9876": 1,
+   "objet 9877": 1,
+   "objet 9878": 1
+  },
+  "zones": {
+   "Amakna / //Amakna": 5
+  },
+  "vides": 0,
+  "musiques": [
+   [
+    0,
+    5
+   ]
+  ],
+  "dehors": 0
+ },
+ {
+  "debut": 17301,
+  "fin": 17305,
+  "n": 5,
+  "ok": 4,
+  "manq": {
+   "objet 16380": 1
+  },
+  "zones": {
+   "Forêt des Abraknydes / Antre de la Reine Nyée": 5
+  },
+  "vides": 0,
+  "musiques": [
+   [
+    273,
+    5
+   ]
+  ],
+  "dehors": 0
+ },
+ {
+  "debut": 19292,
+  "fin": 19297,
+  "n": 6,
+  "ok": 6,
+  "manq": {},
+  "zones": {
+   "Zone arctique / L'île de Nowel": 6
+  },
+  "vides": 0,
+  "musiques": [
+   [
+    128,
+    4
+   ],
+   [
+    10,
+    2
+   ]
+  ],
+  "dehors": 0
+ },
+ {
+  "debut": 20000,
+  "fin": 20000,
+  "n": 1,
+  "ok": 0,
+  "manq": {
+   "fond 1001": 1
+  },
+  "zones": {
+   "Amakna / //Amakna": 1
+  },
+  "vides": 0,
+  "musiques": [
+   [
+    0,
+    1
+   ]
+  ],
+  "dehors": 0
+ },
+ {
+  "debut": 20200,
+  "fin": 20200,
+  "n": 1,
+  "ok": 0,
+  "manq": {
+   "objet 9007": 1,
+   "fond 9006": 1
+  },
+  "zones": {},
+  "vides": 0,
+  "musiques": [
+   [
+    0,
+    1
+   ]
+  ],
+  "dehors": 0
+ },
+ {
+  "debut": 20425,
+  "fin": 20425,
+  "n": 1,
+  "ok": 1,
+  "manq": {},
+  "zones": {
+   "Ile d'Otomaï / Ascension": 1
+  },
+  "vides": 0,
+  "musiques": [
+   [
+    0,
+    1
+   ]
+  ],
+  "dehors": 0
+ },
+ {
+  "debut": 21210,
+  "fin": 21213,
+  "n": 4,
+  "ok": 4,
+  "manq": {},
+  "zones": {
+   "Le labyrinthe du Minotoror / Le labyrinthe du Minotoror": 4
+  },
+  "vides": 0,
+  "musiques": [
+   [
+    9,
+    4
+   ]
+  ],
+  "dehors": 0
+ },
+ {
+  "debut": 22390,
+  "fin": 22410,
+  "n": 3,
+  "ok": 3,
+  "manq": {},
+  "zones": {
+   "Amakna / //Amakna": 3
+  },
+  "vides": 0,
+  "musiques": [
+   [
+    0,
+    3
+   ]
+  ],
+  "dehors": 0
+ },
+ {
+  "debut": 22450,
+  "fin": 22450,
+  "n": 1,
+  "ok": 1,
+  "manq": {},
+  "zones": {
+   "Amakna / //Amakna": 1
+  },
+  "vides": 0,
+  "musiques": [
+   [
+    0,
+    1
+   ]
+  ],
+  "dehors": 0
+ },
+ {
+  "debut": 22716,
+  "fin": 22716,
+  "n": 1,
+  "ok": 0,
+  "manq": {
+   "sol 703": 1,
+   "objet 9233": 1,
+   "objet 9234": 1,
+   "objet 9235": 1,
+   "objet 9236": 1,
+   "objet 9237": 1,
+   "objet 9238": 1,
+   "objet 9239": 1,
+   "objet 9244": 1,
+   "objet 9245": 1
+  },
+  "zones": {
+   "Amakna / //Amakna": 1
+  },
+  "vides": 0,
+  "musiques": [
+   [
+    0,
+    1
+   ]
+  ],
+  "dehors": 0
+ },
+ {
+  "debut": 24700,
+  "fin": 24703,
+  "n": 4,
+  "ok": 3,
+  "manq": {
+   "fond 19999": 1
+  },
+  "zones": {},
+  "vides": 0,
+  "musiques": [
+   [
+    0,
+    4
+   ]
+  ],
+  "dehors": 0
+ },
+ {
+  "debut": 25000,
+  "fin": 25066,
+  "n": 62,
+  "ok": 55,
+  "manq": {
+   "sol 1489": 1,
+   "sol 1490": 7,
+   "sol 1491": 1,
+   "sol 1485": 7,
+   "objet 13152": 5,
+   "objet 13153": 5,
+   "objet 13157": 1,
+   "objet 13126": 1,
+   "objet 13136": 3,
+   "objet 13139": 5,
+   "objet 13140": 4,
+   "objet 13145": 4,
+   "objet 13147": 1,
+   "objet 13149": 2,
+   "objet 13150": 3,
+   "objet 13151": 7,
+   "objet 13159": 3,
+   "objet 13160": 6,
+   "objet 13161": 6,
+   "objet 13162": 3,
+   "objet 13164": 6,
+   "objet 13165": 5,
+   "objet 13166": 4,
+   "objet 13167": 3,
+   "objet 13137": 2,
+   "objet 13142": 3,
+   "objet 13144": 3,
+   "objet 13163": 5,
+   "objet 13168": 3,
+   "objet 13138": 1,
+   "objet 13172": 1,
+   "objet 13173": 1,
+   "objet 13174": 5,
+   "objet 13175": 5,
+   "objet 13158": 2,
+   "objet 13169": 2,
+   "objet 13171": 2,
+   "objet 13176": 4,
+   "objet 13125": 2
+  },
+  "zones": {
+   "Ligue d'Osatopia / //Hall de la Ligue": 7,
+   "Pandala Neutre / Sanctuaire de Pandala": 3,
+   "Refuge / //Chambre": 2,
+   "Tainéla / //Arène de Tainela": 18,
+   "Lande de Sidimote / //Arène de Sidimote": 3,
+   "Plaine de Cania / //Arène de Cania": 6,
+   "Sufokia / //Arène de Sufokia": 10,
+   "Pandala Terre / //Arène de Pandala": 7,
+   "Amakna / //Arène du Village": 1,
+   "Montagne des Koalaks / //Arène de la Forêt de Kaliptus": 1,
+   "Amakna / //Arène de la fôret maléfique": 1,
+   "Ligue d'Osatopia / //Ligue d'Osatopia": 1,
+   "Ligue d'Osatopia / //Maître de la Ligue": 1
+  },
+  "vides": 0,
+  "musiques": [
+   [
+    150,
+    43
+   ],
+   [
+    0,
+    19
+   ]
+  ],
+  "dehors": 0
+ },
+ {
+  "debut": 25100,
+  "fin": 25218,
+  "n": 96,
+  "ok": 51,
+  "manq": {
+   "objet 9279": 2,
+   "objet 13201": 2,
+   "objet 13202": 2,
+   "objet 13203": 2,
+   "objet 13204": 2,
+   "fond 2405": 1,
+   "objet 13922": 16,
+   "objet 13827": 2,
+   "objet 13860": 22,
+   "objet 13831": 14,
+   "objet 13809": 8,
+   "objet 13812": 1,
+   "objet 13819": 11,
+   "objet 13821": 11,
+   "objet 13828": 8,
+   "objet 13829": 2,
+   "objet 13800": 2,
+   "objet 13803": 2,
+   "objet 13811": 5,
+   "objet 13814": 13,
+   "objet 13818": 11,
+   "objet 13825": 3,
+   "objet 13830": 10,
+   "objet 13806": 8,
+   "objet 13810": 5,
+   "objet 13815": 4,
+   "objet 13816": 1,
+   "objet 13817": 6,
+   "objet 13820": 13,
+   "objet 13801": 2,
+   "objet 13832": 3,
+   "objet 13836": 5,
+   "objet 13838": 8,
+   "objet 13813": 2,
+   "objet 13835": 6,
+   "objet 13834": 2,
+   "objet 13841": 1,
+   "objet 13856": 6,
+   "objet 13859": 6,
+   "objet 13837": 4,
+   "objet 13807": 1,
+   "objet 13844": 5,
+   "objet 13851": 2,
+   "objet 13858": 1,
+   "objet 13852": 1,
+   "objet 13823": 1,
+   "objet 13833": 1,
+   "objet 13826": 2,
+   "objet 13845": 2,
+   "objet 13846": 1,
+   "objet 13842": 1,
+   "objet 13843": 1,
+   "objet 13824": 1,
+   "objet 13839": 1,
+   "objet 13808": 1,
+   "objet 13822": 1,
+   "sol 1523": 19,
+   "sol 1524": 15,
+   "sol 1525": 15,
+   "objet 13920": 13,
+   "objet 13889": 3,
+   "objet 13890": 4,
+   "objet 13893": 15,
+   "objet 13894": 6,
+   "objet 13863": 9,
+   "objet 13895": 13,
+   "objet 13862": 6,
+   "objet 13898": 3,
+   "objet 13866": 15,
+   "objet 13900": 15,
+   "objet 13864": 7,
+   "objet 13865": 12,
+   "objet 13880": 9,
+   "objet 13891": 10,
+   "objet 13892": 7,
+   "objet 13896": 9,
+   "objet 13897": 12,
+   "objet 13903": 3,
+   "objet 13907": 3,
+   "objet 13914": 12,
+   "objet 13921": 3,
+   "objet 13923": 12,
+   "objet 13925": 9,
+   "objet 13929": 13,
+   "objet 13930": 12,
+   "objet 13932": 13,
+   "objet 13924": 3,
+   "objet 13913": 3,
+   "objet 13904": 3,
+   "objet 13911": 3,
+   "objet 13881": 10,
+   "objet 13882": 4,
+   "objet 13885": 3,
+   "objet 13918": 3,
+   "objet 13875": 4,
+   "objet 13883": 10,
+   "objet 13884": 10,
+   "objet 13886": 4,
+   "objet 13906": 3,
+   "objet 13926": 10,
+   "objet 13931": 9,
+   "objet 13879": 6,
+   "objet 13910": 6,
+   "objet 13915": 6,
+   "objet 13917": 6,
+   "objet 13927": 6,
+   "objet 13928": 6,
+   "objet 13873": 1,
+   "objet 13874": 1,
+   "objet 13573": 1,
+   "objet 13579": 1,
+   "objet 13581": 1,
+   "objet 13582": 1,
+   "objet 13583": 1,
+   "objet 13584": 1,
+   "objet 13586": 1,
+   "objet 13595": 1,
+   "objet 13596": 1,
+   "objet 13597": 1,
+   "objet 13598": 1,
+   "objet 13600": 1,
+   "objet 13601": 1,
+   "objet 13602": 1,
+   "objet 13604": 1,
+   "objet 13605": 1,
+   "objet 13606": 1,
+   "objet 13607": 1,
+   "objet 13614": 1,
+   "objet 13618": 1,
+   "objet 13619": 1,
+   "objet 13656": 1,
+   "objet 13657": 1,
+   "objet 13658": 1,
+   "objet 13663": 1,
+   "fond 2413": 2,
+   "sol 1530": 1,
+   "objet 13510": 1,
+   "objet 13511": 1,
+   "objet 13512": 1,
+   "objet 13513": 1,
+   "objet 13514": 1,
+   "objet 13516": 1,
+   "objet 13517": 1,
+   "objet 13518": 1,
+   "objet 13520": 1,
+   "objet 13521": 1,
+   "objet 13522": 1,
+   "objet 13524": 1,
+   "objet 13528": 1,
+   "objet 13529": 1,
+   "objet 13530": 1,
+   "objet 13531": 1,
+   "objet 13532": 1,
+   "objet 13533": 1,
+   "objet 13536": 1,
+   "objet 13537": 1,
+   "objet 13539": 1,
+   "objet 13540": 1,
+   "objet 13543": 1,
+   "objet 13544": 1,
+   "objet 13685": 1
+  },
+  "zones": {
+   "Astrub / Champs d'Astrub": 1,
+   "Plaine de Cania / Les Champs de Cania": 1,
+   "Brâkmar / //Brâkmar": 6,
+   "Astrub / Forêt d'Astrub": 1,
+   "Amakna / //Amakna": 5,
+   "Astrub / Cité d'Astrub": 4,
+   "Plaine de Cania / //Plaine de Cania": 1,
+   "Bonta / Quartier des Boulangers": 1,
+   "Bonta / //Bonta": 4,
+   "Bonta / Quartier des Forgerons": 1,
+   "Bonta / Quartier des Bouchers": 1,
+   "Amakna / Nid du Kwakwa": 6,
+   "Amakna / La montagne des Craqueleurs": 1,
+   "Plaine de Cania / Plaines Rocheuses": 6,
+   "Amakna / Le village": 2,
+   "Foire du Trool / Gladiatrool": 4,
+   "Ligue d'Osatopia / //Pantheon": 7,
+   "Tainéla / //Maître de Tainela": 24,
+   "Lande de Sidimote / //Maître de Sidimote": 7
+  },
+  "vides": 0,
+  "musiques": [
+   [
+    0,
+    93
+   ],
+   [
+    122,
+    3
+   ]
+  ],
+  "dehors": 0
+ },
+ {
+  "debut": 25300,
+  "fin": 25300,
+  "n": 1,
+  "ok": 1,
+  "manq": {},
+  "zones": {
+   "Foire du Trool / //Foire du Trool": 1
+  },
+  "vides": 0,
+  "musiques": [
+   [
+    0,
+    1
+   ]
+  ],
+  "dehors": 0
+ },
+ {
+  "debut": 25400,
+  "fin": 25453,
+  "n": 45,
+  "ok": 32,
+  "manq": {
+   "objet 14170": 9,
+   "objet 14171": 8,
+   "objet 14172": 9,
+   "objet 14173": 12,
+   "objet 14174": 12,
+   "objet 14175": 4,
+   "objet 14176": 9,
+   "objet 14177": 1,
+   "objet 14007": 1,
+   "objet 13153": 1,
+   "objet 13149": 1,
+   "objet 13142": 1,
+   "objet 13147": 1
+  },
+  "zones": {
+   "L'île de Moon / Le bateau pirate": 2,
+   "Plaine de Cania / Kolizéum": 3,
+   "Donjon des Tofus / //Donjon des Tofus": 1,
+   "Astrub / Cité d'Astrub": 1,
+   "Amakna / La forêt maléfique": 9,
+   "Pandala Terre / Village du Pichon Frétillant": 13,
+   "Pandala Terre / Repaire frétillant": 5,
+   "Amakna / //Amakna": 5,
+   "Foire du Trool / Maison Fantôme": 5,
+   "Foire du Trool / //Foire du Trool": 1
+  },
+  "vides": 0,
+  "musiques": [
+   [
+    0,
+    45
+   ]
+  ],
+  "dehors": 0
+ },
+ {
+  "debut": 25500,
+  "fin": 25555,
+  "n": 36,
+  "ok": 36,
+  "manq": {},
+  "zones": {
+   "Pandala Neutre / l'île de Grobe (Péki Garou)": 1,
+   "Astrub / Donjon Ensablé": 1,
+   "Tainéla / Donjon des Bouftous": 1,
+   "Donjon des Tofus / //Donjon des Tofus": 2,
+   "Donjon des Scarafeuilles / //Donjon des Scarafeuilles": 1,
+   "Donjon des Craqueleurs / //Donjon des Craqueleurs": 1,
+   "Plaine de Cania / Donjon des Blops": 3,
+   "Amakna / //La gelaxième dimension (royale)": 4,
+   "Pandala Donjon / Caverne des Bulbes": 1,
+   "Amakna / Donjon des Larves": 1,
+   "Donjon Abraknyde / //Donjon Abraknyde": 2,
+   "Amakna / La forêt maléfique": 1,
+   "Ile d'Otomaï / Cale de l'arche d'Otomaï": 1,
+   "La bibliothèque du Maître Corbac / La bibliothèque du Maître Corbac": 1,
+   "Caverne du Koulosse / //Caverne du Koulosse": 1,
+   "Amakna / //Amakna": 1,
+   "L'île de Moon / La jungle profonde de Moon": 1,
+   "Bonta / Donjon des Rats de Bonta": 1,
+   "Pandala Donjon / Repaire des Pandikazes": 1,
+   "Amakna / Donjon des Rats du Château d'Amakna": 1,
+   "Lande de Sidimote / Donjon du Bworker": 1,
+   "Pandala Donjon / Donjon des Firefoux": 1,
+   "L'île de Moon / Village Kanniboul": 6
+  },
+  "vides": 0,
+  "musiques": [
+   [
+    0,
+    12
+   ],
+   [
+    120,
+    12
+   ]
+  ],
+  "dehors": 6
+ },
+ {
+  "debut": 26000,
+  "fin": 26061,
+  "n": 31,
+  "ok": 29,
+  "manq": {
+   "objet 12000": 2,
+   "objet 12001": 2,
+   "objet 12003": 2,
+   "objet 12022": 2,
+   "objet 12035": 1,
+   "objet 12036": 1,
+   "objet 12037": 1,
+   "objet 12002": 1,
+   "objet 12004": 1,
+   "objet 12005": 1,
+   "objet 12007": 1,
+   "objet 12009": 1,
+   "objet 12010": 1,
+   "objet 12013": 1,
+   "objet 12014": 1,
+   "objet 12015": 1,
+   "objet 12016": 1,
+   "objet 12023": 1,
+   "objet 12024": 1,
+   "objet 12029": 1
+  },
+  "zones": {
+   "Amakna / //Amakna": 2,
+   "Vulkania / Vulkania": 13,
+   "Zone arctique / Le donjon de Nowel": 1,
+   "Pandala Neutre / Village de Pandala": 1,
+   "Amakna / Le marécage": 5,
+   "Lande de Sidimote / Cimetière des Torturés": 1,
+   "Ile d'Otomaï / Jungle obscure": 1,
+   "Foire du Trool / //Foire du Trool": 1
+  },
+  "vides": 0,
+  "musiques": [
+   [
+    0,
+    23
+   ],
+   [
+    118,
+    4
+   ]
+  ],
+  "dehors": 0
+ },
+ {
+  "debut": 26400,
+  "fin": 26406,
+  "n": 7,
+  "ok": 7,
+  "manq": {},
+  "zones": {
+   "Pandala Neutre / Sanctuaire de Pandala": 7
+  },
+  "vides": 0,
+  "musiques": [
+   [
+    0,
+    7
+   ]
+  ],
+  "dehors": 0
+ },
+ {
+  "debut": 26504,
+  "fin": 26545,
+  "n": 21,
+  "ok": 21,
+  "manq": {},
+  "zones": {
+   "Donjon des Tofus / //Donjon des Tofus": 2,
+   "Donjon des Craqueleurs / //Donjon des Craqueleurs": 1,
+   "Amakna / //La gelaxième dimension (royale)": 4,
+   "Pandala Donjon / Caverne des Bulbes": 1,
+   "Amakna / Donjon des Larves": 1,
+   "Donjon Abraknyde / //Donjon Abraknyde": 2,
+   "Amakna / La forêt maléfique": 1,
+   "Ile d'Otomaï / Cale de l'arche d'Otomaï": 1,
+   "La bibliothèque du Maître Corbac / La bibliothèque du Maître Corbac": 1,
+   "Caverne du Koulosse / //Caverne du Koulosse": 1,
+   "L'île de Moon / La jungle profonde de Moon": 1,
+   "Bonta / Donjon des Rats de Bonta": 1,
+   "Pandala Donjon / Repaire des Pandikazes": 1,
+   "Amakna / Donjon des Rats du Château d'Amakna": 1,
+   "Lande de Sidimote / Donjon du Bworker": 1,
+   "Pandala Donjon / Donjon des Firefoux": 1
+  },
+  "vides": 0,
+  "musiques": [
+   [
+    0,
+    8
+   ],
+   [
+    115,
+    5
+   ]
+  ],
+  "dehors": 6
+ },
+ {
+  "debut": 27000,
+  "fin": 27045,
+  "n": 41,
+  "ok": 29,
+  "manq": {
+   "objet 9026": 1,
+   "objet 9027": 1,
+   "objet 9028": 1,
+   "objet 9029": 1,
+   "objet 9036": 2,
+   "objet 9034": 3,
+   "objet 9035": 3,
+   "objet 9085": 1,
+   "objet 9047": 2,
+   "objet 9066": 4,
+   "objet 9059": 1,
+   "objet 9021": 5,
+   "objet 9022": 5,
+   "objet 9060": 1,
+   "objet 9061": 1,
+   "objet 9062": 1,
+   "objet 9063": 1,
+   "sol 1530": 1,
+   "objet 14000": 1,
+   "objet 14002": 1,
+   "objet 14006": 1,
+   "objet 14007": 1,
+   "objet 14008": 1,
+   "objet 14009": 1,
+   "objet 14010": 1,
+   "objet 14011": 1,
+   "objet 14141": 1,
+   "objet 14014": 1,
+   "objet 14015": 1,
+   "objet 14016": 1,
+   "objet 14017": 1,
+   "objet 14018": 1,
+   "objet 14022": 1,
+   "objet 14023": 1,
+   "objet 14024": 1,
+   "objet 14025": 1,
+   "objet 14026": 1,
+   "objet 14027": 1,
+   "objet 14028": 1,
+   "objet 14030": 1,
+   "objet 14032": 1,
+   "objet 14033": 1,
+   "objet 14034": 1,
+   "objet 14035": 1,
+   "objet 14036": 1,
+   "objet 14037": 1,
+   "objet 14038": 1,
+   "objet 14039": 1,
+   "objet 14040": 1,
+   "objet 14041": 1,
+   "objet 14042": 1,
+   "objet 14043": 1,
+   "objet 14044": 1,
+   "objet 14047": 1
+  },
+  "zones": {
+   "Ligue d'Osatopia / //Ligue d'Osatopia": 31,
+   "Amakna / La forêt maléfique": 8,
+   "Ile d'Otomaï / Ascension": 1
+  },
+  "vides": 0,
+  "musiques": [
+   [
+    0,
+    36
+   ],
+   [
+    210,
+    4
+   ]
+  ],
+  "dehors": 0
+ },
+ {
+  "debut": 27080,
+  "fin": 27200,
+  "n": 110,
+  "ok": 110,
+  "manq": {},
+  "zones": {
+   "Île de l'Ascension / Ascension": 50,
+   "Ile d'Otomaï / Ascension": 53,
+   "Amakna / //Amakna": 6
+  },
+  "vides": 0,
+  "musiques": [
+   [
+    0,
+    109
+   ],
+   [
+    119,
+    1
+   ]
+  ],
+  "dehors": 0
+ },
+ {
+  "debut": 27500,
+  "fin": 27500,
+  "n": 1,
+  "ok": 1,
+  "manq": {},
+  "zones": {
+   "Cimes de Cania / Hall des Valeureux": 1
+  },
+  "vides": 0,
+  "musiques": [
+   [
+    0,
+    1
+   ]
+  ],
+  "dehors": 0
+ },
+ {
+  "debut": 28000,
+  "fin": 28040,
+  "n": 24,
+  "ok": 24,
+  "manq": {},
+  "zones": {
+   "Incarnam / Donjon": 1,
+   "Amakna / //Amakna": 3,
+   "Donjon des Champs / //Donjon des Champs": 1,
+   "Donjon des Tofus / //Donjon des Tofus": 2,
+   "Tainéla / Donjon des Bouftous": 1,
+   "Donjon des Craqueleurs / //Donjon des Craqueleurs": 1,
+   "Ile d'Otomaï / Cale de l'arche d'Otomaï": 1,
+   "Donjon Abraknyde / //Donjon Abraknyde": 2,
+   "Amakna / La forêt maléfique": 1,
+   "Caverne du Koulosse / //Caverne du Koulosse": 1,
+   "Pandala Donjon / Repaire des Pandikazes": 1,
+   "Refuge / //Hall": 1,
+   "L'île de Moon / La jungle profonde de Moon": 1,
+   "Amakna / Le cimetière": 1,
+   "Amakna / Donjon des Larves": 1,
+   "Pandala Donjon / Donjon des Firefoux": 2,
+   "Amakna / Donjon des Rats du Château d'Amakna": 1
+  },
+  "vides": 0,
+  "musiques": [
+   [
+    0,
+    15
+   ],
+   [
+    115,
+    3
+   ]
+  ],
+  "dehors": 2
+ },
+ {
+  "debut": 28100,
+  "fin": 28100,
+  "n": 1,
+  "ok": 1,
+  "manq": {},
+  "zones": {
+   "Amakna / //Amakna": 1
+  },
+  "vides": 0,
+  "musiques": [
+   [
+    0,
+    1
+   ]
+  ],
+  "dehors": 0
+ },
+ {
+  "debut": 28510,
+  "fin": 28525,
+  "n": 10,
+  "ok": 10,
+  "manq": {},
+  "zones": {
+   "Donjon des Champs / //Donjon des Champs": 1,
+   "Donjon des Tofus / //Donjon des Tofus": 2,
+   "Tainéla / Donjon des Bouftous": 1,
+   "Donjon des Craqueleurs / //Donjon des Craqueleurs": 1,
+   "Ile d'Otomaï / Cale de l'arche d'Otomaï": 1,
+   "Donjon Abraknyde / //Donjon Abraknyde": 1,
+   "Amakna / La forêt maléfique": 1,
+   "Caverne du Koulosse / //Caverne du Koulosse": 1,
+   "Pandala Donjon / Repaire des Pandikazes": 1
+  },
+  "vides": 0,
+  "musiques": [
+   [
+    0,
+    7
+   ],
+   [
+    115,
+    1
+   ]
+  ],
+  "dehors": 1
+ },
+ {
+  "debut": 29000,
+  "fin": 29000,
+  "n": 1,
+  "ok": 1,
+  "manq": {},
+  "zones": {
+   "Tainéla / Donjon des Bouftous": 1
+  },
+  "vides": 0,
+  "musiques": [
+   [
+    115,
+    1
+   ]
+  ],
+  "dehors": 0
+ },
+ {
+  "debut": 29501,
+  "fin": 29501,
+  "n": 1,
+  "ok": 1,
+  "manq": {},
+  "zones": {
+   "Donjon des Champs / //Donjon des Champs": 1
+  },
+  "vides": 0,
+  "musiques": [
+   [
+    0,
+    1
+   ]
+  ],
+  "dehors": 0
+ },
+ {
+  "debut": 29600,
+  "fin": 29602,
+  "n": 2,
+  "ok": 2,
+  "manq": {},
+  "zones": {
+   "Tainéla / Donjon des Bouftous": 1,
+   "Donjon des Champs / //Donjon des Champs": 1
+  },
+  "vides": 0,
+  "musiques": [
+   [
+    115,
+    1
+   ],
+   [
+    0,
+    1
+   ]
+  ],
+  "dehors": 0
+ },
+ {
+  "debut": 29700,
+  "fin": 29705,
+  "n": 6,
+  "ok": 1,
+  "manq": {
+   "objet 9508": 5,
+   "objet 9509": 5,
+   "objet 9510": 5,
+   "objet 9511": 5,
+   "objet 9512": 5,
+   "objet 9500": 1,
+   "objet 9501": 5,
+   "objet 9502": 5,
+   "objet 9507": 1,
+   "objet 9513": 1,
+   "objet 9503": 1,
+   "objet 9504": 1,
+   "objet 9505": 1,
+   "objet 9506": 1
+  },
+  "zones": {
+   "Sufokia / Aquadôme de Merkator": 5,
+   "Sufokia / //Sufokia": 1
+  },
+  "vides": 0,
+  "musiques": [
+   [
+    0,
+    6
+   ]
+  ],
+  "dehors": 0
+ },
+ {
+  "debut": 29785,
+  "fin": 29785,
+  "n": 1,
+  "ok": 1,
+  "manq": {},
+  "zones": {},
+  "vides": 0,
+  "musiques": [
+   [
+    0,
+    1
+   ]
+  ],
+  "dehors": 0
+ },
+ {
+  "debut": 30000,
+  "fin": 30003,
+  "n": 4,
+  "ok": 4,
+  "manq": {},
+  "zones": {
+   "Mer de Fuschia / Mer de Fuschia": 1,
+   "Astrub / Cité d'Astrub": 2
+  },
+  "vides": 0,
+  "musiques": [
+   [
+    0,
+    3
+   ],
+   [
+    150,
+    1
+   ]
+  ],
+  "dehors": 0
+ },
+ {
+  "debut": 31000,
+  "fin": 31034,
+  "n": 15,
+  "ok": 15,
+  "manq": {},
+  "zones": {
+   "Tainéla / Donjon des Bouftous": 2,
+   "Donjon Abraknyde / //Donjon Abraknyde": 4,
+   "Donjon des Craqueleurs / //Donjon des Craqueleurs": 2,
+   "Lande de Sidimote / Donjon du Bworker": 2,
+   "Amakna / La campagne": 5
+  },
+  "vides": 0,
+  "musiques": [
+   [
+    0,
+    11
+   ],
+   [
+    115,
+    2
+   ]
+  ],
+  "dehors": 0
+ },
+ {
+  "debut": 32000,
+  "fin": 32104,
+  "n": 98,
+  "ok": 83,
+  "manq": {
+   "sol 638": 1,
+   "sol 637": 6,
+   "sol 639": 2,
+   "objet 9000": 5,
+   "objet 9138": 1,
+   "objet 9139": 1,
+   "objet 9142": 1
+  },
+  "zones": {
+   "Vulkania / Port de Vulkania": 4,
+   "Vulkania / Ancien village de Vulkania": 5,
+   "Vulkania / Plage de l'Aube Écarlate": 12,
+   "Vulkania / Forêt des Rugissements": 18,
+   "Vulkania / Jungle Vélocité": 19,
+   "Vulkania / Sylve des Grands Reptiles": 22,
+   "Vulkania / Forêt des Crocs Suspendus": 17,
+   "Vulkania / Plage Secrete": 1
+  },
+  "vides": 0,
+  "musiques": [
+   [
+    202,
+    75
+   ],
+   [
+    200,
+    22
+   ]
+  ],
+  "dehors": 0
+ },
+ {
+  "debut": 32200,
+  "fin": 32452,
+  "n": 222,
+  "ok": 84,
+  "manq": {
+   "objet 3630": 1,
+   "sol 734": 1,
+   "sol 640": 1,
+   "sol 641": 1,
+   "objet 9001": 1,
+   "sol 642": 3,
+   "objet 9002": 2,
+   "objet 9008": 1,
+   "sol 644": 1,
+   "objet 9005": 1,
+   "objet 9006": 1,
+   "objet 9007": 1,
+   "sol 645": 3,
+   "objet 9009": 3,
+   "objet 9010": 3,
+   "objet 9011": 3,
+   "objet 9012": 3,
+   "objet 9014": 1,
+   "objet 9016": 1,
+   "objet 9083": 1,
+   "objet 9015": 1,
+   "objet 9017": 1,
+   "objet 9018": 1,
+   "objet 9020": 1,
+   "objet 9021": 11,
+   "objet 9022": 10,
+   "objet 9023": 1,
+   "objet 9024": 1,
+   "objet 9025": 1,
+   "objet 9026": 1,
+   "objet 9027": 2,
+   "objet 9028": 1,
+   "objet 9029": 1,
+   "objet 9031": 1,
+   "objet 9032": 1,
+   "objet 9033": 1,
+   "objet 9034": 7,
+   "objet 9035": 7,
+   "objet 9040": 2,
+   "objet 9037": 1,
+   "objet 9039": 2,
+   "objet 9038": 1,
+   "objet 9041": 1,
+   "objet 9042": 1,
+   "objet 9043": 1,
+   "objet 9045": 3,
+   "objet 9046": 1,
+   "objet 9044": 1,
+   "objet 9057": 1,
+   "objet 9058": 1,
+   "objet 9056": 1,
+   "objet 9055": 1,
+   "objet 9049": 1,
+   "objet 9050": 1,
+   "objet 9051": 1,
+   "objet 9052": 1,
+   "objet 9053": 1,
+   "objet 9054": 1,
+   "objet 9047": 4,
+   "objet 9085": 2,
+   "objet 9048": 1,
+   "objet 9066": 4,
+   "objet 9059": 1,
+   "objet 9060": 1,
+   "objet 9061": 1,
+   "objet 9062": 1,
+   "objet 9063": 1,
+   "objet 9064": 1,
+   "objet 9067": 1,
+   "objet 9065": 1,
+   "objet 9086": 1,
+   "objet 9076": 1,
+   "objet 9077": 1,
+   "objet 9078": 1,
+   "objet 9079": 1,
+   "objet 9080": 1,
+   "objet 9075": 1,
+   "objet 9081": 1,
+   "objet 9082": 1,
+   "objet 9088": 1,
+   "objet 9089": 1,
+   "objet 9090": 1,
+   "objet 9091": 1,
+   "objet 9092": 1,
+   "objet 9093": 1,
+   "objet 9094": 1,
+   "objet 9095": 1,
+   "objet 9097": 1,
+   "objet 9087": 1,
+   "objet 9098": 1,
+   "objet 9099": 1,
+   "objet 9100": 1,
+   "objet 9101": 1,
+   "objet 9102": 1,
+   "objet 9103": 1,
+   "objet 9104": 1,
+   "objet 9105": 1,
+   "objet 9106": 1,
+   "objet 9107": 2,
+   "objet 9108": 2,
+   "objet 9129": 1,
+   "objet 9128": 1,
+   "objet 9127": 1,
+   "objet 9109": 1,
+   "objet 9110": 1,
+   "objet 9111": 2,
+   "objet 9112": 2,
+   "objet 9113": 1,
+   "objet 9130": 4,
+   "objet 9114": 1,
+   "objet 9115": 1,
+   "objet 9131": 1,
+   "objet 9132": 1,
+   "objet 9133": 1,
+   "objet 9116": 1,
+   "objet 9117": 1,
+   "objet 9122": 1,
+   "objet 9136": 1,
+   "objet 9123": 1,
+   "objet 9134": 1,
+   "objet 9135": 1,
+   "objet 9118": 1,
+   "objet 9137": 2,
+   "objet 9119": 2,
+   "objet 9121": 1,
+   "objet 9120": 1,
+   "objet 9124": 1,
+   "objet 9141": 1,
+   "objet 9126": 1,
+   "objet 9144": 1,
+   "objet 9143": 1,
+   "objet 9145": 2,
+   "objet 9146": 2,
+   "objet 9147": 2,
+   "objet 9149": 1,
+   "objet 9150": 20,
+   "objet 9153": 2,
+   "objet 9156": 2,
+   "objet 9157": 2,
+   "objet 9158": 2,
+   "objet 9159": 2,
+   "objet 9160": 2,
+   "objet 9162": 2,
+   "objet 9163": 2,
+   "objet 9164": 1,
+   "objet 9165": 1,
+   "objet 9166": 1,
+   "objet 9154": 1,
+   "objet 9155": 3,
+   "objet 9161": 1,
+   "objet 9168": 1,
+   "objet 9169": 1,
+   "objet 9167": 1,
+   "objet 9170": 1,
+   "objet 9171": 1,
+   "objet 9172": 1,
+   "objet 9173": 1,
+   "objet 9174": 1,
+   "objet 9175": 1,
+   "objet 9176": 1,
+   "objet 9177": 1,
+   "objet 9178": 1,
+   "objet 9182": 16,
+   "objet 9179": 16,
+   "objet 9180": 18,
+   "objet 9181": 17,
+   "objet 9183": 19,
+   "objet 9200": 9,
+   "objet 9198": 1,
+   "objet 9199": 1,
+   "objet 9201": 1,
+   "objet 9202": 1,
+   "objet 9203": 1,
+   "objet 9204": 9,
+   "objet 9205": 2,
+   "objet 9207": 5,
+   "objet 9211": 3,
+   "objet 9206": 2,
+   "objet 9209": 6,
+   "objet 9210": 1,
+   "objet 9212": 2,
+   "objet 9213": 4,
+   "objet 9214": 1,
+   "objet 9215": 6,
+   "objet 9216": 1,
+   "objet 9248": 5,
+   "objet 9217": 1,
+   "objet 9246": 1,
+   "objet 9249": 2,
+   "objet 9218": 1,
+   "objet 9219": 1,
+   "objet 9247": 1,
+   "objet 9220": 1,
+   "objet 9238": 10,
+   "objet 9240": 9,
+   "objet 9221": 1,
+   "objet 9237": 7,
+   "objet 9222": 1,
+   "objet 9223": 1,
+   "objet 9233": 5,
+   "objet 9241": 8,
+   "objet 9242": 1,
+   "objet 9243": 1,
+   "objet 9244": 1,
+   "objet 9224": 1,
+   "objet 9234": 6,
+   "objet 9235": 4,
+   "objet 9236": 5,
+   "objet 9239": 3,
+   "objet 9208": 1,
+   "objet 9225": 1,
+   "objet 9232": 4,
+   "objet 9226": 1,
+   "objet 9245": 2,
+   "objet 9250": 1,
+   "objet 9227": 1,
+   "objet 9251": 1,
+   "objet 9228": 1,
+   "objet 9252": 1,
+   "objet 9229": 1,
+   "objet 9230": 1,
+   "objet 9231": 1,
+   "sol 700": 6,
+   "objet 9253": 5,
+   "objet 9254": 6,
+   "objet 9255": 6,
+   "objet 9257": 3,
+   "objet 9258": 4,
+   "objet 9259": 1,
+   "objet 9260": 1,
+   "objet 9261": 1,
+   "objet 9263": 4,
+   "objet 9264": 3,
+   "objet 9265": 2,
+   "objet 9266": 6,
+   "objet 9267": 6,
+   "objet 9256": 2,
+   "objet 9268": 5,
+   "objet 9262": 1,
+   "objet 9269": 2,
+   "objet 9270": 2,
+   "objet 9271": 2,
+   "objet 9272": 2,
+   "objet 9278": 3,
+   "objet 9273": 1,
+   "objet 9275": 1,
+   "objet 9276": 1,
+   "objet 9277": 1
+  },
+  "zones": {
+   "Amakna / //Amakna": 65,
+   "Amakna / Les cryptes": 1,
+   "Amakna / //La gelaxième dimension (royale)": 2,
+   "Lande de Sidimote / Gisgoul, le village devasté": 1,
+   "Plaine de Cania / Antre de la mort": 6,
+   "Refuge / //Hall": 1,
+   "? / ?": 2,
+   "Tainéla / //Arène de Tainela": 1,
+   "Tainéla / //Maître de Tainela": 1,
+   "Amakna / //Arène de la fôret maléfique": 9,
+   "Ile de Pwak / Fonderie Waddicts - Sortie": 1,
+   "Amakna / //Arène du Village": 1,
+   "Ile de Pwak / Fonderie des Waddicts - Salle 4": 1,
+   "Montagne des Koalaks / //Arène de la Forêt de Kaliptus": 1,
+   "Ile de Pwak / Fonderie des Waddicts - Salle 5": 1,
+   "Plaine de Cania / //Arène de Cania": 2,
+   "Ile de Pwak / Fonderie des Waddicts - Salle 1": 1,
+   "Pandala Terre / //Arène de Pandala": 1,
+   "Ile de Pwak / Fonderie des Waddicts - Salle 3": 1,
+   "Lande de Sidimote / //Arène de Sidimote": 1,
+   "Lande de Sidimote / //Maître de Sidimote": 1,
+   "Sufokia / //Arène de Sufokia": 1,
+   "Ile de Pwak / Fonderie des Waddicts - Salle 2": 1,
+   "Ligue d'Osatopia / //Ligue d'Osatopia": 5,
+   "Ligue d'Osatopia / //Pantheon": 2,
+   "Refuge / //Chambre": 1,
+   "Ile de Pwak / Croquanterie - Salle 1": 2,
+   "Chocolaterie de Wonka / Chocolaterie de Wonka": 5,
+   "Ile de Pwak / Croquanterie - Salle 2": 1,
+   "Vulkania / Volcan Kakratao": 5,
+   "Vulkania / Cratère Kakratao": 4,
+   "Vulkania / Village de Vulkania": 10,
+   "Vulkania / Musée de Vulkania": 5,
+   "Astrub / Cité d'Astrub": 2,
+   "Brèche dimensionnelle / //Brèche dimensionnel": 1,
+   "Incarnam / Crypte de Kardorim": 3,
+   "Amakna / Le cimetière": 1,
+   "Astrub / Astrub à l'envers": 19,
+   "Île de Sakaï / Plaine de Sakaï": 10,
+   "Île de Sakaï / Forêt enneigée": 9,
+   "Île de Sakaï / Donjon de la mine de Sakaï": 6,
+   "Île de Sakaï / Grotte Arcie": 1,
+   "Île de Sakaï / Mine Uskule": 3,
+   "Île de Sakaï / Taverne de Sakaï": 1,
+   "Shukrute / Royaume de Rushu": 16,
+   "Sufokia / //Sufokia": 1,
+   "Amakna / Antre d'Hell Mina": 5,
+   "L'île de Moon / La plage de Moon": 1
+  },
+  "vides": 0,
+  "musiques": [
+   [
+    0,
+    64
+   ],
+   [
+    115,
+    44
+   ]
+  ],
+  "dehors": 57
+ },
+ {
+  "debut": 32574,
+  "fin": 32604,
+  "n": 30,
+  "ok": 4,
+  "manq": {
+   "sol 704": 12,
+   "sol 705": 11,
+   "sol 707": 1,
+   "sol 708": 10,
+   "sol 709": 10,
+   "sol 710": 8,
+   "sol 711": 10,
+   "sol 712": 9,
+   "sol 703": 11,
+   "objet 9539": 12,
+   "objet 9575": 5,
+   "objet 9576": 19,
+   "objet 9577": 20,
+   "objet 9581": 16,
+   "objet 9613": 7,
+   "objet 9583": 15,
+   "objet 9585": 14,
+   "objet 9563": 13,
+   "objet 9592": 11,
+   "objet 9562": 16,
+   "objet 9595": 15,
+   "objet 9596": 1,
+   "sol 714": 1,
+   "objet 9574": 5,
+   "objet 9584": 13,
+   "objet 9588": 5,
+   "objet 9594": 12,
+   "objet 9597": 1,
+   "objet 9533": 4,
+   "objet 9535": 2,
+   "sol 706": 2,
+   "sol 713": 2,
+   "objet 9579": 3,
+   "objet 9587": 8,
+   "objet 9591": 10,
+   "objet 9532": 2,
+   "objet 9598": 1,
+   "objet 9538": 3,
+   "objet 9572": 2,
+   "objet 9540": 1,
+   "objet 9578": 1,
+   "objet 9582": 16,
+   "objet 9589": 4,
+   "objet 9570": 4,
+   "objet 9580": 5,
+   "objet 9586": 5,
+   "objet 9601": 1,
+   "objet 9534": 3,
+   "objet 9602": 1,
+   "objet 9603": 1,
+   "objet 9621": 1,
+   "objet 9609": 1,
+   "sol 701": 1,
+   "sol 702": 1,
+   "objet 9605": 1,
+   "objet 9566": 5,
+   "objet 9567": 2,
+   "objet 9537": 1,
+   "objet 9620": 1,
+   "objet 9590": 3,
+   "objet 9573": 3,
+   "objet 9612": 1,
+   "objet 9610": 1,
+   "objet 9608": 1,
+   "objet 9568": 1,
+   "objet 9600": 2,
+   "objet 9606": 1,
+   "objet 9599": 3,
+   "objet 9607": 1,
+   "sol 715": 1,
+   "objet 9615": 1,
+   "objet 9614": 1,
+   "objet 9622": 1,
+   "objet 9623": 1,
+   "objet 9624": 1,
+   "objet 9625": 1,
+   "objet 9626": 1,
+   "objet 9627": 1,
+   "objet 9628": 1,
+   "objet 9938": 1,
+   "objet 9939": 1,
+   "objet 9940": 1,
+   "objet 9941": 1,
+   "objet 9942": 1,
+   "objet 9943": 1,
+   "objet 9944": 1,
+   "objet 9945": 1,
+   "objet 9946": 1,
+   "objet 9947": 1,
+   "objet 9936": 1,
+   "objet 9937": 1,
+   "objet 9931": 1,
+   "objet 9932": 1,
+   "objet 9933": 1,
+   "objet 9934": 1,
+   "objet 9935": 1,
+   "objet 9920": 1,
+   "objet 9921": 1,
+   "objet 9922": 1,
+   "objet 9923": 1,
+   "objet 9924": 1,
+   "objet 9918": 1,
+   "objet 9919": 1,
+   "objet 9925": 1,
+   "objet 9926": 1,
+   "objet 9927": 1,
+   "objet 9928": 1,
+   "objet 9929": 1,
+   "objet 9930": 1
+  },
+  "zones": {
+   "Zone Chocolaté / Ile de Pwak": 20,
+   "Zone Chocolaté / Le Pays des Merveilles": 5,
+   "Plaine de Cania / Grotte de Kanigroula": 5
+  },
+  "vides": 0,
+  "musiques": [
+   [
+    0,
+    30
+   ]
+  ],
+  "dehors": 0
+ },
+ {
+  "debut": 32670,
+  "fin": 32720,
+  "n": 41,
+  "ok": 31,
+  "manq": {
+   "objet 9880": 10,
+   "objet 9881": 10
+  },
+  "zones": {
+   "Astrub / Calanques d'Astrub": 1,
+   "Foire du Trool / //Foire du Trool": 40
+  },
+  "vides": 0,
+  "musiques": [
+   [
+    0,
+    41
+   ]
+  ],
+  "dehors": 0
+ },
+ {
+  "debut": 33000,
+  "fin": 33005,
+  "n": 6,
+  "ok": 6,
+  "manq": {},
+  "zones": {},
+  "vides": 0,
+  "musiques": [
+   [
+    0,
+    6
+   ]
+  ],
+  "dehors": 0
+ },
+ {
+  "debut": 34018,
+  "fin": 34018,
+  "n": 1,
+  "ok": 1,
+  "manq": {},
+  "zones": {},
+  "vides": 0,
+  "musiques": [
+   [
+    118,
+    1
+   ]
+  ],
+  "dehors": 1
+ },
+ {
+  "debut": 50000,
+  "fin": 50005,
+  "n": 6,
+  "ok": 6,
+  "manq": {},
+  "zones": {},
+  "vides": 0,
+  "musiques": [
+   [
+    0,
+    6
+   ]
+  ],
+  "dehors": 0
+ },
+ {
+  "debut": 200897,
+  "fin": 200897,
+  "n": 1,
+  "ok": 1,
+  "manq": {},
+  "zones": {},
+  "vides": 0,
+  "musiques": [
+   [
+    0,
+    1
+   ]
+  ],
+  "dehors": 0
+ }
+]

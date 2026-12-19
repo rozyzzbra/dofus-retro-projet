@@ -1,0 +1,4 @@
+  AnimAttaque1_1 illisible ([Errno 2] No such file or directory: 'C:\\DofusLocal\\creations\\donjons\\sakai\\sprites\\d3_1329\\1329_AnimAttaque1_1.bin') : remplacee par AnimAttaque0_1
+images : {'static': 1, 'walk': 41, 'run': 26, 'anim0': 65, 'anim1': 65, 'anim2': 43, 'hit': 24, 'die': 36, 'bonus': 36}
+9616.swf 2.6 Mo
+gif 138

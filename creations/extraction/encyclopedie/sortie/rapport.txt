@@ -1,0 +1,40 @@
+0 panoplies avec un bonus faux ou absent en base :
+panoplie 75 Panoplie Vioutifoule ajoutee au client (absente) : avec bonus
+panoplie 76 Panoplie Mégaman ajoutee au client (absente) : avec bonus
+panoplie 110 Panoplie Gato ajoutee au client (absente) : avec bonus
+panoplie 111 Panoplie Paupayahn ajoutee au client (absente) : avec bonus
+panoplie 112 Panoplie Bzz ajoutee au client (absente) : avec bonus
+panoplie 113 Panoplie de Peggy la Porkass ajoutee au client (absente) : avec bonus
+panoplie 114 Panoplie du Bois de l'Est ajoutee au client (absente) : avec bonus
+panoplie 115 Citronoplie ajoutee au client (absente) : avec bonus
+panoplie 116 Panoplie de Charlie ajoutee au client (absente) : avec bonus
+panoplie 117 Panoplie de l'empire ajoutee au client (absente) : avec bonus
+panoplie 122 Panoplie Cigale ajoutee au client (absente) : avec bonus
+panoplie 123 Panoplie Posh ajoutee au client (absente) : avec bonus
+panoplie 124 Pompanoplie ajoutee au client (absente) : avec bonus
+panoplie 125 Panoplie Cristaline ajoutee au client (absente) : avec bonus
+panoplie 126 Panoplie du Parrain ajoutee au client (absente) : avec bonus
+panoplie 127 Panoplie du Black Wab ajoutee au client (absente) : avec bonus
+panoplie 128 Panoplie de Slait ajoutee au client (absente) : avec bonus
+panoplie 129 Panoplie Papayou ajoutee au client (absente) : avec bonus
+panoplie 131 Panoplie Mystère ajoutee au client (absente) : avec bonus
+panoplie 132 Panoplie Tétounik ajoutee au client (absente) : avec bonus
+panoplie 133 Panoplie de la Denrée ajoutee au client (absente) : avec bonus
+panoplie 134 Panoplie Yug ajoutee au client (absente) : avec bonus
+panoplie 135 Panoplie de Noké  ajoutee au client (absente) : avec bonus
+panoplie 136 Panoplie Solaire ajoutee au client (absente) : avec bonus
+panoplie 137 Panoplie Mace ajoutee au client (absente) : avec bonus
+panoplie 138 Panoplie Chisp ajoutee au client (absente) : sans bonus
+panoplie 139 Panoplie Goldobrak ajoutee au client (absente) : sans bonus
+panoplie 140 Panoplie Sleump ajoutee au client (absente) : avec bonus
+panoplie 142 Panoplie Real Boitar ajoutee au client (absente) : avec bonus
+panoplie 143 Panoplie des Bouftons Rouges ajoutee au client (absente) : avec bonus
+panoplie 155 Panoplie du Corbeau Noir ajoutee au client (absente) : sans bonus
+panoplie 161 Panoplie Clémentine ajoutee au client (absente) : sans bonus
+panoplie 162 Panoplie Pomdeupin ajoutee au client (absente) : sans bonus
+panoplie perso 323 : client et base identiques
+panoplie perso 320 : client et base identiques
+panoplie perso 321 : client et base identiques
+panoplie perso 322 : client et base identiques
+butin : 1281 monstres, 7045 lignes ; ignores {'monstre inconnu du client': 19, 'objet inconnu du client': 5}
+objets : 349 fiches de stats, 18 filtres ; recettes ajoutees 229 ; zones de monstres 34 ; butin retire de 154 objets

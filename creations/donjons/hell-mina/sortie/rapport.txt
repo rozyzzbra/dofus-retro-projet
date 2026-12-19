@@ -1,0 +1,13 @@
+salle 32440 (AME) : arrivee 251, groupe 216 (17 pas), 8/8 cases de depart, musique 260
+salle 32441 (AME) : arrivee 206, groupe 386 (14 pas), 8/8 cases de depart, musique 260
+salle 32442 (AME) : arrivee 354, groupe 83 (19 pas), 8/8 cases de depart, musique 260
+salle 32443 (AME) : arrivee 415, groupe 77 (23 pas), 8/8 cases de depart, musique 260
+salle 32444 (AME) : arrivee 110, groupe 398 (20 pas), 8/8 cases de depart, musique 260
+entree : carte 348, gardien case 239, retour apres le boss case 225 (sorties de la carte : [22, 160, 231])
+sort 9747 Colere : effets 2008 (25) et 5021 (125) propres a Abrak -> +25 % dommages (138) pour tout le combat ; etats 63/113 retires (inconnus du 1.50).
+sort 9751 Folie a deux : invoque le Dark Vlad (Abrak : monstre 107), grade 5 ; etat 113 retire.
+sorts : PA, portee, zones, critiques, relances et degats = Abrak.
+boss : niveau 400, 15900 PV, 12 PA / 6 PM, initiative 15000, res 400@-17;17;29;24;24;190;190 (Abrak) ; stats 250,100,300,0,250 (choisies : Abrak ne les donne pas)
+groupes (choisis : Abrak ne les met pas dans son client) : monstres de la Foret malefique (sous-zone 9), 8 par salle ; salle 5 = boss + 7
+objets : stats Abrak (ISTA) ; recettes, niveaux, poids, bonus de panoplie = Abrak
+butin du boss (Abrak) : [(737, 0.029999999329447746), (43753, 3.0)]

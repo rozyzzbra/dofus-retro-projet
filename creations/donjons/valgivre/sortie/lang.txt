@@ -1,0 +1,5 @@
+o.m[17000] = {x:60,y:-60,sa:320,p1:"c4c5c6dhdidwdKdL",p2:"cKcLcMcZc0dcdqdr",o:true,ep:2};
+o.m[17001] = {x:60,y:-61,sa:320,p1:"dfdgdudIdJdKdXdY",p2:"bmbnbBbCbPbQb3b4",o:true,ep:2};
+o.m[17002] = {x:60,y:-59,sa:320,p1:"bobpbqbDbEbSb6b7",p2:"dRdSd6d7eiejexey",o:true,ep:2};
+o.m[17003] = {x:61,y:-59,sa:320,p1:"dFdGdHdUdVd9elem",p2:"bobCbDbRb6cicwcx",o:true,ep:2};
+o.m[17004] = {x:60,y:-58,sa:320,p1:"e4e5e6fhfifwfKfY",p2:"cOcPc3c4dfdgdudv",o:true,ep:2};

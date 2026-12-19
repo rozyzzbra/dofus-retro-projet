@@ -1,0 +1,7 @@
+Adaptations Retro (generees) :
+  sort Par ici et Gras de maree : la cible est gardee pour tous les effets du sort (Declencheurs.cibles), dans l'ordre d'Abrak.
+  sort Glyphe du Glycol : fin de tour, en croix ; tue les ennemis et coute 70 points de vie au lanceur (effets 141 et 109 d'Abrak).
+  sort Une marque part une seule fois par sort ou coup d'arme.
+  panoplie Pikoplie : retire dommages critiques, esquive PM/PA (Dofus 3), retrait PM ; dommages elementaires -> dommages (112)
+  panoplie Panoplie du Cartographe : retire dommages critiques, esquive PA (Dofus 3), esquive PM/PA (Dofus 3), fuite, res. critiques, res. dommages critiques, res. poussee ; dommages elementaires -> dommages (112)
+  panoplie Panoplie des Abysses : retire esquive PM (Dofus 3), res. critiques, res. poussee, tacle ; dommages elementaires -> dommages (112)

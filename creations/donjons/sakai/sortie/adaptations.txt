@@ -1,0 +1,6 @@
+Adaptations Retro (generees) :
+  sort Les deplacements (attirer, pousser, echanger) passent apres les dommages : le serveur ne retrouve plus la cible sinon.
+  sort Gobstruction : un Gobus n'explose pas a son tout premier tour (sinon aucune parade).
+  sort Grolloum : invulnerable jusqu'a la mort d'un allie sous Gelee blanche, vulnerable jusqu'a la fin de son tour suivant ; toujours vulnerable s'il est seul.
+  sort Une marque part une seule fois par sort ou coup d'arme.
+  panoplie Panoplie Grésil : retire retrait PA ; dommages elementaires -> dommages (112)

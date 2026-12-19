@@ -1,0 +1,12 @@
+== poulpor
+images : {'static': 72, 'walk': 38, 'run': 19, 'anim0': 82, 'anim1': 82, 'anim2': 82, 'hit': 36, 'die': 74, 'bonus': 36}
+9604.swf 1.9 Mo
+gif 197
+== kralabrah
+images : {'static': 72, 'walk': 43, 'run': 29, 'anim0': 79, 'anim1': 79, 'anim2': 60, 'hit': 38, 'die': 62, 'bonus': 36}
+9605.swf 1.8 Mo
+gif 194
+== krabouilleur
+images : {'static': 72, 'walk': 36, 'run': 29, 'anim0': 48, 'anim1': 72, 'anim2': 70, 'hit': 38, 'die': 65, 'bonus': 36}
+9606.swf 3.3 Mo
+gif 179
