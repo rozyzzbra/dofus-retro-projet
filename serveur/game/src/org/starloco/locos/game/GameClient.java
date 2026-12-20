@@ -1683,7 +1683,7 @@ public class GameClient {
             if (seller != null && seller != this.player) {
                 int itemID = 0;
                 int qua = 0;
-                int price = 0;
+                long price = 0;
                 try {
                     itemID = Integer.valueOf(infos[0]);
                     qua = Integer.valueOf(infos[1]);
@@ -1692,41 +1692,63 @@ public class GameClient {
                     return;
                 }
 
-                    if (!seller.getStoreItems().containsKey(itemID) || qua <= 0) {
+                    Integer prixUnitaire = seller.getStoreItems().get(itemID);
+                    if (prixUnitaire == null || !org.starloco.locos.kernel.Montants.quantiteValide(qua)) {
+                        if (prixUnitaire != null) org.starloco.locos.kernel.JournalMouvements.rejet(this.player, "achat marchand : quantite invalide", packet);
                         SocketManager.GAME_SEND_BUY_ERROR_PACKET(this);
                         return;
                     }
-                    price = seller.getStoreItems().get(itemID) * qua;
-                    int price2 = seller.getStoreItems().get(itemID);
+                    int price2 = prixUnitaire;
                     GameObject itemStore = World.world.getGameObject(itemID);
                     if (itemStore == null)
                         return;
-                    if (price > this.player.getKamas())
-                        return;
-                    if (qua <= 0 || qua > 100000)
-                        return;
                     if (qua > itemStore.getQuantity())
                         qua = itemStore.getQuantity();
+                    // prix calcule en long APRES avoir ramene la quantite au stock (avant : int qui debordait)
+                    price = org.starloco.locos.kernel.Montants.prixTotal(price2, qua);
+                    if (price < 0) {
+                        org.starloco.locos.kernel.JournalMouvements.rejet(this.player, "achat marchand : prix qui deborde", packet + " (prix unitaire " + price2 + ")");
+                        SocketManager.GAME_SEND_BUY_ERROR_PACKET(this);
+                        return;
+                    }
+                    if (price > this.player.getKamas() || !org.starloco.locos.kernel.Montants.peutRecevoir(seller.getKamas(), price)) {
+                        SocketManager.GAME_SEND_BUY_ERROR_PACKET(this);
+                        return;
+                    }
+                    //remove kamas : debit d'abord, rien ne bouge s'il echoue
+                    if (!this.player.addKamas(-price)) {
+                        SocketManager.GAME_SEND_BUY_ERROR_PACKET(this);
+                        return;
+                    }
+                    int guidRecu = itemStore.getGuid();
                     if (qua == itemStore.getQuantity()) {
                         seller.getStoreItems().remove(itemStore.getGuid());
-                        this.player.addItem(itemStore, true, false);
+                        if (!this.player.addItem(itemStore, true, false))
+                            World.world.removeGameObject(itemStore.getGuid()); // empile sur un stack existant : plus d'objet orphelin
                     } else if (itemStore.getQuantity() > qua) {
                         seller.getStoreItems().remove(itemStore.getGuid());
                         itemStore.setQuantity(itemStore.getQuantity() - qua);
                         seller.addStoreItem(itemStore.getGuid(), price2);
 
                         GameObject clone = itemStore.getClone(qua, true);
-                        if (this.player.addItem(clone, true, false))
-                            World.world.addGameObject(clone);
+                        if (clone != null) {
+                            guidRecu = clone.getGuid();
+                            if (this.player.addItem(clone, true, false))
+                                World.world.addGameObject(clone);
+                            else
+                                DatabaseManager.get(ObjectData.class).delete(clone);
+                        }
                     } else {
+                        this.player.addKamas(price); // remboursement
                         SocketManager.GAME_SEND_BUY_ERROR_PACKET(this);
                         return;
                     }
 
-                    //remove kamas
-                    this.player.addKamas(-price);
                     //add seller kamas
-                    seller.addKamas(price);
+                    if (!seller.addKamas(price))
+                        org.starloco.locos.kernel.JournalMouvements.alerte("MARCHAND_CREDIT_ECHOUE\tperso:" + seller.getId() + "\t" + price + " k non credites (achat de perso:" + this.player.getId() + ")");
+                    org.starloco.locos.kernel.JournalMouvements.objet("MARCHAND", "marchand:" + seller.getId(), "perso:" + this.player.getId(), guidRecu, itemStore.getTemplate().getId(), qua, "achat pour " + price + " k");
+                    org.starloco.locos.kernel.JournalMouvements.kamas("MARCHAND", "perso:" + this.player.getId(), "perso:" + seller.getId(), price, "achat de " + qua + " x " + itemStore.getTemplate().getId());
                     DatabaseManager.get(PlayerData.class).update(seller);
                     //send packets
                     SocketManager.GAME_SEND_STATS_PACKET(this.player);
@@ -1805,6 +1827,11 @@ public class GameClient {
 
                 // Client amount is [1,3], our enum is 0-2
                 BigStoreListingLotSize lotSize = BigStoreListingLotSize.fromValue(amount-1);
+                if (lotSize == null || price <= 0) {
+                    org.starloco.locos.kernel.JournalMouvements.rejet(this.player, "achat HDV : lot ou prix invalide", packet);
+                    SocketManager.GAME_SEND_Im_PACKET(this.player, "172");
+                    return;
+                }
                 BigStoreListing entry = bigStore.buyItem(exchangeAction.getCategoryId(), exchangeAction.getTemplateId(), ligneID, lotSize, price, this.player).orElse(null);
 
                 if (entry == null) {
@@ -2026,8 +2053,10 @@ public class GameClient {
                                     return;
                                 if (qua <= 0 || obj.isAttach())
                                     return;
-                                if (price <= 0)
+                                if (price <= 0 || price > org.starloco.locos.kernel.Montants.KAMAS_MAX) { // prix plafonne : prix x quantite ne doit pas deborder
+                                    org.starloco.locos.kernel.JournalMouvements.rejet(this.player, "mise en boutique : prix hors bornes", packet);
                                     return;
+                                }
 
                                 if (qua > obj.getQuantity())
                                     qua = obj.getQuantity();
@@ -2084,13 +2113,10 @@ public class GameClient {
                                 return;
                             if (Collector.getKamas() >= P_Kamas) {//Faille non connu ! :p
                                 long P_Retrait = Collector.getKamas() - P_Kamas;
-                                Collector.setKamas(Collector.getKamas() - P_Kamas);
-                                if (P_Retrait < 0) {
-                                    P_Retrait = 0;
-                                    P_Kamas = Collector.getKamas();
-                                }
+                                if (!this.player.addKamas(P_Kamas)) // credit refuse (plafond) : le percepteur garde ses kamas
+                                    return;
                                 Collector.setKamas(P_Retrait);
-                                this.player.addKamas(P_Kamas);
+                                org.starloco.locos.kernel.JournalMouvements.kamas("PERCEPTEUR", "percepteur:" + Collector.getId(), "perso:" + this.player.getId(), P_Kamas, "retrait");
                                 SocketManager.GAME_SEND_STATS_PACKET(this.player);
                                 SocketManager.GAME_SEND_EsK_PACKET(this.player, "G"
                                         + Collector.getKamas());
@@ -2497,14 +2523,13 @@ public class GameClient {
                             return;
                         }
 
-                        if (amount <= 0 || price <= 0)
+                        // lot : 1, 2 ou 3 (= 1, 10 ou 100 objets). Avant : amount=4 mettait 1000 objets dans un lot null qui cassait l'HDV.
+                        if (amount < 1 || amount > 3 || price <= 0 || price > org.starloco.locos.kernel.Montants.KAMAS_MAX) {
+                            org.starloco.locos.kernel.JournalMouvements.rejet(this.player, "mise en vente HDV : lot ou prix invalide", packet);
                             return;
-                        if (packet.substring(1).split("\\|")[2] == "0"
-                                || packet.substring(2).split("\\|")[2] == "0"
-                                || packet.substring(3).split("\\|")[2] == "0")
-                            return;
+                        }
 
-                        int taxe = (int) (price * (curBigStore.getTaxe() / 100));
+                        long taxe = (long) (price * (curBigStore.getTaxe() / 100.0));
 
                         if (taxe < 0)
                             return;
@@ -2520,35 +2545,47 @@ public class GameClient {
                             return;
                         }
 
-                        GameObject obj = World.world.getGameObject(itmID);//R?cup?re l'item
-                        if (obj == null || obj.isAttach()) return;
-
-                        this.player.addKamas(taxe * -1);//Retire le montant de la taxe au this.playernnage
-                        SocketManager.GAME_SEND_STATS_PACKET(this.player);//Met a jour les kamas du client
+                        GameObject obj = this.player.getItems().get(itmID);//R?cup?re l'item (dans le sac du joueur uniquement)
+                        if (obj == null || obj.isAttach() || obj.getPosition() != Constant.ITEM_POS_NO_EQUIPED) return;
 
                         int qua = (amount == 1 ? 1 : (amount == 2 ? 10 : 100));
 
                         if (qua > obj.getQuantity())//S'il veut mettre plus de cette objet en vente que ce qu'il poss?de
                             return;
-                        int rAmount = (int) (Math.pow(10, amount) / 10);
+                        int rAmount = qua;
                         int newQua = (obj.getQuantity() - rAmount);
+                        GameObject source = obj;
 
                         if (newQua <= 0)//Si c'est plusieurs objets ensemble enleve seulement la quantit? de mise en vente
                         {
                             this.player.removeItem(itmID);//Enl?ve l'item de l'inventaire du this.playernnage
                             SocketManager.GAME_SEND_REMOVE_ITEM_PACKET(this.player, itmID);//Envoie un packet au client pour retirer l'item de son inventaire
                         } else {
+                            GameObject newObj = obj.getClone(rAmount, true);
+                            if (newObj == null) return; // insertion en base ratee : rien n'a bouge
                             obj.setQuantity(obj.getQuantity() - rAmount);
                             SocketManager.GAME_SEND_OBJECT_QUANTITY_PACKET(this.player, obj);
-                            GameObject newObj = obj.getClone(rAmount, true);
                             World.world.addGameObject(newObj);
                             obj = newObj;
                         }
                         // Client amount is 1,2,3, we need 0,1,2
                         BigStoreListing toAdd = new BigStoreListing(price, (byte) (amount-1), this.player.getAccount().getId(), obj);
                         if(!curBigStore.addEntry(toAdd)) {
+                            // vente refusee : l'objet revient dans le sac (avant : il etait perdu)
+                            if (obj == source) {
+                                this.player.addItem(source, true);
+                            } else {
+                                source.setQuantity(source.getQuantity() + rAmount);
+                                SocketManager.GAME_SEND_OBJECT_QUANTITY_PACKET(this.player, source);
+                                World.world.removeGameObject(obj.getGuid());
+                            }
                             return;
                         }
+                        // taxe prelevee seulement une fois la vente enregistree
+                        if (taxe > 0 && !this.player.addKamas(-taxe))
+                            org.starloco.locos.kernel.JournalMouvements.alerte("HDV_TAXE_ECHOUEE\tperso:" + this.player.getId() + "\ttaxe " + taxe + " non prelevee");
+                        SocketManager.GAME_SEND_STATS_PACKET(this.player);//Met a jour les kamas du client
+                        org.starloco.locos.kernel.JournalMouvements.objet("HDV", "perso:" + this.player.getId(), "hdv:" + curBigStore.getHdvId(), obj.getGuid(), obj.getTemplate().getId(), rAmount, "mise en vente " + price + " k, taxe " + taxe);
                         SocketManager.GAME_SEND_EXCHANGE_OTHER_MOVE_OK(this, '+', "", toAdd.parseToEmK()); //Envoie un packet pour ajthiser l'item dans la fenetre de l'HDV du client
                         SocketManager.GAME_SEND_HDVITEM_SELLING(this.player, toAdd.getHdvId());
                         DatabaseManager.get(PlayerData.class).update(this.player);
@@ -2856,11 +2893,21 @@ public class GameClient {
                         String[] split = packet.substring(3).split("\\|");
                         boolean adding = packet.charAt(2) == '+';
                         int guid = Integer.parseInt(split[0]), quantity = Integer.parseInt(split[1]);
+                        // paiement : quantite strictement positive et objet du sac du client (avant : -100000 creait des objets)
+                        if (!org.starloco.locos.kernel.Montants.quantiteValide(quantity) || (adding && !this.player.hasItemGuid(guid))) {
+                            org.starloco.locos.kernel.JournalMouvements.rejet(this.player, "craft securise : paiement en objet invalide", packet);
+                            return;
+                        }
 
                         ((CraftSecure) this.player.getExchangeAction().getValue()).setPayItems(type, adding, guid, quantity);
                         break;
                     case 'G':
-                        ((CraftSecure) this.player.getExchangeAction().getValue()).setPayKamas(type, Integer.parseInt(packet.substring(2)));
+                        long payKamas = Long.parseLong(packet.substring(2));
+                        if (!org.starloco.locos.kernel.Montants.kamasValide(payKamas)) {
+                            org.starloco.locos.kernel.JournalMouvements.rejet(this.player, "craft securise : paiement en kamas invalide", packet);
+                            return;
+                        }
+                        ((CraftSecure) this.player.getExchangeAction().getValue()).setPayKamas(type, payKamas);
                         break;
                 }
             }
@@ -3714,7 +3761,18 @@ public class GameClient {
             String[] infos = packet.substring(2).split("\\|");
             int id = Integer.parseInt(infos[0]), quantity = Integer.parseInt(infos[1]);
 
-            if (!this.player.hasItemGuid(id)) {
+            // vente seulement chez un PNJ marchand, objet du sac (non equipe), quantite positive
+            if (this.player.getExchangeAction() == null || this.player.getExchangeAction().getType() != ExchangeAction.TRADING_WITH_NPC) {
+                SocketManager.GAME_SEND_SELL_ERROR_PACKET(this);
+                return;
+            }
+            if (!this.player.hasItemGuid(id) || !org.starloco.locos.kernel.Montants.quantiteValide(quantity)) {
+                org.starloco.locos.kernel.JournalMouvements.rejet(this.player, "vente PNJ : objet absent ou quantite invalide", packet);
+                SocketManager.GAME_SEND_SELL_ERROR_PACKET(this);
+                return;
+            }
+            GameObject aVendre = this.player.getItems().get(id);
+            if (aVendre == null || aVendre.getPosition() != Constant.ITEM_POS_NO_EQUIPED || aVendre.isAttach()) {
                 SocketManager.GAME_SEND_SELL_ERROR_PACKET(this);
                 return;
             }
@@ -6098,7 +6156,9 @@ public class GameClient {
      * Object Packet *
      */
     private void parseObjectPacket(String packet) {
-        if (packet.charAt(1) == 'U' && (org.starloco.locos.command.AbrakPaquets.utiliser(this.player, packet) || org.starloco.locos.command.AbrakAutopilote.utiliser(this.player, packet))) return;
+        // les paquets/fragments ont leur propre controle de fenetre ; la potion d'autopilote non : pas pendant un echange
+        if (packet.charAt(1) == 'U' && (org.starloco.locos.command.AbrakPaquets.utiliser(this.player, packet)
+                || (this.player.getExchangeAction() == null && org.starloco.locos.command.AbrakAutopilote.utiliser(this.player, packet)))) return;
         if (this.player.getExchangeAction() != null && packet.charAt(1) != 'M')
             return;
         switch (packet.charAt(1)) {
@@ -6141,6 +6201,8 @@ public class GameClient {
             GameObject obj = this.player.getItems().get(guid);
             if (obj == null || !this.player.hasItemGuid(guid) || qua <= 0
                     || this.player.getFight() != null || this.player.isAway()) {
+                if (obj == null || qua <= 0)
+                    org.starloco.locos.kernel.JournalMouvements.rejet(this.player, "destruction : objet absent du sac ou quantite invalide", packet);
                 //SocketManager.GAME_SEND_DELETE_OBJECT_FAILED_PACKET(this);
                 return;
             }
@@ -6148,6 +6210,7 @@ public class GameClient {
                 return;
             if (qua > obj.getQuantity())
                 qua = obj.getQuantity();
+            org.starloco.locos.kernel.JournalMouvements.objet("SUPPRESSION", "perso:" + this.player.getId(), "neant", guid, obj.getTemplate().getId(), qua, "destruction par le joueur");
             int newQua = obj.getQuantity() - qua;
             if (newQua <= 0) {
                 this.player.removeItem(guid);
@@ -6176,8 +6239,11 @@ public class GameClient {
             e.printStackTrace();
         }
         if (guid == -1 || qua <= 0 || !this.player.hasItemGuid(guid)
-                || this.player.getFight() != null || this.player.isAway())
+                || this.player.getFight() != null || this.player.isAway()) {
+            if (qua <= 0 || (guid != -1 && !this.player.hasItemGuid(guid)))
+                org.starloco.locos.kernel.JournalMouvements.rejet(this.player, "jet au sol : objet absent du sac ou quantite invalide", packet);
             return;
+        }
         GameObject obj = this.player.getItems().get(guid);
 
         if(obj.isAttach()) return;
@@ -6229,6 +6295,10 @@ public class GameClient {
             GameObject object = this.player.getItems().get(id);
             if (object == null || player.getExchangeAction() != null)
                 return;
+            if (quantity <= 0) { // une quantite negative faisait grossir le stack (nourrir la monture, diviser un stack)
+                org.starloco.locos.kernel.JournalMouvements.rejet(this.player, "deplacement d'objet : quantite invalide", packet);
+                return;
+            }
             if (this.player.getFight() != null)
                 if (this.player.getFight().getState() > Constant.FIGHT_STATE_ACTIVE)
                     return;
@@ -7132,7 +7202,7 @@ public class GameClient {
             SocketManager.GAME_SEND_Im_PACKET(this.player, "196");
             return;
         }
-        if (MP.getPrice() == 0) {
+        if (MP.getPrice() <= 0) {
             SocketManager.GAME_SEND_Im_PACKET(this.player, "197");
             return;
         }
@@ -7159,8 +7229,11 @@ public class GameClient {
             SocketManager.GAME_SEND_Im_PACKET(this.player, "182");
             return;
         }
-        long NewKamas = this.player.getKamas() - MP.getPrice();
-        this.player.setKamas(NewKamas);
+        if (!this.player.addKamas(-MP.getPrice())) {
+            SocketManager.GAME_SEND_Im_PACKET(this.player, "182");
+            return;
+        }
+        org.starloco.locos.kernel.JournalMouvements.kamas("ENCLOS", "perso:" + this.player.getId(), Seller != null ? "banque:" + Seller.getAccID() : "neant", MP.getPrice(), "achat d'enclos");
         if (Seller != null) {
             long NewSellerBankKamas = Seller.getBankKamas() + MP.getPrice();
             Seller.setBankKamas(NewSellerBankKamas);
@@ -7225,6 +7298,10 @@ public class GameClient {
     private void sellMountPark(String packet) {
         SocketManager.GAME_SEND_R_PACKET(this.player, "v");//Fermeture du panneau
         int price = Integer.parseInt(packet.substring(2));
+        if (!org.starloco.locos.kernel.Montants.kamasValide(price)) { // prix negatif : l'acheteur aurait gagne des kamas
+            org.starloco.locos.kernel.JournalMouvements.rejet(this.player, "vente d'enclos : prix invalide", packet);
+            return;
+        }
         MountPark MP1 = this.player.getCurMap().getMountPark();
         if (!MP1.getEtable().isEmpty() || !MP1.getListOfRaising().isEmpty()) {
             SocketManager.GAME_SEND_MESSAGE(this.player, this.player.getLang().trans("game.gameclient.sellmountpark.mountparkfull"));

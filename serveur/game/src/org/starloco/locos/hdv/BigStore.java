@@ -204,6 +204,7 @@ public class BigStore {
             if(!deleteListing(listing.get())) return false;
 
             GameObject obj = listing.get().getGameObject();
+            org.starloco.locos.kernel.JournalMouvements.objet("HDV", "hdv:" + this.hdvId, "perso:" + player.getId(), obj.getGuid(), obj.getTemplate().getId(), obj.getQuantity(), "retrait de vente");
             if (account.getCurrentPlayer().addObjetSimiler(obj, true, -1)) {
                 World.world.removeGameObject(obj.getGuid());
             } else {
@@ -238,11 +239,18 @@ public class BigStore {
                     }
 
                     Optional<Account> prevOwner = Optional.ofNullable(World.world.ensureAccountLoaded(e.getOwner()));
-                    prevOwner.ifPresent(p -> p.setBankKamas(p.getBankKamas() + price));
+                    prevOwner.ifPresent(p -> {
+                        if (!org.starloco.locos.kernel.Montants.peutRecevoir(p.getBankKamas(), price))
+                            org.starloco.locos.kernel.JournalMouvements.alerte("HDV_CREDIT_PLAFOND\tbanque:" + p.getId() + "\tvente de " + price + " k : banque au plafond");
+                        p.setBankKamas(Math.min(org.starloco.locos.kernel.Montants.KAMAS_MAX, p.getBankKamas() + price));
+                    });
 
                     GameObject obj = e.getGameObject();
-                    newOwner.addItem(obj, true, false);
                     obj.setPosition(Constant.ITEM_POS_NO_EQUIPED);
+                    org.starloco.locos.kernel.JournalMouvements.objet("HDV", "hdv:" + this.hdvId, "perso:" + newOwner.getId(), obj.getGuid(), obj.getTemplate().getId(), obj.getQuantity(), "achat " + price + " k au compte " + e.getOwner());
+                    org.starloco.locos.kernel.JournalMouvements.kamas("HDV", "perso:" + newOwner.getId(), "banque:" + e.getOwner(), price, "achat HDV guid " + obj.getGuid());
+                    if (!newOwner.addItem(obj, true, false))
+                        World.world.removeGameObject(obj.getGuid()); // empile sur un stack existant : l'objet de la vente ne reste pas orphelin
                     obj.getTemplate().newSold(e.getLotSize().amount, price);
 
                     deleteListing(e);

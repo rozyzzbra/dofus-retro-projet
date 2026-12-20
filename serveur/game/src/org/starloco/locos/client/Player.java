@@ -1157,6 +1157,10 @@ public class Player implements Scripted<SPlayer>, Actor {
     }
 
     public void setKamas(long l) {
+        if (!org.starloco.locos.kernel.Montants.kamasValide(l)) { // jamais de solde negatif ni au-dela du plafond
+            org.starloco.locos.kernel.JournalMouvements.alerte("KAMAS_HORS_BORNES\tperso:" + this.getId() + "\tsetKamas(" + l + ") ramene dans [0, " + org.starloco.locos.kernel.Montants.KAMAS_MAX + "]");
+            l = l < 0 ? 0 : org.starloco.locos.kernel.Montants.KAMAS_MAX;
+        }
         this.kamas = l;
     }
 
@@ -2691,10 +2695,17 @@ public class Player implements Scripted<SPlayer>, Actor {
             return;
 
         GameObject object = objects.get(guid);
+        if (object == null || object.getPosition() != Constant.ITEM_POS_NO_EQUIPED)
+            return;
         if (object.getQuantity() < qua)//Si il a moins d'item que ce qu'on veut Del
             qua = object.getQuantity();
 
-        int price = qua * (object.getTemplate().getPrice() / 10);//Calcul du prix de vente (prix d'achat/10)
+        long price = org.starloco.locos.kernel.Montants.prixTotal(object.getTemplate().getPrice() / 10, qua);//Calcul du prix de vente (prix d'achat/10)
+        if (price < 0 || !org.starloco.locos.kernel.Montants.peutRecevoir(kamas, price)) {
+            org.starloco.locos.kernel.JournalMouvements.rejet(this, "vente PNJ : prix hors bornes", "guid " + guid + " x" + qua);
+            SocketManager.GAME_SEND_Im_PACKET(this, "182");
+            return;
+        }
         int newQua = object.getQuantity() - qua;
 
         if (newQua <= 0) {
@@ -2708,6 +2719,8 @@ public class Player implements Scripted<SPlayer>, Actor {
         }
 
         kamas = kamas + price;
+        org.starloco.locos.kernel.JournalMouvements.objet("PNJ", "perso:" + this.getId(), "pnj:vente", guid, object.getTemplate().getId(), qua, "vente au PNJ pour " + price + " k");
+        if (price > 0) org.starloco.locos.kernel.JournalMouvements.kamas("PNJ", "pnj:vente", "perso:" + this.getId(), price, "vente de " + qua + " x " + object.getTemplate().getId());
         SocketManager.GAME_SEND_STATS_PACKET(this);
         SocketManager.GAME_SEND_Ow_PACKET(this);
         SocketManager.GAME_SEND_ESK_PACKEt(this);
@@ -2726,7 +2739,7 @@ public class Player implements Scripted<SPlayer>, Actor {
             obj = objects.get(guid);
         }
 
-        if(obj == null) return;
+        if(obj == null || nombre <= 0) return; // une quantite negative ferait grossir le stack
 
         if (nombre > obj.getQuantity())
             nombre = obj.getQuantity();
@@ -2899,7 +2912,12 @@ public class Player implements Scripted<SPlayer>, Actor {
 
     public boolean addKamas(long l) {
         // Make sure the player has enough
+        if(l == Long.MIN_VALUE) return false;
         if(l < 0 && kamas < -l) return false;
+        if(l > 0 && !org.starloco.locos.kernel.Montants.peutRecevoir(kamas, l)) { // plafond : pas de debordement
+            org.starloco.locos.kernel.JournalMouvements.alerte("KAMAS_PLAFOND\tperso:" + this.getId() + "\tgain de " + l + " refuse (solde " + kamas + ")");
+            return false;
+        }
         kamas += l;
         return true;
     }
@@ -6315,6 +6333,7 @@ public class Player implements Scripted<SPlayer>, Actor {
     }
 
     public boolean consumeCurrency(Currency cur, long qua) {
+        if (qua < 0) return false; // une depense negative serait un gain
         if(cur == Currency.KAMAS) return modKamasDisplay(-qua);
         if(cur == Currency.POINTS) return getAccount().modPoints(-qua);
         if(cur.isItem()) return removeItemByTemplateId(cur.item().getId(), (int)qua, false);

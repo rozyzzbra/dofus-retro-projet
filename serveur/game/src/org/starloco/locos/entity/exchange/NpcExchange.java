@@ -10,6 +10,8 @@ import org.starloco.locos.entity.mount.Mount;
 import org.starloco.locos.entity.npc.NpcTemplate;
 import org.starloco.locos.game.world.World;
 import org.starloco.locos.kernel.Constant;
+import org.starloco.locos.kernel.JournalMouvements;
+import org.starloco.locos.kernel.Montants;
 import org.starloco.locos.object.GameObject;
 import org.starloco.locos.object.ObjectTemplate;
 
@@ -100,17 +102,40 @@ public class NpcExchange {
     }
 
     public synchronized void apply() {
+        // Verification complete AVANT de toucher a quoi que ce soit : le troc a ete calcule sur ces objets et ces kamas,
+        // s'il en manque un seul on refuse (avant : la quantite etait ramenee au stock mais le PNJ donnait quand meme tout).
         long gain = 0;
         for (World.Couple<Integer, Integer> couple : items1) {
             if (couple.second == 0) continue;
-            if (World.world.getGameObject(couple.first).getPosition() != Constant.ITEM_POS_NO_EQUIPED) continue;
-            if (!this.player.hasItemGuid(couple.first)) {
-                couple.second = 0;//On met la quantité a 0 pour éviter les problemes
-                continue;
+            GameObject o = World.world.getGameObject(couple.first);
+            if (couple.second < 0 || o == null || !this.player.hasItemGuid(couple.first)
+                    || o.getPosition() != Constant.ITEM_POS_NO_EQUIPED || couple.second > o.getQuantity()) {
+                refuser("objet " + couple.first + " x" + couple.second + " absent, equipe ou en quantite insuffisante");
+                return;
             }
+            long prix = Montants.prixTotal(prixRachat(o), couple.second);
+            if (prix < 0) { refuser("prix de rachat qui deborde"); return; }
+            gain += prix;
+        }
+        long kamasDonnes = estAcheteur() ? 0 : this.kamas1;
+        long kamasRecus = estAcheteur() ? gain : this.kamas2;
+        if (kamasDonnes < 0 || kamasRecus < 0 || kamasDonnes > this.player.getKamas()
+                || !Montants.peutRecevoir(this.player.getKamas() - kamasDonnes, kamasRecus)) {
+            refuser("kamas invalides (donnes " + kamasDonnes + ", recus " + kamasRecus + ")");
+            return;
+        }
+        // les kamas proposes au PNJ sont debites (avant : jamais retires)
+        if (kamasDonnes > 0) {
+            if (!this.player.addKamas(-kamasDonnes)) { refuser("debit de " + kamasDonnes + " k impossible"); return; }
+            JournalMouvements.kamas("PNJ", "perso:" + this.player.getId(), "pnj:" + this.npc.getId(), kamasDonnes, "troc");
+        }
+
+        gain = 0;
+        for (World.Couple<Integer, Integer> couple : items1) {
+            if (couple.second == 0) continue;
             GameObject obj = World.world.getGameObject(couple.first);
-            if (couple.second > obj.getQuantity()) couple.second = obj.getQuantity();
             gain += prixRachat(obj) * couple.second;
+            JournalMouvements.objet("PNJ", "perso:" + this.player.getId(), "pnj:" + this.npc.getId(), obj.getGuid(), obj.getTemplate().getId(), couple.second, estAcheteur() ? "rachat" : "troc");
             if ((obj.getQuantity() - couple.second) < 1) {
                 this.player.removeItem(couple.first);
                 if (this.auction != null) {
@@ -134,7 +159,10 @@ public class NpcExchange {
             if (World.world.getObjTemplate(couple1.first) == null) continue;
             ObjectTemplate t = World.world.getObjTemplate(couple1.first);
 
+            if (couple1.second < 0) continue;
             GameObject obj1 = t.createNewItem(couple1.second, false);
+            if (obj1 == null) continue;
+            JournalMouvements.objet("PNJ", "pnj:" + this.npc.getId(), "perso:" + this.player.getId(), obj1.getGuid(), t.getId(), couple1.second, "troc");
             if (this.player.addItem(obj1, true, false))
                 World.world.addGameObject(obj1);
 
@@ -150,15 +178,23 @@ public class NpcExchange {
 
             SocketManager.GAME_SEND_Im_PACKET(this.player, "021;" + couple1.second + "~" + couple1.first);
         }
-        long kamas = estAcheteur() ? gain : this.kamas2;
-        if (kamas > 0) {
-            this.player.setKamas(this.player.getKamas() + kamas);
+        long kamas = kamasRecus;
+        if (kamas > 0 && this.player.addKamas(kamas)) {
+            JournalMouvements.kamas("PNJ", "pnj:" + this.npc.getId(), "perso:" + this.player.getId(), kamas, estAcheteur() ? "rachat" : "troc");
             SocketManager.GAME_SEND_STATS_PACKET(this.player);
             if (estAcheteur()) this.player.sendMessage("Vendu pour <b>" + kamas + "</b> kamas.");
         }
         this.player.setExchangeAction(null);
         SocketManager.GAME_SEND_EXCHANGE_VALID(this.player.getGameClient(), 'a');
         ((PlayerData) DatabaseManager.get(PlayerData.class)).update(this.player);
+    }
+
+    /** Validation refusee : rien n'a bouge, le joueur doit revalider. */
+    private void refuser(String raison) {
+        JournalMouvements.rejet(this.player, "echange PNJ " + (this.npc == null ? "?" : this.npc.getId()) + " : " + raison, "");
+        this.ok1 = false;
+        SocketManager.GAME_SEND_EXCHANGE_OK(this.player.getGameClient(), this.ok1, this.player.getId());
+        this.player.sendMessage("Echange refuse : un objet ou des kamas proposes ne sont plus disponibles.");
     }
 
     public synchronized void addItem(int obj, int qua) {
