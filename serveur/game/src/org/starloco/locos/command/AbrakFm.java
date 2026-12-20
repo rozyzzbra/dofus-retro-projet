@@ -6,6 +6,8 @@ import org.starloco.locos.game.action.ExchangeAction;
 import org.starloco.locos.game.world.World;
 import org.starloco.locos.job.JobAction;
 import org.starloco.locos.job.maging.Rune;
+import org.starloco.locos.kernel.JournalMouvements;
+import org.starloco.locos.kernel.Verrous;
 import org.starloco.locos.object.GameObject;
 
 import java.util.ArrayList;
@@ -183,8 +185,25 @@ public final class AbrakFm {
         return quantiteSac(p, templateId) + quantiteBanque(p, templateId);
     }
 
+    /** Objets possiblement engages dans une fenetre (echange, craft securise, PNJ, concasseur) : pas de banque depuis HTTP. */
+    static boolean objetsEngages(Player p) {
+        ExchangeAction<?> ea = p.getExchangeAction();
+        if (ea == null) return false;
+        int t = ea.getType();
+        return t == ExchangeAction.TRADING_WITH_PLAYER || t == ExchangeAction.CRAFTING_SECURE_WITH || t == ExchangeAction.TRADING_WITH_NPC_EXCHANGE
+                || t == ExchangeAction.TRADING_WITH_NPC_PETS || t == ExchangeAction.TRADING_WITH_NPC_PETS_RESURRECTION || t == ExchangeAction.BREAKING_OBJECTS;
+    }
+
+    // Appele par le pool HTTP 8082 : banque et sac du joueur sous son verrou (constat E3), comme la fenetre banque.
     public static String deplacerRunes(Player p, boolean ranger) {
+        try (Verrous.Prise v = Verrous.joueur(p)) {
+            return deplacerRunesSousVerrou(p, ranger);
+        }
+    }
+
+    private static String deplacerRunesSousVerrou(Player p, boolean ranger) {
         if (p.getFight() != null) return "Impossible en combat.";
+        if (objetsEngages(p)) return "Ferme d'abord la fenetre d'echange en cours.";
         int n = 0;
         if (ranger) {
             JobAction ja = atelier(p);   // ne pas ranger une rune posee dans l'atelier
@@ -211,7 +230,14 @@ public final class AbrakFm {
     }
 
     /** banque = false : la fenetre du client ne prend que dans le sac (la banque passe par "Runes en banque"). */
+    // Ordre : classe AbrakFm -> joueur -> JobAction (kernel.Verrous). Le craft repete (TimerWaiter) prend joueur -> JobAction.
     private static synchronized String appliquerRune(Player p, int runeId, boolean banque) {
+        try (Verrous.Prise v = Verrous.joueur(p)) {
+            return appliquerRuneSousVerrou(p, runeId, banque);
+        }
+    }
+
+    private static String appliquerRuneSousVerrou(Player p, int runeId, boolean banque) {
         JobAction ja = atelier(p);
         if (ja == null || objetPose(ja) == null) return "Ouvre un atelier de forgemagie et pose l'objet.";
         if (ja.getJobCraft() != null) return "Fusion deja en cours.";
@@ -356,6 +382,12 @@ public final class AbrakFm {
 
     /** "id:qte;id:qte" : passe ces runes de la banque au sac, au cout d'une ouverture de banque. */
     private static synchronized String transferer(Player p, String demande) {
+        try (Verrous.Prise v = Verrous.joueur(p)) {
+            return transfererSousVerrou(p, demande);
+        }
+    }
+
+    private static String transfererSousVerrou(Player p, String demande) {
         if (p.getFight() != null) return "Impossible en combat.";
         if (atelier(p) == null) return "Ouvre un atelier de forgemagie.";
         Map<Integer, Integer> voulu = new HashMap<>();
@@ -371,6 +403,7 @@ public final class AbrakFm {
         if (voulu.isEmpty()) return "Aucune rune a transferer.";
         int cout = p.getBankCost();
         if (cout > 0 && !p.modKamasDisplay(-cout)) return "Pas assez de kamas.";
+        if (cout > 0) JournalMouvements.kamas("BANQUE", "perso:" + p.getId(), "neant", cout, "cout banque transfert runes FM");
         int n = 0;
         for (Map.Entry<Integer, Integer> e : voulu.entrySet()) {
             int reste = e.getValue();

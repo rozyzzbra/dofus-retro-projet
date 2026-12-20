@@ -99,9 +99,11 @@ public class HouseManager {
         if (player.getKamas() < house.getSale())
             return;
 
-        player.setKamas(player.getKamas() - house.getSale());
+        if (!player.addKamas(-house.getSale())) // debit atomique : refuse si les kamas ont baisse entre-temps
+            return;
 
         long kamas = Trunk.getTrunksByHouse(house).mapToLong(trunk -> {
+          try (org.starloco.locos.kernel.Verrous.Prise verrou = org.starloco.locos.kernel.Verrous.coffre(trunk)) { // un membre de guilde peut etre en train d'y retirer
             if (house.getOwnerId() > 0)
                 trunk.moveTrunkToBank(World.world.ensureAccountLoaded(house.getOwnerId()));//D�placement des items vers la banque
 
@@ -111,12 +113,14 @@ public class HouseManager {
             trunk.setOwnerId(player.getAccID());//ResetOwner
             ((TrunkData) DatabaseManager.get(TrunkData.class)).update(trunk);
             return trunkKamas;
+          }
         }).sum();
 
         //Ajoute des kamas dans la banque du vendeur
         if (house.getOwnerId() > 0) {
             Account seller = World.world.ensureAccountLoaded(house.getOwnerId());
-            seller.setBankKamas(seller.getBankKamas() + house.getSale() + kamas);
+            seller.ajouterBankKamas(house.getSale() + kamas); // credit atomique
+            org.starloco.locos.kernel.JournalMouvements.kamas("MAISON", "perso:" + player.getId(), "banque:" + seller.getId(), house.getSale() + kamas, "vente maison " + house.getId());
 
             if (seller.getCurrentPlayer() != null)//FIXME: change the packet (Im)
                 SocketManager.GAME_SEND_MESSAGE(seller.getCurrentPlayer(), seller.getCurrentPlayer().getLang().trans("game.game.world.housemanager.sell"));

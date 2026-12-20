@@ -238,7 +238,7 @@ public class BigStore {
                     }
 
                     Optional<Account> prevOwner = Optional.ofNullable(World.world.ensureAccountLoaded(e.getOwner()));
-                    prevOwner.ifPresent(p -> p.setBankKamas(p.getBankKamas() + price));
+                    prevOwner.ifPresent(p -> { p.ajouterBankKamas(price); org.starloco.locos.database.DatabaseManager.get(org.starloco.locos.database.data.game.BankData.class).update(p); }); // credit atomique (vendeur en train de retirer)
 
                     GameObject obj = e.getGameObject();
                     newOwner.addItem(obj, true, false);

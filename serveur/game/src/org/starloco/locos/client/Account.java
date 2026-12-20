@@ -46,7 +46,7 @@ public class Account {
     private byte state;
     private String lastVoteIP;
     private long heureVote;
-    private final List<GameObject> bank = new ArrayList<>();
+    private final List<GameObject> bank = new java.util.concurrent.CopyOnWriteArrayList<>(); // parcourue par HTTP 8082 et la sauvegarde pendant les depots
     private final List<Integer> friends = new ArrayList<>();
     private final List<Integer> enemys = new ArrayList<>();
     private final Map<Integer, List<BigStoreListing>> hdvsItems;
@@ -216,9 +216,20 @@ public class Account {
         return this.bankKamas;
     }
 
-    public void setBankKamas(long i) {
+    public synchronized void setBankKamas(long i) {
         this.bankKamas = i;
         DatabaseManager.get(BankData.class).update(this);
+    }
+
+    /**
+     * Ajoute (ou retire si negatif) des kamas en banque, de facon atomique : la banque d'un vendeur est creditee depuis
+     * le thread de l'acheteur (HDV, maison, enclos, encheres) pendant que le vendeur peut deposer ou retirer.
+     * Refuse un solde negatif. Moniteur feuille (ne prend aucun autre verrou ; l'ecriture en base est faite par l'appelant).
+     */
+    public synchronized boolean ajouterBankKamas(long delta) {
+        if (delta < 0 && this.bankKamas < -delta) return false;
+        this.bankKamas += delta;
+        return true;
     }
 
     public GameClient getGameClient() {

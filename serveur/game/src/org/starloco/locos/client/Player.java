@@ -145,7 +145,7 @@ public class Player implements Scripted<SPlayer>, Actor {
     private Party party;
     private int duelId = -1;
     private Map<Integer, SpellEffect> buffs = new HashMap<>();
-    private final Map<Integer, GameObject> objects = new HashMap<>();
+    private final Map<Integer, GameObject> objects = new java.util.concurrent.ConcurrentHashMap<>(); // lu par la sauvegarde, HTTP 8082, TimerWaiter : plus de ConcurrentModificationException
     private Pair<Integer,Integer> _savePos;
     private int _emoteActive = 0;
     private int savestat;
@@ -1156,7 +1156,7 @@ public class Player implements Scripted<SPlayer>, Actor {
         return kamas;
     }
 
-    public void setKamas(long l) {
+    public synchronized void setKamas(long l) { // synchronized : feuille, ne prend aucun autre verrou
         this.kamas = l;
     }
 
@@ -2897,7 +2897,7 @@ public class Player implements Scripted<SPlayer>, Actor {
         return up;
     }
 
-    public boolean addKamas(long l) {
+    public synchronized boolean addKamas(long l) { // synchronized : test + modification atomiques (feuille)
         // Make sure the player has enough
         if(l < 0 && kamas < -l) return false;
         kamas += l;
@@ -3418,11 +3418,13 @@ public class Player implements Scripted<SPlayer>, Actor {
 
                 if (bank >= cost) {
 
-                    this.setBankKamas(bank - cost);
+                    this.getAccount().ajouterBankKamas(-cost); // atomique : un credit HDV concurrent n'est plus ecrase
+                    DatabaseManager.get(BankData.class).update(this.getAccount());
                 } else if (total >= cost) {
 
                     this.setKamas(0);
-                    this.setBankKamas(total - cost);
+                    this.getAccount().ajouterBankKamas(kamas - cost); // = total - cost, sans ecraser un credit concurrent
+                    DatabaseManager.get(BankData.class).update(this.getAccount());
                     SocketManager.GAME_SEND_STATS_PACKET(this);
                     SocketManager.GAME_SEND_Im_PACKET(this, "020;" + kamas);
                 } else {
@@ -3501,7 +3503,15 @@ public class Player implements Scripted<SPlayer>, Actor {
             _spellPts += pts;
     }
 
+    // Banque : sous le verrou du joueur (kernel.Verrous), pris aussi par le chemin HTTP 8082 (AbrakFm) : plus de
+    // retrait simultane fenetre banque + /fm/runes qui duplique (constat E3).
     public void addInBank(int guid, int qua, boolean outside) {
+        try (org.starloco.locos.kernel.Verrous.Prise v = org.starloco.locos.kernel.Verrous.joueur(this)) {
+            addInBankSousVerrou(guid, qua, outside);
+        }
+    }
+
+    private void addInBankSousVerrou(int guid, int qua, boolean outside) {
         if (qua <= 0)
             return;
         GameObject PersoObj = World.world.getGameObject(guid);
@@ -3517,6 +3527,8 @@ public class Player implements Scripted<SPlayer>, Actor {
         Account account = getAccount();
         GameObject BankObj = getSimilarBankItem(PersoObj);
         int newQua = PersoObj.getQuantity() - qua;
+        org.starloco.locos.kernel.JournalMouvements.objet("BANQUE", "perso:" + getId(), "banque:" + getAccID(), guid,
+                PersoObj.getTemplate().getId(), newQua <= 0 ? PersoObj.getQuantity() : qua, "depot");
         if (BankObj == null) // Ajout d'un nouvel objet dans la banque
         {
             if (newQua <= 0) // Ajout de toute la quantit� disponible
@@ -3587,6 +3599,12 @@ public class Player implements Scripted<SPlayer>, Actor {
     }
 
     public void removeFromBank(int guid, int qua) {
+        try (org.starloco.locos.kernel.Verrous.Prise v = org.starloco.locos.kernel.Verrous.joueur(this)) {
+            removeFromBankSousVerrou(guid, qua);
+        }
+    }
+
+    private void removeFromBankSousVerrou(int guid, int qua) {
         if (qua <= 0)
             return;
         GameObject BankObj = World.world.getGameObject(guid);
@@ -3598,6 +3616,8 @@ public class Player implements Scripted<SPlayer>, Actor {
 
         GameObject PersoObj = getSimilarItem(BankObj);
         int newQua = BankObj.getQuantity() - qua;
+        org.starloco.locos.kernel.JournalMouvements.objet("BANQUE", "banque:" + getAccID(), "perso:" + getId(), guid,
+                BankObj.getTemplate().getId(), newQua <= 0 ? BankObj.getQuantity() : qua, "retrait");
 
         if (PersoObj == null)//Si le joueur n'avait aucun item similaire
         {
