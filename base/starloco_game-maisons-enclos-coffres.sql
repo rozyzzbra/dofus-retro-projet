@@ -52,7 +52,7 @@ CREATE TABLE `mountpark_data` (
   `ObjetPlacer` text NOT NULL,
   `durabilite` text NOT NULL,
   PRIMARY KEY (`mapid`) USING BTREE
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci ROW_FORMAT=DYNAMIC;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci ROW_FORMAT=DYNAMIC;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --

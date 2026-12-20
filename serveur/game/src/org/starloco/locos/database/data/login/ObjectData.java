@@ -2,6 +2,7 @@ package org.starloco.locos.database.data.login;
 
 import com.mysql.jdbc.Statement;
 import com.zaxxer.hikari.HikariDataSource;
+import org.starloco.locos.database.ObjetsSales;
 import org.starloco.locos.database.data.FunctionDAO;
 import org.starloco.locos.game.world.World;
 import org.starloco.locos.object.GameObject;
@@ -30,10 +31,13 @@ public class ObjectData extends FunctionDAO<GameObject> {
 
                     if (quantity == 0) continue;
                     GameObject object = World.world.newObjet(id, template, quantity, position, stats, puit);
+                    if (object == null) continue; // modele inconnu
                     if (object.getTemplate() == null)
                         this.delete(object);
-                    else
+                    else {
+                        object.marquerSauveMaintenant();
                         World.world.addGameObject(object);
+                    }
                 }
             });
         } catch (SQLException e) {
@@ -54,6 +58,8 @@ public class ObjectData extends FunctionDAO<GameObject> {
 
                 if (quantity > 0) {
                     GameObject object = World.world.newObjet(result.getInt("id"), template, quantity, position, stats, puit);
+                    if (object == null) return null;
+                    object.marquerSauveMaintenant();
                     World.world.addGameObject(object);
                     return object;
                 }
@@ -85,6 +91,7 @@ public class ObjectData extends FunctionDAO<GameObject> {
                 try (ResultSet generatedKeys = statement.getGeneratedKeys()) {
                     if (generatedKeys.next()) {
                         entity.setId(generatedKeys.getInt(1));
+                        entity.marquerSauveMaintenant();
                     } else {
                         ok = false;
                     }
@@ -99,18 +106,16 @@ public class ObjectData extends FunctionDAO<GameObject> {
         return ok;
     }
 
+    /**
+     * Met la suppression de la ligne en attente : elle sera ecrite DANS LA MEME TRANSACTION que les quantites modifiees
+     * (voir ObjetsSales). Cas de la fusion de piles (audit C1) : la pile source est supprimee et la pile cible grossit ;
+     * avant, la suppression etait immediate et la hausse restait en memoire jusqu'a 20 min (perte en cas d'arret).
+     * Toute ecriture de liste (perso, banque, coffre...) vide d'abord cette file, et la sauvegarde differee la vide
+     * toutes les quelques secondes.
+     */
     @Override
     public void delete(GameObject entity) {
-        PreparedStatement p = null;
-        try {
-            p = getPreparedStatement("DELETE FROM " + getTableName() + " WHERE id = ?;");
-            p.setInt(1, entity.getGuid());
-            execute(p);
-        } catch (SQLException e) {
-            super.sendError(e);
-        } finally {
-            close(p);
-        }
+        ObjetsSales.supprimer(entity);
     }
 
     @Override
@@ -146,6 +151,8 @@ public class ObjectData extends FunctionDAO<GameObject> {
                     if (quantity > 0) {
                         GameObject object = World.world.newObjet(result.getInt("id"), result.getInt("template"), quantity,
                                 result.getInt("position"), result.getString("stats"), result.getInt("puit"));
+                        if (object == null) continue;
+                        object.marquerSauveMaintenant();
                         World.world.addGameObject(object);
                     }
                 }

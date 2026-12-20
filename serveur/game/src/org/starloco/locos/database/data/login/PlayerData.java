@@ -6,6 +6,7 @@ import org.apache.commons.lang.NotImplementedException;
 import org.starloco.locos.client.Account;
 import org.starloco.locos.client.Player;
 import org.starloco.locos.database.DatabaseManager;
+import org.starloco.locos.database.ObjetsSales;
 
 import org.starloco.locos.database.data.FunctionDAO;
 import org.starloco.locos.database.data.game.GuildMemberData;
@@ -13,13 +14,17 @@ import org.starloco.locos.database.data.game.QuestProgressData;
 import org.starloco.locos.game.world.World;
 import org.starloco.locos.kernel.Config;
 import org.starloco.locos.kernel.Constant;
+import org.starloco.locos.kernel.JournalMouvements;
 import org.starloco.locos.kernel.Main;
+import org.starloco.locos.object.GameObject;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Objects;
 
 public class PlayerData extends FunctionDAO<Player> {
@@ -61,7 +66,9 @@ public class PlayerData extends FunctionDAO<Player> {
 
             player.VerifAndChangeItemPlace();
 
-            DatabaseManager.get(QuestProgressData.class).load(player.getId());
+            // Les quetes sont rangees par compte : on passe l'id du COMPTE (avant : id du perso, audit perf F8).
+            if (World.world.getAccount(player.getAccID()) != null)
+                DatabaseManager.get(QuestProgressData.class).load(player.getAccID());
 
             // Find player's guild
             World.world.getGuilds().values().stream().map(g -> g.getMember(id)).findFirst().ifPresent(player::setGuildMember);
@@ -151,60 +158,83 @@ public class PlayerData extends FunctionDAO<Player> {
         }
     }
 
+    private static final String SQL_UPDATE = "UPDATE `world_players` SET `kamas`= ?, `spellboost`= ?, `capital`= ?, `energy`= ?, `level`= ?, `xp`= ?, `size` = ?, `gfx`= ?, `alignement`= ?, `honor`= ?, `deshonor`= ?, `alvl`= ?, `vitalite`= ?, `force`= ?, `sagesse`= ?, `intelligence`= ?, `chance`= ?, `agilite`= ?, `seeFriend`= ?, `seeAlign`= ?, `seeSeller`= ?, `canaux`= ?, `map`= ?, `cell`= ?, `pdvper`= ?, `spells`= ?, `objets`= ?, `storeObjets`= ?, `savepos`= ?, `zaaps`= ?, `jobs`= ?, `mountxpgive`= ?, `mount`= ?, `title`= ?, `wife`= ?, `morphMode`= ?, `allTitle` = ?, `emotes` = ?, `prison` = ?, `parcho` = ?, `timeDeblo` = ?, `noall` = ?, `deadInformation` = ?, `deathCount` = ?, `totalKills` = ? WHERE `id` = ? LIMIT 1";
+    private static final String SQL_UPDATE_OBJETS = "UPDATE `world_players` SET `kamas` = ?, `objets` = ?, `storeObjets` = ? WHERE `id` = ? LIMIT 1";
+
+    /** Valeurs de l'UPDATE complet, calculees AVANT de prendre le verrou d'ecriture (voir ObjetsSales). */
+    private Object[] valeursUpdate(Player entity) {
+        return new Object[]{
+                entity.getKamas(),
+                entity.get_spellPts(),
+                entity.getCapital(),
+                entity.getEnergy(),
+                entity.getLevel(),
+                entity.getExp(),
+                entity.get_size(),
+                entity.getGfxId(),
+                entity.getAlignment(),
+                entity.get_honor(),
+                entity.getDeshonor(),
+                entity.getALvl(),
+                entity.stats.getEffect(Constant.STATS_ADD_VITA),
+                entity.stats.getEffect(Constant.STATS_ADD_FORC),
+                entity.stats.getEffect(Constant.STATS_ADD_SAGE),
+                entity.stats.getEffect(Constant.STATS_ADD_INTE),
+                entity.stats.getEffect(Constant.STATS_ADD_CHAN),
+                entity.stats.getEffect(Constant.STATS_ADD_AGIL),
+                (entity.is_showFriendConnection() ? 1 : 0),
+                (entity.is_showWings() ? 1 : 0),
+                (entity.isShowSeller() ? 1 : 0),
+                entity.get_canaux(),
+                (entity.getCurMap() != null ? entity.getCurMap().getId() : 7411),
+                (entity.getCurCell() != null ? entity.getCurCell().getId() : 311),
+                entity.get_pdvper(),
+                entity.encodeSpellsToDB(),
+                entity.parseObjetsToDB(),
+                entity.parseStoreItemstoBD(),
+                entity.getSavePosition().toString(","),
+                entity.parseZaaps(),
+                entity.parseJobData(),
+                entity.getMountXpGive(),
+                (entity.getMount() != null ? entity.getMount().getId() : -1),
+                (entity.getCurrentTitle()),
+                entity.getWife(),
+                (entity.getMorphMode() ? 1 : 0) + ";" + entity.getMorphId(),
+                entity.getAllTitle(),
+                entity.parseEmoteToDB(),
+                (entity.isInEnnemyFaction ? entity.enteredOnEnnemyFaction : 0),
+                entity.parseStatsParcho(),
+                entity.getTimeTaverne(),
+                entity.noall,
+                entity.getDeathInformation(),
+                entity.getDeathCount(),
+                entity.getTotalKills(),
+                entity.getId()
+        };
+    }
+
+    /**
+     * Sauvegarde complete du perso. Les objets modifies (quantites, positions) sont ecrits dans la MEME transaction
+     * que la ligne du perso et sa liste d'objets (audit 2-consistance C1).
+     */
     @Override
     public void update(Player entity) {
-        PreparedStatement p = null;
+        sauver(entity);
+    }
+
+    /** @return true si la ligne du perso et les objets modifies ont ete ecrits */
+    public boolean sauver(Player entity) {
+        if (entity == null) return false;
+        Object[] valeurs;
         try {
-            p = getPreparedStatement("UPDATE " + getTableName() + " SET `kamas`= ?, `spellboost`= ?, `capital`= ?, `energy`= ?, `level`= ?, `xp`= ?, `size` = ?, `gfx`= ?, `alignement`= ?, `honor`= ?, `deshonor`= ?, `alvl`= ?, `vitalite`= ?, `force`= ?, `sagesse`= ?, `intelligence`= ?, `chance`= ?, `agilite`= ?, `seeFriend`= ?, `seeAlign`= ?, `seeSeller`= ?, `canaux`= ?, `map`= ?, `cell`= ?, `pdvper`= ?, `spells`= ?, `objets`= ?, `storeObjets`= ?, `savepos`= ?, `zaaps`= ?, `jobs`= ?, `mountxpgive`= ?, `mount`= ?, `title`= ?, `wife`= ?, `morphMode`= ?, `allTitle` = ?, `emotes` = ?, `prison` = ?, `parcho` = ?, `timeDeblo` = ?, `noall` = ?, `deadInformation` = ?, `deathCount` = ?, `totalKills` = ? WHERE `id` = ? LIMIT 1");
-            p.setLong(1, entity.getKamas());
-            p.setInt(2, entity.get_spellPts());
-            p.setInt(3, entity.getCapital());
-            p.setInt(4, entity.getEnergy());
-            p.setInt(5, entity.getLevel());
-            p.setLong(6, entity.getExp());
-            p.setInt(7, entity.get_size());
-            p.setInt(8, entity.getGfxId());
-            p.setInt(9, entity.getAlignment());
-            p.setInt(10, entity.get_honor());
-            p.setInt(11, entity.getDeshonor());
-            p.setInt(12, entity.getALvl());
-            p.setInt(13, entity.stats.getEffect(Constant.STATS_ADD_VITA));
-            p.setInt(14, entity.stats.getEffect(Constant.STATS_ADD_FORC));
-            p.setInt(15, entity.stats.getEffect(Constant.STATS_ADD_SAGE));
-            p.setInt(16, entity.stats.getEffect(Constant.STATS_ADD_INTE));
-            p.setInt(17, entity.stats.getEffect(Constant.STATS_ADD_CHAN));
-            p.setInt(18, entity.stats.getEffect(Constant.STATS_ADD_AGIL));
-            p.setInt(19, (entity.is_showFriendConnection() ? 1 : 0));
-            p.setInt(20, (entity.is_showWings() ? 1 : 0));
-            p.setInt(21, (entity.isShowSeller() ? 1 : 0));
-            p.setString(22, entity.get_canaux());
-            if (entity.getCurMap() != null) p.setInt(23, entity.getCurMap().getId());
-            else p.setInt(23, 7411);
-            if (entity.getCurCell() != null) p.setInt(24, entity.getCurCell().getId());
-            else p.setInt(24, 311);
-            p.setInt(25, entity.get_pdvper());
-            p.setString(26, entity.encodeSpellsToDB());
-            p.setString(27, entity.parseObjetsToDB());
-            p.setString(28, entity.parseStoreItemstoBD());
-            p.setString(29, entity.getSavePosition().toString(","));
-            p.setString(30, entity.parseZaaps());
-            p.setString(31, entity.parseJobData());
-            p.setInt(32, entity.getMountXpGive());
-            p.setInt(33, (entity.getMount() != null ? entity.getMount().getId() : -1));
-            p.setByte(34, (entity.getCurrentTitle()));
-            p.setInt(35, entity.getWife());
-            p.setString(36, (entity.getMorphMode() ? 1 : 0) + ";" + entity.getMorphId());
-            p.setString(37, entity.getAllTitle());
-            p.setString(38, entity.parseEmoteToDB());
-            p.setLong(39, (entity.isInEnnemyFaction ? entity.enteredOnEnnemyFaction : 0));
-            p.setString(40, entity.parseStatsParcho());
-            p.setLong(41, entity.getTimeTaverne());
-            p.setBoolean(42, entity.noall);
-            p.setString(43, entity.getDeathInformation());
-            p.setByte(44, entity.getDeathCount());
-            p.setLong(45, entity.getTotalKills());
-            p.setInt(46, entity.getId());
-            execute(p);
+            marquerObjetsModifies(entity);
+            valeurs = valeursUpdate(entity);
+        } catch (RuntimeException e) { // ConcurrentModificationException possible : on reessaiera
+            super.sendError(e);
+            return false;
+        }
+        boolean ok = ecrireAvecObjets(SQL_UPDATE, valeurs, entity);
+        try {
             if (entity.getGuildMember() != null)
                 ((GuildMemberData) DatabaseManager.get(GuildMemberData.class)).update(entity);
             if (entity.getMount() != null)
@@ -212,8 +242,61 @@ public class PlayerData extends FunctionDAO<Player> {
             entity.saveQuestProgress();
         } catch (Exception e) {
             super.sendError(e);
-        } finally {
-            close(p);
+        }
+        return ok;
+    }
+
+    /**
+     * Sauvegarde ciblee apres un deplacement d'objets ou de kamas (banque, coffre, magasin, HDV, echange) :
+     * kamas + listes d'objets du perso + objets modifies, dans une seule transaction.
+     * Bien moins couteux que {@link #update(Player)} (46 colonnes, guilde, monture, quetes) et suffisant pour la coherence.
+     */
+    public boolean updateObjets(Player entity) {
+        if (entity == null) return false;
+        Object[] valeurs;
+        try {
+            valeurs = new Object[]{entity.getKamas(), entity.parseObjetsToDB(), entity.parseStoreItemstoBD(), entity.getId()};
+        } catch (RuntimeException e) {
+            super.sendError(e);
+            return false;
+        }
+        return ecrireAvecObjets(SQL_UPDATE_OBJETS, valeurs, entity);
+    }
+
+    /** Les objets du sac dont la ligne en base est perimee (stats, familier...) sont ajoutes aux objets sales. */
+    private void marquerObjetsModifies(Player entity) {
+        try {
+            for (GameObject o : new ArrayList<>(entity.getItems().values()))
+                if (o != null && o.aChange()) ObjetsSales.marquer(o);
+        } catch (RuntimeException ignore) { // parcours concurrent : la sauvegarde du monde rattrapera
+        }
+    }
+
+    private boolean ecrireAvecObjets(String sql, Object[] valeurs, Player entity) {
+        synchronized (ObjetsSales.VERROU) { // verrou pris AVANT la connexion (voir ObjetsSales)
+            ObjetsSales.Lot ecrits = null;
+            try (Connection c = getConnection()) {
+                c.setAutoCommit(false);
+                try (PreparedStatement p = c.prepareStatement(sql)) {
+                    ecrits = ObjetsSales.ecrire(c);
+                    for (int i = 0; i < valeurs.length; i++)
+                        p.setObject(i + 1, valeurs[i]);
+                    p.executeUpdate();
+                    c.commit();
+                    ObjetsSales.valider(ecrits);
+                    return true;
+                } catch (SQLException | RuntimeException e) {
+                    try { c.rollback(); } catch (SQLException ignore) {}
+                    ObjetsSales.remettre(ecrits);
+                    throw e;
+                } finally {
+                    try { c.setAutoCommit(true); } catch (SQLException ignore) {}
+                }
+            } catch (SQLException | RuntimeException e) {
+                super.sendError(e);
+                JournalMouvements.alerte("Sauvegarde du perso " + entity.getId() + " (" + entity.getName() + ") en echec : " + e.getMessage());
+                return false;
+            }
         }
     }
 
@@ -266,13 +349,15 @@ public class PlayerData extends FunctionDAO<Player> {
                         player.setLastFightForEndFightAction(p.getLastFight());
                     player.VerifAndChangeItemPlace();
 
-                    DatabaseManager.get(QuestProgressData.class).load(id);
                     // Find player's guild
                     World.world.getGuilds().values().stream().map(g -> g.getMember(player.getId())).filter(Objects::nonNull).findFirst().ifPresent(player::setGuildMember);
 
                     World.world.addPlayer(player);
                 }
             });
+            // Une seule lecture des quetes pour tout le compte (avant : une par perso, requetes identiques).
+            if (World.world.getAccount(id) != null)
+                DatabaseManager.get(QuestProgressData.class).load(id);
         } catch (SQLException e) {
             super.sendError(e);
             Main.stop("unknown");

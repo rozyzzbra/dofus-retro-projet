@@ -1525,7 +1525,7 @@ public class Player implements Scripted<SPlayer>, Actor {
                 SocketManager.GAME_SEND_Im_PACKET(this, "03;" + spellID);
             }
             if (save)
-                DatabaseManager.get(PlayerData.class).update(this);
+                org.starloco.locos.database.SauvegardeDifferee.planifier(this);
             return true;
         }
     }
@@ -1540,7 +1540,7 @@ public class Player implements Scripted<SPlayer>, Actor {
         this._sortsPlaces.remove(spell);
         SocketManager.GAME_SEND_SPELL_LIST(this);
         SocketManager.GAME_SEND_STATS_PACKET(this);
-        DatabaseManager.get(PlayerData.class).update(this);
+        org.starloco.locos.database.SauvegardeDifferee.planifier(this);
         return true;
     }
 
@@ -1572,7 +1572,7 @@ public class Player implements Scripted<SPlayer>, Actor {
             SocketManager.GAME_SEND_STATS_PACKET(perso);
         }
         if (save)
-            DatabaseManager.get(PlayerData.class).update(this);
+            org.starloco.locos.database.SauvegardeDifferee.planifier(this);
         return true;
     }
 
@@ -1585,7 +1585,7 @@ public class Player implements Scripted<SPlayer>, Actor {
         if (_spellPts >= AncLevel && World.world.getSort(spellID).getStatsByLevel(AncLevel + 1).getReqLevel() <= this.getLevel()) {
             if (learnSpell(spellID, AncLevel + 1, true, false, false)) {
                 _spellPts -= AncLevel;
-                DatabaseManager.get(PlayerData.class).update(this);
+                org.starloco.locos.database.SauvegardeDifferee.planifier(this);
                 return true;
             } else {
                 return false;
@@ -1605,7 +1605,7 @@ public class Player implements Scripted<SPlayer>, Actor {
             if (getSortStatBySortIfHas(i.getValue().getSpell().getId()) == null)
                 continue;
             if (learnSpell(i.getValue().getSpell().getId(), i.getValue().getLevel() + 1, true, false, false))
-                DatabaseManager.get(PlayerData.class).update(this);
+                org.starloco.locos.database.SauvegardeDifferee.planifier(this);
         }
     }
 
@@ -1619,7 +1619,7 @@ public class Player implements Scripted<SPlayer>, Actor {
 
         if (learnSpell(spellID, 1, true, false, false)) {
             _spellPts += Formulas.spellCost(AncLevel);
-            DatabaseManager.get(PlayerData.class).update(this);
+            org.starloco.locos.database.SauvegardeDifferee.planifier(this);
             return true;
         } else {
             return false;
@@ -1778,7 +1778,7 @@ public class Player implements Scripted<SPlayer>, Actor {
         removeSpellShortcutAtPosition(position);
         _sortsPlaces.remove(spellId);
         if(position <= 30) _sortsPlaces.put(spellId, position);
-        DatabaseManager.get(PlayerData.class).update(this);
+        org.starloco.locos.database.SauvegardeDifferee.planifier(this);
     }
 
     public void removeSpellShortcutAtPosition(int position) {
@@ -2511,7 +2511,7 @@ public class Player implements Scripted<SPlayer>, Actor {
             }
             _capital -= cout;
             SocketManager.GAME_SEND_STATS_PACKET(this);
-            DatabaseManager.get(PlayerData.class).update(this);
+            org.starloco.locos.database.SauvegardeDifferee.planifier(this);
         }
     }
 
@@ -2563,7 +2563,7 @@ public class Player implements Scripted<SPlayer>, Actor {
             }
         }
         SocketManager.GAME_SEND_STATS_PACKET(this);
-        DatabaseManager.get(PlayerData.class).update(this);
+        org.starloco.locos.database.SauvegardeDifferee.planifier(this);
     }
 
     public boolean isMuted() {
@@ -3155,7 +3155,7 @@ public class Player implements Scripted<SPlayer>, Actor {
         if (this.getFight() != null) return;
         this.curMap = World.world.getMap(newMapID);
         this.curCell = World.world.getMap(newMapID).getCase(newCellID);
-        DatabaseManager.get(PlayerData.class).update(this);
+        org.starloco.locos.database.SauvegardeDifferee.planifier(this);
     }
 
     public void teleportLaby(short newMapID, int newCellID) {
@@ -3407,7 +3407,7 @@ public class Player implements Scripted<SPlayer>, Actor {
         }
 
         final int cost = this.getBankCost();
-        DatabaseManager.get(PlayerData.class).update(this);
+        org.starloco.locos.database.SauvegardeDifferee.planifier(this);
         if (cost > 0) {
 
             final long kamas = this.getKamas();
@@ -3573,7 +3573,7 @@ public class Player implements Scripted<SPlayer>, Actor {
             }
         }
         SocketManager.GAME_SEND_Ow_PACKET(this);
-        DatabaseManager.get(PlayerData.class).update(this);
+        DatabaseManager.get(PlayerData.class).updateObjets(this);
         DatabaseManager.get(BankData.class).update(getAccount());
     }
 
@@ -3670,8 +3670,8 @@ public class Player implements Scripted<SPlayer>, Actor {
 
         SocketManager.GAME_SEND_Ow_PACKET(this);
 
-        DatabaseManager.get(PlayerData.class).update(this);
-        DatabaseManager.get(BankData.class).update(getAccount());
+        DatabaseManager.get(BankData.class).update(getAccount()); // retrait : la banque (qui perd l'objet) d'abord
+        DatabaseManager.get(PlayerData.class).updateObjets(this);
     }
 
     /**
@@ -4381,7 +4381,7 @@ public class Player implements Scripted<SPlayer>, Actor {
         if (!_zaaps.contains(mapId)) {
             _zaaps.add(mapId);
             SocketManager.GAME_SEND_Im_PACKET(this, "024");
-            DatabaseManager.get(PlayerData.class).update(this);
+            org.starloco.locos.database.SauvegardeDifferee.planifier(this);
         }
     }
 
@@ -5287,7 +5287,7 @@ public class Player implements Scripted<SPlayer>, Actor {
             }
         }
         SocketManager.GAME_SEND_Ow_PACKET(this);
-        DatabaseManager.get(PlayerData.class).update(this);
+        DatabaseManager.get(PlayerData.class).updateObjets(this);
     }
 
     private GameObject getSimilarStoreItem(GameObject exGameObject) {
@@ -5338,7 +5338,7 @@ public class Player implements Scripted<SPlayer>, Actor {
             }
         }
         SocketManager.GAME_SEND_Ow_PACKET(this);
-        DatabaseManager.get(PlayerData.class).update(this);
+        DatabaseManager.get(PlayerData.class).updateObjets(this);
     }
 
     public void removeStoreItem(int guid) {
@@ -6134,7 +6134,7 @@ public class Player implements Scripted<SPlayer>, Actor {
     }
 
     public void saveQuestProgress() {
-        getAccount().saveQuestProgress();
+        getAccount().saveQuestProgress(this.getId());
     }
 
     public House getInHouse() {

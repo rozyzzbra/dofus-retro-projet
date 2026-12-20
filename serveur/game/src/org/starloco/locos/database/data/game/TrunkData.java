@@ -74,6 +74,8 @@ public class TrunkData extends FunctionDAO<Trunk> {
 
     @Override
     public void update(Trunk t) {
+        // Quantites des objets references ecrites AVANT la liste (audit 2-consistance C1).
+        org.starloco.locos.database.ObjetsSales.vider();
         PreparedStatement p = null;
         try {
             p = getPreparedStatement("UPDATE " + getTableName() + " SET `kamas`=?, `object`=? WHERE `id`=?");

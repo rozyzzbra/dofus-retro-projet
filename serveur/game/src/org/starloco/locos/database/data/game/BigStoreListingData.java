@@ -48,6 +48,8 @@ public class BigStoreListingData extends FunctionDAO<BigStoreListing> {
 
     @Override
     public boolean insert(BigStoreListing entity) {
+        // Quantites des objets references ecrites AVANT la liste (audit 2-consistance C1).
+        org.starloco.locos.database.ObjetsSales.vider();
         PreparedStatement p = null;
         boolean ok = true;
         try {
@@ -102,6 +104,8 @@ public class BigStoreListingData extends FunctionDAO<BigStoreListing> {
 
     @Override
     public void update(BigStoreListing entity) {
+        // Quantites des objets references ecrites AVANT la liste (audit 2-consistance C1).
+        org.starloco.locos.database.ObjetsSales.vider();
         throw new NotImplementedException();
     }
 

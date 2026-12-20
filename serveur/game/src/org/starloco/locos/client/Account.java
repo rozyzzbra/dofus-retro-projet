@@ -579,6 +579,15 @@ public class Account {
         this.questsProgression.values().stream().flatMap(m -> m.values().stream()).forEach(dao::update);
     }
 
+    /** Quetes d'un seul perso (+ quetes de compte) : la sauvegarde d'un perso ne reecrit plus tout le compte. */
+    public void saveQuestProgress(int playerId) {
+        QuestProgressData dao = Objects.requireNonNull(DatabaseManager.get(QuestProgressData.class));
+        for (int id : new int[]{QuestProgress.NO_PLAYER_ID, playerId}) {
+            Map<Integer, QuestProgress> m = this.questsProgression.get(id);
+            if (m != null) new ArrayList<>(m.values()).forEach(dao::update);
+        }
+    }
+
     public SAccount scripted() {
         return this.scriptVal;
     }
