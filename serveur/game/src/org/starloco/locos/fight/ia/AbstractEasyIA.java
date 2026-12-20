@@ -64,7 +64,7 @@ public abstract class AbstractEasyIA extends AbstractIA {
     @Override
     public void apply() {
         if (!this.stop && this.fighter.canPlay() && this.count > 0) {
-            if(!fight.getCurAction().isEmpty()) {
+            if(!fight.getCurAction().isEmpty() && !fight.libererActionBloquee()) {
                 this.addNext(this::apply, 100);
                 return;
             }
@@ -73,7 +73,15 @@ public abstract class AbstractEasyIA extends AbstractIA {
                 time = 1000;
             }
 
-            this.run();
+            try {
+                this.run();
+            } catch (Throwable e) {
+                // Correctif (audit E-4) : une erreur dans une etape ne fige plus le monstre, on passe a l'etape suivante
+                System.err.println("[IA] erreur a l'etape " + this.flag + " de " + this.getClass().getSimpleName() + " pour "
+                        + this.fighter.getPacketsName() + " (" + this.fighter.getId() + ") sur la carte "
+                        + (this.fight.getMap() != null ? this.fight.getMap().getId() : -1) + " : " + e);
+                e.printStackTrace();
+            }
             this.flag++;
             if(!this.fighter.isDead())
                 this.addNext(this::decrementCount, (int) time);
@@ -82,6 +90,9 @@ public abstract class AbstractEasyIA extends AbstractIA {
         } else {
             this.stop = true;
             this.time = 500;
+            // audit F-8 : rien n'etait planifie ; si c'est encore son tour, on le termine au lieu d'attendre le minuteur
+            if (this.fighter.canPlay() && this.fight.getFighterByGameOrder() == this.fighter)
+                this.endTurn();
         }
     }
 

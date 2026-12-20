@@ -1737,22 +1737,25 @@ public class Function {
 
         for (char c : new char[]{'b', 'd', 'f', 'h'}) {
             final List<Integer> cells = new ArrayList<>();
-            int id = PathFinding.getCaseIDFromDirrection(cellStart, c, fight.getMap());
+            // Correctif (audit E-5) : GetCaseIDFromDirection(..., true) renvoie -1 au bord de la carte
+            int id = PathFinding.GetCaseIDFromDirection(cellStart, c, fight.getMap(), true);
             for (int i = 0; i < spell.getMaxPO(); i++) {
-                GameCase cell = fight.getMap().getCase(id);
-
-                if (cell.getFirstFighter() == null && cell.isWalkable(true, true, -1) && id != cellEnd) {
-                    if (PathFinding.casesAreInSameLine(fight.getMap(), id, cellEnd, 'z', spell.getMaxPO())) {
-                        if (spell.hasLDV() && !Formulas.checkLos(fight.getMap(), (short) cell.getId(), (short) cellEnd))
-                            break;
-
-                        cells.add(id);
-                        map.put((short) cells.size(), cells);
+                GameCase cell = id < 0 ? null : fight.getMap().getCase(id);
+                // Hors de la carte, getCase renvoie null (avant : NPE, monstre fige ~32 s). Une case occupee ou
+                // bloquee arrete la recherche dans cette direction (avant, id n'avancait plus et la meme case
+                // etait testee maxPO fois).
+                if (cell == null || cell.getFirstFighter() != null || !cell.isWalkable(true, true, -1) || id == cellEnd)
+                    break;
+                if (PathFinding.casesAreInSameLine(fight.getMap(), id, cellEnd, 'z', spell.getMaxPO())) {
+                    if (spell.hasLDV() && !Formulas.checkLos(fight.getMap(), (short) cell.getId(), (short) cellEnd))
                         break;
-                    } else {
-                        cells.add(id);
-                        id = PathFinding.getCaseIDFromDirrection(cell.getId(), c, fight.getMap());
-                    }
+
+                    cells.add(id);
+                    map.put((short) cells.size(), cells);
+                    break;
+                } else {
+                    cells.add(id);
+                    id = PathFinding.GetCaseIDFromDirection(cell.getId(), c, fight.getMap(), true);
                 }
             }
         }

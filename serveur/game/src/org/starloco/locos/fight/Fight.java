@@ -90,7 +90,8 @@ public class Fight {
     private boolean checkTimer = false;
     private boolean finish = false;
     private boolean collectorProtect = false;
-    private String curAction = "";
+    private volatile String curAction = ""; // audit F-6 : lu par le pool IA, ecrit par TimerWaiter
+    private volatile long curActionDepuis = 0; // heure ou curAction est devenue non vide (garde-fou)
     private MonsterGroup monsterGroup;
     private Collector collector;
     private Prism prism;
@@ -1031,7 +1032,18 @@ public class Fight {
     }
 
     public void setCurAction(String curAction) {
+        this.curActionDepuis = curAction == null || curAction.isEmpty() ? 0 : System.currentTimeMillis();
         this.curAction = curAction;
+    }
+
+    /** Garde-fou (audit C-1) : une action en cours depuis plus de 5 s est consideree comme bloquee et liberee. */
+    public boolean libererActionBloquee() {
+        final long depuis = this.curActionDepuis;
+        if (this.curAction.isEmpty() || depuis == 0 || System.currentTimeMillis() - depuis < 5000)
+            return false;
+        System.err.println("[Fight] action \"" + this.curAction + "\" bloquee depuis " + (System.currentTimeMillis() - depuis) + " ms sur la carte " + (this.getMap() != null ? this.getMap().getId() : -1) + " : liberee");
+        this.setCurAction("");
+        return true;
     }
 
     MonsterGroup getMobGroup() {
@@ -1990,7 +2002,7 @@ public class Fight {
                 return;
             }
 
-            if (!this.getCurAction().equals("")) {
+            if (!this.getCurAction().equals("") && !this.libererActionBloquee()) {
                 TimerWaiter.addNext(() -> this.endTurn(onAction, current), 100);
                 return;
             }
@@ -2709,9 +2721,26 @@ public class Fight {
     }
 
     public synchronized int tryCastSpell(Fighter fighter, SortStats spell, int cell) {
+        // Correctif IA (audit C-1) : une exception pendant le lancer laissait curAction a "casting"
+        // et gelait le combat pour toujours (IA, endTurn et passage de tour attendaient sans fin).
+        try {
+            return this.lancerSort(fighter, spell, cell);
+        } catch (Throwable e) {
+            System.err.println("[Fight] erreur pendant tryCastSpell : sort " + (spell != null ? spell.getSpellID() : -1)
+                    + ", lanceur " + (fighter != null ? fighter.getId() : 0) + ", carte " + (this.getMap() != null ? this.getMap().getId() : -1)
+                    + ", case " + cell);
+            e.printStackTrace();
+            if ("casting".equals(this.getCurAction()))
+                TimerWaiter.addNext(() -> this.setCurAction(""), 200);
+            return 10;
+        }
+    }
+
+    private int lancerSort(Fighter fighter, SortStats spell, int cell) {
         final Fighter current = this.getFighterByGameOrder();
 
-        if (current == null || spell == null || !this.getCurAction().isEmpty() || current.getId() != fighter.getId()) {
+        if (current == null || spell == null || !this.getCurAction().isEmpty() || current.getId() != fighter.getId()
+                || this.getState() != Constant.FIGHT_STATE_ACTIVE) { // audit M-12 : pas de lancer apres la fin du combat
             return 10;
         }
 
@@ -2783,12 +2812,14 @@ public class Fight {
             if (isEc && spell.isEcEndTurn()) {
                 TimerWaiter.addNext(() -> this.setCurAction(""), 500);
 
+                // Correctif IA (audit M-5) : un monstre ou une invocation finit aussi son tour sur un echec
+                // critique "fin de tour" (avant, l'IA prenait le retour 5 pour un simple echec et continuait).
                 if (fighter.getMob() != null || fighter.isInvocation()) {
-                    return 5;
-                } else {
-                    endTurn(false, current);
-                    return 5;
+                    setCurFighterPa(0);
+                    setCurFighterPm(0);
                 }
+                endTurn(false, current);
+                return 5;
             }
         } else if (fighter.getMob() != null || fighter.isInvocation()) {
             TimerWaiter.addNext(() -> this.setCurAction(""), 200); // Abrak : 600 -> 200 ms

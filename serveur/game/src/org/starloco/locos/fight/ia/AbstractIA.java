@@ -57,6 +57,25 @@ public abstract class AbstractIA implements IA {
 
     public void addNext(Runnable runnable, Integer time) {
         int t = time == null ? 0 : Math.max(40, time / 3);   // Abrak : monstres 3x plus rapides
-        executor.schedule(TimerWaiter.catchRunnable(runnable),t,TimeUnit.MILLISECONDS);
+        executor.schedule(() -> this.executerEtape(runnable), t, TimeUnit.MILLISECONDS);
+    }
+
+    /** Correctif (audit E-4) : avant, une exception dans une etape coupait la chaine de taches et le monstre
+     *  restait fige jusqu'au minuteur de tour (~32 s). Maintenant on journalise et on finit son tour. */
+    private void executerEtape(Runnable runnable) {
+        try {
+            runnable.run();
+        } catch (Throwable e) {
+            System.err.println("[IA] erreur pendant le tour de " + (this.fighter != null ? this.fighter.getPacketsName() + " (" + this.fighter.getId() + ")" : "?")
+                    + " sur la carte " + (this.fight != null && this.fight.getMap() != null ? this.fight.getMap().getId() : -1) + " : " + e);
+            e.printStackTrace();
+            this.stop = true;
+            try {
+                if (this.fight != null && this.fight.getFighterByGameOrder() == this.fighter)
+                    this.endTurn();
+            } catch (Throwable e2) {
+                e2.printStackTrace();
+            }
+        }
     }
 }
