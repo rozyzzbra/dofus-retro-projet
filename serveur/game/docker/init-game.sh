@@ -14,4 +14,6 @@ if ! test -f /app/scripts/Data.lua; then
 fi
 
 # Run game server
-exec java -jar game.jar
+# Audit 3 (F9) : tas à 75 % de la mémoire du conteneur, G1, vidage du tas si OutOfMemoryError.
+# Surchargeable par la variable JAVA_OPTS.
+exec java ${JAVA_OPTS:--XX:MaxRAMPercentage=75 -XX:+UseG1GC -XX:MaxGCPauseMillis=50 -XX:+UseStringDeduplication -XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=/app/config} -jar game.jar

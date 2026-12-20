@@ -1,2 +1,2 @@
-java -jar game.jar
+java -Xms1536m -Xmx1536m -XX:+UseG1GC -XX:MaxGCPauseMillis=50 -XX:+UseStringDeduplication -XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=. -Xlog:gc*:file=gc.log:time,uptime:filecount=5,filesize=10m -jar game.jar
 pause
