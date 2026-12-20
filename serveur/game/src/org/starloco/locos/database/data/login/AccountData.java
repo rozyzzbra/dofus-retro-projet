@@ -156,8 +156,8 @@ public class AccountData extends FunctionDAO<Account> {
 
     public int loadPointsWithoutUsersDb(String user) {
         try {
-            return getData("SELECT * FROM " + getTableName() + " WHERE `account` LIKE '" + user + "'", result ->
-                    result.next() ? result.getInt("points") : 0);
+            return getDataParam("SELECT * FROM " + getTableName() + " WHERE `account` = ?", result ->
+                    result.next() ? result.getInt("points") : 0, user);
         } catch (SQLException e) {
             super.sendError(e);
         }

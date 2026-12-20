@@ -70,6 +70,39 @@ public abstract class AbstractDAO<T> implements DAO<T> {
         }
     }
 
+    /** Securite : requete parametree (?) ; les valeurs ne sont jamais concatenees dans le SQL. */
+    protected Result getDataParam(String query, Object... params) {
+        synchronized (locker) {
+            Connection connection = null;
+            PreparedStatement statement = null;
+            try {
+                connection = dataSource.getConnection();
+                statement = connection.prepareStatement(query);
+                for (int i = 0; i < params.length; i++) statement.setObject(i + 1, params[i]);
+                return new Result(connection, statement, statement.executeQuery());
+            } catch (SQLException e) {
+                logger.error("Can't execute SQL Request :" + query, e);
+                close(statement);
+                close(connection);
+            }
+            return null;
+        }
+    }
+
+    /** Securite : mise a jour parametree (?). */
+    protected boolean executeParam(String query, Object... params) {
+        synchronized (locker) {
+            try (Connection connection = dataSource.getConnection(); PreparedStatement statement = connection.prepareStatement(query)) {
+                for (int i = 0; i < params.length; i++) statement.setObject(i + 1, params[i]);
+                statement.execute();
+                return true;
+            } catch (SQLException e) {
+                logger.error("Can't execute SQL Request :" + query, e);
+            }
+            return false;
+        }
+    }
+
     protected PreparedStatement getPreparedStatement(String query) {
         try {
             Connection connection = dataSource.getConnection();

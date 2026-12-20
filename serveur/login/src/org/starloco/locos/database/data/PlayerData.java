@@ -23,8 +23,7 @@ public class PlayerData extends AbstractDAO<Player> {
         try {
             if (obj instanceof Account) {
                 Account account = (Account) obj;
-                Result result = getData("SELECT * FROM `world_players` WHERE account = "
-                        + account.getUUID());
+                Result result = getDataParam("SELECT * FROM `world_players` WHERE account = ?;", account.getUUID());
                 ResultSet resultSet = result.resultSet;
                 while (resultSet.next()) {
                     account.addPlayer(new Player(resultSet.getInt("id"), resultSet.getInt("server"), resultSet.getInt("groupe")));
@@ -46,8 +45,7 @@ public class PlayerData extends AbstractDAO<Player> {
     public int isLogged(Account account) {
         int logged = 0;
         try {
-            Result result = getData("SELECT * FROM `world_players` WHERE account = "
-                    + account.getUUID());
+            Result result = getDataParam("SELECT * FROM `world_players` WHERE account = ?;", account.getUUID());
             ResultSet resultSet = result.resultSet;
             while (resultSet.next()) {
                 if (resultSet.getInt("logged") == 1)
@@ -63,10 +61,7 @@ public class PlayerData extends AbstractDAO<Player> {
 
     public void setState(Account account) {
         try {
-            String baseQuery = "UPDATE `world_players` SET logged = '" + 0
-                    + "' WHERE account = '" + account.getUUID() + "';";
-            PreparedStatement statement = getPreparedStatement(baseQuery);
-            execute(statement);
+            executeParam("UPDATE `world_players` SET logged = 0 WHERE account = ?;", account.getUUID());
             logger.info("New state for account {}", account.getUUID());
         } catch (Exception e) {
             logger.error("Can't change state for account {}", account.getUUID(), e);

@@ -24,15 +24,11 @@ public class AccountData extends AbstractDAO<Account> {
     public Account load(Object id) {
         Account account = null;
         try {
-            String query = "SELECT * FROM `world_accounts` WHERE guid = " + id;
-            Result result = super.getData(query);
+            Result result = super.getDataParam("SELECT * FROM `world_accounts` WHERE guid = ?;", Integer.parseInt(String.valueOf(id)));
             account = loadFromResultSet(result.resultSet);
             close(result);
-            if (account != null) {
-                query = "UPDATE `accounts` SET reload_needed = 0 WHERE guid = "
-                        + id;
-                super.execute(query);
-            }
+            if (account != null)
+                super.executeParam("UPDATE `accounts` SET reload_needed = 0 WHERE guid = ?;", account.getUUID());
             logger.debug("Account with id {} successfully loaded", id);
         } catch (Exception e) {
             logger.error("Can't load account with guid" + id, e);
@@ -43,8 +39,7 @@ public class AccountData extends AbstractDAO<Account> {
     public Account load(String name) {
         Account account = null;
         try {
-            String query = "SELECT * FROM `world_accounts` WHERE account LIKE '" + name + "';";
-            Result result = super.getData(query);
+            Result result = super.getDataParam("SELECT * FROM `world_accounts` WHERE account = ?;", name);
             account = loadFromResultSet(result.resultSet);
             close(result);
             if (account != null) {
@@ -61,31 +56,24 @@ public class AccountData extends AbstractDAO<Account> {
     @Override
     public boolean update(Account obj) {
         try {
-            String baseQuery = "UPDATE `world_accounts` SET account = '"
-                    + obj.getName() + "', banned = '"
-                    + (obj.isBanned() ? 1 : 0) + "', bannedTime = '"
-                    + obj.getBannedTime() + "', pass = '" + obj.getPass() + "',"
-                    + " pseudo = '" + obj.getPseudo() + "', question = '"
-                    + obj.getQuestion() + "'," + " logged = '" + obj.getState()
-                    + "'," + " subscribe = '" + obj.getSubscribe() + "'"
-                    + " WHERE guid = '" + obj.getUUID() + "';";
-
-            PreparedStatement statement = getPreparedStatement(baseQuery);
-            execute(statement);
-
-            return true;
+            // securite : requete parametree ; le mot de passe n'est plus reecrit ici (voir updatePass)
+            return executeParam("UPDATE `world_accounts` SET account = ?, banned = ?, bannedTime = ?, pseudo = ?, question = ?, logged = ?, subscribe = ? WHERE guid = ?;",
+                    obj.getName(), obj.isBanned() ? 1 : 0, obj.getBannedTime(), obj.getPseudo(), obj.getQuestion(), (int) obj.getState(), obj.getSubscribe(), obj.getUUID());
         } catch (Exception e) {
             logger.error("SQL ERROR, trying rollback", e);
         }
         return false;
     }
 
+    /** Securite : nouveau hachage du mot de passe (migration vers PBKDF2 a la connexion). */
+    public boolean updatePass(int guid, String hash) {
+        return executeParam("UPDATE `world_accounts` SET pass = ? WHERE guid = ?;", hash, guid);
+    }
+
     public String exist(String nickname) {
         String name = null;
         try {
-            String query = "SELECT * FROM `world_accounts` WHERE pseudo = '" + nickname
-                    + "';";
-            Result result = super.getData(query);
+            Result result = super.getDataParam("SELECT * FROM `world_accounts` WHERE pseudo = ?;", nickname);
             if (result.resultSet.next())
                 name = result.resultSet.getString("account");
             close(result);
@@ -98,15 +86,8 @@ public class AccountData extends AbstractDAO<Account> {
 
     public void resetLogged(int guid, int server) {
         try {
-            String baseQuery = "UPDATE `world_accounts` SET  logged = '0' WHERE guid = '"
-                    + guid + "';";
-            PreparedStatement statement = getPreparedStatement(baseQuery);
-            execute(statement);
-
-            baseQuery = "UPDATE players SET logged = '0' WHERE server = '"
-                    + server + "' AND account = '" + guid + "';";
-            statement = getPreparedStatement(baseQuery);
-            execute(statement);
+            executeParam("UPDATE `world_accounts` SET logged = 0 WHERE guid = ?;", guid);
+            executeParam("UPDATE players SET logged = 0 WHERE server = ? AND account = ?;", server, guid);
 
         } catch (Exception e) {
             logger.error("SQL ERROR, trying rollback", e);
@@ -116,8 +97,8 @@ public class AccountData extends AbstractDAO<Account> {
     public boolean isBanned(String ip) {
         boolean banned = false;
         try {
-            String query = "SELECT * FROM `administration_ban_ip` WHERE 'ip' LIKE '" + ip + "';";
-            Result result = super.getData(query);
+            // securite : `ip` (colonne) et non 'ip' (chaine) : le ban d'IP ne marchait jamais
+            Result result = super.getDataParam("SELECT * FROM `administration_ban_ip` WHERE `ip` = ?;", ip);
             ResultSet resultSet = result.resultSet;
 
             if (resultSet.next())
