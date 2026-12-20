@@ -22,7 +22,7 @@ services:
     networks:
       - starloco
     environment:
-      MYSQL_ROOT_PASSWORD: CYoEw5SaBv1kIk
+      MYSQL_ROOT_PASSWORD: CHANGER_MOI
     ports:
       - '127.0.0.1:3306:3306'
     volumes:

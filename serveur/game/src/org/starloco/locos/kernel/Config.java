@@ -27,6 +27,10 @@ public class Config {
     public static short rateXp, rateDrop, rateHonor, rateJob, rateKamas, rateFm;
     public static double rateProspectThreshold;
 
+    // securite (options facultatives du fichier de config, valeurs par defaut si absentes)
+    public static boolean ticketIp = true;        // securite.ticket.ip : le ticket de connexion doit venir de l'IP vue par le login
+    public static String apiIp = "127.0.0.1";     // securite.api.ip : adresse d'ecoute de l'API HTTP 8082 (IP Tailscale pour les amis)
+
     public static void verify(String name) {
         if(new File(name).exists()) load(name);
         else create(name);
@@ -113,6 +117,11 @@ public class Config {
             return;
         }
 
+        // securite : options facultatives, puis refus des cles d'echange par defaut
+        Config.ticketIp = !"false".equalsIgnoreCase(properties.getProperty("securite.ticket.ip", "true").trim());
+        Config.apiIp = properties.getProperty("securite.api.ip", "127.0.0.1").trim();
+        verifierCleEchange(Config.exchangeKey);
+
         Main.logger.info(" > Config : config loaded with success !");
     }
 
@@ -148,7 +157,7 @@ public class Config {
                 .append("#System\n")
                 .append(Params.EXCHANGE_IP).append(" 127.0.0.1\n")
                 .append(Params.EXCHANGE_PORT).append(" 666\n")
-                .append(Params.EXCHANGE_KEY).append(" ChangeMeYn2kjibddFAWtnPJ2AFlL8WXmohJMCvigQggaEypa5E=\n")
+                .append(Params.EXCHANGE_KEY).append(" ").append(cleAleatoire()).append("\n") // securite : la meme cle doit aller dans login.config.properties
                 .append(Params.ENCRYPTION).append(" false\n")
                 .append(Params.DEBUG).append(" true\n")
                 .append(Params.LOGS).append(" true\n")
@@ -283,5 +292,30 @@ public class Config {
         public String toString(){
             return params;
         }
+    }
+
+    /** Securite : refuse de demarrer avec une cle d'echange vide ou connue (publiee dans StarLoco ou laissee a CHANGER_MOI). */
+    static void verifierCleEchange(String cle) {
+        String c = cle == null ? "" : cle.trim();
+        if (c.isEmpty() || c.startsWith("ChangeMe") || c.toUpperCase().startsWith("CHANGER_MOI")) {
+            System.err.println(" > Config : system.server.exchange.key vaut une valeur par defaut connue (ou est vide).");
+            System.err.println("   Genere une cle aleatoire (32 octets en base64, la meme pour le login et le jeu), par exemple :");
+            System.err.println("   openssl rand -base64 32   ou   PowerShell : [Convert]::ToBase64String((1..32|%{Get-Random -Max 256}))");
+            System.err.println("   Arret du serveur.");
+            System.exit(1);
+        }
+        try {
+            if (java.util.Base64.getDecoder().decode(c).length < 32)
+                System.err.println(" > Config : attention, la cle d'echange fait moins de 32 octets (base64) : les jetons de changement de perso ne marcheront pas.");
+        } catch (IllegalArgumentException e) {
+            System.err.println(" > Config : attention, la cle d'echange n'est pas en base64 : les jetons de changement de perso ne marcheront pas.");
+        }
+    }
+
+    /** Cle aleatoire pour un fichier de config genere automatiquement. */
+    static String cleAleatoire() {
+        byte[] b = new byte[32];
+        new java.security.SecureRandom().nextBytes(b);
+        return java.util.Base64.getEncoder().encodeToString(b);
     }
 }

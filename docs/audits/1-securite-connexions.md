@@ -96,3 +96,58 @@ Dans la configuration actuelle (pare-feu Windows limité à `100.64.0.0/10`, don
 - **Scripts Lua** (`serveur/game/scripts/`) : non audités. Ils sont exécutés côté serveur et ne sont pas fournis par le client.
 - **Comportement exact du `HttpServer` du JDK 21** face au slowloris (M5) : déduit de son implémentation connue, pas testé.
 - Aucun test dynamique (serveur non lancé) : tous les constats viennent de la lecture du code.
+
+---
+
+## Corrections appliquées (branche `correctifs/securite`, 20/12/2026)
+
+Vérification : `outils/compile-check.sh` → `GAME javac exit: 0`, `LOGIN javac exit: 0` ; `python3 -m py_compile` OK sur les scripts modifiés. Aucun test dynamique (pas de base de données) : chaque changement a été relu.
+
+| Constat | Ce qui a été fait | Commit |
+|---|---|---|
+| C1 injection SQL `AA` | `exist()` en `PreparedStatement` (`name = ?`), appelé **après** la validation du nom ; `addCharacter` refusé sans compte. Garde en tête de `GameClient.parsePacket` : avant le ticket, seuls `AT`, `AV`, `Ak`, `Ai` sont traités. Nouvelles aides `FunctionDAO.getDataParam` (jeu), `AbstractDAO.getDataParam` / `executeParam` (login). | `20b99443`, `9a640158` |
+| M8 injection `gK` | `GuildMemberData.isPersoInGuild(String)` paramétrée. Aussi : `abrakCompteDuPerso`, `abrakPersosDeIp`, `loadPointsWithoutUsersDb` (jeu) et toutes les requêtes du login (`AccountData`, `PlayerData`). Les concaténations restantes ne portent que sur des entiers ou des données internes. | `20b99443` |
+| C2 ticket = id du compte | Ticket `SecureRandom` de 128 bits (32 caractères hexadécimaux, accepté tel quel par le client 1.50 : `AYK ip:port;ticket` puis `AT<ticket>`). Le login envoie `WA<id>|<ticket>|<ip du client>`. Le jeu le garde 60 s, vérifie l'IP (option `securite.ticket.ip`) et le supprime au premier usage. Un seul ticket par compte et par connexion. | `9a640158` |
+| E1 « même IP = autorisation » | Nouvelle classe `AbrakLiens` (fichier `serveur/game/abrak-heros-liens.txt`, lignes `maitre:heros`). `.connecter`, `.groupe`, `.rappel`, Mes héros (liste, actions, coffre, options), touche W et le suivi du maître (`Party.haveSameIp`) exigent **même IP ET lien**. Liens créés par le propriétaire du héros (`.autoriser NomDuMaître` tapé dans une vraie fenêtre, `.interdire`, `.liens`) ou par le launcher local, qui connaît le mot de passe du héros. | `fbdf7370` |
+| E2 mots de passe dans les logs | Le login ne journalise plus `HC`, le paquet du mot de passe, le JWS ni `AYK`. Clé `HC` en `SecureRandom` (F1). | `f7ce33c6` |
+| E3 hachage faible | PBKDF2WithHmacSHA256 (JDK), 310 000 itérations, sel de 16 octets, format `pbkdf2_sha256$it$sel$hash` (la colonne `pass` est un `TEXT` : pas de migration SQL). L'ancien SHA-512(MD5) reste accepté et est **remplacé à la première connexion réussie**. `inscription.py` et `Creer-compte.ps1` écrivent directement le nouveau format, 8 caractères minimum. Comptes `test`/`test2`/`test3` supprimés de `serveur/login/login.sql` et `serveur/game/db-init/02-login.sql`. | `f7ce33c6`, `cf48c4ee`, `642aa71d` |
+| E4 brute force | `AntiBruteForce` : 5 échecs par compte ou 20 par IP → 15 min de blocage. Un nom inconnu suit le même parcours qu'un mauvais mot de passe (calcul PBKDF2 factice). `/fm/compte` réservé au launcher local. | `f7ce33c6`, `fbdf7370` |
+| E5 secrets par défaut | Fichiers Docker et `compose-test.yml` : `CHANGER_MOI`. Login et jeu **refusent de démarrer** si `system.server.exchange.key` est vide, `ChangeMe…` ou `CHANGER_MOI…` ; une config générée automatiquement reçoit une clé aléatoire. | `642aa71d`, `f7ce33c6` |
+| E6 ban d'IP | `` WHERE `ip` = ? `` (au lieu de `'ip' LIKE`). Côté jeu, le ticket lié à l'IP vue par le login empêche de contourner ce contrôle. | `20b99443` |
+| M1 API 8082 | Écoute `securite.api.ip` (défaut `127.0.0.1`, plusieurs adresses possibles), `Host` vérifié (IP, `localhost`, `*.ts.net`), CORS limité à la page de la même machine, **jeton de session** obligatoire (le ticket de connexion, connu seulement du client ; `.jeton` donne le lien pour `heros.html`/`fm.html`), actions en POST, en-tête `X-Jeton-Local` pour le launcher. Client `HerosWindow.as`, `heros.html`, `fm.html`, `launcher150.py`, `connexion_auto.py` adaptés. | `fbdf7370` |
+| M2 launcher 8084 | `/connexion` et `/creer` en POST avec `X-Launcher`, `Host` = `127.0.0.1:8084`/`localhost:8084`, `Origin` http étranger refusé. Client `AutoConnect.as` et onglet Création adaptés. | `cf48c4ee` |
+| M3 inactivité / connexions | Login : `READER_IDLE` (60 s, option `securite.inactivite.secondes`) qui ferme vraiment (10 min une fois authentifié), 10 connexions simultanées par IP (`securite.connexions.parIp`), lignes de 1 Ko max. Jeu : connexion fermée si pas de ticket après 30 s, plafond `max(32, 2 × limitByIp)` connexions par IP. | `f7ce33c6`, `56faf916`, `5ee59c1f` |
+| M4 anti-flood | Ban de 10 min au lieu de permanent, table purgée au-delà de 10 000 IP, IPv6 gardée entière ; jeu : 200 paquets/s max par connexion. | `f7ce33c6`, `56faf916` |
+| M5 8082 lent | `sun.net.httpserver.maxReqTime/maxRspTime` = 10 s, 8 threads, message d'erreur générique (détail dans le journal). | `fbdf7370` |
+| M6 expulsion avant mot de passe | L'ancienne session de login n'est remplacée qu'après le bon mot de passe (ou JWS) ; `clients` en `ConcurrentHashMap`, `kick()` ne retire que sa propre entrée. | `f7ce33c6` |
+| M7 inscription 8080 (partiel) | 8 caractères, noms réservés (`compte`, `compte2`, `compte3`, `admin`…), 3 comptes par heure et par IP. | `cf48c4ee` |
+| F3 échange | `break` après `SKR` : un serveur à la mauvaise clé n'est plus enregistré. | `f7ce33c6` |
+| F4 `AUTHORIZED` | Une IP autorisée ne dispense plus du mot de passe (accès en maintenance seulement) ; condition de `LISTAUTHORIZED` corrigée. | `f7ce33c6` |
+| F6 `BA` pré-auth | `authorisedCommand` ignoré sans perso. | `9a640158` |
+| F7 trame multiple | `continue` au lieu de `return` dans `GameHandler`. | `56faf916` |
+| F9 NPE `sessionClosed` | Test du compte, et plus d'écriture en base pour une session non authentifiée. | `f7ce33c6` |
+
+### À faire par l'utilisateur
+
+- **Recompiler** `login.jar` et `game.jar`, et **le client** (`HerosWindow.as`, `AutoConnect.as`) : l'ancien client ne peut plus utiliser la fenêtre Mes héros ni l'auto-connexion du launcher.
+- **Clé d'échange** : mettre une vraie clé aléatoire (32 octets en base64, la même dans `login.config.properties` et `game.config.properties`), sinon les serveurs refusent de démarrer.
+- **Mode héros** : chaque compte héros doit autoriser son maître une fois (`.autoriser NomDuMaître` sur le héros), ou être lancé par le launcher 1.50 (lien automatique). `.liens` / `.interdire` pour vérifier ou retirer.
+- **Amis via Tailscale** : `securite.api.ip 127.0.0.1,<IP Tailscale du serveur>` dans `game.config.properties` pour la fenêtre Mes héros à distance.
+- **Pages web** `heros.html` / `fm.html` : taper `.jeton` en jeu et ouvrir le lien donné (`…#jeton=…`).
+- Purger les anciens `logs/login.log` (ils contiennent les mots de passe chiffrés de façon réversible).
+- Aucune migration SQL n'est nécessaire (les mots de passe migrent à la connexion). Pour une base déjà importée avec les comptes test : `DELETE FROM world_accounts WHERE account IN ('test','test2','test3');`.
+
+## Non corrigé
+
+| Constat | Raison |
+|---|---|
+| Coffre des héros partagé par IP (`AbrakCoffreHeros.idPour`) | Changer la clé du coffre déplacerait les objets existants et touche la logique des coffres (autre agent). Avec les liens, un inconnu de même IP ne peut plus vider les persos d'un autre, mais il partage toujours le **coffre** de cette IP. |
+| Drops/kamas vers le maître « même IP » (`Fight.abrakMaster`) | Dans `fight/`, hors périmètre. Le groupe et le statut de maître exigent maintenant un lien, ce qui limite le cas. |
+| Ticket visible dans `RecvPacket` (`AT<ticket>`) du journal de jeu | Zone des journaux de paquets traitée par l'agent performances ; à masquer lors de la fusion (le ticket sert aussi de jeton 8082 tant que la session dure). |
+| Séparer la clé JWS de la clé d'échange | Une dérivation resterait calculable par qui connaît la clé d'échange ; le refus des clés par défaut couvre le risque réel. |
+| M7 port 80 (`http.server --directory web` avec listing) | Le client et les pages ont besoin de plusieurs dossiers de `web/` : il faut un petit serveur dédié, pas une correction simple. |
+| F2 clé de chiffrement de jeu fixe | `encryption` est désactivé ; le client devrait suivre une clé par session (non testable ici). |
+| F5 réponse secrète `oui` | Demande un changement de l'inscription et du client (saisie d'une vraie réponse). |
+| F8 bibliothèques anciennes | Mise à jour de MINA, logback, connecteur MySQL : à faire avec des tests du serveur lancé. |
+| Launcher « version ami » (`Jouer.exe`) | Il ne peut pas lire le jeton local du serveur : son groupement automatique échoue ; l'ami groupe depuis la fenêtre Mes héros du jeu. |
+| `web/*.php` (site StarLoco) | Utilise encore SHA-512(MD5) : un compte migré ne peut plus s'y connecter. Site non servi par PHP dans cette installation. |

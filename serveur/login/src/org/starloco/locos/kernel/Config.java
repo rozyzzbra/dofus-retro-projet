@@ -25,6 +25,15 @@ public class Config {
     public static int loginPort, exchangePort;
     public static String exchangeKey;
 
+    // securite (options facultatives du fichier de config)
+    public static int maxConnexionsParIp = 10;   // securite.connexions.parIp : connexions simultanees au login par IP
+    public static int delaiInactivite = 60;      // securite.inactivite.secondes : coupe une connexion de login muette
+
+    private static int entier(Properties p, String cle, int defaut) {
+        try { return Integer.parseInt(p.getProperty(cle, String.valueOf(defaut)).trim()); }
+        catch (Exception e) { return defaut; }
+    }
+
     public static void verify(String name) {
         if(new File(name).exists()) load(name);
         else create(name);
@@ -72,6 +81,11 @@ public class Config {
             return;
         }
 
+        // securite : options facultatives, puis refus des cles d'echange par defaut
+        Config.maxConnexionsParIp = entier(properties, "securite.connexions.parIp", 10);
+        Config.delaiInactivite = entier(properties, "securite.inactivite.secondes", 60);
+        verifierCleEchange(Config.exchangeKey);
+
         Console.instance.write(" > Config : config loaded with success !");
     }
 
@@ -106,7 +120,7 @@ public class Config {
             .append("#System\n")
             .append(Params.EXCHANGE_IP).append(" 127.0.0.1\n")
             .append(Params.EXCHANGE_PORT).append(" 666\n")
-            .append(Params.EXCHANGE_KEY).append(" ChangeMeYn2kjibddFAWtnPJ2AFlL8WXmohJMCvigQggaEypa5E\n")
+            .append(Params.EXCHANGE_KEY).append(" ").append(cleAleatoire()).append("\n") // securite : la meme cle doit aller dans game.config.properties
             .append("\n")
             .append("#Login server\n")
             .append(Params.PORT).append(" 450\n")
@@ -165,5 +179,30 @@ public class Config {
         public String toString(){
             return params;
         }
+    }
+
+    /** Securite : refuse de demarrer avec une cle d'echange vide ou connue (publiee dans StarLoco ou laissee a CHANGER_MOI). */
+    static void verifierCleEchange(String cle) {
+        String c = cle == null ? "" : cle.trim();
+        if (c.isEmpty() || c.startsWith("ChangeMe") || c.toUpperCase().startsWith("CHANGER_MOI")) {
+            System.err.println(" > Config : system.server.exchange.key vaut une valeur par defaut connue (ou est vide).");
+            System.err.println("   Genere une cle aleatoire (32 octets en base64, la meme pour le login et le jeu), par exemple :");
+            System.err.println("   openssl rand -base64 32   ou   PowerShell : [Convert]::ToBase64String((1..32|%{Get-Random -Max 256}))");
+            System.err.println("   Arret du serveur.");
+            System.exit(1);
+        }
+        try {
+            if (java.util.Base64.getDecoder().decode(c).length < 32)
+                System.err.println(" > Config : attention, la cle d'echange fait moins de 32 octets (base64) : les jetons de changement de perso ne marcheront pas.");
+        } catch (IllegalArgumentException e) {
+            System.err.println(" > Config : attention, la cle d'echange n'est pas en base64 : les jetons de changement de perso ne marcheront pas.");
+        }
+    }
+
+    /** Cle aleatoire pour un fichier de config genere automatiquement. */
+    static String cleAleatoire() {
+        byte[] b = new byte[32];
+        new java.security.SecureRandom().nextBytes(b);
+        return java.util.Base64.getEncoder().encodeToString(b);
     }
 }

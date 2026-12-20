@@ -118,8 +118,8 @@ public class GuildMemberData extends FunctionDAO<Player> {
 
     public int[] isPersoInGuild(String name) {
         try {
-            return getData("SELECT guild,guid FROM " + getTableName() + " WHERE name = '" + name + "';", result ->
-                    result.first() ? new int[]{result.getInt("guid"), result.getInt("guild")} : new int[]{-1, -1});
+            return getDataParam("SELECT guild,guid FROM " + getTableName() + " WHERE name = ?;", result ->
+                    result.next() ? new int[]{result.getInt("guid"), result.getInt("guild")} : new int[]{-1, -1}, name);
         } catch (SQLException e) {
             super.sendError(e);
         }

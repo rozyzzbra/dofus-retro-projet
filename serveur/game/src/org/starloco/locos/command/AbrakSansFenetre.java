@@ -58,6 +58,9 @@ public final class AbrakSansFenetre {
         if (a.isBanned()) return "Compte banni.";
         String ip = maitre.getAccount().getCurrentIp();
         if (a.getLastIP() == null || !a.getLastIP().equals(ip)) return "Le compte de " + h.getName() + " n'a jamais joue depuis ce PC : connecte-le une fois normalement.";
+        // securite : la meme IP ne prouve rien (box, CGNAT) ; il faut un lien cree par le proprietaire du heros
+        if (!AbrakLiens.autorise(maitre.getAccount(), a))
+            return "Le compte de " + h.getName() + " ne t'a pas autorise : connecte " + h.getName() + " dans une fenetre et tape .autoriser " + maitre.getName() + " (ou lance-le avec le launcher).";
         if (h.isDead() != 0) return h.getName() + " est mort.";
         try {
             GameClient.abrakSansFenetre(a, h, ip);
@@ -93,7 +96,8 @@ public final class AbrakSansFenetre {
         if (maitre == null || maitre.getAccount() == null) return l;
         String ip = maitre.getAccount().getCurrentIp();
         for (Player o : World.world.getOnlinePlayers())
-            if (o != maitre && sansFenetre(o) && o.getAccount() != null && ip != null && ip.equals(o.getAccount().getCurrentIp())) l.add(o);
+            if (o != maitre && sansFenetre(o) && o.getAccount() != null && ip != null && ip.equals(o.getAccount().getCurrentIp())
+                    && AbrakLiens.autorise(maitre.getAccount(), o.getAccount())) l.add(o);
         return l;
     }
 
@@ -107,7 +111,8 @@ public final class AbrakSansFenetre {
         String ip = m.getAccount().getCurrentIp();
         if (party != null && party.getMaster() == m)
             for (Player o : party.getPlayers())
-                if (o != m && o.getGameClient() != null && o.getFight() == null && o.getAccount() != null && ip.equals(o.getAccount().getCurrentIp())) l.add(o);
+                if (o != m && o.getGameClient() != null && o.getFight() == null && o.getAccount() != null && ip.equals(o.getAccount().getCurrentIp())
+                        && AbrakLiens.autorise(m.getAccount(), o.getAccount())) l.add(o);
         if (l.size() < 2) return "Aucun heros a jouer : groupe-les et deviens maitre (fenetre Mes heros).";
         Player cur = org.starloco.locos.fight.Fight.abrakPilote(m), next = null;
         if (nom != null && !nom.trim().isEmpty()) {

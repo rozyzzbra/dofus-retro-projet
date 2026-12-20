@@ -88,6 +88,15 @@
 </div>
 <script>
 const API = location.protocol + '//' + location.hostname + ':8082/fm';
+// securite : jeton de la session de jeu (commande .jeton dans le jeu), lu dans l'adresse (#jeton=...) puis garde pour cet onglet
+const JETON = (() => {
+  const m = location.hash.match(/jeton=([0-9a-f]{32})/);
+  if (m) { sessionStorage.setItem('jeton', m[1]); history.replaceState(null, '', location.pathname + location.search); }
+  return sessionStorage.getItem('jeton') || '';
+})();
+// securite : requetes en POST (formulaire simple), jeton dans le corps
+const poster = (url, corps) => fetch(url, { method:'POST', cache:'no-store',
+  headers:{ 'Content-Type':'application/x-www-form-urlencoded' }, body: corps + '&jeton=' + encodeURIComponent(JETON) });
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const params = new URLSearchParams(location.search);
@@ -100,7 +109,7 @@ let histo = JSON.parse(localStorage.getItem('fmHisto') || '[]');
 async function appel(chemin, extra) {
   const perso = $('perso').value.trim();
   if (!perso) return { ok:false, msg:'Tape le nom de ton perso en haut.' };
-  return (await fetch(API + chemin + '?perso=' + encodeURIComponent(perso) + (extra || ''), { cache:'no-store' })).json();
+  return (await poster(API + chemin, 'perso=' + encodeURIComponent(perso) + (extra || ''))).json();
 }
 const carte = d => Object.fromEntries((d.lignes || []).map(l => [l.nom, l.actuel]));
 

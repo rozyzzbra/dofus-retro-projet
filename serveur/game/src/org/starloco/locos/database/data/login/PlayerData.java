@@ -471,10 +471,10 @@ public class PlayerData extends FunctionDAO<Player> {
     public int abrakCompteDuPerso(String name) {
         if (name == null || !name.matches("[A-Za-z\\-]{2,30}")) return -1;
         try {
-            return getData("SELECT account FROM " + getTableName() + " WHERE name = '" + name + "' AND server = '" + Config.gameServerId + "';", result -> {
+            return getDataParam("SELECT account FROM " + getTableName() + " WHERE name = ? AND server = ?;", result -> {
                 if(!result.next()) return -1;
                 return result.getInt("account");
-            });
+            }, name, Config.gameServerId);
         } catch (SQLException e) {
             super.sendError(e);
         }
@@ -486,12 +486,12 @@ public class PlayerData extends FunctionDAO<Player> {
         java.util.List<String[]> l = new java.util.ArrayList<>();
         if (ip == null || !ip.matches("[0-9A-Fa-f.:]{3,45}")) return l;
         try {
-            getData("SELECT name, class, sexe, level, account, color1, color2, color3, (SELECT a.account FROM world_accounts a WHERE a.guid = " + getTableName() + ".account) AS nomCompte FROM " + getTableName() + " WHERE server = '" + Config.gameServerId
-                    + "' AND account IN (SELECT guid FROM world_accounts WHERE lastIP = '" + ip + "') ORDER BY level DESC;", result -> {
+            getDataParam("SELECT name, class, sexe, level, account, color1, color2, color3, (SELECT a.account FROM world_accounts a WHERE a.guid = " + getTableName() + ".account) AS nomCompte FROM " + getTableName() + " WHERE server = ?"
+                    + " AND account IN (SELECT guid FROM world_accounts WHERE lastIP = ?) ORDER BY level DESC;", result -> {
                 while (result.next())
                     l.add(new String[]{result.getString("name"), result.getString("class"), result.getString("sexe"), result.getString("level"), result.getString("account"), result.getString("nomCompte"), result.getString("color1"), result.getString("color2"), result.getString("color3")});
                 return null;
-            });
+            }, Config.gameServerId, ip);
         } catch (SQLException e) {
             super.sendError(e);
         }
@@ -500,10 +500,10 @@ public class PlayerData extends FunctionDAO<Player> {
 
     public boolean exist(String name) {
         try {
-            return getData("SELECT COUNT(*) AS exist FROM " + getTableName() + " WHERE name LIKE '" + name + "';", result -> {
+            return getDataParam("SELECT COUNT(*) AS exist FROM " + getTableName() + " WHERE name = ?;", result -> {
                 if(!result.next()) return false;
                 return result.getInt("exist")>0;
-            });
+            }, name);
         } catch (SQLException e) {
             super.sendError(e);
         }

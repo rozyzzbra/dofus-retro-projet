@@ -18,12 +18,16 @@ public class LoginServer {
 
     private List<String> maintainAccounts;
     public final List<String> authorizedIp = new ArrayList<>();
-    public final Map<String, LoginClient> clients = new TreeMap<>();
+    public final Map<String, LoginClient> clients = new java.util.concurrent.ConcurrentHashMap<>(); // securite : acces par plusieurs threads MINA
     private final NioSocketAcceptor acceptor;
 
     public LoginServer() {
         acceptor = new NioSocketAcceptor();
-        acceptor.getFilterChain().addLast("codec", new ProtocolCodecFilter(new TextLineCodecFactory(StandardCharsets.UTF_8, LineDelimiter.NUL, new LineDelimiter("\n\0"))));
+        // securite : lignes de 1 Ko maximum (le login n'a pas besoin de plus) et delai d'inactivite effectif
+        TextLineCodecFactory codec = new TextLineCodecFactory(StandardCharsets.UTF_8, LineDelimiter.NUL, new LineDelimiter("\n\0"));
+        codec.setDecoderMaxLineLength(1024);
+        acceptor.getFilterChain().addLast("codec", new ProtocolCodecFilter(codec));
+        acceptor.getSessionConfig().setIdleTime(org.apache.mina.core.session.IdleStatus.READER_IDLE, Math.max(10, Config.delaiInactivite));
         acceptor.setHandler(new LoginHandler());
         acceptor.setCloseOnDeactivation(true);
     }
@@ -73,6 +77,20 @@ public class LoginServer {
             e.printStackTrace();
         }
         return clients;
+    }
+
+    /** Securite : trop de connexions simultanees depuis cette IP (en plus du filtre de rythme) ? */
+    boolean trop(IoSession nouvelle, String ip) {
+        int n = 0;
+        for (IoSession s : acceptor.getManagedSessions().values()) {
+            if (s == nouvelle || !(s.getRemoteAddress() instanceof InetSocketAddress)) continue;
+            if (ip.equals(((InetSocketAddress) s.getRemoteAddress()).getAddress().getHostAddress())) n++;
+        }
+        if (n >= Config.maxConnexionsParIp) {
+            Console.instance.write(" > " + ip + " : " + n + " connexions de login ouvertes, nouvelle connexion refusee.");
+            return true;
+        }
+        return false;
     }
 
     public LoginClient getClient(long id) {

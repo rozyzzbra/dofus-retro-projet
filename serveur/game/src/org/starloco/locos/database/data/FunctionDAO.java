@@ -116,4 +116,16 @@ public abstract class FunctionDAO<T> implements DAO<T> {
     protected void sendError(Exception e) {
         logger.error("Error in " + this.getReferencedClass().getName() + " : " + e.getMessage(), e);
     }
+
+    /** Securite : requete parametree (?) : les valeurs venant des joueurs ne sont jamais concatenees dans le SQL. */
+    protected <R> R getDataParam(String query, ResultSetFunction<R> consumer, Object... params) throws SQLException {
+        synchronized (locker) {
+            try (Connection conn = dataSource.getConnection(); PreparedStatement ps = conn.prepareStatement(query)) {
+                for (int i = 0; i < params.length; i++) ps.setObject(i + 1, params[i]);
+                try (ResultSet rs = ps.executeQuery()) {
+                    return consumer.apply(rs);
+                }
+            }
+        }
+    }
 }

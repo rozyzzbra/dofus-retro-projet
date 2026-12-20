@@ -9,7 +9,8 @@ import java.util.Map;
 public class Account {
 
     private final int UUID;
-    private final String name, pass, question;
+    private final String name, question;
+    private String pass;
     private String pseudo;
     private byte state;
     private LoginClient client;
@@ -42,6 +43,10 @@ public class Account {
 
     public String getPass() {
         return pass;
+    }
+
+    public void setPass(String pass) {
+        this.pass = pass;
     }
 
     public String getPseudo() {
