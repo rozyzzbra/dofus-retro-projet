@@ -88,7 +88,12 @@ public class LoginHandler implements IoHandler {
 
     @Override
     public void sessionIdle(IoSession arg0, IdleStatus arg1) {
-        // securite : une connexion muette est fermee (slowloris) ; le delai est regle dans LoginServer
+        // securite : une connexion muette est fermee (slowloris) ; le delai est regle dans LoginServer.
+        // Un joueur authentifie (choix du serveur) garde 10 minutes.
+        Object c = arg0.getAttribute("client");
+        if (c instanceof LoginClient && ((LoginClient) c).getStatus() == LoginClient.Status.SERVER
+                && System.currentTimeMillis() - arg0.getLastReadTime() < 10 * 60_000L)
+            return;
         Console.instance.write("session " + arg0.getId() + " idle : fermee");
         arg0.close(true);
     }
