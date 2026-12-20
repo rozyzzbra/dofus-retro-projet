@@ -53,6 +53,10 @@ public class PacketFilter {
 
     private IpInstance find(String ip) {
         ip = clearIp(ip);
+        if (ipInstances.size() > 10_000) { // securite : la table ne grossit plus sans fin (IPv6, rotation d'adresses)
+            long limite = System.currentTimeMillis() - IpInstance.DUREE_BAN_MS;
+            ipInstances.values().removeIf(i -> !i.isBanned() && i.getLastConnection() < limite);
+        }
 
         IpInstance result = ipInstances.get(ip);
         if (result != null)
@@ -64,6 +68,6 @@ public class PacketFilter {
     }
 
     private String clearIp(String ip) {
-        return ip.contains(":") ? ip.split(":")[0] : ip;
+        return ip.contains(".") && ip.contains(":") ? ip.split(":")[0] : ip; // "a.b.c.d:port" ; une IPv6 reste entiere
     }
 }

@@ -38,8 +38,20 @@ public class LoginClient {
     }
 
     public void kick() {
-        Config.loginServer.clients.remove(this.getAccount().getName());
+        if (this.getAccount() != null) // securite : pas de NPE avant l'envoi du nom ; ne retire que sa propre entree
+            Config.loginServer.clients.remove(this.getAccount().getName(), this);
         this.ioSession.close(true);
+    }
+
+    // securite : nom de compte tape (connu ou non), pour l'anti brute force
+    private String nomTente;
+
+    public String getNomTente() {
+        return nomTente;
+    }
+
+    public void setNomTente(String nomTente) {
+        this.nomTente = nomTente;
     }
 
     public IoSession getIoSession() {

@@ -7,11 +7,11 @@ import org.starloco.locos.kernel.Config;
 import org.starloco.locos.kernel.Console;
 import org.starloco.locos.tool.packetfilter.PacketFilter;
 
-import java.util.Random;
+import java.security.SecureRandom;
 
 public class LoginHandler implements IoHandler {
 
-    private static final Random random = new Random();
+    private static final SecureRandom random = new SecureRandom(); // securite : cle HC imprevisible
     private static final PacketFilter filter = new PacketFilter().activeSafeMode();
 
     public static synchronized void sendToAll(String packet) {
@@ -37,7 +37,9 @@ public class LoginHandler implements IoHandler {
             LoginClient client = (LoginClient) arg0.getAttribute("client");
             if(client != null) {
                 for(String data : ((String) arg1).split("\n")) {
-                    Console.instance.write((client.getAccount() != null ? client.getAccount().getPseudo() : "") + " session " + arg0.getId() + " : recv < " + data);
+                    // securite : jamais le paquet du mot de passe (chiffre de facon reversible avec la cle HC) dans les journaux
+                    boolean secret = client.getStatus() == LoginClient.Status.WAIT_PASSWORD || client.getStatus() == LoginClient.Status.WAIT_GAMESERVER_JWS;
+                    Console.instance.write((client.getAccount() != null ? client.getAccount().getPseudo() : "") + " session " + arg0.getId() + " : recv < " + (secret ? "[masque]" : data));
                     client.parser(data);
                 }
             }
@@ -46,7 +48,12 @@ public class LoginHandler implements IoHandler {
 
     @Override
     public void messageSent(IoSession arg0, Object arg1) {
-        Console.instance.write("session " + arg0.getId() + " : sent > " + arg1.toString());
+        String s = arg1.toString();
+        // securite : ni la cle de session HC (qui dechiffre le mot de passe), ni la politique Flash, ni le ticket de jeu (AYK)
+        if (s.startsWith("HC")) s = "HC[masque]";
+        else if (s.startsWith("AYK")) s = "AYK[masque]";
+        else if (s.startsWith("<?xml")) s = "[politique Flash]";
+        Console.instance.write("session " + arg0.getId() + " : sent > " + s);
     }
 
     @Override
@@ -60,17 +67,20 @@ public class LoginHandler implements IoHandler {
 
         if (arg0.getAttribute("client") instanceof LoginClient) {
             LoginClient client = (LoginClient) arg0.getAttribute("client");
-            client.getAccount().setState(0);
+            // securite : pas de NPE avant le nom de compte, et pas d'ecriture en base pour une session non authentifiee
+            if (client.getAccount() != null && client.getStatus() == LoginClient.Status.SERVER)
+                client.getAccount().setState(0);
         }
     }
 
     @Override
     public void sessionCreated(IoSession arg0) {
-        if (!filter.authorizes(arg0.getRemoteAddress().toString().substring(1).split(":")[0]))
+        String ipClient = ((java.net.InetSocketAddress) arg0.getRemoteAddress()).getAddress().getHostAddress();
+        if (!filter.authorizes(ipClient) || Config.loginServer.trop(arg0, ipClient)) // securite : rythme ET nombre simultane par IP
             arg0.close(true);
         else {
 
-            String ip = arg0.getRemoteAddress().toString().substring(1).split(":")[0];
+            String ip = ipClient;
             Console.instance.write("session " + arg0.getId() + " created ip :" + ip);
             arg0.setAttribute("client", new LoginClient(arg0, generateKey()));
         }
@@ -78,7 +88,9 @@ public class LoginHandler implements IoHandler {
 
     @Override
     public void sessionIdle(IoSession arg0, IdleStatus arg1) {
-        Console.instance.write("session " + arg0.getId() + " idle");
+        // securite : une connexion muette est fermee (slowloris) ; le delai est regle dans LoginServer
+        Console.instance.write("session " + arg0.getId() + " idle : fermee");
+        arg0.close(true);
     }
 
     @Override

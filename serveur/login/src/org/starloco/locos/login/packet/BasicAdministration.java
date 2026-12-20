@@ -15,7 +15,7 @@ class BasicAdministration {
                     if (info.length >= 2) {
                         String IP = info[1];
                         Config.loginServer.authorizedIp.add(IP);
-                        sendSuccessMessage(client, "You've authorized the IP (" + IP + "). It can connect to all accounts of the game.");
+                        sendSuccessMessage(client, "You've authorized the IP (" + IP + "). It can connect during maintenance (password still required).");
                     } else {
                         sendErrorMessage(client, "Invalid syntax -> AUTHORIZED [ENTER_IP (str)]");
                     }
@@ -30,7 +30,7 @@ class BasicAdministration {
                     }
                     break;
                 case "LISTAUTHORIZED":
-                    if(Config.loginServer.authorizedIp.isEmpty()) {
+                    if(!Config.loginServer.authorizedIp.isEmpty()) {
                         sendMessage(client, "Listing of all ips authorized to connect to all accouts :");
                         for (String ip : Config.loginServer.authorizedIp) {
                             sendMessage(client, "- " + ip);
