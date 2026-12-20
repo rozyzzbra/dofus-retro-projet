@@ -61,6 +61,31 @@ public abstract class AbstractEasyIA extends AbstractIA {
         return Function.getInstance();
     }
 
+    /** Correctif (audit E-2, E-3) : la relance du dernier sort (`last`) ne sert qu'aux attaques, et seulement si
+     *  la cible est un ennemi vivant, toujours sur sa case, visible, et si le sort est encore lancable.
+     *  Avant, le monstre tapait dans la case vide d'une cible morte, re-soignait un allie plein, re-buffait
+     *  au-dela de sa reserve de PA, ou frappait un allie en boucle (Crocodaille). */
+    protected boolean relanceValide(org.starloco.locos.game.world.World.Couple<Fighter, Spell.SortStats> last) {
+        if (last == null || last.first == null || last.second == null)
+            return false;
+        final Fighter cible = last.first;
+        if (cible == this.fighter || cible.isDead() || cible.hasLeft() || cible.isHidden() || cible.getCell() == null
+                || cible.getCell().getFirstFighter() != cible || cible.getTeam() == this.fighter.getTeam())
+            return false;
+        if (this.fight.getCurFighterPa() < last.second.getPACost())
+            return false;
+        return this.fight.canCastSpell1(this.fighter, last.second, cible.getCell(), -1);
+    }
+
+    /** Correctif (audit M-1) : vrai si le monstre a au moins une attaque utilisable a distance (PO max >= 3).
+     *  Un monstre de corps a corps ne doit pas fuir apres avoir frappe. */
+    protected boolean aUneAttaqueADistance() {
+        for (Spell.SortStats s : this.attacks)
+            if (s != null && s.getMaxPO() >= 3)
+                return true;
+        return false;
+    }
+
     @Override
     public void apply() {
         if (!this.stop && this.fighter.canPlay() && this.count > 0) {

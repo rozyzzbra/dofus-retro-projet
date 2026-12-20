@@ -17,6 +17,7 @@ import java.util.LinkedList;
 public class IA1 extends AbstractEasyIA {
 
     private boolean friend = false;
+    private boolean reattaque = false; // audit M-2 : une nouvelle attaque apres la marche
     private World.Couple<Fighter, Spell.SortStats> last = null;
 
     public IA1(Fight fight, Fighter fighter, byte count) {
@@ -25,7 +26,7 @@ public class IA1 extends AbstractEasyIA {
 
     @Override
     public void run() {
-        if(last != null && last.second != null && last.first != null && last.first.getCell() != null) {
+        if(this.relanceValide(last)) { // audit E-2/E-3 : relance seulement une attaque sur un ennemi vivant
             this.setNextParams(this.flag - 1, this.count + 1, last.second.getSpell().getDuration());
             if(!(fight.tryCastSpell(fighter, last.second, last.first.getCell().getId()) == 0))
                 last = null;
@@ -40,9 +41,7 @@ public class IA1 extends AbstractEasyIA {
                         final LinkedList<IAAction> actions = mind.getHighPriorityActions().isEmpty() ? mind.getLowPriorityActions() : mind.getHighPriorityActions();
                         IAAction action;
                         if ((action = mind.executeActions(actions)) != null) {
-                            // On reset l'esprit de l'ia si plus d'actions
-                            if (action instanceof AttackAction)
-                                last = new World.Couple<>(((AttackAction) action).getCell().getFirstFighter(), ((AttackAction) action).getSpell());
+                            // pas de relance `last` pour un buff : l'esprit recalcule
                             this.setNextParams(0, 4, action.getWaitingTime());
                             break;
                         }
@@ -61,7 +60,8 @@ public class IA1 extends AbstractEasyIA {
                                 Fighter target = ((AttackAction) action).getCell().getFirstFighter();
                                 if(target == null || target.getTeam() == this.fighter.getTeam())
                                     friend = true;
-                                last = new World.Couple<>(target, ((AttackAction) action).getSpell());
+                                else
+                                    last = new World.Couple<>(target, ((AttackAction) action).getSpell());
                             }
                             this.setNextParams(1, 3, action.getWaitingTime());
                             break;
@@ -74,6 +74,11 @@ public class IA1 extends AbstractEasyIA {
                     if(get().moveToAttack(fight, fighter, get().getNearestEnnemy(fight, fighter, true), null)) {
                         pm -= fighter.getCurPm(fight);
                         time = (short)( (pm <= 3 ? pm * 200 : pm * 100) *2);
+                        // Correctif (audit M-2) : avant, le tour finissait apres la marche ; on retente une attaque
+                        if (!reattaque && pm > 0 && fight.getCurFighterPa() > 0) {
+                            reattaque = true;
+                            this.setNextParams(1, 2, time);
+                        }
                     }
                     break;
             }
