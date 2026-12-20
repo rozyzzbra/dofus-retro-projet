@@ -157,3 +157,33 @@ Graphe des verrous relevé : moniteur `GameClient` (`movementItemOrKamas`, `move
 - Le thread exact qui termine chaque combat (réseau, IA ou minuterie) : je l'ai seulement constaté pour l'attribution des drops (`TimerWaiter`, `Fight.java:5212`).
 - Le comportement côté client (la fenêtre 1.50 peut envoyer d'elle-même des paquets en rafale, ce qui rendrait E1 ou E4 accidentels).
 - Le dossier `frigost/` (serveur séparé) n'a pas été audité.
+
+## 7. Corrections appliquées — persistance
+
+Branche `correctifs/persistance`. Compilation vérifiée (`outils/compile-check.sh` : GAME et LOGIN `javac exit: 0`). Rien n'a pu être exécuté contre une base : les requêtes SQL ont été relues contre les schémas de `base/`.
+
+| Constat | Correction | Commit |
+|---|---|---|
+| **C1** quantités écrites toutes les 20 min, clones et listes tout de suite | `GameObject.setQuantity` / `setPosition` marquent l'objet « sale » (`database/ObjetsSales.java`). Toute écriture de liste vide d'abord ces objets : `PlayerData.update` / `updateObjets` dans **la même transaction** que la ligne du perso (même base `starloco_login`), `BankData`, `TrunkData`, `MountData`, `CollectorData`, `BigStoreListingData` juste avant leur `UPDATE`. La sauvegarde différée vide aussi la file toutes les 5 s. Un clone inséré sans liste reste orphelin (jamais chargé dans un conteneur) : plus de duplication possible par arrêt. | `e77af286` |
+| **C1** fusion de piles : source supprimée tout de suite, hausse de la cible en mémoire | `ObjectData.delete` ne supprime plus immédiatement : la suppression est mise en file et écrite **dans la même transaction** que les quantités modifiées (mises à jour puis suppressions, par lots). | `e77af286` |
+| **C1** déconnexion qui n'écrit pas les objets | `PlayerData.update` (appelé par `Account.disconnect`) écrit les objets sales et les objets du sac dont l'empreinte a changé dans sa transaction. | `e77af286` |
+| **C1** arrêt `Stop-Process -Force` sans sauvegarde, hook d'arrêt qui ne sauvegarde pas | Hook d'arrêt : déconnexion des joueurs, `WorldSave`, sauvegardes différées, objets sales, `JournalMouvements.fermer()`. Le serveur surveille `serveur/game/arret.demande` (toutes les secondes) et appelle `Main.stop`. `scripts/Arreter.ps1` dépose ce fichier, attend jusqu'à 3 min et ne force qu'en dernier recours ; `Lancer-StarLoco.bat` efface une demande périmée. Ctrl+C dans la fenêtre du jeu sauvegarde aussi. | `31deb961` |
+| Ordre d'écriture entre deux conteneurs (bases différentes) | Le conteneur qui **perd** l'objet est écrit en premier : retrait de banque (banque puis perso, avant l'inverse = duplication possible), dépôt en coffre (perso puis coffre, avant l'inverse). Un arrêt entre les deux écritures ne peut plus dupliquer. | `0344c25b` |
+| **M3** sauvegarde du monde concurrente, `ConcurrentModificationException`, relance jusqu'à 10 fois | `WorldSave` : objets d'abord (seulement ceux qui ont changé), une erreur par élément est journalisée sans relancer la sauvegarde, copies sûres ; `World.accounts` / `players` en `ConcurrentHashMap`. `ObjetsSales.VERROU` sérialise toutes les écritures d'objets (plus de valeur périmée écrite après une plus récente). | `aec6a781` |
+| **M3** tables MyISAM sans transaction | Tables d'état des joueurs en InnoDB, migrations `base/migrations/2026-12-persistance-1-login.sql` et `-2-game.sql`, schémas d'origine mis à jour. | `f6fd9c0c` |
+| Crash pendant une sauvegarde | Les écritures liste + objets sont transactionnelles (rollback complet, les objets restent « sales » et seront réécrits) ; InnoDB se répare seul au redémarrage. | `e77af286`, `f6fd9c0c` |
+| §6 alertes | Toute sauvegarde de perso ou d'objet en échec est écrite dans `logs/alertes.log` (`JournalMouvements.alerte`). | `e77af286` |
+
+**Choix pour la sauvegarde par action** : les actions qui déplacent un objet ou des kamas entre deux conteneurs persistants (banque, coffre, coffre de héros, magasin, HDV, fin d'échange) restent écrites **immédiatement**, mais avec une écriture ciblée (`PlayerData.updateObjets` : kamas + listes + objets sales, une transaction) au lieu des 46 colonnes + guilde + monture + quêtes. Les actions qui ne déplacent rien entre conteneurs (équiper, carac, sorts, raccourcis, zaaps, canaux, téléportation, ouverture de banque) passent par `SauvegardeDifferee.planifier` : une sauvegarde complète au plus 5 s après, sur un thread dédié. Au pire, un arrêt brutal perd ces 5 s de progression, jamais un objet en double : équiper ne change que la position (objet sale) et une fusion au déséquipement est atomique (suppression + hausse dans la même transaction).
+
+### Non corrigé (persistance)
+
+| Point | Raison |
+|---|---|
+| Atomicité perso ↔ banque / coffre | `world_players` et `world_objects` sont dans `starloco_login`, `banks` et `coffres` dans `starloco_game` : deux pools, pas de transaction commune. Corrigé par l'ordre d'écriture (perte possible de l'objet en déplacement si arrêt brutal entre deux écritures de quelques ms, plus de duplication). Pour l'atomicité complète : mettre les deux bases sur le même serveur et écrire avec une seule connexion (noms qualifiés `starloco_game.banks`). |
+| Échange entre joueurs (`PlayerExchange.java:234-235`) | Deux transactions successives (un perso puis l'autre) : un arrêt entre les deux peut perdre l'objet échangé, pas le dupliquer. Une transaction commune demanderait de toucher le code d'échange (périmètre de l'agent « verrous »). |
+| Coffre de héros (`AbrakCoffreHeros.sauver`) | Écriture ciblée, mais même ordre pour dépôt et retrait (coffre puis héros) : un arrêt pile entre les deux écritures d'un **dépôt** peut encore dupliquer. Corriger demande un paramètre de sens aux 3 appelants, dans le code réécrit par l'agent « verrous ». |
+| M3 état lu sans verrou pendant la sauvegarde | Les listes sont sérialisées hors du verrou d'écriture (pour ne jamais créer d'interblocage avec les verrous de jeu). Une écriture périmée reste possible si deux sauvegardes du même perso se croisent : c'est le verrou par joueur de l'agent « verrous » qui la supprime. |
+| M4 `banks.kamas` / `coffres.kamas` en `int(11)` | Débordements : périmètre de l'agent « débordements ». |
+| Clones orphelins | Un clone inséré dont la liste n'a jamais été écrite (arrêt brutal) reste une ligne `world_objects` sans conteneur : inoffensif, nettoyable par une requête de maintenance (non fournie, il faudrait parcourir toutes les listes). |
+| Sauvegardes complètes restantes | Environ 35 appels `PlayerData.update` rares (montures, enclos, alignement, mariage, cadeaux…) gardent la sauvegarde complète immédiate : correcte, seulement plus coûteuse. |
