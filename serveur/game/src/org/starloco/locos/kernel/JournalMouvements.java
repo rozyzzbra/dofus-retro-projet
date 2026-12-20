@@ -46,6 +46,10 @@ public final class JournalMouvements {
         t.setDaemon(true);
         return t;
     });
+    static {
+        // vide la file a l'arret de la JVM (arret normal ou Ctrl+C ; pas Stop-Process -Force)
+        Runtime.getRuntime().addShutdownHook(new Thread(JournalMouvements::fermer, "journal-mouvements-arret"));
+    }
     private static final Path MOUVEMENTS = Paths.get("logs", "mouvements.log");
     private static final Path ALERTES = Paths.get("logs", "alertes.log");
 
