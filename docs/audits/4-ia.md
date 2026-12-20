@@ -177,3 +177,49 @@ Format de chaque constat : fichier:ligne, ce qu'on voit en jeu, la cause, puis l
 - **Pas audités en détail** : les 12 IA de dopeuls (`type/invocations/dopeuls/*`), `Chafer`, `Blocker`, les hooks Frigost (`Royalmouth`, `XaKolosso`, `Glourseleste`, `Merkator`, `Declencheurs`) au-delà de leur interaction avec l'IA, et `SpellEffect` (effets).
 - **Fichiers absents du dépôt** : `test/robot-ia/*` (bancs de test cités par les notes).
 - **États** (porté, enraciné, pesanteur) : l'IA ne les teste nulle part, sauf par `hasInvalidState`/`hasNeededState` des sorts et le tacle dans `onFighterMovement`. L'impact réel en jeu n'a pas été mesuré.
+
+---
+
+## 7. Corrections appliquées (branche `correctifs/ia`)
+
+Rien n'a été lancé (pas de base ni de serveur) : chaque changement a été relu, le serveur compile (`outils/compile-check.sh` : GAME et LOGIN `javac exit: 0`), et les lignes SQL modifiées ont été relues avec un analyseur (21 colonnes par monstre, 15 par sort, pas de doublon d'id).
+
+| Constat | Correction | Commit |
+|---|---|---|
+| C-1 combat gelé si une exception tombe pendant un sort | `Fight.tryCastSpell` enveloppe son corps (`lancerSort`) : sur `Throwable`, journalise (sort, lanceur, carte) et libère `curAction`. Garde-fou `libererActionBloquee()` : une action en cours depuis plus de 5 s est libérée (appelé par `endTurn` et `AbstractEasyIA.apply`). | `d6a04faa` |
+| M-12 lancer après la fin du combat | `tryCastSpell` refuse si le combat n'est plus `FIGHT_STATE_ACTIVE`. | `d6a04faa` |
+| M-5 échec critique « fin de tour » ignoré par les monstres | Le tour finit aussi pour un monstre ou une invocation (PA/PM mis à 0 pour que l'IA s'arrête). | `d6a04faa` |
+| F-6 `curAction` non `volatile` | `volatile`. | `d6a04faa` |
+| E-4 monstre figé ~32 s après une exception ; `catchRunnable` qui relance une NPE | `AbstractEasyIA.apply` : une erreur dans une étape est journalisée et on passe à l'étape suivante. `AbstractIA.addNext` : une erreur dans une tâche est journalisée et le tour est fini. `TimerWaiter.catchRunnable` journalise l'erreur d'origine (`Throwable`), sans `getCause()`. | `d6a04faa` |
+| F-8 `apply` sans suite | Si c'est encore son tour, `endTurn()`. | `d6a04faa` |
+| E-5 NPE de `getCellToBeInTheSameLine` au bord de la carte | `GetCaseIDFromDirection(..., true)` (gère les bords), arrêt sur case nulle, occupée ou bloquée. | `d6a04faa` |
+| PM négatifs (`isValidPath` renvoie `-pas`) | `onFighterMovement` prend la valeur absolue (`stop` et `stoptp`) : plus de PM gagnés. | `69a38c23` |
+| Spectateurs sans paquets du combat | `getFighters(7)` ajoute enfin les spectateurs ; les boucles de logique qui l'utilisaient (multi-IP, bouclier de fin de tour, `hasMobInFight`, percepteur) passent à `getFighters(3)` pour garder leur comportement. | `69a38c23` |
+| E-2 / E-3 relance `last` | `relanceValide()` : attaques seulement, cible ennemie vivante, visible, toujours sur sa case, PA suffisants, sort lançable. Plus de `last` après un buff ou un soin (l'esprit recalcule, donc seuil de 80 % et réserve de PA respectés). IA1, IA2, IA3. | `f4ba7b34` |
+| E-2 Crocodaille frappe ses alliés | `RandomAttackFighterMind` ne vise plus que les ennemis. | `f4ba7b34` |
+| M-2 IA1 ne frappe pas le tour où elle s'approche | Une nouvelle attaque après la marche (une fois). | `f4ba7b34` |
+| M-1 monstres de corps à corps en IA 3 qui fuient | IA3 étape 6 : sans attaque à PO ≥ 3, le monstre s'approche (comme IA2, avec une nouvelle attaque) au lieu de fuir. Couvre les 159 monstres sans toucher la base. | `f4ba7b34` |
+| F-7 boucle de marche | IA2/IA3 ne relancent la marche que si des PM ont été consommés. | `f4ba7b34` |
+| F-10 désenvoûtement inutile en IA3 | Même filtre qu'en IA2. | `f4ba7b34` |
+| M-4 sorts de zone qui touchent les alliés | `AttackFighterMind.bilanZone()` simule la zone (mêmes filtres `effectTarget` que `Spell`) : attaque écartée si elle touche trop d'alliés (moins de 2 ennemis en plus par allié), bonus de score par ennemi supplémentaire. Le lanceur n'est pas compté (17 sorts de monstre centrés sur lui ont `effectTarget = 0`). | `f4ba7b34` |
+| E-1 / E-6 `AI_Type` incohérents | Base : Zonos 3000 → 2, Meddsin de Zonos 3003 → 3, Dopeul Dark Vlad 422 → 2, Mage 30076 → 3, Sergents Zoth 1106/1107 → 2, Gempa 536 → 2, Nara 1129 → 2, Branche Invocatrice 258 → 2. `IAHandler` signale une fois chaque `AI_Type` inconnu. | `82aaf409` |
+| E-7 sorts absents (Kolosso) | Sorts 3842-3849 (Fleuro, Blerom, Wolvero) repris tels quels de `frigost/creations/kolosso/sortie/kolosso.sql`. `frigost/LISEZMOI.md` corrigé (l'export n'était pas complet). | `0de5f546` |
+| M-3 sorts mal typés (cas sans ambiguïté) | Soin pur classé attaque → soin (3) : 490 Reconstitution Crocoburiale, 1210 Hod, 1211 Malkouth, 1275 Hokhmah, 1276 Osgeren. Dégâts purs → attaque (0) : 516 Furie Crocoburiale (était soin), 158 Concentration (était buff, mono-cible). | `0de5f546` |
+| Code mort | `AttackInvocationFighterMind`, `Function.invoctantaIfPossible`, `Function.getSpellByPo` supprimés (aucune référence). | `8fc187a2` |
+| F-9 minuteur et combattant mort | Le minuteur finit le tour d'un combattant mort encore courant. | `4a42b465` |
+
+## 8. Non corrigé
+
+| Constat | Raison |
+|---|---|
+| 44 sorts de monstres toujours absents : 1755-1797 (Krtek, Boumbombe, Kignon, Feu Follet, Attila, Manitou Zoth, Esprits), 1930-1945 (Esprits invoqués, Manitou Zoth, Minotoboule de Nowel), 12000 et 12003 (« N »), 21112 (Dopeul Crâ) | Aucune définition dans le dépôt (ni `creations/`, ni `frigost/`, ni `serveur/game/db-init/`, qui s'arrête à 1754). À recréer ou à reprendre d'une autre base. |
+| Autres sorts mal typés : 34 dégâts classés buff (Cri du Mulou, Tanukick, Clepsydre, Vent de Panique…), 197 Puissance Sylvestre, 209 Chatataque, 1191, 1274 Tiphereth, 2190 Soin Mineur | Ambigus (sorts centrés sur le lanceur avec `effectTarget = 0`, effets mêlés buff/dégâts, ciblage « invocations seulement », données mal formées pour 2190). La note `docs/notes/ia-monstres-tape-rien.md` rapporte un plantage du serveur de test après le retypage en lot de 512, 759, 760, 808, 1158, 327 : à faire un par un, en jeu. Le plantage venait probablement du gel C-1, désormais corrigé, mais ce n'est pas vérifié. |
+| Coffre Animé 285, Sac Animé 2617 (IA 0) | Invocations de classe, passives à l'officiel : laissées en IA 0. |
+| Crocodaille 261 laissé en IA 1 | Le code d'IA1 est corrigé (ennemis seulement, attaque après approche) ; le comportement officiel n'a pas pu être vérifié. Son sort Vent de Panique (zone autour de lui, classé buff) reste lancé en phase buff. |
+| M-6 buffs en double | Demande de comparer les buffs actifs par sort et `effectTarget` 32 ; non fait faute de test en jeu. |
+| M-7, M-8 anciennes IA (Kaskargo, tentacules, Rasboul, percepteur) qui enchaînent plusieurs actions par étape | Demande de les porter sur `AbstractEasyIA` : réécriture, non testable sans serveur. Le garde-fou C-1 et l'enveloppe d'erreur d'`AbstractIA` évitent déjà les gels. |
+| M-9 bond/pièges qui échouent | Remplacer `tryCastSpell` par `canCastSpell1` dans les boucles : faisable mais hors liste prioritaire ; reste à faire. |
+| M-10 `getCellsAvailableAround(once = true)` sans filtre | Change le comportement de l'A* (`AStarPathFinding`, confié à l'agent performances) : à faire après la fusion. |
+| M-11 Kimbo (état retiré au Kimbo) | Mécanique scriptée non testable sans serveur. |
+| F-1, F-2 l'IA « voit » les invisibles ; F-3 arguments inversés dans `moveToAttack` ; F-4 A* recalculé | F-3 : la case visée est remplacée par une case d'alignement juste avant, l'inversion simple ne suffit pas. F-4 et F-5 relèvent de l'agent performances. F-1/F-2 : impact mineur, non traités. |
+| Commentaire de colonne `AI_Type` (« 1 Agressif, 2 Fuyarde, 3 Soutient ») | Changer le `CREATE TABLE` de l'export n'apporte rien au jeu ; la vraie table est en §3. |
