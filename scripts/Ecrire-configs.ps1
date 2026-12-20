@@ -25,6 +25,11 @@ database.login.port 3306
 database.login.user starloco
 database.login.pass $dbPass
 database.login.name starloco_login
+
+# ---- Securite (facultatif : valeurs par defaut si absent) ----
+# Connexions simultanees au login par IP, et delai avant de couper une connexion muette (secondes)
+securite.connexions.parIp 10
+securite.inactivite.secondes 60
 "@
 
 $game = @"
@@ -85,6 +90,13 @@ system.server.game.mode.halloween false
 system.server.game.mode.heroic false
 system.server.game.mode.event false
 system.server.game.timeBetweenEvent 60
+
+# ---- Securite (facultatif : valeurs par defaut si absent) ----
+# API HTTP 8082 (fenetre Mes heros, forgemagie) : adresses d'ecoute separees par des virgules.
+# Pour des amis via Tailscale : 127.0.0.1,<IP Tailscale de ce PC>
+securite.api.ip 127.0.0.1
+# Le ticket de connexion doit venir de la meme IP que celle vue par le serveur de login
+securite.ticket.ip true
 "@
 
 $targets = @{
