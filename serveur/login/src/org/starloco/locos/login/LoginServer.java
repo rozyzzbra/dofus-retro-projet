@@ -25,6 +25,8 @@ public class LoginServer {
         acceptor = new NioSocketAcceptor();
         acceptor.getFilterChain().addLast("codec", new ProtocolCodecFilter(new TextLineCodecFactory(StandardCharsets.UTF_8, LineDelimiter.NUL, new LineDelimiter("\n\0"))));
         acceptor.setHandler(new LoginHandler());
+        // Audit 3 (E2) : pas d'algorithme de Nagle (petits paquets texte envoyés en rafale).
+        acceptor.getSessionConfig().setTcpNoDelay(true);
         acceptor.setCloseOnDeactivation(true);
     }
 
