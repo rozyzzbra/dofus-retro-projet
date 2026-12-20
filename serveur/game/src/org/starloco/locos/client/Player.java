@@ -5897,12 +5897,12 @@ public class Player implements Scripted<SPlayer>, Actor {
     }
     //endregion
 
-    public int storeAllBuy() {
-        int total = 0;
+    public long storeAllBuy() {
+        long total = 0; // long : la somme prix x quantite debordait (taxe de marchand faussee)
         for (Entry<Integer, Integer> value : _storeItems.entrySet()) {
             GameObject O = World.world.getGameObject(value.getKey());
-            int multiple = O.getQuantity();
-            int add = value.getValue() * multiple;
+            if (O == null) continue;
+            long add = (long) value.getValue() * O.getQuantity();
             total += add;
         }
 
