@@ -59,12 +59,33 @@ public class CraftSecure extends PlayerExchange {
         items.put(this.player1, this.items1);
         items.put(this.player2, this.items2);
 
+        // Paiement verifie AVANT le craft (verrous des deux joueurs tenus par l'appelant) : plus de craft paye a moitie (E2)
+        if (payKamas < 0 || payIfSuccessKamas < 0 || this.player2.getKamas() < payKamas + payIfSuccessKamas) {
+            org.starloco.locos.kernel.JournalMouvements.alerte("CRAFT_SECURISE refuse : " + this.player2.getName() + " n'a plus les "
+                    + (payKamas + payIfSuccessKamas) + " kamas promis (" + this.player2.getKamas() + ")");
+            this.ok1 = false;
+            this.ok2 = false;
+            SocketManager.GAME_SEND_EXCHANGE_OK(this.player1.getGameClient(), ok1, this.player1.getId());
+            SocketManager.GAME_SEND_EXCHANGE_OK(this.player2.getGameClient(), ok1, this.player1.getId());
+            SocketManager.GAME_SEND_EXCHANGE_OK(this.player1.getGameClient(), ok2, this.player2.getId());
+            SocketManager.GAME_SEND_EXCHANGE_OK(this.player2.getGameClient(), ok2, this.player2.getId());
+            return;
+        }
+
         int sizeList = jobAction.sizeList(items);
 
         boolean success = jobAction.craftPublicMode(this.player1, this.player2, items);
 
-        this.player1.addKamas(payKamas + (success ? payIfSuccessKamas : 0));
-        this.player2.addKamas(-payKamas - (success ? payIfSuccessKamas : 0));
+        long paiement = payKamas + (success ? payIfSuccessKamas : 0);
+        // debit du client d'abord ; l'artisan n'est credite que si ce debit a reussi (constat E2)
+        if (paiement > 0) {
+            if (this.player2.addKamas(-paiement)) {
+                this.player1.addKamas(paiement);
+                org.starloco.locos.kernel.JournalMouvements.kamas("CRAFT_SECURISE", "perso:" + this.player2.getId(), "perso:" + this.player1.getId(), paiement, success ? "succes" : "echec");
+            } else {
+                org.starloco.locos.kernel.JournalMouvements.alerte("CRAFT_SECURISE debit de " + paiement + " kamas impossible pour " + this.player2.getName() + " : artisan non paye");
+            }
+        }
 
 
         if (success) this.giveObjects(this.payItems, this.payItemsIfSuccess);
@@ -132,7 +153,7 @@ public class CraftSecure extends PlayerExchange {
         this.player2.setExchangeAction(null);
     }
 
-    public void setPayKamas(byte type, long kamas) {
+    public synchronized void setPayKamas(byte type, long kamas) { // synchronized : meme moniteur que apply()
         if (kamas < 0)
             return;
         if (this.player2.getKamas() < kamas)
@@ -163,7 +184,7 @@ public class CraftSecure extends PlayerExchange {
         }
     }
 
-    public void setPayItems(byte type, boolean adding, int guid, int quantity) {
+    public synchronized void setPayItems(byte type, boolean adding, int guid, int quantity) {
         GameObject object = World.world.getGameObject(guid);
 
         if (object == null)

@@ -9,6 +9,7 @@ import org.starloco.locos.entity.pet.PetEntry;
 import org.starloco.locos.game.world.World;
 import org.starloco.locos.game.world.World.Couple;
 import org.starloco.locos.kernel.Constant;
+import org.starloco.locos.kernel.JournalMouvements;
 import org.starloco.locos.kernel.Logging;
 import org.starloco.locos.object.GameObject;
 import org.starloco.locos.object.ObjectTemplate;
@@ -34,6 +35,7 @@ public class PlayerExchange extends Exchange {
                 if (couple.second == 0)
                     continue;
                 GameObject obj = World.world.getGameObject(couple.first);
+                if (obj == null) continue; // objet detruit pendant l'echange : apply() le refusera
                 newpods += obj.getTemplate().getPod() * couple.second;
             }
             if (newpods == 0) {
@@ -43,6 +45,7 @@ public class PlayerExchange extends Exchange {
                 if (couple.second == 0)
                     continue;
                 GameObject obj = World.world.getGameObject(couple.first);
+                if (obj == null) continue;
                 oldpods += obj.getTemplate().getPod() * couple.second;
             }
             if ((newpods + pods - oldpods) > podsmax) {
@@ -58,6 +61,7 @@ public class PlayerExchange extends Exchange {
                 if (couple.second == 0)
                     continue;
                 GameObject obj = World.world.getGameObject(couple.first);
+                if (obj == null) continue; // objet detruit pendant l'echange : apply() le refusera
                 newpods += obj.getTemplate().getPod() * couple.second;
             }
             if (newpods == 0) {
@@ -67,6 +71,7 @@ public class PlayerExchange extends Exchange {
                 if (couple.second == 0)
                     continue;
                 GameObject obj = World.world.getGameObject(couple.first);
+                if (obj == null) continue;
                 oldpods += obj.getTemplate().getPod() * couple.second;
             }
             if ((newpods + pods - oldpods) > podsmax) {
@@ -92,6 +97,7 @@ public class PlayerExchange extends Exchange {
     }
 
     public synchronized boolean toogleOk(int guid) {
+        if (this.termine) return false;
         byte i = (byte) (this.player1.getId() == guid ? 1 : 2);
         if (this.isPodsOK(i)) {
             if (i == 1) {
@@ -109,6 +115,7 @@ public class PlayerExchange extends Exchange {
     }
 
     public synchronized void setKamas(int guid, long k) {
+        if (this.termine) return; // echange deja applique ou annule
         ok1 = false;
         ok2 = false;
 
@@ -139,6 +146,7 @@ public class PlayerExchange extends Exchange {
     }
 
     public synchronized void cancel() {
+        this.termine = true;
         if (this.player1.getAccount() != null)
             if (this.player1.getGameClient() != null)
                 SocketManager.GAME_SEND_EV_PACKET(this.player1.getGameClient());
@@ -149,7 +157,56 @@ public class PlayerExchange extends Exchange {
         this.player2.setExchangeAction(null);
     }
 
+    /** Verifie qu'un cote de l'echange est toujours possible. Renvoie la raison du refus, ou null. */
+    private static String verifier(ArrayList<Couple<Integer, Integer>> items, Player p, long kamas) {
+        if (kamas < 0 || kamas > p.getKamas())
+            return "kamas : " + p.getName() + " propose " + kamas + " et n'a que " + p.getKamas();
+        for (Couple<Integer, Integer> couple : items) {
+            if (couple.second == 0)
+                continue;
+            GameObject obj = World.world.getGameObject(couple.first);
+            if (couple.second < 0)
+                return "quantite negative " + couple.second + " (objet " + couple.first + ")";
+            if (obj == null)
+                return "objet " + couple.first + " introuvable";
+            if (!p.hasItemGuid(couple.first))
+                return "objet " + couple.first + " n'est plus dans le sac de " + p.getName();
+            if (obj.getPosition() != Constant.ITEM_POS_NO_EQUIPED)
+                return "objet " + couple.first + " equipe";
+            if (obj.getQuantity() < couple.second)
+                return "objet " + couple.first + " : " + couple.second + " proposes, " + obj.getQuantity() + " possedes";
+        }
+        return null;
+    }
+
+    /** Refus a la validation : rien n'a ete modifie, les deux acceptations sont retirees. */
+    private void refuser(String raison) {
+        JournalMouvements.alerte("ECHANGE refuse a la validation (" + this.player1.getId() + " <-> " + this.player2.getId() + ") : " + raison);
+        this.ok1 = false;
+        this.ok2 = false;
+        SocketManager.GAME_SEND_EXCHANGE_OK(this.player1.getGameClient(), ok1, this.player1.getId());
+        SocketManager.GAME_SEND_EXCHANGE_OK(this.player2.getGameClient(), ok1, this.player1.getId());
+        SocketManager.GAME_SEND_EXCHANGE_OK(this.player1.getGameClient(), ok2, this.player2.getId());
+        SocketManager.GAME_SEND_EXCHANGE_OK(this.player2.getGameClient(), ok2, this.player2.getId());
+        SocketManager.GAME_SEND_MESSAGE(this.player1, "Echange modifie entre-temps : validez de nouveau.");
+        SocketManager.GAME_SEND_MESSAGE(this.player2, "Echange modifie entre-temps : validez de nouveau.");
+    }
+
+    /**
+     * Applique l'echange. Appele par Exchange.toogleOkEtAppliquer, avec les verrous des deux joueurs (kernel.Verrous)
+     * et le moniteur de l'echange tenus : tout est verifie avant la premiere modification, les debits passent avant les
+     * credits, et si un debit echoue rien n'est credite (constat E1).
+     */
     public synchronized void apply() {
+        if (this.termine || !(this.ok1 && this.ok2))
+            return;
+        String refus = verifier(this.items1, this.player1, this.kamas1);
+        if (refus == null)
+            refus = verifier(this.items2, this.player2, this.kamas2);
+        if (refus != null) {
+            refuser(refus);
+            return;
+        }
         String str = "";
         try {
             str += this.player1.getName() + " : ";
@@ -176,24 +233,33 @@ public class PlayerExchange extends Exchange {
             e.printStackTrace();
         }
 
-        //Gestion des Kamas
-        this.player1.addKamas((-kamas1 + kamas2));
-        this.player2.addKamas((-kamas2 + kamas1));
+        //Gestion des Kamas : debits d'abord, credits seulement si les deux debits ont reussi
+        if (kamas1 > 0 && !this.player1.addKamas(-kamas1)) {
+            refuser("debit de " + kamas1 + " kamas impossible pour " + this.player1.getName());
+            return;
+        }
+        if (kamas2 > 0 && !this.player2.addKamas(-kamas2)) {
+            if (kamas1 > 0) this.player1.addKamas(kamas1); // on rend le premier debit
+            refuser("debit de " + kamas2 + " kamas impossible pour " + this.player2.getName());
+            return;
+        }
+        this.termine = true;
+        this.player1.addKamas(kamas2);
+        this.player2.addKamas(kamas1);
+        String tx = "echange " + this.player1.getId() + "<->" + this.player2.getId() + " " + System.nanoTime();
+        if (kamas1 > 0)
+            JournalMouvements.kamas("ECHANGE", "perso:" + this.player1.getId(), "perso:" + this.player2.getId(), kamas1, tx);
+        if (kamas2 > 0)
+            JournalMouvements.kamas("ECHANGE", "perso:" + this.player2.getId(), "perso:" + this.player1.getId(), kamas2, tx);
         for (Couple<Integer, Integer> couple : items1) // Les items du player vers le player2
         {
             if (couple.second == 0)
                 continue;
-            if (World.world.getGameObject(couple.first) == null)
-                continue;
-            if (World.world.getGameObject(couple.first).getPosition() != Constant.ITEM_POS_NO_EQUIPED)
-                continue;
-            if (!this.player1.hasItemGuid(couple.first))//Si le player n'a pas l'item (Ne devrait pas arriver : wpepro)
-            {
-                couple.second = 0;//On met la quantit� a 0 pour �viter les problemes
-                continue;
-            }
             GameObject obj = World.world.getGameObject(couple.first);
-            if ((obj.getQuantity() - couple.second) < 1)//S'il ne reste plus d'item apres l'�change
+            if (obj == null || obj.getPosition() != Constant.ITEM_POS_NO_EQUIPED || !this.player1.hasItemGuid(couple.first))
+                continue; // impossible : verifie ci-dessus sous les memes verrous
+            int template = obj.getTemplate().getId();
+            if ((obj.getQuantity() - couple.second) < 1)//S'il ne reste plus d'item apres l'echange
             {
                 this.player1.removeItem(couple.first);
                 couple.second = obj.getQuantity();
@@ -207,20 +273,17 @@ public class PlayerExchange extends Exchange {
                 if (this.player2.addItem(newObj, true, false))//Si le joueur n'avait pas d'item similaire
                     World.world.addGameObject(newObj);//On ajoute l'item au World
             }
+            JournalMouvements.objet("ECHANGE", "perso:" + this.player1.getId(), "perso:" + this.player2.getId(), couple.first, template, couple.second, tx);
         }
         for (Couple<Integer, Integer> couple : items2) {
             if (couple.second == 0)
                 continue;
-            if (World.world.getGameObject(couple.first) == null)
+            GameObject obj = World.world.getGameObject(couple.first);
+            if (obj == null || obj.getPosition() != Constant.ITEM_POS_NO_EQUIPED || !this.player2.hasItemGuid(couple.first))
                 continue;
-            if (World.world.getGameObject(couple.first).getPosition() != Constant.ITEM_POS_NO_EQUIPED)
-                continue;
-            if (!this.player2.hasItemGuid(couple.first))//Si le player n'a pas l'item (Ne devrait pas arriver)
-            {
-                couple.second = 0;//On met la quantit� a 0 pour �viter les problemes
-                continue;
-            }
-            this.giveObject(couple, World.world.getGameObject(couple.first));
+            int template = obj.getTemplate().getId();
+            this.giveObject(couple, obj);
+            JournalMouvements.objet("ECHANGE", "perso:" + this.player2.getId(), "perso:" + this.player1.getId(), couple.first, template, couple.second, tx);
         }
         //Fin
         this.player1.setExchangeAction(null);
@@ -251,6 +314,7 @@ public class PlayerExchange extends Exchange {
     }
 
     public synchronized void addItem(int guid, int qua, int pguid) {
+        if (this.termine) return;
         ok1 = false;
         ok2 = false;
 
@@ -333,6 +397,7 @@ public class PlayerExchange extends Exchange {
     }
 
     public synchronized void removeItem(int guid, int qua, int pguid) {
+        if (this.termine) return;
         int i = 0;
         if (this.player1.getId() == pguid)
             i = 1;

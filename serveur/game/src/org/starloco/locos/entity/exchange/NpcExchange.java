@@ -103,7 +103,8 @@ public class NpcExchange {
         long gain = 0;
         for (World.Couple<Integer, Integer> couple : items1) {
             if (couple.second == 0) continue;
-            if (World.world.getGameObject(couple.first).getPosition() != Constant.ITEM_POS_NO_EQUIPED) continue;
+            GameObject verif = World.world.getGameObject(couple.first); // null si detruit entre-temps (NPE avant)
+            if (verif == null || verif.getPosition() != Constant.ITEM_POS_NO_EQUIPED) continue;
             if (!this.player.hasItemGuid(couple.first)) {
                 couple.second = 0;//On met la quantité a 0 pour éviter les problemes
                 continue;
@@ -127,6 +128,7 @@ public class NpcExchange {
                 obj.setQuantity(obj.getQuantity() - couple.second);
                 SocketManager.GAME_SEND_OBJECT_QUANTITY_PACKET(this.player, obj);
             }
+            org.starloco.locos.kernel.JournalMouvements.objet("PNJ", "perso:" + this.player.getId(), "pnj", couple.first, obj.getTemplate().getId(), couple.second, "echange PNJ");
         }
 
         for (World.Couple<Integer, Integer> couple1 : items2) {
@@ -148,11 +150,13 @@ public class NpcExchange {
                 mount.setToMax();
             }
 
+            org.starloco.locos.kernel.JournalMouvements.objet("PNJ", "pnj", "perso:" + this.player.getId(), obj1.getGuid(), couple1.first, couple1.second, "echange PNJ");
             SocketManager.GAME_SEND_Im_PACKET(this.player, "021;" + couple1.second + "~" + couple1.first);
         }
         long kamas = estAcheteur() ? gain : this.kamas2;
         if (kamas > 0) {
-            this.player.setKamas(this.player.getKamas() + kamas);
+            this.player.addKamas(kamas); // atomique (un drop de fin de combat peut crediter en meme temps)
+            org.starloco.locos.kernel.JournalMouvements.kamas("PNJ", "pnj", "perso:" + this.player.getId(), kamas, "echange PNJ");
             SocketManager.GAME_SEND_STATS_PACKET(this.player);
             if (estAcheteur()) this.player.sendMessage("Vendu pour <b>" + kamas + "</b> kamas.");
         }
