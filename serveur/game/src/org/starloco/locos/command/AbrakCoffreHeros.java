@@ -70,7 +70,7 @@ public final class AbrakCoffreHeros {
 
     private static void sauver(Trunk t, Player h) {
         DatabaseManager.get(TrunkData.class).update(t);
-        ((org.starloco.locos.database.data.login.PlayerData) DatabaseManager.get(org.starloco.locos.database.data.login.PlayerData.class)).update(h);
+        ((org.starloco.locos.database.data.login.PlayerData) DatabaseManager.get(org.starloco.locos.database.data.login.PlayerData.class)).updateObjets(h);
     }
 
     private static String occupe(Player m, Player h) {

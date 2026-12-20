@@ -1452,7 +1452,7 @@ public class GameClient {
                 this.player.removeChanel(chan);
                 break;
         }
-        DatabaseManager.get(PlayerData.class).update(this.player);
+        org.starloco.locos.database.SauvegardeDifferee.planifier(this.player);
     }
 
     /** Fin Chat Packet **/
@@ -1727,7 +1727,7 @@ public class GameClient {
                     this.player.addKamas(-price);
                     //add seller kamas
                     seller.addKamas(price);
-                    DatabaseManager.get(PlayerData.class).update(seller);
+                    DatabaseManager.get(PlayerData.class).updateObjets(seller);
                     //send packets
                     SocketManager.GAME_SEND_STATS_PACKET(this.player);
                     SocketManager.GAME_SEND_ITEM_LIST_PACKET_SELLER(seller, this.player);
@@ -1831,7 +1831,7 @@ public class GameClient {
                         + "~"
                         + obj.getTemplate().getId()
                         + "~" + obj.getTemplate().getId() + "~1");
-                    DatabaseManager.get(PlayerData.class).update(p);
+                    DatabaseManager.get(PlayerData.class).updateObjets(p);
                 });
 
                 Optional<BigStore.CheapestListings> updated = bigStore.getCheapestListings(exchangeAction.getCategoryId(), exchangeAction.getTemplateId(), ligneID);
@@ -2551,7 +2551,7 @@ public class GameClient {
                         }
                         SocketManager.GAME_SEND_EXCHANGE_OTHER_MOVE_OK(this, '+', "", toAdd.parseToEmK()); //Envoie un packet pour ajthiser l'item dans la fenetre de l'HDV du client
                         SocketManager.GAME_SEND_HDVITEM_SELLING(this.player, toAdd.getHdvId());
-                        DatabaseManager.get(PlayerData.class).update(this.player);
+                        DatabaseManager.get(PlayerData.class).updateObjets(this.player);
                         break;
                 }
                 break;
@@ -3901,7 +3901,8 @@ public class GameClient {
 
 
         player.setExchangeAction(null);
-        DatabaseManager.get(PlayerData.class).update(player);
+        DatabaseManager.get(PlayerData.class).updateObjets(player); // listes + kamas tout de suite
+        org.starloco.locos.database.SauvegardeDifferee.planifier(player);
     }
 
     /** Fin Exchange Packet **/
@@ -6430,7 +6431,7 @@ public class GameClient {
                     } else {
                         World.world.removeGameObject(object.getGuid());
                     }
-                    DatabaseManager.get(PlayerData.class).update(this.player);
+                    org.starloco.locos.database.SauvegardeDifferee.planifier(this.player);
                     return; // on s'arr?te l? pour l'obvi
                 } // FIN DU CODE OBVI
                 if (exObj != null)//S'il y avait d?ja un objet sur cette place on d?s?quipe
@@ -6658,7 +6659,7 @@ public class GameClient {
             }
 
             this.player.verifEquiped();
-            DatabaseManager.get(PlayerData.class).update(this.player);
+            org.starloco.locos.database.SauvegardeDifferee.planifier(this.player);
             if(equipBack)
                 this.movementObject(packet);
         } catch (Exception e) {

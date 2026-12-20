@@ -303,8 +303,8 @@ public class Trunk {
                 SocketManager.GAME_SEND_EsK_PACKET(perso, str);
 
         SocketManager.GAME_SEND_Ow_PACKET(P);
+        ((PlayerData) DatabaseManager.get(PlayerData.class)).updateObjets(P); // depot : le perso (qui perd l'objet) d'abord
         ((TrunkData) DatabaseManager.get(TrunkData.class)).update(this);
-        ((PlayerData) DatabaseManager.get(PlayerData.class)).update(P);
     }
 
     public void removeFromTrunk(int guid, int qua, Player P) {
@@ -390,7 +390,7 @@ public class Trunk {
 
         SocketManager.GAME_SEND_Ow_PACKET(P);
         ((TrunkData) DatabaseManager.get(TrunkData.class)).update(this);
-        ((PlayerData) DatabaseManager.get(PlayerData.class)).update(P);
+        ((PlayerData) DatabaseManager.get(PlayerData.class)).updateObjets(P);
     }
 
     private GameObject getSimilarTrunkItem(GameObject obj) {
