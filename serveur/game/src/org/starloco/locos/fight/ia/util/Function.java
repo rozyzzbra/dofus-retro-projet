@@ -53,65 +53,8 @@ public class Function {
         return 0;
     }
 
-    public boolean invoctantaIfPossible(Fight fight, Fighter fighter)
-    {
-        if (fight == null || fighter == null)
-            return false;
-        if (fighter.nbInvocation() >= 4)
-            return false;
-        Fighter nearest = getNearestEnnemy(fight, fighter, false);
-        if (nearest == null)
-            return false;
-        int nearestCell = fighter.getCell().getId();
-        int limit = 50;
-        int _loc0_ = 0;
-        SortStats spell = null;
-        if (fighter.haveState(36))
-        {
-
-            spell = World.world.getSort(1110).getStatsByLevel(5);
-            fighter.setState(36, 0);
-        }
-        if (fighter.haveState(37))
-        {
-            if(this.hasMobInFight(fight, 1091))
-                return false;
-            spell = World.world.getSort(1109).getStatsByLevel(5);
-            fighter.setState(37, 0);
-        }
-        if (fighter.haveState(38))
-        {
-            if(this.hasMobInFight(fight, 1092))
-                return false;
-            spell = World.world.getSort(1108).getStatsByLevel(5);
-            fighter.setState(38, 0);
-        }
-        if (fighter.haveState(35))
-        {
-            if(this.hasMobInFight(fight, 424))
-                return false;
-            spell = World.world.getSort(1107).getStatsByLevel(5);
-            fighter.setState(35, 0);
-        }
-        while (_loc0_++ < limit)
-        {
-            nearestCell = PathFinding.getNearestCellAround(fight.getMap(), nearestCell, nearest.getCell().getId(), null);
-        }
-        if (nearestCell == -1) {
-            nearestCell = PathFinding.getAvailableCellArround(fight, nearest.getCell().getId(), null);
-            if(nearestCell == 0)
-                return false;
-        }
-        if (spell == null)
-            return false;
-        int invoc = fight.tryCastSpell(fighter, spell, nearestCell);
-        if (invoc != 0)
-            return false;
-        return true;
-    }
-
     public boolean hasMobInFight(Fight fight, int id) {
-        for(Fighter fighter : fight.getFighters(7))
+        for(Fighter fighter : fight.getFighters(3))
             if(fighter.getMob() != null && !fighter.isDead() && fighter.getMob().getTemplate() != null && fighter.getMob().getTemplate().getId() == id)
                 return true;
         return false;
@@ -1737,22 +1680,25 @@ public class Function {
 
         for (char c : new char[]{'b', 'd', 'f', 'h'}) {
             final List<Integer> cells = new ArrayList<>();
-            int id = PathFinding.getCaseIDFromDirrection(cellStart, c, fight.getMap());
+            // Correctif (audit E-5) : GetCaseIDFromDirection(..., true) renvoie -1 au bord de la carte
+            int id = PathFinding.GetCaseIDFromDirection(cellStart, c, fight.getMap(), true);
             for (int i = 0; i < spell.getMaxPO(); i++) {
-                GameCase cell = fight.getMap().getCase(id);
-
-                if (cell.getFirstFighter() == null && cell.isWalkable(true, true, -1) && id != cellEnd) {
-                    if (PathFinding.casesAreInSameLine(fight.getMap(), id, cellEnd, 'z', spell.getMaxPO())) {
-                        if (spell.hasLDV() && !Formulas.checkLos(fight.getMap(), (short) cell.getId(), (short) cellEnd))
-                            break;
-
-                        cells.add(id);
-                        map.put((short) cells.size(), cells);
+                GameCase cell = id < 0 ? null : fight.getMap().getCase(id);
+                // Hors de la carte, getCase renvoie null (avant : NPE, monstre fige ~32 s). Une case occupee ou
+                // bloquee arrete la recherche dans cette direction (avant, id n'avancait plus et la meme case
+                // etait testee maxPO fois).
+                if (cell == null || cell.getFirstFighter() != null || !cell.isWalkable(true, true, -1) || id == cellEnd)
+                    break;
+                if (PathFinding.casesAreInSameLine(fight.getMap(), id, cellEnd, 'z', spell.getMaxPO())) {
+                    if (spell.hasLDV() && !Formulas.checkLos(fight.getMap(), (short) cell.getId(), (short) cellEnd))
                         break;
-                    } else {
-                        cells.add(id);
-                        id = PathFinding.getCaseIDFromDirrection(cell.getId(), c, fight.getMap());
-                    }
+
+                    cells.add(id);
+                    map.put((short) cells.size(), cells);
+                    break;
+                } else {
+                    cells.add(id);
+                    id = PathFinding.GetCaseIDFromDirection(cell.getId(), c, fight.getMap(), true);
                 }
             }
         }
@@ -1797,18 +1743,6 @@ public class Function {
             }
         }
         return ss;
-    }
-
-    public SortStats getSpellByPo(Fighter caster, int po) {
-        SortStats spell = null;
-        int maxPo = 0;
-        for (SortStats tmp : caster.getMob().getSpells().values()) {
-            if (tmp != null && tmp.getMaxPO() > maxPo && tmp.getMaxPO() <= po) {
-                spell = tmp;
-                maxPo = tmp.getMaxPO();
-            }
-        }
-        return spell;
     }
 
     public Fighter getEnnemyWithDistance(Fight fight, Fighter fighter, int min, int max, List<Fighter> fighters) {

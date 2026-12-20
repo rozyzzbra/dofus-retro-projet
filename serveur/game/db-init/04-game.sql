@@ -568,7 +568,7 @@ CREATE TABLE `auctions`  (
   `object` int(11) NOT NULL,
   `retry` tinyint(1) NOT NULL,
   PRIMARY KEY (`object`) USING BTREE
-) ENGINE = MyISAM CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Fixed;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of auctions
@@ -596,8 +596,9 @@ DROP TABLE IF EXISTS `banks`;
 CREATE TABLE `banks`  (
   `id` int(11) UNSIGNED ZEROFILL NOT NULL,
   `kamas` int(11) NOT NULL DEFAULT 0,
-  `items` text CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL
-) ENGINE = MyISAM CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
+  `items` text CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of banks
@@ -8913,7 +8914,7 @@ CREATE TABLE `gifts`  (
   `id` int(11) NOT NULL,
   `objects` varchar(1028) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = MyISAM CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of gifts
@@ -8949,7 +8950,7 @@ CREATE TABLE `guild_members`  (
   `align` tinyint(4) NOT NULL,
   `lastConnection` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,
   UNIQUE INDEX `guid`(`guid`) USING BTREE
-) ENGINE = MyISAM CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of guild_members
@@ -9045,7 +9046,7 @@ CREATE TABLE `hdvs_items`  (
   `sellDate` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL DEFAULT 'rien',
   `itemID` int(11) NOT NULL,
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = MyISAM AUTO_INCREMENT = 1 CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of hdvs_items
@@ -32279,7 +32280,7 @@ CREATE TABLE `mountpark_data`  (
   `ObjetPlacer` text CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,
   `durabilite` text CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,
   PRIMARY KEY (`mapid`) USING BTREE
-) ENGINE = MyISAM CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of mountpark_data
@@ -46569,7 +46570,7 @@ CREATE TABLE `percepteurs`  (
   `kamas` int(11) NOT NULL,
   `xp` int(11) NOT NULL,
   PRIMARY KEY (`guid`) USING BTREE
-) ENGINE = MyISAM AUTO_INCREMENT = 1 CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of percepteurs

@@ -102,6 +102,8 @@ public class CollectorData extends FunctionDAO<Collector> {
 
     @Override
     public void update(Collector entity) {
+        // Quantites des objets references ecrites AVANT la liste (audit 2-consistance C1).
+        org.starloco.locos.database.ObjetsSales.vider();
         PreparedStatement p = null;
         try {
             p = getPreparedStatement("UPDATE " + getTableName() + " SET `objets` = ?,`kamas` = ?,`xp` = ? WHERE guid = ?");

@@ -25,9 +25,9 @@ public class RandomAttackFighterMind extends FighterMind {
         super(ia);
         this.friend = friend;
 
-        final List<Fighter> fighters = new ArrayList<>();
-        fighters.addAll(this.getFriends());
-        fighters.addAll(this.getEnemies(false));
+        // Correctif (audit E-2) : le Crocodaille (IA 1) frappait ses allies au contact avant l'ennemi.
+        // On ne vise plus que les ennemis ; `friend` est garde pour compatibilite mais n'a plus d'effet.
+        final List<Fighter> fighters = new ArrayList<>(this.getEnemies(false));
         for(Fighter target : fighters) {
             final AStarPathFinding aStar = new AStarPathFinding(ia.getFight(), ia.getFighter().getCell().getId(), target.getCell().getId());
 

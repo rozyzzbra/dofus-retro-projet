@@ -70,9 +70,16 @@ public final class AbrakCoffreHeros {
                 SocketManager.GAME_SEND_EsK_PACKET(o, str);
     }
 
-    private static void sauver(Trunk t, Player h) {
-        DatabaseManager.get(TrunkData.class).update(t);
-        ((org.starloco.locos.database.data.login.PlayerData) DatabaseManager.get(org.starloco.locos.database.data.login.PlayerData.class)).update(h);
+    /** Le conteneur qui perd l'objet ou les kamas est ecrit d'abord : depot = heros puis coffre, retrait = coffre puis heros. */
+    private static void sauver(Trunk t, Player h, boolean depot) {
+        org.starloco.locos.database.data.login.PlayerData perso = DatabaseManager.get(org.starloco.locos.database.data.login.PlayerData.class);
+        if (depot) {
+            perso.updateObjets(h);
+            DatabaseManager.get(TrunkData.class).update(t);
+        } else {
+            DatabaseManager.get(TrunkData.class).update(t);
+            perso.updateObjets(h);
+        }
     }
 
     private static String occupe(Player m, Player h) {
@@ -134,19 +141,20 @@ public final class AbrakCoffreHeros {
         if (qua <= 0) return "";
         if (depot) {
             qua = Math.min(qua, h.getKamas());
+            if (!org.starloco.locos.kernel.Montants.peutRecevoir(t.getKamas(), qua)) return "Le coffre ne peut pas contenir autant de kamas.";
             if (qua <= 0 || !h.addKamas(-qua)) return "";
             t.setKamas(t.getKamas() + qua);
             JournalMouvements.kamas("COFFRE_HEROS", "perso:" + h.getId(), "coffre:" + t.getId(), qua, "depot HTTP par " + m.getId());
         } else {
             qua = Math.min(qua, t.getKamas());
             if (qua <= 0) return "";
+            if (!h.addKamas(qua)) return h.getName() + " ne peut pas recevoir autant de kamas (plafond)."; // rien n'a bouge
             t.setKamas(t.getKamas() - qua);
-            h.addKamas(qua);
             JournalMouvements.kamas("COFFRE_HEROS", "coffre:" + t.getId(), "perso:" + h.getId(), qua, "retrait HTTP par " + m.getId());
         }
         diffuser(t, "G" + t.getKamas());
         SocketManager.GAME_SEND_STATS_PACKET(h);
-        sauver(t, h);
+        sauver(t, h, depot);
         return "";
     }
 
@@ -190,7 +198,7 @@ public final class AbrakCoffreHeros {
         }
         diffuser(t, "O+" + sim.getGuid() + "|" + sim.getQuantity() + "|" + sim.getTemplate().getId() + "|" + sim.encodeStats());
         SocketManager.GAME_SEND_Ow_PACKET(h);
-        sauver(t, h);
+        sauver(t, h, true);
         return "";
     }
 
@@ -242,7 +250,7 @@ public final class AbrakCoffreHeros {
         }
         diffuser(t, str);
         SocketManager.GAME_SEND_Ow_PACKET(h);
-        sauver(t, h);
+        sauver(t, h, false);
         return "";
     }
 

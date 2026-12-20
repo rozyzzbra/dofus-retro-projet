@@ -32,7 +32,7 @@ public class IA2 extends AbstractEasyIA {
     public void run() {
         Fighter target;
 
-        if(last != null && last.second != null && last.first != null && last.first.getCell() != null) {
+        if(this.relanceValide(last)) { // audit E-3 : relance seulement une attaque sur un ennemi vivant
             this.setNextParams(this.flag - 1, this.count + 1, last.second.getSpell().getDuration());
             if(!(fight.tryCastSpell(fighter, last.second, last.first.getCell().getId()) == 0))
                 last = null;
@@ -63,8 +63,7 @@ public class IA2 extends AbstractEasyIA {
                         IAAction action;
                         if ((action = mind.executeActions(actions)) != null) {
                             // On reset l'esprit de l'ia si plus d'actions
-                            if (action instanceof AttackAction)
-                                last = new Couple<>(((AttackAction) action).getCell().getFirstFighter(), ((AttackAction) action).getSpell());
+                            // pas de relance `last` pour un buff ou un soin : l'esprit recalcule (seuil de soin, reserve de PA)
                             this.setNextParams(1, 6, action.getWaitingTime());
                             break;
                         }
@@ -95,8 +94,7 @@ public class IA2 extends AbstractEasyIA {
                         IAAction action;
                         if ((action = mind.executeActions(actions)) != null) {
                             // On reset l'esprit de l'ia si plus d'actions
-                            if (action instanceof AttackAction)
-                                last = new Couple<>(((AttackAction) action).getCell().getFirstFighter(), ((AttackAction) action).getSpell());
+                            // pas de relance `last` pour un buff ou un soin : l'esprit recalcule (seuil de soin, reserve de PA)
                             this.setNextParams(3, 4, action.getWaitingTime());
                             break;
                         }
@@ -126,12 +124,13 @@ public class IA2 extends AbstractEasyIA {
                         if (!tryEnemyBuff()) {
                             if (!tryTrap(target)) {
                                 if (!tryTeleportNear(target) && this.fighter.getCurPm(fight) > 0) {
+                                    final int pmAvant = this.fighter.getCurPm(fight);
                                     if(Function.getInstance().moveToAttack(fight, fighter, target, null)) {
                                         this.time = 1250;
                                         if (!reattaque && fight.getCurFighterPa() > 0) {
                                             reattaque = true;
                                             this.setNextParams(4, 3, 1250);
-                                        } else if (this.fighter.getCurPm(fight) > 0) {
+                                        } else if (pmAvant != this.fighter.getCurPm(fight) && this.fighter.getCurPm(fight) > 0) { // audit F-7
                                             this.setNextParams(5, 2, 1250);
                                         }
                                     }

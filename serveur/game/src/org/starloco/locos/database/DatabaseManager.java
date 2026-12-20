@@ -45,14 +45,24 @@ public class DatabaseManager {
         logger.setLevel(Level.ERROR);
     }
 
+    /** Verifie les deux bases. Les connexions empruntees sont rendues au pool (avant : 4 connexions jamais fermees). */
     public boolean isConnected() {
-        try {
-            return login != null && login.getConnection() != null && !login.getConnection().isClosed() &&
-                    game != null && game.getConnection() != null && !game.getConnection().isClosed();
+        if (login == null || game == null) return false;
+        try (Connection l = login.getConnection(); Connection g = game.getConnection()) {
+            return l != null && !l.isClosed() && g != null && !g.isClosed();
         } catch (SQLException e) {
             e.printStackTrace();
         }
         return false;
+    }
+
+    /** Base starloco_login (world_objects, world_players...) : pour les ecritures en transaction. */
+    public HikariDataSource getLoginDataSource() {
+        return login;
+    }
+
+    public HikariDataSource getGameDataSource() {
+        return game;
     }
 
     /**
@@ -136,6 +146,7 @@ public class DatabaseManager {
         config.addDataSourceProperty("databaseName", database);
         config.addDataSourceProperty("user", user);
         config.addDataSourceProperty("password", pass);
+        config.addDataSourceProperty("rewriteBatchedStatements", "true"); // lots JDBC (sauvegarde des objets)
         config.setAutoCommit(true); // AutoCommit, c'est cool
         config.setMaximumPoolSize(20);
         config.setMinimumIdle(1);

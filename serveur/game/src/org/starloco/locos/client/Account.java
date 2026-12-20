@@ -217,6 +217,10 @@ public class Account {
     }
 
     public synchronized void setBankKamas(long i) {
+        if (!org.starloco.locos.kernel.Montants.kamasValide(i)) { // la colonne banks.kamas est un int : jamais negatif ni au-dela du plafond
+            org.starloco.locos.kernel.JournalMouvements.alerte("KAMAS_HORS_BORNES\tbanque:" + this.getId() + "\tsetBankKamas(" + i + ") ramene dans [0, " + org.starloco.locos.kernel.Montants.KAMAS_MAX + "]");
+            i = i < 0 ? 0 : org.starloco.locos.kernel.Montants.KAMAS_MAX;
+        }
         this.bankKamas = i;
         DatabaseManager.get(BankData.class).update(this);
     }
@@ -227,9 +231,27 @@ public class Account {
      * Refuse un solde negatif. Moniteur feuille (ne prend aucun autre verrou ; l'ecriture en base est faite par l'appelant).
      */
     public synchronized boolean ajouterBankKamas(long delta) {
+        if (delta == Long.MIN_VALUE) return false;
         if (delta < 0 && this.bankKamas < -delta) return false;
+        if (delta > 0 && !org.starloco.locos.kernel.Montants.peutRecevoir(this.bankKamas, delta)) { // plafond (colonne int)
+            org.starloco.locos.kernel.JournalMouvements.alerte("KAMAS_PLAFOND\tbanque:" + this.getId() + "\tgain de " + delta + " refuse (solde " + this.bankKamas + ")");
+            return false;
+        }
         this.bankKamas += delta;
         return true;
+    }
+
+    /**
+     * Credit venu d'un autre joueur (vente HDV, maison, enclos, encheres) : atomique et ramene au plafond KAMAS_MAX
+     * (alerte si tronque). Renvoie le montant reellement credite.
+     */
+    public synchronized long crediterBankKamasPlafonne(long gain, String origine) {
+        if (gain <= 0) return 0;
+        long credit = Math.min(gain, org.starloco.locos.kernel.Montants.KAMAS_MAX - Math.min(this.bankKamas, org.starloco.locos.kernel.Montants.KAMAS_MAX));
+        if (credit < gain)
+            org.starloco.locos.kernel.JournalMouvements.alerte("KAMAS_PLAFOND\tbanque:" + this.getId() + "\t" + origine + " : " + gain + " k, " + credit + " credites (banque au plafond)");
+        this.bankKamas += credit;
+        return credit;
     }
 
     public GameClient getGameClient() {
@@ -588,6 +610,15 @@ public class Account {
     public void saveQuestProgress() {
         QuestProgressData dao = Objects.requireNonNull(DatabaseManager.get(QuestProgressData.class));
         this.questsProgression.values().stream().flatMap(m -> m.values().stream()).forEach(dao::update);
+    }
+
+    /** Quetes d'un seul perso (+ quetes de compte) : la sauvegarde d'un perso ne reecrit plus tout le compte. */
+    public void saveQuestProgress(int playerId) {
+        QuestProgressData dao = Objects.requireNonNull(DatabaseManager.get(QuestProgressData.class));
+        for (int id : new int[]{QuestProgress.NO_PLAYER_ID, playerId}) {
+            Map<Integer, QuestProgress> m = this.questsProgression.get(id);
+            if (m != null) new ArrayList<>(m.values()).forEach(dao::update);
+        }
     }
 
     public SAccount scripted() {

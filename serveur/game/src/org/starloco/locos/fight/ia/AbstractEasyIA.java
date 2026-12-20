@@ -61,10 +61,35 @@ public abstract class AbstractEasyIA extends AbstractIA {
         return Function.getInstance();
     }
 
+    /** Correctif (audit E-2, E-3) : la relance du dernier sort (`last`) ne sert qu'aux attaques, et seulement si
+     *  la cible est un ennemi vivant, toujours sur sa case, visible, et si le sort est encore lancable.
+     *  Avant, le monstre tapait dans la case vide d'une cible morte, re-soignait un allie plein, re-buffait
+     *  au-dela de sa reserve de PA, ou frappait un allie en boucle (Crocodaille). */
+    protected boolean relanceValide(org.starloco.locos.game.world.World.Couple<Fighter, Spell.SortStats> last) {
+        if (last == null || last.first == null || last.second == null)
+            return false;
+        final Fighter cible = last.first;
+        if (cible == this.fighter || cible.isDead() || cible.hasLeft() || cible.isHidden() || cible.getCell() == null
+                || cible.getCell().getFirstFighter() != cible || cible.getTeam() == this.fighter.getTeam())
+            return false;
+        if (this.fight.getCurFighterPa() < last.second.getPACost())
+            return false;
+        return this.fight.canCastSpell1(this.fighter, last.second, cible.getCell(), -1);
+    }
+
+    /** Correctif (audit M-1) : vrai si le monstre a au moins une attaque utilisable a distance (PO max >= 3).
+     *  Un monstre de corps a corps ne doit pas fuir apres avoir frappe. */
+    protected boolean aUneAttaqueADistance() {
+        for (Spell.SortStats s : this.attacks)
+            if (s != null && s.getMaxPO() >= 3)
+                return true;
+        return false;
+    }
+
     @Override
     public void apply() {
         if (!this.stop && this.fighter.canPlay() && this.count > 0) {
-            if(!fight.getCurAction().isEmpty()) {
+            if(!fight.getCurAction().isEmpty() && !fight.libererActionBloquee()) {
                 this.addNext(this::apply, 100);
                 return;
             }
@@ -73,7 +98,15 @@ public abstract class AbstractEasyIA extends AbstractIA {
                 time = 1000;
             }
 
-            this.run();
+            try {
+                this.run();
+            } catch (Throwable e) {
+                // Correctif (audit E-4) : une erreur dans une etape ne fige plus le monstre, on passe a l'etape suivante
+                System.err.println("[IA] erreur a l'etape " + this.flag + " de " + this.getClass().getSimpleName() + " pour "
+                        + this.fighter.getPacketsName() + " (" + this.fighter.getId() + ") sur la carte "
+                        + (this.fight.getMap() != null ? this.fight.getMap().getId() : -1) + " : " + e);
+                e.printStackTrace();
+            }
             this.flag++;
             if(!this.fighter.isDead())
                 this.addNext(this::decrementCount, (int) time);
@@ -82,6 +115,9 @@ public abstract class AbstractEasyIA extends AbstractIA {
         } else {
             this.stop = true;
             this.time = 500;
+            // audit F-8 : rien n'etait planifie ; si c'est encore son tour, on le termine au lieu d'attendre le minuteur
+            if (this.fighter.canPlay() && this.fight.getFighterByGameOrder() == this.fighter)
+                this.endTurn();
         }
     }
 

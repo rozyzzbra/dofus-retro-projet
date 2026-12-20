@@ -90,7 +90,8 @@ public class Fight {
     private boolean checkTimer = false;
     private boolean finish = false;
     private boolean collectorProtect = false;
-    private String curAction = "";
+    private volatile String curAction = ""; // audit F-6 : lu par le pool IA, ecrit par TimerWaiter
+    private volatile long curActionDepuis = 0; // heure ou curAction est devenue non vide (garde-fou)
     private MonsterGroup monsterGroup;
     private Collector collector;
     private Prism prism;
@@ -1031,7 +1032,18 @@ public class Fight {
     }
 
     public void setCurAction(String curAction) {
+        this.curActionDepuis = curAction == null || curAction.isEmpty() ? 0 : System.currentTimeMillis();
         this.curAction = curAction;
+    }
+
+    /** Garde-fou (audit C-1) : une action en cours depuis plus de 5 s est consideree comme bloquee et liberee. */
+    public boolean libererActionBloquee() {
+        final long depuis = this.curActionDepuis;
+        if (this.curAction.isEmpty() || depuis == 0 || System.currentTimeMillis() - depuis < 5000)
+            return false;
+        System.err.println("[Fight] action \"" + this.curAction + "\" bloquee depuis " + (System.currentTimeMillis() - depuis) + " ms sur la carte " + (this.getMap() != null ? this.getMap().getId() : -1) + " : liberee");
+        this.setCurAction("");
+        return true;
     }
 
     MonsterGroup getMobGroup() {
@@ -1990,7 +2002,7 @@ public class Fight {
                 return;
             }
 
-            if (!this.getCurAction().equals("")) {
+            if (!this.getCurAction().equals("") && !this.libererActionBloquee()) {
                 TimerWaiter.addNext(() -> this.endTurn(onAction, current), 100);
                 return;
             }
@@ -2113,7 +2125,7 @@ public class Fight {
         if (getType() == Constant.FIGHT_TYPE_AGRESSION || getType() == Constant.FIGHT_TYPE_CONQUETE || this.getType() == Constant.FIGHT_TYPE_PVT) {
             boolean multiIp = false;
 
-            for (Fighter f : this.getFighters(7))
+            for (Fighter f : this.getFighters(3)) // combattants seulement (pas les spectateurs)
                 if (f.getPlayer() != null)
                     if (perso.getAccount().getCurrentIp().compareTo(f.getPlayer().getAccount().getCurrentIp()) == 0)
                         multiIp = true;
@@ -2709,9 +2721,26 @@ public class Fight {
     }
 
     public synchronized int tryCastSpell(Fighter fighter, SortStats spell, int cell) {
+        // Correctif IA (audit C-1) : une exception pendant le lancer laissait curAction a "casting"
+        // et gelait le combat pour toujours (IA, endTurn et passage de tour attendaient sans fin).
+        try {
+            return this.lancerSort(fighter, spell, cell);
+        } catch (Throwable e) {
+            System.err.println("[Fight] erreur pendant tryCastSpell : sort " + (spell != null ? spell.getSpellID() : -1)
+                    + ", lanceur " + (fighter != null ? fighter.getId() : 0) + ", carte " + (this.getMap() != null ? this.getMap().getId() : -1)
+                    + ", case " + cell);
+            e.printStackTrace();
+            if ("casting".equals(this.getCurAction()))
+                TimerWaiter.addNext(() -> this.setCurAction(""), 200);
+            return 10;
+        }
+    }
+
+    private int lancerSort(Fighter fighter, SortStats spell, int cell) {
         final Fighter current = this.getFighterByGameOrder();
 
-        if (current == null || spell == null || !this.getCurAction().isEmpty() || current.getId() != fighter.getId()) {
+        if (current == null || spell == null || !this.getCurAction().isEmpty() || current.getId() != fighter.getId()
+                || this.getState() != Constant.FIGHT_STATE_ACTIVE) { // audit M-12 : pas de lancer apres la fin du combat
             return 10;
         }
 
@@ -2783,12 +2812,14 @@ public class Fight {
             if (isEc && spell.isEcEndTurn()) {
                 TimerWaiter.addNext(() -> this.setCurAction(""), 500);
 
+                // Correctif IA (audit M-5) : un monstre ou une invocation finit aussi son tour sur un echec
+                // critique "fin de tour" (avant, l'IA prenait le retour 5 pour un simple echec et continuait).
                 if (fighter.getMob() != null || fighter.isInvocation()) {
-                    return 5;
-                } else {
-                    endTurn(false, current);
-                    return 5;
+                    setCurFighterPa(0);
+                    setCurFighterPm(0);
                 }
+                endTurn(false, current);
+                return 5;
             }
         } else if (fighter.getMob() != null || fighter.isInvocation()) {
             TimerWaiter.addNext(() -> this.setCurAction(""), 200); // Abrak : 600 -> 200 ms
@@ -3148,7 +3179,13 @@ public class Fight {
         int nStep = PathFinding.isValidPath(getMap(), fighter.getCell().getId(), pathRef, this, null, -1);
         String newPath = pathRef.get();
 
-        if (nStep > getCurFighterPm() || nStep == -1000) {
+        // Correctif (audit, PM negatifs) : isValidPath renvoie -pas quand le chemin s'arrete avant la fin ("stop")
+        // et -pas-10000 ("stoptp"). Avant, curFighterPm - nStep faisait GAGNER des PM (exploitable par un client modifie).
+        if (nStep != -1000) {
+            if (nStep <= -10000) nStep = -(nStep + 10000);
+            else if (nStep < 0) nStep = -nStep;
+        }
+        if (nStep > getCurFighterPm() || nStep == -1000 || newPath.length() < 2) {
             if (fighter.getPlayer() != null)
                 SocketManager.GAME_SEND_GA_PACKET(fighter.getPlayer().getGameClient(), "", "0", "", "");
             this.setCurAction("");
@@ -3480,9 +3517,11 @@ public class Fight {
         ArrayList<Fighter> fighters = new ArrayList<>();
 
         if (teams - 4 >= 0) {
+            // Correctif : les spectateurs etaient crees mais jamais ajoutes a la liste, ils ne recevaient aucun paquet du combat
             this.getViewer().values().stream()
                 .filter(Objects::nonNull)
-                    .forEach(player -> Fighter.NewPlayer(this, player)); // TODO: Viewers shouldn't need to be fighters
+                    .map(player -> Fighter.NewPlayer(this, player))
+                    .forEach(fighters::add); // TODO: Viewers shouldn't need to be fighters
             teams -= 4;
         }
         if (teams - 2 >= 0) {
@@ -5219,6 +5258,7 @@ public class Fight {
                                     player.setMascotte(template.getId());
                                 } else if (template.getType() == Constant.ITEM_TYPE_FAMILIER && Config.maxPets) {
                                     GameObject obj = template.createNewItem(1, false);
+                                    if (obj != null) org.starloco.locos.kernel.JournalMouvements.objet("DROP", "monde", "perso:" + target.getId(), obj.getGuid(), template.getId(), 1, "combat " + this.getId());
                                     if (target.addItem(obj, true, false))//Si le joueur n'avait pas d'item similaire
                                         World.world.addGameObject(obj);
                                     SocketManager.GAME_SEND_Ow_PACKET(target);
@@ -5235,6 +5275,7 @@ public class Fight {
                                         mount.setToMax();
                                     }
 
+                                    if (newObj != null) org.starloco.locos.kernel.JournalMouvements.objet("DROP", "monde", "perso:" + receveur.getId(), newObj.getGuid(), template.getId(), entry.getValue(), "combat " + this.getId());
                                     if (newObj != null && receveur.getItems().get(newObj.getGuid()) == null) {
                                         if (receveur.addItem(newObj, true, false))
                                             World.world.addGameObject(newObj);
@@ -5336,13 +5377,17 @@ public class Fight {
                                     i.setLevelUp(true);
                             }
 
-                            if (winKamas != 0)
-                                abrakCibleKamas(player).addKamas(winKamas);
+                            if (winKamas != 0) {
+                                Player cibleKamas = abrakCibleKamas(player);
+                                if (cibleKamas.addKamas(winKamas) && winKamas > 0)
+                                    org.starloco.locos.kernel.JournalMouvements.kamas("DROP", "monde", "perso:" + cibleKamas.getId(), winKamas, "combat " + this.getId());
+                            }
                             if (xpGuild > 0 && player.getGuildMember() != null)
                                 player.getGuildMember().giveXpToGuild(xpGuild);
                         }
                         if (winKamas != 0 && i.isInvocation() && !(i instanceof CloneFighter) && i.getInvocator().getPlayer() != null)
-                            i.getInvocator().getPlayer().addKamas(winKamas);
+                            if (i.getInvocator().getPlayer().addKamas(winKamas) && winKamas > 0)
+                                org.starloco.locos.kernel.JournalMouvements.kamas("DROP", "monde", "perso:" + i.getInvocator().getPlayer().getId(), winKamas, "combat " + this.getId() + " (invocation)");
                     }
 
                     StringBuilder p = new StringBuilder();

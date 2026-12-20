@@ -184,6 +184,18 @@ public class JobAction {
             return true;
         }
 
+        // tout est verifie AVANT de consommer quoi que ce soit (avant : les ingredients deja retires etaient perdus)
+        for (Entry<Player, ArrayList<Couple<Integer, Integer>>> entry : list.entrySet()) {
+            for (Couple<Integer, Integer> e : entry.getValue()) {
+                GameObject o = World.world.getGameObject(e.first);
+                if (e.second == null || e.second <= 0 || o == null || !entry.getKey().hasItemGuid(e.first) || o.getQuantity() < e.second) {
+                    SocketManager.GAME_SEND_Ec_PACKET(entry.getKey(), "EI");
+                    SocketManager.GAME_SEND_Ec_PACKET(this.player, "EI");
+                    return false;
+                }
+            }
+        }
+
         Map<Integer, Integer> items = new HashMap<>();
 
         for (Entry<Player, ArrayList<Couple<Integer, Integer>>> entry : list.entrySet()) {
@@ -212,6 +224,7 @@ public class JobAction {
 
                 if (newQua < 0)
                     return false;
+                org.starloco.locos.kernel.JournalMouvements.objet("CRAFT", "perso:" + player.getId(), "neant", gameObject.getGuid(), gameObject.getTemplate().getId(), e.second, "ingredient craft securise");
 
                 if (newQua == 0) {
                     player.removeItem(e.first);
@@ -265,6 +278,7 @@ public class JobAction {
             GameObject newObj = World.world.getObjTemplate(template).createNewItem(1, false);
             if (signed) newObj.addTxtStat(988, this.player.getName());
             int guid = this.addCraftObject(receiver, newObj);
+            org.starloco.locos.kernel.JournalMouvements.objet("CRAFT", "monde", "perso:" + receiver.getId(), guid == -1 ? newObj.getGuid() : guid, template, 1, "craft securise par perso:" + crafter.getId());
             if(guid == -1) guid = newObj.getGuid();
             String stats = newObj.encodeStats();
 
@@ -316,6 +330,15 @@ public class JobAction {
             return;
         }
 
+        // tous les ingredients sont verifies AVANT d'en consommer un seul (avant : ceux deja retires etaient perdus)
+        for (Entry<Integer, Integer> e : this.ingredients.entrySet()) {
+            GameObject o = World.world.getGameObject(e.getKey());
+            if (e.getValue() == null || e.getValue() <= 0 || o == null || !this.player.hasItemGuid(e.getKey()) || o.getQuantity() < e.getValue()) {
+                SocketManager.GAME_SEND_Ec_PACKET(this.player, "EI");
+                return;
+            }
+        }
+
         Map<Integer, Integer> items = new HashMap<>();
         //on retire les items mis en ingr�dients
         for (Entry<Integer, Integer> e : this.ingredients.entrySet()) {
@@ -348,6 +371,7 @@ public class JobAction {
             }
 
             items.put(obj.getTemplate().getId(), e.getValue());
+            org.starloco.locos.kernel.JournalMouvements.objet("CRAFT", "perso:" + this.player.getId(), "neant", obj.getGuid(), obj.getTemplate().getId(), e.getValue(), "ingredient");
         }
 
         boolean signed = false;
@@ -410,7 +434,7 @@ public class JobAction {
                     SocketManager.GAME_SEND_Ow_PACKET(this.player);
                     if (signed) newObj.addTxtStat(988, this.player.getName());
                     SocketManager.GAME_SEND_Em_PACKET(this.player, "KO+" + newObj.getGuid() + "|1|" + templateId + "|" + newObj.encodeStats().replace(";", "#"));
-                    SocketManager.GAME_SEND_Ec_PACKET(this.player, "K;" + templateId);
+                    SocketManager.GAME_SEND_Ec_PACKET(this.player, "K;" + templateId); org.starloco.locos.kernel.JournalMouvements.objet("CRAFT", "monde", "perso:" + this.player.getId(), newObj.getGuid(), templateId, 1, "craft");
                     SocketManager.GAME_SEND_IO_PACKET_TO_MAP(this.player.getCurMap(), this.player.getId(), "+" + templateId);
                 }
             }
@@ -451,7 +475,7 @@ public class JobAction {
 
                 SocketManager.GAME_SEND_Ow_PACKET(this.player);
                 SocketManager.GAME_SEND_Em_PACKET(this.player, "KO+" + newObj.getGuid() + "|1|" + templateId + "|" + newObj.encodeStats().replace(";", "#"));
-                SocketManager.GAME_SEND_Ec_PACKET(this.player, "K;" + templateId);
+                SocketManager.GAME_SEND_Ec_PACKET(this.player, "K;" + templateId); org.starloco.locos.kernel.JournalMouvements.objet("CRAFT", "monde", "perso:" + this.player.getId(), newObj.getGuid(), templateId, 1, "craft");
                 SocketManager.GAME_SEND_IO_PACKET_TO_MAP(this.player.getCurMap(), this.player.getId(), "+" + templateId);
             }
         }
@@ -1464,6 +1488,7 @@ public class JobAction {
     //region usefull function for fm
     private void decrementObjectQuantity(Player player, GameObject object) {
         if (object != null) {
+            org.starloco.locos.kernel.JournalMouvements.objet("FM", "perso:" + player.getId(), "neant", object.getGuid(), object.getTemplate().getId(), 1, "rune ou potion consommee");
             int newQua = object.getQuantity() - 1;
             if (newQua <= 0) {
                 player.removeItem(object.getGuid(), object.getQuantity(), true, true);
@@ -2480,6 +2505,7 @@ public class JobAction {
             randomStats.add((int) criticFail, (byte) 2);
             byte result = randomStats.get();
             this.fmResultat = result;
+            org.starloco.locos.kernel.JournalMouvements.objet("FM", "perso:" + this.player.getId(), "neant", -1, runeObject.getTemplate().getId(), 1, "rune sur guid " + gameObject.getGuid() + " (modele " + gameObject.getTemplate().getId() + "), resultat " + result);
             int totalChances = criticSuccess + neutralSuccess + criticFail;
             int pctSucces = Math.round(criticSuccess * 100f / totalChances), pctNeutre = Math.round(neutralSuccess * 100f / totalChances);
             this.fmChances = pctSucces + "," + pctNeutre + "," + (100 - pctSucces - pctNeutre);

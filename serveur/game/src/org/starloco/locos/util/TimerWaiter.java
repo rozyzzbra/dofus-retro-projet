@@ -42,9 +42,11 @@ public class TimerWaiter {
         return () -> {
             try {
                 run.run();
-            } catch (Exception e) {
+            } catch (Throwable e) {
+                // Correctif (audit E-4) : getCause() vaut null pour une NPE ; l'ancien code relancait une NPE
+                // depuis le catch et l'erreur d'origine etait perdue dans le Future.
+                System.err.println("[TimerWaiter] erreur dans une tache planifiee (" + Thread.currentThread().getName() + ") : " + e);
                 e.printStackTrace();
-                System.err.println(e.getCause().getMessage());
             }
         };
     }

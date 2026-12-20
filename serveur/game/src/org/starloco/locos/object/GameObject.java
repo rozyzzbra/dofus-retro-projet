@@ -267,6 +267,41 @@ public class GameObject {
         return quantity;
     }
 
+    // Persistance (audit 2-consistance C1) : empreinte de la derniere ligne world_objects ecrite ou lue.
+    // Toute modification de quantite ou de position marque l'objet « sale » (voir database.ObjetsSales).
+    private volatile int empreinteSauvee, empreinteEcrite;
+
+    public static int empreinte(int template, int quantite, int position, int puit, String stats) {
+        return java.util.Objects.hash(template, quantite, position, puit, stats);
+    }
+
+    public int empreinte() {
+        return empreinte(this.template == null ? 0 : this.template.getId(), this.quantity, this.position, this.puit, this.parseToSave());
+    }
+
+    /** Valeur que l'on est en train d'ecrire (confirmee par {@link #marquerSauve()} apres le commit). */
+    public void noterEcrite(int empreinte) {
+        this.empreinteEcrite = empreinte;
+    }
+
+    public void marquerSauve() {
+        this.empreinteSauvee = this.empreinteEcrite;
+    }
+
+    /** A appeler quand l'objet vient d'etre lu ou insere en base. */
+    public void marquerSauveMaintenant() {
+        try {
+            this.empreinteEcrite = this.empreinte();
+            this.empreinteSauvee = this.empreinteEcrite;
+        } catch (RuntimeException ignore) { // stats illisibles : la sauvegarde du monde le reecrira
+        }
+    }
+
+    /** true si la ligne en base ne correspond plus a l'objet en memoire. */
+    public boolean aChange() {
+        return this.empreinte() != this.empreinteSauvee;
+    }
+
     public void setQuantity(int quantity) {
         if (quantity <= 0)
             quantity = 0;
@@ -275,6 +310,7 @@ public class GameObject {
                 Logging.getInstance().write("Object", "Faille : Objet guid : " + guid + " a dépassé 100 000 qua (" + quantity + ") avec comme template : " + template.getName() + " (" + template.getId() + ")");
 
         this.quantity = quantity;
+        org.starloco.locos.database.ObjetsSales.marquer(this);
     }
 
     public int getPosition() {
@@ -282,7 +318,10 @@ public class GameObject {
     }
 
     public void setPosition(int position) {
-        this.position = position;
+        if (this.position != position) {
+            this.position = position;
+            org.starloco.locos.database.ObjetsSales.marquer(this);
+        }
     }
 
     public ObjectTemplate getTemplate() {

@@ -21,6 +21,7 @@ import java.util.List;
 public class IA3 extends AbstractEasyIA {
 
     private World.Couple<Fighter, Spell.SortStats> last = null;
+    private boolean reattaque = false; // monstre de corps a corps : une nouvelle attaque apres s'etre approche
 
     public IA3(Fight fight, Fighter fighter, byte count) {
         super(fight, fighter, count);
@@ -30,7 +31,7 @@ public class IA3 extends AbstractEasyIA {
     public void run() {
         Fighter target;
 
-        if(last != null && last.second != null && last.first != null && last.first.getCell() != null) {
+        if(this.relanceValide(last)) { // audit E-3 : relance seulement une attaque sur un ennemi vivant
             this.setNextParams(this.flag - 1, this.count + 1, last.second.getSpell().getDuration());
             if(!(fight.tryCastSpell(fighter, last.second, last.first.getCell().getId()) == 0))
                 last = null;
@@ -58,8 +59,7 @@ public class IA3 extends AbstractEasyIA {
                         IAAction action;
                         if ((action = mind.executeActions(actions)) != null) {
                             // On reset l'esprit de l'ia si plus d'actions
-                            if (action instanceof AttackAction)
-                                last = new World.Couple<>(((AttackAction) action).getCell().getFirstFighter(), ((AttackAction) action).getSpell());
+                            // pas de relance `last` pour un buff ou un soin : l'esprit recalcule (seuil de soin, reserve de PA)
                             this.setNextParams(1, 6, action.getWaitingTime());
                             break;
                         }
@@ -88,8 +88,7 @@ public class IA3 extends AbstractEasyIA {
                         IAAction action;
                         if ((action = mind.executeActions(actions)) != null) {
                             // On reset l'esprit de l'ia si plus d'actions
-                            if (action instanceof AttackAction)
-                                last = new World.Couple<>(((AttackAction) action).getCell().getFirstFighter(), ((AttackAction) action).getSpell());
+                            // pas de relance `last` pour un buff ou un soin : l'esprit recalcule (seuil de soin, reserve de PA)
                             this.setNextParams(3, 4, action.getWaitingTime());
                             break;
                         }
@@ -114,7 +113,19 @@ public class IA3 extends AbstractEasyIA {
                         if (!tryEnemyBuff()) {
                             if (!tryTrap(target)) {
                                 int pm = this.fighter.getCurPm(fight);
-                                if (this.fighter.getCurPm(fight) > 0) {
+                                if (!this.aUneAttaqueADistance()) {
+                                    // Correctif (audit M-1) : un monstre sans attaque a distance ne fuit pas apres avoir
+                                    // frappe (Bouftou Royal, Royalmouth, Maitre Corbac...) : il s'approche comme en IA 2.
+                                    if (pm > 0 && Function.getInstance().moveToAttack(fight, fighter, target, null)) {
+                                        this.time = 1250;
+                                        if (!reattaque && fight.getCurFighterPa() > 0) {
+                                            reattaque = true;
+                                            this.setNextParams(4, 3, 1250);
+                                        } else if (pm != this.fighter.getCurPm(fight) && this.fighter.getCurPm(fight) > 0) {
+                                            this.setNextParams(5, 2, 1250);
+                                        }
+                                    }
+                                } else if (pm > 0) {
                                     Function.getInstance().moveFarIfPossible(fight, fighter);
                                     this.time = 1250;
                                     if (pm != this.fighter.getCurPm(fight) && this.fighter.getCurPm(fight) > 0) {
@@ -138,6 +149,16 @@ public class IA3 extends AbstractEasyIA {
             for(Fighter enemy : fight.getFighters(3)) {
                 if(enemy.getTeam() == fighter.getTeam()) continue;
                 for (Spell.SortStats s : this.enemyBuffs) {
+                    // audit F-10 : meme filtre qu'en IA 2, pas de desenvoutement (132) sur un ennemi sans buff
+                    if (s.getEffects().stream().anyMatch(effect -> effect.getEffectID() == 132)) {
+                        byte friendBuff = 0, enemyBuff = 0;
+                        for (org.starloco.locos.fight.spells.SpellEffect effect : enemy.getFightBuff()) {
+                            if (effect.getCaster() != null && effect.getCaster().getTeam() == fighter.getTeam())
+                                friendBuff++;
+                            else enemyBuff++;
+                        }
+                        if (friendBuff > 2 || enemyBuff <= 1) continue;
+                    }
                     if (get().moveToAttack(fight, fighter, enemy, s)) {
                         pm -= fighter.getCurPm(fight);
                         this.setNextParams(2, 3, pm <= 3 ? pm * 200 : pm * 100);

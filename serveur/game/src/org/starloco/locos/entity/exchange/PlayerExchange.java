@@ -203,6 +203,9 @@ public class PlayerExchange extends Exchange {
         String refus = verifier(this.items1, this.player1, this.kamas1);
         if (refus == null)
             refus = verifier(this.items2, this.player2, this.kamas2);
+        if (refus == null && (!org.starloco.locos.kernel.Montants.peutRecevoir(this.player1.getKamas() - this.kamas1, this.kamas2)
+                || !org.starloco.locos.kernel.Montants.peutRecevoir(this.player2.getKamas() - this.kamas2, this.kamas1)))
+            refus = "kamas : un des deux depasserait le plafond"; // sinon un credit echouerait apres les debits
         if (refus != null) {
             refuser(refus);
             return;

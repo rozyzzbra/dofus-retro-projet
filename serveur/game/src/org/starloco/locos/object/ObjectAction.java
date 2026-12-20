@@ -121,6 +121,7 @@ public class ObjectAction {
                         if (newKamas < 0)
                             newKamas = 0;
                         player.setKamas(newKamas);
+                        if (count > 0) org.starloco.locos.kernel.JournalMouvements.kamas("OBJET", "monde", "perso:" + player.getId(), player.getKamas() - curKamas, "objet utilise (don de kamas)");
                         if (player.isOnline())
                             SocketManager.GAME_SEND_STATS_PACKET(player);
                         break;
@@ -819,7 +820,9 @@ public class ObjectAction {
                                     break;
                                 case 2:
                                     String[] size = i.split("-");
-                                    player.addKamas(Formulas.getRandomValue(Integer.parseInt(size[0]), Integer.parseInt(size[1])));
+                                    int gainSac = Formulas.getRandomValue(Integer.parseInt(size[0]), Integer.parseInt(size[1]));
+                                    if (gainSac > 0 && player.addKamas(gainSac))
+                                        org.starloco.locos.kernel.JournalMouvements.kamas("OBJET", "monde", "perso:" + player.getId(), gainSac, "objet utilise (sac de kamas)");
                                     break;
                                 case 3:
                                     nbrMaxItem = Integer.parseInt(i);

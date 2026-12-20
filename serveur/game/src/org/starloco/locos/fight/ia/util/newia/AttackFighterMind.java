@@ -55,8 +55,51 @@ public class AttackFighterMind extends FighterMind {
     private final Map<IAAction, Fighter> cibles = new IdentityHashMap<>();
 
     private void ajouterAttaque(AttackAction action, Fighter cible) {
+        if (this.bilanZone(action.getSpell(), action.getCell(), cible) < 0)
+            return; // audit M-4 : la zone toucherait trop d'allies (moins de 2 ennemis en plus par allie)
         this.highPriorityActions.addLast(action);
         this.cibles.put(action, cible);
+    }
+
+    /** Correctif (audit M-4) : bilan des degats de zone d'un sort lance sur `cellule`.
+     *  Renvoie (ennemis touches en plus de la cible) - 2 x (allies touches). Le lanceur n'est pas compte :
+     *  beaucoup de sorts de monstre centres sur lui n'excluent pas le lanceur dans la base (effectTarget 0) ;
+     *  0 si le sort n'a pas de zone. Memes filtres de cibles (effectTarget) que Spell.applySpellEffectToFight. */
+    private int bilanZone(Spell.SortStats sort, GameCase cellule, Fighter cible) {
+        try {
+            final Fighter lanceur = ia.getFighter();
+            final String zone = sort.getPorteeType();
+            if (zone == null || cellule == null || lanceur.getCell() == null) return 0;
+            final Set<Fighter> ennemis = new HashSet<>(), allies = new HashSet<>();
+            final List<Integer> cibles = sort.getSpell() != null ? sort.getSpell().getEffectTargets() : null;
+            int num = 0;
+            for (SpellEffect e : sort.getEffects()) {
+                final int id = e.getEffectID();
+                final int te = cibles != null && cibles.size() > num ? cibles.get(num) : 0;
+                final int po = num * 2;
+                num++;
+                if (!(id >= 91 && id <= 100) || zone.length() < po + 2) continue; // seulement les degats
+                for (GameCase c : PathFinding.getCellListFromAreaString(ia.getFight().getMap(), cellule.getId(), lanceur.getCell().getId(), zone, po, false)) {
+                    if (c == null) continue;
+                    final Fighter f = c.getFirstFighter();
+                    if (f == null || f.isDead() || f == lanceur) continue;
+                    final boolean allie = f.getTeam() == lanceur.getTeam();
+                    if ((te & 1) != 0 && allie) continue;
+                    if ((te & 2) != 0 && f == lanceur) continue;
+                    if ((te & 4) != 0 && !allie) continue;
+                    if ((te & 8) != 0 && !f.isInvocation()) continue;
+                    if ((te & 16) != 0 && f.isInvocation()) continue;
+                    if ((te & 32) != 0 && f != lanceur) continue;
+                    if ((te & 64) != 0 && (!allie || f == lanceur)) continue;
+                    if ((te & 1024) != 0) continue;
+                    if (allie) allies.add(f);
+                    else if (f != cible) ennemis.add(f);
+                }
+            }
+            return ennemis.size() - 2 * allies.size();
+        } catch (Throwable e) {
+            return 0;
+        }
     }
 
     /** Trie les attaques directes : cible tuable d'abord, puis meilleurs degats par PA, puis cible la plus blessee. */
@@ -115,6 +158,7 @@ public class AttackFighterMind extends FighterMind {
         s += (100 - Math.min(100, pdv * 100 / pdvMax)) * 20L; // cible deja blessee
         if (degats > 0 && degats >= pdv) s += 1_000_000L - pdv; // on peut l'achever
         if (!this.attaqueInvocation && cible.isInvocation()) s -= 5_000L;
+        s += this.bilanZone(sort, action.getCell(), cible) * 20_000L; // audit M-4 : ennemis en plus dans la zone
         // Boss : vise en priorite le soigneur (Eniripsa) de l'equipe adverse
         try {
             if (lanceur.getMob() != null && lanceur.getMob().getTemplate() != null && lanceur.getMob().getTemplate().isBoss()
@@ -183,7 +227,8 @@ public class AttackFighterMind extends FighterMind {
             if(fighterCell == null) continue;
 
             for (Spell.SortStats spell : cas.getSortedSpells()) {
-                if (ia.getFight().canLaunchSpell(ia.getFighter(), spell, fighterCell) && Function.getInstance().moveToAttack(ia.getFight(), ia.getFighter(), fighterCell, spell, false)) {
+                if (ia.getFight().canLaunchSpell(ia.getFighter(), spell, fighterCell) && this.bilanZone(spell, fighterCell, cas.getFighter()) >= 0
+                        && Function.getInstance().moveToAttack(ia.getFight(), ia.getFighter(), fighterCell, spell, false)) {
                     this.lowPriorityActions.addLast(new MoveAction(ia.getFighter(), spell, fighterCell));
                     this.lowPriorityActions.addLast(new AttackAction(ia.getFighter(), fighterCell, spell));
                 }

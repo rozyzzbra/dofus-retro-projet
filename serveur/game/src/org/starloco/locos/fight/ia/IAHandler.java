@@ -15,6 +15,8 @@ import org.starloco.locos.fight.ia.type.invocations.dopeuls.*;
  */
 public class IAHandler {
 
+    private static final java.util.Set<Integer> IA_INCONNUES = java.util.concurrent.ConcurrentHashMap.newKeySet();
+
     public static void select(final Fight fight, final Fighter fighter) {
         IA ia = new Blank(fight, fighter);
         MonsterGrade monsterGrade = fighter.getMob();
@@ -122,6 +124,10 @@ public class IAHandler {
                     ia = new IA2(fight, fighter, (byte) 7);
                     break;
                 default:
+                    // audit E-1 : un AI_Type inconnu fait passer le tour ; on le signale une fois par monstre
+                    if (monsterGrade.getTemplate().getIa() != 0 && IA_INCONNUES.add(monsterGrade.getTemplate().getId()))
+                        System.err.println("[IA] AI_Type inconnu " + monsterGrade.getTemplate().getIa() + " pour le monstre "
+                                + monsterGrade.getTemplate().getId() + " : il passera son tour (corriger monsters.AI_Type)");
                     ia = new Blank(fight, fighter);
                     break;
                 //endregion

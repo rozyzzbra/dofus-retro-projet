@@ -7,6 +7,8 @@ import org.slf4j.LoggerFactory;
 import org.starloco.locos.area.map.GameMap;
 import org.starloco.locos.auction.AuctionManager;
 import org.starloco.locos.database.DatabaseManager;
+import org.starloco.locos.database.ObjetsSales;
+import org.starloco.locos.database.SauvegardeDifferee;
 import org.starloco.locos.database.data.game.HeroicMobsGroupsData;
 import org.starloco.locos.database.data.login.ServerData;
 import org.starloco.locos.entity.monster.MonsterGroup;
@@ -37,20 +39,31 @@ public class Main {
     public static boolean mapAsBlocked = false, fightAsBlocked = false, tradeAsBlocked = false;
 
     public static void main(String[] args) throws SQLException {
+        // Arret propre (Ctrl+C, fermeture de la console, fichier arret.demande, Main.stop) : on sauvegarde TOUT avant
+        // de quitter (audit 2-consistance C1 : avant, le hook ne sauvegardait rien). Un kill -9 / Stop-Process -Force
+        // ne passe jamais ici : scripts/Arreter.ps1 demande donc d'abord un arret propre.
         Runtime.getRuntime().addShutdownHook(new Thread(() -> {
             if (Config.isRunning) {
                 GameServer.setState(0);
                 Config.isRunning = false;
                 Main.fightAsBlocked = tradeAsBlocked = true;
 
-                if(Config.gameServer != null)
-                    Config.gameServer.kickAll(true);
+                try {
+                    if (Config.gameServer != null)
+                        Config.gameServer.kickAll(true); // la deconnexion sauvegarde chaque perso
+                } catch (Throwable e) {
+                    e.printStackTrace();
+                }
+                sauvegardeFinale();
 
                 Logging.getInstance().stop();
                 DatabaseManager.get(ServerData.class).loadFully();
+            } else {
+                sauvegardeFinale(); // Main.stop a deja sauvegarde : ne reecrit que ce qui reste sale
             }
+            try { JournalMouvements.fermer(); } catch (Throwable ignore) {}
             Main.logger.info("The server is now closed.");
-        }));
+        }, "arret-propre"));
 
         try {
             System.setOut(new PrintStream(System.out, true, "IBM850"));
@@ -93,8 +106,19 @@ public class Main {
                     WorldPub.instance,
                     AuctionManager.getInstance(), /*Tavernier.getInstance(),*/ EventManager.getInstance());
 
+            try { Files.deleteIfExists(FICHIER_ARRET); } catch (Exception ignore) {} // demande perimee
+            long prochainControleArret = 0;
             while (Config.isRunning) {
                 try {
+                    if (System.currentTimeMillis() >= prochainControleArret) {
+                        prochainControleArret = System.currentTimeMillis() + 1000;
+                        if (Files.exists(FICHIER_ARRET)) {
+                            try { Files.deleteIfExists(FICHIER_ARRET); } catch (Exception ignore) {}
+                            Main.logger.info("Arret demande (fichier " + FICHIER_ARRET + ") : sauvegarde puis arret.");
+                            Main.stop("arret demande par " + FICHIER_ARRET);
+                            break;
+                        }
+                    }
                     for (Updatable updatable : updatables) {
                         if (!Config.isRunning)
                             break;
@@ -136,6 +160,27 @@ public class Main {
 
     }
 
+    /** Fichier cree par scripts/Arreter.ps1 dans le dossier du serveur de jeu pour demander un arret propre. */
+    public static final java.nio.file.Path FICHIER_ARRET = Paths.get("arret.demande");
+    private static final Object VERROU_ARRET = new Object();
+    private static boolean sauvegardeFinaleFaite = false;
+
+    /** Sauvegarde tout ce qui est en attente (persos differes, objets sales) puis le monde, une seule fois. */
+    public static void sauvegardeFinale() {
+        synchronized (VERROU_ARRET) {
+            try {
+                if (!sauvegardeFinaleFaite) {
+                    sauvegardeFinaleFaite = true;
+                    WorldSave.sauvegarder();
+                }
+                SauvegardeDifferee.vider();
+                ObjetsSales.vider();
+            } catch (Throwable e) {
+                e.printStackTrace();
+            }
+        }
+    }
+
     public static void stop(String reason) {
         Logging.getInstance().write("Error", reason);
 
@@ -152,7 +197,13 @@ public class Main {
             }
         }
 
-        WorldSave.cast(0);
+        try {
+            if (Config.gameServer != null)
+                Config.gameServer.kickAll(true); // sauvegarde de chaque perso connecte
+        } catch (Throwable e) {
+            e.printStackTrace();
+        }
+        sauvegardeFinale();
         GameServer.setState(0);
         checkStop();
     }

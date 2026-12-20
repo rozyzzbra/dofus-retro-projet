@@ -56,7 +56,8 @@ public class World implements Scripted<SWorld> {
     public final static World world = new World();
 
     public Logger logger = (Logger) LoggerFactory.getLogger(World.class);
-    // Concurrentes : lues et modifiees par les threads reseau, HTTP 8082, TimerWaiter et la sauvegarde (CME, entrees perdues)
+    // ConcurrentHashMap : parcourus par la sauvegarde du monde pendant que le jeu les modifie (audit 3-performances C1),
+    // et modifies par les threads reseau, HTTP 8082 et TimerWaiter (audit 2-consistance).
     private final Map<Integer, Account> accounts = new ConcurrentHashMap<>();
     private final Map<Integer, Player> players = new ConcurrentHashMap<>();
     private final Map<Integer, GameMap> maps = new ConcurrentHashMap<>();

@@ -96,11 +96,12 @@ public class HouseManager {
             return;
         }
 
-        if (player.getKamas() < house.getSale())
+        if (house.getSale() < 0 || player.getKamas() < house.getSale())
             return;
 
-        if (!player.addKamas(-house.getSale())) // debit atomique : refuse si les kamas ont baisse entre-temps
+        if (!player.addKamas(-house.getSale())) // debit atomique et verifie (prix negatif = gain impossible)
             return;
+        org.starloco.locos.kernel.JournalMouvements.kamas("MAISON", "perso:" + player.getId(), house.getOwnerId() > 0 ? "banque:" + house.getOwnerId() : "neant", house.getSale(), "achat de la maison " + house.getId());
 
         long kamas = Trunk.getTrunksByHouse(house).mapToLong(trunk -> {
           try (org.starloco.locos.kernel.Verrous.Prise verrou = org.starloco.locos.kernel.Verrous.coffre(trunk)) { // un membre de guilde peut etre en train d'y retirer
@@ -119,8 +120,9 @@ public class HouseManager {
         //Ajoute des kamas dans la banque du vendeur
         if (house.getOwnerId() > 0) {
             Account seller = World.world.ensureAccountLoaded(house.getOwnerId());
-            seller.ajouterBankKamas(house.getSale() + kamas); // credit atomique
-            org.starloco.locos.kernel.JournalMouvements.kamas("MAISON", "perso:" + player.getId(), "banque:" + seller.getId(), house.getSale() + kamas, "vente maison " + house.getId());
+            seller.crediterBankKamasPlafonne(house.getSale() + kamas, "vente maison " + house.getId()); // credit atomique plafonne
+            if (kamas > 0) // le prix est deja journalise a l'achat ; ici seulement les kamas des coffres
+                org.starloco.locos.kernel.JournalMouvements.kamas("MAISON", "coffres:maison:" + house.getId(), "banque:" + seller.getId(), kamas, "kamas des coffres a la vente");
 
             if (seller.getCurrentPlayer() != null)//FIXME: change the packet (Im)
                 SocketManager.GAME_SEND_MESSAGE(seller.getCurrentPlayer(), seller.getCurrentPlayer().getLang().trans("game.game.world.housemanager.sell"));
@@ -141,6 +143,10 @@ public class HouseManager {
     {
         House h = P.getInHouse();
         int price = Integer.parseInt(packet);
+        if (!org.starloco.locos.kernel.Montants.kamasValide(price)) { // prix negatif : l'acheteur aurait gagne des kamas
+            org.starloco.locos.kernel.JournalMouvements.rejet(P, "vente de maison : prix invalide", packet);
+            return;
+        }
         if (h.isHouse(P, h)) {
             SocketManager.GAME_SEND_hOUSE(P, "V");
             SocketManager.GAME_SEND_hOUSE(P, "SK" + h.getId() + "|" + price);

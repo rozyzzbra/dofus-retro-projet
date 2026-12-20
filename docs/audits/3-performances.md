@@ -140,3 +140,14 @@ Scénarios et mesures à faire :
 - **Client, launcher Python, fenêtres web** : hors périmètre, sauf leur fréquence d'interrogation de l'API 8082.
 - **Effets propres à Windows** (antivirus sur `Logs/`, `tour.txt`, ACK retardé) : déduits du code, pas observés.
 - Les questions de **concurrence et d'intégrité** (courses entre threads de combat, IA et réseau ; HashMap partagées ; lignes `world_objects` orphelines) sont seulement signalées : elles relèvent de l'audit de consistance.
+
+## 7. Points de persistance corrigés (branche `correctifs/persistance`)
+
+| Constat | Correction | Commit |
+|---|---|---|
+| **C1** `WorldSave` réécrit tout, ligne par ligne, recommence jusqu'à 10 fois | Seuls les objets « sales » ou dont l'empreinte a changé sont écrits, par lots JDBC de 500 dans une transaction (`rewriteBatchedStatements=true`) ; nouvel essai élément par élément en cas d'erreur ; comptes connectés seulement ; plus de relance globale ; le serveur ne passe plus en état « sauvegarde ». | `aec6a781`, `e77af286` |
+| **E1** sauvegarde complète du perso à chaque action | Déplacements d'objets : `PlayerData.updateObjets` (3 colonnes + objets sales). Autres actions : `SauvegardeDifferee` (une sauvegarde au plus toutes les 5 s, thread dédié). La sauvegarde d'un perso ne réécrit plus que ses quêtes (avant : toutes celles du compte). Choix et sécurité anti-duplication : voir `2-consistance.md` §7. | `0344c25b`, `e77af286` |
+| **F8** quêtes chargées avec l'id du perso, une fois par perso | `QuestProgressData.load(accountId)` avec l'id du compte, une seule fois par compte. | `e77af286` |
+| **M3** `isConnected()` : 4 connexions jamais rendues | try-with-resources. (Le verrou global par DAO et le pilote MySQL 5.1 ne sont pas changés.) | `e77af286` |
+| **M4** MyISAM, index manquants | InnoDB + `world_players(account, server)`, `world_players(name)`, clé primaire `banks(id)` et `world_objects(id)` : `base/migrations/`. Index `name` non unique (une contrainte unique échouerait sur une base qui aurait déjà des doublons). | `f6fd9c0c` |
+| **M2** (partiel) `World.players` / `accounts` en `HashMap` partagées | `ConcurrentHashMap`. Le déchargement des comptes hors ligne n'est pas fait. | `aec6a781` |

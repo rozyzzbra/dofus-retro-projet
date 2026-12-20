@@ -181,7 +181,7 @@ public class AuctionManager extends Updatable<Void> {
                 target.send("M121");
 
                 final Account owner = this.current.getOwner().getAccount();
-                owner.ajouterBankKamas(this.current.getPrice()); // credit atomique
+                owner.crediterBankKamasPlafonne(this.current.getPrice(), "encheres"); // credit atomique plafonne
                 if(owner.getCurrentPlayer() != null)
                     owner.getCurrentPlayer().send("Im065;" + this.current.getPrice() + "~" + object.getTemplate().getId());
                 ((AuctionData) DatabaseManager.get(AuctionData.class)).delete(this.current);

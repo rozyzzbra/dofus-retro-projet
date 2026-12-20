@@ -321,8 +321,8 @@ public class Trunk {
 
         JournalMouvements.objet(typeJournal(), "perso:" + P.getId(), "coffre:" + getId(), guid, templateJournal, quaJournal, "depot");
         SocketManager.GAME_SEND_Ow_PACKET(P);
+        ((PlayerData) DatabaseManager.get(PlayerData.class)).updateObjets(P); // depot : le perso (qui perd l'objet) d'abord
         ((TrunkData) DatabaseManager.get(TrunkData.class)).update(this);
-        ((PlayerData) DatabaseManager.get(PlayerData.class)).update(P);
     }
 
     public void removeFromTrunk(int guid, int qua, Player P) {
@@ -416,7 +416,7 @@ public class Trunk {
         JournalMouvements.objet(typeJournal(), "coffre:" + getId(), "perso:" + P.getId(), guid, TrunkObj.getTemplate().getId(), quaJournal, "retrait");
         SocketManager.GAME_SEND_Ow_PACKET(P);
         ((TrunkData) DatabaseManager.get(TrunkData.class)).update(this);
-        ((PlayerData) DatabaseManager.get(PlayerData.class)).update(P);
+        ((PlayerData) DatabaseManager.get(PlayerData.class)).updateObjets(P);
     }
 
     private GameObject getSimilarTrunkItem(GameObject obj) {

@@ -158,9 +158,115 @@ Graphe des verrous relevé : moniteur `GameClient` (`movementItemOrKamas`, `move
 - Le comportement côté client (la fenêtre 1.50 peut envoyer d'elle-même des paquets en rafale, ce qui rendrait E1 ou E4 accidentels).
 - Le dossier `frigost/` (serveur séparé) n'a pas été audité.
 
+## 7. Corrections appliquées — persistance
+
+Branche `correctifs/persistance`. Compilation vérifiée (`outils/compile-check.sh` : GAME et LOGIN `javac exit: 0`). Rien n'a pu être exécuté contre une base : les requêtes SQL ont été relues contre les schémas de `base/`.
+
+| Constat | Correction | Commit |
+|---|---|---|
+| **C1** quantités écrites toutes les 20 min, clones et listes tout de suite | `GameObject.setQuantity` / `setPosition` marquent l'objet « sale » (`database/ObjetsSales.java`). Toute écriture de liste vide d'abord ces objets : `PlayerData.update` / `updateObjets` dans **la même transaction** que la ligne du perso (même base `starloco_login`), `BankData`, `TrunkData`, `MountData`, `CollectorData`, `BigStoreListingData` juste avant leur `UPDATE`. La sauvegarde différée vide aussi la file toutes les 5 s. Un clone inséré sans liste reste orphelin (jamais chargé dans un conteneur) : plus de duplication possible par arrêt. | `e77af286` |
+| **C1** fusion de piles : source supprimée tout de suite, hausse de la cible en mémoire | `ObjectData.delete` ne supprime plus immédiatement : la suppression est mise en file et écrite **dans la même transaction** que les quantités modifiées (mises à jour puis suppressions, par lots). | `e77af286` |
+| **C1** déconnexion qui n'écrit pas les objets | `PlayerData.update` (appelé par `Account.disconnect`) écrit les objets sales et les objets du sac dont l'empreinte a changé dans sa transaction. | `e77af286` |
+| **C1** arrêt `Stop-Process -Force` sans sauvegarde, hook d'arrêt qui ne sauvegarde pas | Hook d'arrêt : déconnexion des joueurs, `WorldSave`, sauvegardes différées, objets sales, `JournalMouvements.fermer()`. Le serveur surveille `serveur/game/arret.demande` (toutes les secondes) et appelle `Main.stop`. `scripts/Arreter.ps1` dépose ce fichier, attend jusqu'à 3 min et ne force qu'en dernier recours ; `Lancer-StarLoco.bat` efface une demande périmée. Ctrl+C dans la fenêtre du jeu sauvegarde aussi. | `31deb961` |
+| Ordre d'écriture entre deux conteneurs (bases différentes) | Le conteneur qui **perd** l'objet est écrit en premier : retrait de banque (banque puis perso, avant l'inverse = duplication possible), dépôt en coffre (perso puis coffre, avant l'inverse). Un arrêt entre les deux écritures ne peut plus dupliquer. | `0344c25b` |
+| **M3** sauvegarde du monde concurrente, `ConcurrentModificationException`, relance jusqu'à 10 fois | `WorldSave` : objets d'abord (seulement ceux qui ont changé), une erreur par élément est journalisée sans relancer la sauvegarde, copies sûres ; `World.accounts` / `players` en `ConcurrentHashMap`. `ObjetsSales.VERROU` sérialise toutes les écritures d'objets (plus de valeur périmée écrite après une plus récente). | `aec6a781` |
+| **M3** tables MyISAM sans transaction | Tables d'état des joueurs en InnoDB, migrations `base/migrations/2026-12-persistance-1-login.sql` et `-2-game.sql`, schémas d'origine mis à jour. | `f6fd9c0c` |
+| Crash pendant une sauvegarde | Les écritures liste + objets sont transactionnelles (rollback complet, les objets restent « sales » et seront réécrits) ; InnoDB se répare seul au redémarrage. | `e77af286`, `f6fd9c0c` |
+| §6 alertes | Toute sauvegarde de perso ou d'objet en échec est écrite dans `logs/alertes.log` (`JournalMouvements.alerte`). | `e77af286` |
+
+**Choix pour la sauvegarde par action** : les actions qui déplacent un objet ou des kamas entre deux conteneurs persistants (banque, coffre, coffre de héros, magasin, HDV, fin d'échange) restent écrites **immédiatement**, mais avec une écriture ciblée (`PlayerData.updateObjets` : kamas + listes + objets sales, une transaction) au lieu des 46 colonnes + guilde + monture + quêtes. Les actions qui ne déplacent rien entre conteneurs (équiper, carac, sorts, raccourcis, zaaps, canaux, téléportation, ouverture de banque) passent par `SauvegardeDifferee.planifier` : une sauvegarde complète au plus 5 s après, sur un thread dédié. Au pire, un arrêt brutal perd ces 5 s de progression, jamais un objet en double : équiper ne change que la position (objet sale) et une fusion au déséquipement est atomique (suppression + hausse dans la même transaction).
+
+### Non corrigé (persistance)
+
+| Point | Raison |
+|---|---|
+| Atomicité perso ↔ banque / coffre | `world_players` et `world_objects` sont dans `starloco_login`, `banks` et `coffres` dans `starloco_game` : deux pools, pas de transaction commune. Corrigé par l'ordre d'écriture (perte possible de l'objet en déplacement si arrêt brutal entre deux écritures de quelques ms, plus de duplication). Pour l'atomicité complète : mettre les deux bases sur le même serveur et écrire avec une seule connexion (noms qualifiés `starloco_game.banks`). |
+| Échange entre joueurs (`PlayerExchange.java:234-235`) | Deux transactions successives (un perso puis l'autre) : un arrêt entre les deux peut perdre l'objet échangé, pas le dupliquer. Une transaction commune demanderait de toucher le code d'échange (périmètre de l'agent « verrous »). |
+| Coffre de héros (`AbrakCoffreHeros.sauver`) | Écriture ciblée, mais même ordre pour dépôt et retrait (coffre puis héros) : un arrêt pile entre les deux écritures d'un **dépôt** peut encore dupliquer. Corriger demande un paramètre de sens aux 3 appelants, dans le code réécrit par l'agent « verrous ». |
+| M3 état lu sans verrou pendant la sauvegarde | Les listes sont sérialisées hors du verrou d'écriture (pour ne jamais créer d'interblocage avec les verrous de jeu). Une écriture périmée reste possible si deux sauvegardes du même perso se croisent : c'est le verrou par joueur de l'agent « verrous » qui la supprime. |
+| M4 `banks.kamas` / `coffres.kamas` en `int(11)` | Débordements : périmètre de l'agent « débordements ». |
+| Clones orphelins | Un clone inséré dont la liste n'a jamais été écrite (arrêt brutal) reste une ligne `world_objects` sans conteneur : inoffensif, nettoyable par une requête de maintenance (non fournie, il faudrait parcourir toutes les listes). |
+| Sauvegardes complètes restantes | Environ 35 appels `PlayerData.update` rares (montures, enclos, alignement, mariage, cadeaux…) gardent la sauvegarde complète immédiate : correcte, seulement plus coûteuse. |
+
 ---
 
-## 7. Corrections appliquées — verrous
+## Corrections appliquées — débordements et journal
+
+Branche `correctifs/debordements`. Rien n'a été exécuté (pas de base) : chaque changement a été relu et le serveur compile (`outils/compile-check.sh` : GAME et LOGIN `javac exit: 0`).
+Bornes communes dans `kernel/Montants.java` : `KAMAS_MAX = 2 000 000 000` (tient dans les colonnes `int(11)` de la base, cf. M4), `QUANTITE_MAX = 100 000`, `prixTotal(unitaire, quantité)` en `long` avec `Math.multiplyExact` (renvoie −1 si négatif, débordement ou > `KAMAS_MAX`).
+
+| Constat | Correction | Commit |
+|---|---|---|
+| Journal sans règles d'alerte (E8, §3.3) | `JournalMouvements` : règles sur le thread du journal (paquets rejetés, gains anormaux par minute, valeurs impossibles, même guid dans deux conteneurs), méthode `rejet(...)`, file vidée à l'arrêt de la JVM. Signatures `objet`/`kamas`/`alerte`/`fermer` inchangées. | `72a268ee`, `ba986bac` |
+| **C2** marchand : `int price = prix × qua` débordait, quantité ramenée au stock sans recalcul, débit ignoré | Prix en `long` calculé **après** avoir ramené la quantité au stock, refus si débordement ; débit de l'acheteur vérifié **avant** tout transfert (remboursé si le transfert échoue), crédit du vendeur vérifié ; objet empilé : l'objet du marchand ne reste plus orphelin. | `9873725f` |
+| Prix de boutique, d'HDV, d'enclos, de maison sans plafond ; prix négatifs d'enclos/maison (l'acheteur gagnait des kamas) | Prix bornés à `]0, KAMAS_MAX]` (enclos/maison : `[0, KAMAS_MAX]`) ; achat d'enclos/maison par `addKamas` vérifié. | `9873725f` |
+| `addKamas` sans plafond ; `setKamas` / `setBankKamas` acceptaient tout | `addKamas` refuse un gain qui dépasse `KAMAS_MAX` (et `Long.MIN_VALUE`) ; `setKamas` et `Account.setBankKamas` ramènent la valeur dans `[0, KAMAS_MAX]` avec une alerte `KAMAS_HORS_BORNES`. | `9873725f` |
+| **M1** HDV : taxe avant contrôle, lot `amount=4` → lot `null` qui casse l'HDV, objet perdu si `addEntry` échoue, objet équipé ou pris hors du sac | Lot limité à 1/2/3, quantité du lot cohérente (1/10/100), objet pris **dans le sac** et non équipé, taxe en `long` prélevée **après** l'enregistrement, objet rendu si l'enregistrement échoue ; achat HDV : lot/prix invalides refusés. | `9873725f` |
+| **F4** HDV : objet acheté empilé → objet orphelin | `if (!addItem) removeGameObject` ; crédit de la banque du vendeur plafonné. | `9873725f` |
+| Échange PNJ (troc / rachat) : quantité ramenée au stock mais le PNJ donnait tout ; **les kamas proposés au PNJ n'étaient jamais débités** ; rachat sans borne | Tout est revérifié avant d'appliquer (objets présents, non équipés, quantités, kamas) ; sinon refus sans rien bouger ; kamas proposés débités ; gains crédités par `addKamas`. | `9873725f` |
+| **F1** vente au PNJ partout, objet équipé, prix `int` | Vente seulement en `TRADING_WITH_NPC`, objet du sac non équipé, prix en `long` borné. | `9873725f` |
+| Déplacement / division de stack / nourrir la monture : quantité négative faisait **grossir** le stack | `movementObject` refuse `quantité <= 0`. `removeItem(guid, n, …)`, `removeItemByTemplateId` et `consumeCurrency` refusent les quantités négatives. | `9873725f`, `1d1bf454` |
+| Percepteur : kamas retirés même si le crédit échoue | Le percepteur n'est débité que si le crédit du joueur réussit. | `9873725f` |
+| **F3** potion d'autopilote utilisable pendant un échange | Autopilote seulement sans fenêtre ouverte (les paquets gardent leur propre contrôle). | `9873725f` |
+| **C3** craft sécurisé : quantité négative de paiement → création d'objets | Paquet refusé si quantité `<= 0` ou objet hors du sac du client ; `CraftSecure` borne la quantité au stack moins ce qui est déjà engagé dans les deux paiements ; `giveObjects` ignore les quantités `<= 0`. | `db8cdfd4` |
+| **E2** paiement en kamas du craft sécurisé : artisan crédité avant le débit | Débit du client d'abord, crédit de l'artisan seulement si le débit a réussi (alerte sinon). | `db8cdfd4` |
+| **M6** (partie) craft : ingrédients consommés un par un, perte au premier manquant | Craft et craft sécurisé vérifient **tous** les ingrédients avant d'en retirer un. | `db8cdfd4` |
+| Taxe de marchand : `storeAllBuy` en `int` débordait | Somme en `long`. | `58940dce` |
+| Achat par script Lua (`tryBuyItem`) : `int` qui débordait | Prix en `long` (`prixTotal`), quantité > 0. | `1d1bf454` |
+| Commande admin `ITEM` sans plafond | Quantité plafonnée à 100 000. | `1d1bf454` |
+| Journal absent sur les drops, l'HDV, les marchands, les PNJ, le craft, la FM, la destruction, l'admin, les paquets, le recycleur | Lignes `JournalMouvements` sur : drops et kamas de fin de combat (y compris vers le maître en mode héros), HDV (mise en vente, retrait, achat), marchand, PNJ (achat, vente, troc, rachat, script), craft / craft sécurisé (ingrédients, objet créé, paiements), FM (runes consommées, résultat), brisage, destruction, paquets / fragments / cartes / recycleur, objets qui donnent des kamas, percepteur, enclos, maisons, commandes admin `KAMAS`, `ITEM`, `ITEMSET`, `ITEMQUEST`. | `9873725f`, `db8cdfd4`, `1d1bf454`, `58940dce` |
+
+### Non corrigé (et pourquoi)
+
+- **Échange joueur ↔ joueur, banque, coffres, coffre de héros** (E1, C4, E3, kamas de la banque et des coffres, journal de ces chemins) : périmètre de l'agent « verrous », qui réécrit cette logique. Les entrées des paquets d'échange étaient déjà validées (quantité > 0, `numb < 0` refusé) ; la banque et les coffres passent quand même par `setKamas` / `setBankKamas`, désormais bornés.
+- **Courses entre threads** (E4, E5, E6, M7) : verrous, autre agent. Les contrôles ajoutés ici (débit vérifié, revérification avant d'appliquer) réduisent les cas mais ne remplacent pas un verrou par joueur.
+- **C1, M2, M3, M4** (persistance, clones insérés avant la source, colonnes `int`) : agent « persistance ». `KAMAS_MAX` est choisi pour tenir dans les colonnes actuelles.
+- **Échanges PNJ de familiers** (`PlayerExchange.NpcExchangePets` / `NpcRessurectPets`) : dans le fichier réécrit par l'agent « verrous » ; ils ne déplacent pas de kamas à la validation, pas de création constatée.
+- **M6** (reste) : verrou de l'atelier entre thread réseau, HTTP et `TimerWaiter`, et cumul des quantités de deux stacks du même modèle : demande une refonte de `JobAction`.
+- **F2** (jet au sol qui perd l'objet si deux joueurs visent la même case) : logique de carte, hors débordements.
+- **Fusion de carte brillante** (`AbrakClasseur.fusionner`) : la carte est rangée avant le retrait des exemplaires ; si le retrait échoue, une alerte `CARTE_BRILLANTE_SANS_COUT` est écrite, mais l'ordre n'est pas inversé (le classeur est un fichier, pas de retour arrière simple).
+- **Règles d'alerte qui demandent une base** (§3.3 : conservation des quantités, objet sans origine, comparaison mémoire/base après sauvegarde, masse monétaire) : impossibles sans base ni contrôle complet au démarrage. La règle « même guid dans deux conteneurs » est faite à bas coût, à partir du journal seulement (voir plus bas).
+- Le journal est un fichier texte, pas la table InnoDB proposée au §3.2 (pas de base).
+
+### Format de `logs/mouvements.log`
+
+Une ligne par mouvement, champs séparés par des tabulations, écrite par un thread à part (`journal-mouvements`), dans le dossier `logs/` du répertoire de lancement du serveur :
+
+```
+date	type	origine	destination	objetGuid	templateId	quantite	kamas	detail
+2026-12-20 14:03:11.512	MARCHAND	marchand:12	perso:34	88123	1557	5	0	achat pour 25000 k
+2026-12-20 14:03:11.512	MARCHAND	perso:34	perso:12	-1	-1	0	25000	achat de 5 x 1557
+```
+
+- `date` : `yyyy-MM-dd HH:mm:ss.SSS` (heure du PC).
+- `type` : `DROP`, `HDV`, `MARCHAND`, `PNJ`, `CRAFT`, `FM`, `BRISAGE`, `SUPPRESSION`, `PAQUET`, `RECYCLEUR`, `ADMIN`, `OBJET`, `PERCEPTEUR`, `ENCLOS`, `MAISON` (et, par l'agent « verrous » : `ECHANGE`, `BANQUE`, `COFFRE`, `COFFRE_HEROS`).
+- `origine` / `destination` : `perso:<id>`, `banque:<compte>`, `coffre:<id>`, `coffreHeros:<compte>`, `marchand:<perso>`, `hdv:<id>`, `pnj:<modèle>` (`pnj:vente`, `pnj:script`), `percepteur:<id>`, `monde` (apparition : drop, craft, admin, paquet), `neant` (destruction, consommation).
+- `objetGuid` / `templateId` / `quantite` : `-1` / `-1` / `0` pour un mouvement de kamas seul ; `objetGuid = -1` quand l'objet exact n'est pas connu (achat PNJ empilé, cartes retirées par modèle, paiement partiel d'un stack).
+- `quantite` et `kamas` sont toujours positifs : le sens est donné par `origine → destination`.
+- Pour un déplacement partiel d'un stack, on journalise le guid de l'objet qui **arrive** (le clone), pas celui qui reste dans l'origine.
+
+### Format de `logs/alertes.log`
+
+`date<TAB>CODE<TAB>…` ; les champs suivants dépendent du code :
+
+| Code | Déclencheur | Champs |
+|---|---|---|
+| `REJET` | paquet client refusé par une validation (quantité ≤ 0 ou > 100 000, objet hors du sac, prix qui déborde, lot HDV invalide, échange PNJ incohérent…) | `perso:<id>`, `compte:<id>`, `ip:<ip>`, raison, paquet brut |
+| `REJETS_REPETES` | plus de 3 rejets en 10 min pour un même perso (une seule ligne par franchissement) — réglable `-Djournal.rejets10min=N` | `perso`, `compte`, `ip`, nombre |
+| `GAIN_KAMAS_ANORMAL` | plus de 5 000 000 k reçus en une minute par un même conteneur depuis une source (`monde`, `pnj`, `hdv`…, pas un autre joueur) — `-Djournal.kamasMinute=N` | destination, total, dernier mouvement |
+| `GAIN_OBJETS_ANORMAL` | plus de 20 000 objets reçus en une minute depuis une source — `-Djournal.objetsMinute=N` | destination, total, dernier mouvement |
+| `VALEUR_IMPOSSIBLE` | mouvement journalisé avec quantité ≤ 0 ou > 100 000, ou kamas < 0 ou > `KAMAS_MAX` | type, trajet, valeurs |
+| `GUID_INVALIDE` | guid 0 ou < −1 dans un mouvement | type, trajet, guid |
+| `GUID_DEUX_CONTENEURS` | un guid quitte un conteneur alors que le dernier mouvement connu l'avait fait arriver dans un **autre** conteneur (200 000 derniers guid suivis en mémoire, perdu au redémarrage) : signe d'un même objet référencé à deux endroits — « à vérifier » | type, guid, modèle, les deux conteneurs |
+| `KAMAS_PLAFOND` | `addKamas` refuse un gain qui ferait dépasser `KAMAS_MAX` | perso, gain, solde |
+| `KAMAS_HORS_BORNES` | `setKamas` / `setBankKamas` reçoit une valeur négative ou > `KAMAS_MAX` (ramenée dans les bornes) | perso ou banque, valeur |
+| `MARCHAND_CREDIT_ECHOUE`, `HDV_CREDIT_PLAFOND`, `HDV_TAXE_ECHOUEE`, `CRAFT_SECURISE_PAIEMENT_ECHOUE`, `CARTE_BRILLANTE_SANS_COUT` | un débit ou un crédit attendu n'a pas pu se faire | joueurs, montant |
+
+Les alertes sont écrites dans le fichier seulement (pas de message en jeu aux admins, pas de commande `.journal`).
+
+---
+
+## 8. Corrections appliquées — verrous
 
 Branche `correctifs/verrous`. Compilation vérifiée (`outils/compile-check.sh` : GAME et LOGIN javac exit 0). Rien n'a pu être exécuté (pas de base) : chaque verrou a été relu pour l'ordre de prise.
 
@@ -199,11 +305,17 @@ Branche `correctifs/verrous`. Compilation vérifiée (`outils/compile-check.sh` 
 | E8 journal | `JournalMouvements.objet/kamas` appelés pour : échange, coffre et coffre de héros (réseau et HTTP), banque (objets, kamas, coût FM), marchand, achat/vente/échange PNJ, achat HDV, percepteur, maison, enclos, craft sécurisé, jet au sol. `JournalMouvements.alerte` pour : échange refusé à la validation, validation d'un échange terminé, craft sécurisé non payable, `ES` hors PNJ, attente de verrou dépassée. | tous |
 
 ### Non corrigé (et pourquoi)
-- **C1, M2, M3, M4** (quantités écrites toutes les 20 min, clones insérés avant modification, sauvegarde concurrente, colonnes `int`) : persistance (`WorldSave`, `ObjectData`, `PlayerData`, schéma SQL), confiés à un autre agent. Les verrous par joueur sont prêts pour que la sauvegarde les prenne pendant la lecture d'un joueur (M3).
-- **C2, C3, M1** (débordement du prix marchand, quantités négatives du craft sécurisé, lots HDV) : validations de quantités et de prix, confiées à l'agent « débordements ». Les verrous ont été posés autour (marchand, craft sécurisé, HDV) sans toucher à ces validations.
+- **C1, M2, M3, M4** : hors de cette branche, traités par la branche persistance (§7). Les verrous par joueur sont prêts pour que la sauvegarde les prenne pendant la lecture d'un joueur (M3).
+- **C2, C3, M1** : hors de cette branche, traités par la branche débordements (section suivante du §7). Les verrous ont été posés autour (marchand, craft sécurisé, HDV) sans toucher à ces validations.
 - **E7** (coffre de héros identifié par l'IP) : changer l'identifiant (compte du maître) rendrait inaccessibles les coffres existants et touche à l'authentification de l'API 8082 (agent sécurité) ; décision de conception à prendre avec l'utilisateur.
 - **E3, coût de banque** : `/fm/runes` et la pose de rune depuis la banque restent gratuits ; c'est un choix de jeu (fonction Abrak), pas une course.
 - **M6, logique du craft** : « vérifier tous les ingrédients avant de consommer » et « additionner les quantités par modèle » demandent de réécrire `JobAction.craft` (2 500 lignes, forgemagie comprise) : non fait sans pouvoir tester.
 - **F4** (HDV : objet de la vente orphelin quand il s'empile) : correctif simple mais il supprime une ligne `world_objects` ; laissé à l'agent persistance pour rester cohérent avec C1.
 - **Scripts Lua, quêtes, cadeaux, montures (`IN_MOUNT`), percepteurs en combat** : ils modifient l'inventaire sans prendre le verrou du joueur. Ils s'exécutent sur le thread réseau du joueur (sauf exceptions non vérifiées), donc le risque est faible ; à reprendre avec `Verrous.joueur(p)` si un chemin hors thread réseau est trouvé.
 - **Combats manipulés en parallèle** (IA, `TimerWaiter`, threads réseau sur `Fight`) : hors périmètre (fight/ia confié à un autre agent) ; seuls les drops et les kamas de fin de combat passent maintenant par les verrous des joueurs.
+
+### Fusion avec `correctifs-audits` (persistance, débordements, sécurité, performances)
+- Bornes de kamas conservées sous verrou : `Player.addKamas/setKamas` et `Account.setBankKamas` sont `synchronized` **et** plafonnés (`Montants`) ; `Account.ajouterBankKamas` refuse un dépassement du plafond, `Account.crediterBankKamasPlafonne` crédite atomiquement en tronquant au plafond (HDV, maison, enclos, enchères) avec alerte.
+- Dépôt / retrait de kamas en banque et au coffre : si le crédit est refusé (plafond), le débit est annulé, rien ne bouge. Validation d'échange : refus si un des deux dépasserait le plafond (aucun crédit ne peut échouer après les débits).
+- Coffre de héros : le point persistance « même ordre d'écriture pour dépôt et retrait » est réglé : `AbrakCoffreHeros.sauver(t, h, depot)` écrit le héros puis le coffre pour un dépôt, le coffre puis le héros pour un retrait.
+- Journal : un seul enregistrement par mouvement (vente PNJ journalisée par `Player.sellItem`, achat HDV par `BigStore.buyItem`, échange PNJ par `NpcExchange`, marchand et achat PNJ par la version débordements).

@@ -1652,6 +1652,9 @@ public class CommandAdmin extends AdminUser {
             if (newKamas > 1000000000)
                 newKamas = 1000000000;
             perso.setKamas(newKamas);
+            if (newKamas != curKamas)
+                org.starloco.locos.kernel.JournalMouvements.kamas("ADMIN", newKamas > curKamas ? "monde" : "perso:" + perso.getId(), newKamas > curKamas ? "perso:" + perso.getId() : "neant",
+                        Math.abs(newKamas - curKamas), "commande KAMAS par perso:" + this.getPlayer().getId() + " (" + curKamas + " -> " + newKamas + ")");
             if (perso.isOnline())
                 SocketManager.GAME_SEND_STATS_PACKET(perso);
             String mess = "Vous avez ";
@@ -1709,6 +1712,7 @@ public class CommandAdmin extends AdminUser {
 
             for (ObjectTemplate t : IS.getItemTemplates()) {
                 GameObject obj = t.createNewItem(1, useMax);
+                if (obj != null) org.starloco.locos.kernel.JournalMouvements.objet("ADMIN", "monde", "perso:" + this.getPlayer().getId(), obj.getGuid(), t.getId(), 1, "commande ITEMSET " + tID);
                 if (this.getPlayer().addItem(obj, true, false))//Si le joueur n'avait pas d'item similaire
                     World.world.addGameObject(obj);
             }
@@ -1761,7 +1765,10 @@ public class CommandAdmin extends AdminUser {
             }
             if (qua < 1)
                 qua = 1;
+            if (qua > org.starloco.locos.kernel.Montants.QUANTITE_MAX) // un stack ne depasse pas 100 000
+                qua = org.starloco.locos.kernel.Montants.QUANTITE_MAX;
             GameObject obj = t.createNewItem(qua, useMax);
+            if (obj != null) org.starloco.locos.kernel.JournalMouvements.objet("ADMIN", "monde", lier ? "perso:" + infos[4] : "perso:" + this.getPlayer().getId(), obj.getGuid(), tID, qua, "commande ITEM par perso:" + this.getPlayer().getId());
 
 
             if(t.getType() == Constant.ITEM_TYPE_CERTIF_MONTURE) {
@@ -3062,6 +3069,7 @@ public class CommandAdmin extends AdminUser {
                     ObjectTemplate objT = World.world.getObjTemplate(entry.getKey());
                     int qua = entry.getValue();
                     GameObject obj = objT.createNewItem(qua, false);
+                    if (obj != null) org.starloco.locos.kernel.JournalMouvements.objet("ADMIN", "monde", "perso:" + this.getPlayer().getId(), obj.getGuid(), objT.getId(), qua, "commande ITEMQUEST " + id);
                     if (this.getPlayer().addItem(obj, true, false))
                         World.world.addGameObject(obj);
                     SocketManager.GAME_SEND_Im_PACKET(this.getPlayer(), "021;"

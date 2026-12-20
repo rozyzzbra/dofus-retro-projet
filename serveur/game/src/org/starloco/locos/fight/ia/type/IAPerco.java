@@ -126,7 +126,7 @@ public class IAPerco extends AbstractIA {
 
 	private Fighter getFightersForDebuffing() {
 		List<Fighter> fightersForDebuffing = new ArrayList<>();
-		for(Fighter temp : this.getFight().getFighters(7))
+		for(Fighter temp : this.getFight().getFighters(3)) // combattants seulement (pas les spectateurs)
 			if(!temp.isDead() && (temp.getFightBuff() != null && temp.getFightBuff().size() > 1) && temp.getTeam() != this.fighter.getTeam())
 				if(PathFinding.getDistanceBetween(fight.getMap(), temp.getCell().getId(), fighter.getCell().getId()) <= 12)
 					fightersForDebuffing.add(temp);

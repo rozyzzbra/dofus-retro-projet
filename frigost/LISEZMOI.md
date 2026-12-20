@@ -24,7 +24,8 @@ Les sous-dossiers reprennent les chemins du projet d'origine, pour savoir où ch
 - **Le serveur Java ne compile pas sans `serveur/src/.../fight/*.java` d'ici** : `Fight.java` les appelle. Si tu ne veux pas Frigost, copie quand même ces 3 classes (elles ne font rien sans les monstres en base).
 - `serveur/game/scripts/Data.lua` charge les 4 Lua Frigost (`requireReload("data/SerreRoyalmouth")`…) : sans Frigost, retire ces 4 lignes, sinon le serveur ne démarre pas.
 - De même, `client/src/classes/dofus/DofusTranslator.as` appelle les `Lang*.as` d'ici : copie-les pour compiler le client.
-- L'export de base (`../base/starloco_game.sql`) **contient déjà** les monstres, sorts, objets et cartes Frigost. Les `sortie/*.sql` servent à les réinstaller sur une autre base.
+- L'export de base (`../base/starloco_game.sql`) contient les monstres, sorts, objets et cartes Frigost. Les `sortie/*.sql` servent à les réinstaller sur une autre base.
+  **Attention** : l'export d'origine n'était pas complet. Il lui manquait les sorts 3842 à 3849 (Fleuro, Blerom, Wolvero des Cavernes du Kolosso), qui ont été repris de `creations/kolosso/sortie/kolosso.sql` (audit IA, `docs/audits/4-ia.md`). Si ta base vient de l'ancien export, réapplique `kolosso.sql` ou vérifie que ces sorts existent.
 - Ordre pour réinstaller un donjon : `python -I generer.py` (fabrique `sortie/`), puis l'installeur (`installer_*.py`, essai puis `--vraiment`), puis recompiler le client si des `Lang*.as` ont changé.
 - Les scripts ont des chemins écrits en dur vers `C:\DofusLocal` et `C:\RetroClient` (voir `../CLAUDE.md`, tableau des chemins).
 - Valeurs : comme Abrak quand Abrak a le donjon, sinon Dofus 3 (rapports dans `royalmouth/donnees/RAPPORT.md` et `validation-monstres.md`).
