@@ -262,6 +262,10 @@ public class GameClient {
         }
         if(packet.isEmpty()) return;
 
+        // securite : avant le ticket (AT), seuls les paquets de connexion sont acceptes
+        if (this.account == null && !(packet.startsWith("AT") || packet.startsWith("AV") || packet.startsWith("Ak") || packet.startsWith("Ai")))
+            return;
+
         // Reinitialisation des caracteristiques / sorts (boutons du client) : toujours pour le perso affiche, jamais pour un autre
         if (this.player != null && org.starloco.locos.command.AbrakRestat.estDemande(packet)) {
             Player h = Fight.abrakPilote(this.player);
@@ -584,10 +588,7 @@ public class GameClient {
 
     private void addCharacter(String packet) {
         String[] infos = packet.substring(2).split("\\|");
-        if (DatabaseManager.get(PlayerData.class).exist(infos[0])) {
-            SocketManager.GAME_SEND_NAME_ALREADY_EXIST(this);
-            return;
-        }
+        if (this.account == null || infos.length < 6) return; // securite : jamais avant le ticket, paquet complet
         //Validation du nom du this.playernnage
         boolean isValid = true;
         String name = infos[0].toLowerCase();
@@ -628,6 +629,11 @@ public class GameClient {
         }
         //Si le nom est invalide
         if (!isValid) {
+            SocketManager.GAME_SEND_NAME_ALREADY_EXIST(this);
+            return;
+        }
+        // securite : nom deja valide (lettres et tirets) AVANT la requete en base
+        if (DatabaseManager.get(PlayerData.class).exist(infos[0])) {
             SocketManager.GAME_SEND_NAME_ALREADY_EXIST(this);
             return;
         }
@@ -830,14 +836,17 @@ public class GameClient {
 
     private void parseTicket(String packet) {
         try {
-            int id = Integer.parseInt(packet.substring(2));
-            this.account = Config.gameServer.getWaitingAccount(id);
+            if (this.account != null) return; // securite : un seul ticket par connexion
+            // securite : ticket aleatoire a usage unique, lie a l'IP du client (voir GameServer.takeWaitingAccount)
+            String ticket = packet.substring(2).trim();
+            String ipTicket = ((InetSocketAddress) this.session.getRemoteAddress()).getAddress().getHostAddress();
+            this.account = Config.gameServer.takeWaitingAccount(ticket, ipTicket);
 
             if (this.account == null) {
                 SocketManager.GAME_SEND_ATTRIBUTE_FAILED(this);
                 this.kick();
             } else {
-                Config.gameServer.deleteWaitingAccount(this.account);
+                org.starloco.locos.command.AbrakFmHttp.nouvelleSession(this.account, ticket);
 
                 String ip = this.session.getRemoteAddress().toString().substring(1).split(":")[0];
                 Fight fight = null;
@@ -920,6 +929,7 @@ public class GameClient {
     }
 
     private void authorisedCommand(String packet) {
+        if (this.player == null) return; // securite : jamais avant le choix du perso
         if (this.adminUser == null) this.adminUser = new CommandAdmin(this.player);
         if (this.player.getGroup() == null || this.getPlayer() == null) {
             this.getAccount().getGameClient().kick();

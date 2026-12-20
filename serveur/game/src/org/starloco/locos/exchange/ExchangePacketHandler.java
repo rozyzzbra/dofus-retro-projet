@@ -60,7 +60,13 @@ class ExchangePacketHandler {
                     case 'W': //Waiting
                         switch (packet.charAt(1)) {
                             case 'A': //Add
-                                int id = Integer.parseInt(packet.substring(2));
+                                // securite : WA<id>|<ticket aleatoire>|<ip du client vue par le login>
+                                String[] wa = packet.substring(2).split("\\|");
+                                int id = Integer.parseInt(wa[0]);
+                                if (wa.length < 3 || wa[1].length() < 32) {
+                                    org.starloco.locos.kernel.Main.logger.error("Ticket de connexion absent (serveur de login pas a jour ?) : compte " + id + " refuse.");
+                                    break;
+                                }
                                 Account account = World.world.ensureAccountLoaded(id);
 
                                 if (account == null) {
@@ -71,7 +77,7 @@ class ExchangePacketHandler {
                                 if (account.getCurrentPlayer() != null)
                                     account.getGameClient().kick();
                                 account.setSubscribe();
-                                Config.gameServer.addWaitingAccount(account);
+                                Config.gameServer.addWaitingAccount(account, wa[1], wa[2]);
                                 break;
                             case 'K': //Kick
                                 id = Integer.parseInt(packet.substring(2));

@@ -24,14 +24,17 @@ import java.util.stream.Collectors;
 public class GameServer {
     public static short MAX_PLAYERS = 10000;
 
-    private final ArrayList<Account> waitingClients = new ArrayList<>();
+    // securite : tickets de connexion en attente (ticket aleatoire -> compte, IP du client, expiration)
+    private final java.util.Map<String, Object[]> waitingClients = new java.util.concurrent.ConcurrentHashMap<>();
+    private static final long TICKET_DUREE_MS = 60_000;
     private final IoAcceptor acceptor;
 
     public GameServer() {
         Config.gameServer = this;
         this.acceptor = new NioSocketAcceptor();
         this.acceptor.getFilterChain().addLast("codec", new ProtocolCodecFilter(new TextLineCodecFactory(StandardCharsets.UTF_8, LineDelimiter.NUL, new LineDelimiter("\n\0"))));
-        this.acceptor.getSessionConfig().setIdleTime(IdleStatus.BOTH_IDLE, 60 * 10 /*10 Minutes*/);
+        // securite : evenement d'inactivite toutes les 30 s ; GameHandler.sessionIdle ferme les connexions sans ticket (slowloris)
+        this.acceptor.getSessionConfig().setIdleTime(IdleStatus.READER_IDLE, 30);
         this.acceptor.setHandler(new GameHandler());
 
         ((Logger)LoggerFactory.getLogger("org.apache.mina.filter.codec.ProtocolCodecFilter")).setLevel(Level.OFF);
@@ -80,22 +83,51 @@ public class GameServer {
             Config.exchangeClient.send("SS" + state);
     }
 
-    public Account getWaitingAccount(int id) {
-        for (Account account : this.waitingClients)
-            if (account.getId() == id)
-                return account;
-        return null;
+    /**
+     * Securite : consomme le ticket (usage unique). Renvoie le compte si le ticket existe, n'a pas expire
+     * et vient de la meme IP que celle vue par le serveur de login ; sinon null.
+     */
+    public Account takeWaitingAccount(String ticket, String ip) {
+        if (ticket == null || ticket.isEmpty()) return null;
+        long now = System.currentTimeMillis();
+        this.waitingClients.values().removeIf(t -> (Long) t[2] < now);
+        Object[] t = this.waitingClients.remove(ticket);
+        if (t == null) return null;
+        if (Config.ticketIp && !memeIp((String) t[1], ip)) {
+            Main.logger.warn("Ticket de connexion presente depuis " + ip + " au lieu de " + t[1] + " : refuse.");
+            return null;
+        }
+        return (Account) t[0];
     }
 
-    public void deleteWaitingAccount(Account account) {
-        this.waitingClients.remove(account);
+    private static boolean memeIp(String a, String b) {
+        if (a == null || b == null) return false;
+        return normaliserIp(a).equals(normaliserIp(b));
     }
 
-    public void addWaitingAccount(Account account) {
-        if(!this.waitingClients.contains(account)) this.waitingClients.add(account);
+    private static String normaliserIp(String ip) {
+        if (ip.startsWith("/")) ip = ip.substring(1);
+        if (ip.startsWith("::ffff:")) ip = ip.substring(7);
+        if (ip.equals("0:0:0:0:0:0:0:1") || ip.equals("::1") || ip.startsWith("127.")) return "127.0.0.1";
+        return ip;
+    }
+
+    public void addWaitingAccount(Account account, String ticket, String ip) {
+        // un seul ticket valable par compte : le dernier
+        this.waitingClients.values().removeIf(t -> t[0] == account);
+        this.waitingClients.put(ticket, new Object[]{account, ip, System.currentTimeMillis() + TICKET_DUREE_MS});
     }
 
     public static void a() {}
+
+    /** Securite : nombre de connexions de jeu ouvertes depuis cette IP (en plus du filtre de rythme). */
+    public int connexionsDepuis(String ip, org.apache.mina.core.session.IoSession sauf) {
+        int n = 0;
+        for (org.apache.mina.core.session.IoSession s : this.acceptor.getManagedSessions().values())
+            if (s != sauf && s.getRemoteAddress() instanceof InetSocketAddress
+                    && ip.equals(((InetSocketAddress) s.getRemoteAddress()).getAddress().getHostAddress())) n++;
+        return n;
+    }
 
     public void kickAll(boolean kickGm) {
         for (Player player : new ArrayList<>(World.world.getOnlinePlayers())) {
