@@ -54,7 +54,7 @@ public class GameHandler implements IoHandler {
                             abstractDofusMessage.setClient(client);
                             logger.info("Receive message: {} with header: {}", abstractDofusMessage.getClass().getName(), p.substring(0, 2));
                             EventDispatcherFactory.dispatch(abstractDofusMessage);
-                            return;
+                            continue; // audit 3 (C2) : « return » abandonnait les paquets suivants du même message
                         }
                     }
                     client.parsePacket(p);

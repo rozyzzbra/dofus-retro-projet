@@ -81,6 +81,7 @@ public class Main {
 
 
             org.starloco.locos.command.AbrakFmHttp.start();
+            org.starloco.locos.command.AbrakAutopilote.prechargerGraphe(); // audit 3 (M5)
             Main.logger.info("The server is ready ! Waiting for connection..\n");
 
 	        if (!Config.debug) {

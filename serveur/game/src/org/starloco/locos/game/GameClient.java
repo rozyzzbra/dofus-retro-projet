@@ -7672,6 +7672,9 @@ public class GameClient {
 
     /** Envoi brut au client (sans le filtre one window). */
     public void abrakEcrire(String packet) {
+        // Audit 3 (M9) : héros sans fenêtre = DummySession, personne ne lit ces paquets ; on évite de les
+        // chiffrer et de les faire passer dans la chaîne MINA (filtre et miroir restent appliqués avant, dans send()).
+        if (abrakEstSansFenetre()) return;
         try {
             if (Config.encryption && this.preparedKeys != null)
                 packet = World.world.getCryptManager().cryptMessage(packet, this.preparedKeys);

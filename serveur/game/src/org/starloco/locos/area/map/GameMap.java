@@ -106,7 +106,7 @@ public class GameMap {
                 }
 
                 TimerWaiter.addNext(() -> {
-                    final List<GameMap> mapsAlreadyMoved = new ArrayList<>();
+                    final Set<GameMap> mapsAlreadyMoved = new HashSet<>(); // audit 3 (F6) : contains en O(1)
                     for (Player player : World.world.getOnlinePlayers()) {
                         GameMap map = player.getCurMap();
                         if (map != null && !mapsAlreadyMoved.contains(map)) {
