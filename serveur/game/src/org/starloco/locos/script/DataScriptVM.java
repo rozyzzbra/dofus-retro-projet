@@ -71,6 +71,10 @@ public final class DataScriptVM extends ScriptVM {
         instance.loadData();
         Duration loadDuration = Duration.between(start, Instant.now());
         logger.info("Scripts loaded in {} ms", loadDuration.toMillis());
+        if (instance.loader instanceof CachingChunkLoader) {
+            CachingChunkLoader c = (CachingChunkLoader) instance.loader;
+            logger.info("Lua cache: {} scripts from cache, {} compiled", c.hits(), c.misses());
+        }
     }
 
     public static DataScriptVM getInstance()  {
