@@ -2,6 +2,7 @@ package org.starloco.locos.job;
 
 import org.starloco.locos.client.Player;
 import org.starloco.locos.common.SocketManager;
+import org.starloco.locos.kernel.Verrous;
 import org.starloco.locos.util.TimerWaiter;
 
 import java.util.concurrent.TimeUnit;
@@ -17,8 +18,10 @@ public class JobCraft {
     JobCraft(JobAction jobAction, Player player) {
         this.jobAction = jobAction;
 
+        // Craft sur TimerWaiter : verrou du joueur avant le moniteur du JobAction (ordre de kernel.Verrous), comme
+        // l'ajout d'ingredients (thread reseau) et la forgemagie HTTP (constat M6).
         TimerWaiter.addNext(() -> {
-            if (itsOk) jobAction.craft(false);
+            if (itsOk) try (Verrous.Prise v = Verrous.joueur(player)) { jobAction.craft(false); }
         }, CRAFT_TIME, TimeUnit.MILLISECONDS);
         TimerWaiter.addNext(() -> {
             if (!itsOk) repeat(time, time, player);
@@ -56,10 +59,12 @@ public class JobCraft {
             return false;
         } else {
             SocketManager.GAME_SEND_EA_PACKET(this.jobAction.player, String.valueOf(time2));
-            this.jobAction.craft(this.jobAction.isRepeat);
-            if(!this.jobAction.isMaging())
-                this.jobAction.ingredients.clear();
-            this.jobAction.ingredients.putAll(this.jobAction.lastCraft);
+            try (Verrous.Prise v = Verrous.joueur(player)) { // craft repete : meme verrou que le thread reseau
+                this.jobAction.craft(this.jobAction.isRepeat);
+                if(!this.jobAction.isMaging())
+                    this.jobAction.ingredients.clear();
+                this.jobAction.ingredients.putAll(this.jobAction.lastCraft);
+            }
             return true;
         }
     }

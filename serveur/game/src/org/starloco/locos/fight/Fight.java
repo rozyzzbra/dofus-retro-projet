@@ -5210,6 +5210,9 @@ public class Fight {
                         }
 
                         TimerWaiter.addNext(() -> {
+                          // Drops differes (TimerWaiter) : le maitre qui les recoit peut etre en echange, en banque ou a l'HDV
+                          // sur son thread reseau -> verrous du gagnant et du receveur, plus petit id d'abord (constat E5).
+                          try (org.starloco.locos.kernel.Verrous.Prise verrouDrops = org.starloco.locos.kernel.Verrous.joueurs(target, player)) {
                             for (Entry<ObjectTemplate, Integer> entry : dropsToAttribute.entrySet()) {
                                 ObjectTemplate template = entry.getKey();
                                 if (template.getType() == 32 && player != null) {
@@ -5240,6 +5243,7 @@ public class Fight {
                                     }
                                 }
                             }
+                          }
                         }, 1000);
                         if (this.getType() == Constant.FIGHT_TYPE_DOPEUL) {
                             for (Fighter F : loosers) {
