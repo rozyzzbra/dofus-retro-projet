@@ -71,7 +71,9 @@ import org.starloco.locos.job.maging.Rune;
 import org.starloco.locos.kernel.Config;
 import org.starloco.locos.kernel.Constant;
 import org.starloco.locos.kernel.Logging;
+import org.starloco.locos.kernel.JournalMouvements;
 import org.starloco.locos.kernel.Main;
+import org.starloco.locos.kernel.Verrous;
 import org.starloco.locos.lang.LangEnum;
 import org.starloco.locos.object.GameObject;
 import org.starloco.locos.object.ObjectTemplate;
@@ -1681,6 +1683,9 @@ public class GameClient {
         if (exchangeAction.getType() == ExchangeAction.TRADING_WITH_OFFLINE_PLAYER) {
             Player seller = World.world.getPlayer(exchangeAction.getValue());
             if (seller != null && seller != this.player) {
+              // Acheteur + vendeur verrouilles (plus petit id d'abord) : deux acheteurs ne prennent plus le meme objet (E6),
+              // et le vendeur ne peut pas retirer l'objet de sa boutique pendant l'achat.
+              try (Verrous.Prise verrouAchat = Verrous.joueurs(this.player, seller)) {
                 int itemID = 0;
                 int qua = 0;
                 int price = 0;
@@ -1727,6 +1732,8 @@ public class GameClient {
                     this.player.addKamas(-price);
                     //add seller kamas
                     seller.addKamas(price);
+                    JournalMouvements.objet("MARCHAND", "perso:" + seller.getId(), "perso:" + this.player.getId(), itemID, itemStore.getTemplate().getId(), qua, "prix " + price);
+                    JournalMouvements.kamas("MARCHAND", "perso:" + this.player.getId(), "perso:" + seller.getId(), price, "objet " + itemID);
                     DatabaseManager.get(PlayerData.class).update(seller);
                     //send packets
                     SocketManager.GAME_SEND_STATS_PACKET(this.player);
@@ -1740,10 +1747,11 @@ public class GameClient {
                             leaveExchange(this.player);
                         }
                     }
+              }
             }
         } else {
 
-            try {
+            try (Verrous.Prise verrouPnj = Verrous.joueur(this.player)) { // paiement + objet sous le verrou du joueur
                 int id = Integer.parseInt(infos[0]), qua = Integer.parseInt(infos[1]);
 
                 if (qua <= 0 || qua > 100000)
@@ -1775,6 +1783,7 @@ public class GameClient {
                 }
 
                 player.addItem(offer.itemTemplate, qua,(npcTemplate.getFlags() & 0x1) != 0, true);
+                JournalMouvements.objet("PNJ", "pnj:" + npcTemplate.getId(), "perso:" + this.player.getId(), -1, offer.itemTemplate.getId(), qua, "achat " + totalPrice);
                 SocketManager.GAME_SEND_BUY_OK_PACKET(this);
             } catch (Exception e) {
                 e.printStackTrace();
@@ -1805,7 +1814,13 @@ public class GameClient {
 
                 // Client amount is [1,3], our enum is 0-2
                 BigStoreListingLotSize lotSize = BigStoreListingLotSize.fromValue(amount-1);
-                BigStoreListing entry = bigStore.buyItem(exchangeAction.getCategoryId(), exchangeAction.getTemplateId(), ligneID, lotSize, price, this.player).orElse(null);
+                BigStoreListing entry;
+                try (Verrous.Prise verrouHdv = Verrous.joueur(this.player)) { // ordre : joueur -> listingsLock de l'HDV
+                    entry = bigStore.buyItem(exchangeAction.getCategoryId(), exchangeAction.getTemplateId(), ligneID, lotSize, price, this.player).orElse(null);
+                }
+                if (entry != null && entry.getGameObject() != null)
+                    JournalMouvements.objet("HDV", "hdv:" + exchangeAction.hdvId + ":compte:" + entry.getOwner(), "perso:" + this.player.getId(),
+                            entry.getGameObject().getGuid(), entry.getGameObject().getTemplate().getId(), entry.getGameObject().getQuantity(), "achat " + price);
 
                 if (entry == null) {
                     SocketManager.GAME_SEND_Im_PACKET(this.player, "172");//Envoie un message d'erreur d'achat
@@ -1893,6 +1908,9 @@ public class GameClient {
             return;
         }
 
+        // Echanges PNJ : la validation donne / prend des objets et des kamas -> sous le verrou du joueur
+        // (ordre : joueur puis moniteur de l'echange, comme movementItemOrKamas).
+        try (Verrous.Prise verrouPnj = Verrous.joueur(this.player)) {
         if (exchangeAction.getType() == ExchangeAction.TRADING_WITH_NPC_EXCHANGE && value instanceof NpcExchange)
             ((NpcExchange) value).toogleOK(false);
 
@@ -1901,12 +1919,23 @@ public class GameClient {
 
         if (exchangeAction.getType() == ExchangeAction.TRADING_WITH_NPC_PETS_RESURRECTION && value instanceof PlayerExchange.NpcRessurectPets)
             ((PlayerExchange.NpcRessurectPets) value).toogleOK(false);
+        }
 
-        if ((exchangeAction.getType() == ExchangeAction.TRADING_WITH_PLAYER || exchangeAction.getType() == ExchangeAction.CRAFTING_SECURE_WITH) && value instanceof Exchange)
-            if (((Exchange) value).toogleOk(this.player.getId()))
-                ((Exchange) value).apply();
+        if ((exchangeAction.getType() == ExchangeAction.TRADING_WITH_PLAYER || exchangeAction.getType() == ExchangeAction.CRAFTING_SECURE_WITH) && value instanceof Exchange) {
+            // Validation atomique (constat E1) : verrous des deux joueurs (plus petit id d'abord, kernel.Verrous), puis
+            // moniteur de l'echange dans lequel accepter + appliquer ne font qu'une section. Ce thread ne tient aucun
+            // autre verrou de joueur ici (ready() n'est pas appele sous un verrou de joueur).
+            Exchange echange = (Exchange) value;
+            try (Verrous.Prise verrouEchange = Verrous.joueurs(echange.getPlayer1(), echange.getPlayer2())) {
+                echange.toogleOkEtAppliquer(this.player.getId());
+            }
+        }
 
         if (exchangeAction.getType() == ExchangeAction.BREAKING_OBJECTS && value instanceof BreakingObject) {
+          // Brisage : EK du thread reseau et brisage repete (TimerWaiter) en parallele -> verrou du joueur (constat E4).
+          try (Verrous.Prise verrouBrisage = Verrous.joueur(this.player)) {
+            if (this.player.getExchangeAction() == null || this.player.getExchangeAction().getValue() != value)
+                return; // concasseur ferme entre-temps
             if (((BreakingObject) value).getObjects().isEmpty())
                 return;
 
@@ -1987,6 +2016,7 @@ public class GameClient {
             }
             this.player.startActionOnCell(this.player.getGameAction());
             ((BreakingObject) value).getObjects().clear();
+          }
         }
     }
 
@@ -1996,7 +2026,16 @@ public class GameClient {
                 ((JobAction) this.player.getExchangeAction().getValue()).putLastCraftIngredients();
     }
 
+    // Tout mouvement d'objet ou de kamas (banque, coffre, HDV, boutique, atelier, percepteur, echanges) se fait sous le
+    // verrou du joueur. Ordre : moniteur GameClient -> joueur -> coffre / moniteur d'echange (kernel.Verrous).
+    // Aucun chemin ci-dessous ne prend le verrou d'un AUTRE joueur (la validation d'un echange passe par ready()).
     private synchronized void movementItemOrKamas(String packet) {
+        try (Verrous.Prise verrou = Verrous.joueur(this.player)) {
+            movementItemOrKamasSousVerrou(packet);
+        }
+    }
+
+    private void movementItemOrKamasSousVerrou(String packet) {
         if(this.player.getExchangeAction() == null) return;
         if(packet.contains("NaN")) {
             this.player.sendMessage("Error : StartExchange : (" + this.player.getExchangeAction().getType() + ") : " + packet + "\n send at administreur.");
@@ -2082,6 +2121,7 @@ public class GameClient {
                             }
                             if (P_Kamas < 0)
                                 return;
+                            try (Verrous.Prise verrouPerco = Verrous.coffre(Collector)) { // deux membres de guilde au percepteur
                             if (Collector.getKamas() >= P_Kamas) {//Faille non connu ! :p
                                 long P_Retrait = Collector.getKamas() - P_Kamas;
                                 Collector.setKamas(Collector.getKamas() - P_Kamas);
@@ -2091,9 +2131,11 @@ public class GameClient {
                                 }
                                 Collector.setKamas(P_Retrait);
                                 this.player.addKamas(P_Kamas);
+                                JournalMouvements.kamas("PERCEPTEUR", "percepteur:" + Collector.getId(), "perso:" + this.player.getId(), P_Kamas, "retrait");
                                 SocketManager.GAME_SEND_STATS_PACKET(this.player);
                                 SocketManager.GAME_SEND_EsK_PACKET(this.player, "G"
                                         + Collector.getKamas());
+                            }
                             }
                         }
                         break;
@@ -2118,10 +2160,13 @@ public class GameClient {
                             if (obj == null)
                                 return;
 
+                            try (Verrous.Prise verrouPerco = Verrous.coffre(Collector)) {
                             if (Collector.haveObjects(guid)) {
                                 Collector.removeFromCollector(this.player, guid, qua);
+                                JournalMouvements.objet("PERCEPTEUR", "percepteur:" + Collector.getId(), "perso:" + this.player.getId(), guid, obj.getTemplate().getId(), qua, "retrait");
                             }
                             Collector.addLogObjects(guid, obj);
+                            }
                         }
                         break;
                 }
@@ -2629,8 +2674,12 @@ public class GameClient {
                         {
                             if (this.player.getKamas() < kamas)
                                 kamas = this.player.getKamas();
-                            this.player.setBankKamas(this.player.getBankKamas() + kamas);//On ajthise les kamas a la banque
-                            this.player.setKamas(this.player.getKamas() - kamas);//On retire les kamas du this.playernnage
+                            // debit puis credit atomiques (la banque peut etre creditee en meme temps par l'HDV)
+                            if (kamas <= 0 || !this.player.addKamas(-kamas))
+                                return;
+                            this.player.getAccount().ajouterBankKamas(kamas);
+                            DatabaseManager.get(org.starloco.locos.database.data.game.BankData.class).update(this.player.getAccount());
+                            JournalMouvements.kamas("BANQUE", "perso:" + this.player.getId(), "banque:" + this.player.getAccID(), kamas, "depot");
                             SocketManager.GAME_SEND_STATS_PACKET(this.player);
                             SocketManager.GAME_SEND_EsK_PACKET(this.player, "G"
                                     + this.player.getBankKamas());
@@ -2638,8 +2687,11 @@ public class GameClient {
                             kamas = -kamas;//On repasse en positif
                             if (this.player.getBankKamas() < kamas)
                                 kamas = this.player.getBankKamas();
-                            this.player.setBankKamas(this.player.getBankKamas() - kamas);//On retire les kamas de la banque
-                            this.player.setKamas(this.player.getKamas() + kamas);//On ajthise les kamas du this.playernnage
+                            if (kamas <= 0 || !this.player.getAccount().ajouterBankKamas(-kamas))
+                                return;
+                            DatabaseManager.get(org.starloco.locos.database.data.game.BankData.class).update(this.player.getAccount());
+                            this.player.addKamas(kamas);
+                            JournalMouvements.kamas("BANQUE", "banque:" + this.player.getAccID(), "perso:" + this.player.getId(), kamas, "retrait");
                             SocketManager.GAME_SEND_STATS_PACKET(this.player);
                             SocketManager.GAME_SEND_EsK_PACKET(this.player, "G"
                                     + this.player.getBankKamas());
@@ -2705,20 +2757,29 @@ public class GameClient {
                         if (kamas == 0)
                             return;
 
+                        // Kamas du coffre : lecture + ecriture sous le verrou du coffre (joueur deja verrouille, ordre joueur -> coffre).
+                        // Deux ouvreurs (guilde, coffre de heros fenetre + HTTP 8082) ne retirent plus deux fois le meme montant (C4).
+                        try (Verrous.Prise verrouCoffre = Verrous.coffre(t)) {
                         if (kamas > 0)//Si On ajthise des kamas au coffre
                         {
                             if (this.player.getKamas() < kamas)
                                 kamas = this.player.getKamas();
+                            if (kamas <= 0 || !this.player.addKamas(-kamas))
+                                return;
                             t.setKamas(t.getKamas() + kamas);//On ajthise les kamas au coffre
-                            this.player.setKamas(this.player.getKamas() - kamas);//On retire les kamas du this.playernnage
+                            JournalMouvements.kamas(t.typeJournal(), "perso:" + this.player.getId(), "coffre:" + t.getId(), kamas, "depot");
                             SocketManager.GAME_SEND_STATS_PACKET(this.player);
                         } else {
                             kamas = -kamas;//On repasse en positif
                             if (t.getKamas() < kamas)
                                 kamas = t.getKamas();
+                            if (kamas <= 0)
+                                return;
                             t.setKamas(t.getKamas() - kamas);//On retire les kamas de la banque
-                            this.player.setKamas(this.player.getKamas() + kamas);//On ajthise les kamas du this.playernnage
+                            this.player.addKamas(kamas);//On ajthise les kamas du this.playernnage
+                            JournalMouvements.kamas(t.typeJournal(), "coffre:" + t.getId(), "perso:" + this.player.getId(), kamas, "retrait");
                             SocketManager.GAME_SEND_STATS_PACKET(this.player);
+                        }
                         }
                         World.world.getOnlinePlayers().stream().filter(player -> player.getExchangeAction() != null &&
                                 player.getExchangeAction().getType() == ExchangeAction.IN_TRUNK &&
@@ -2848,6 +2909,7 @@ public class GameClient {
     }
 
     private synchronized void movementItemOrKamasDons(String packet) {
+      try (Verrous.Prise verrou = Verrous.joueur(this.player)) { // paiement du craft securise : meme ordre que movementItemOrKamas
         if (this.player.getExchangeAction() != null && this.player.getExchangeAction().getType() == ExchangeAction.CRAFTING_SECURE_WITH) {
             if (((CraftSecure) this.player.getExchangeAction().getValue()).getNeeder() == this.player) {
                 byte type = Byte.parseByte(String.valueOf(packet.charAt(0)));
@@ -2865,6 +2927,7 @@ public class GameClient {
                 }
             }
         }
+      }
     }
 
     private void askOfflineExchange() {
@@ -3714,12 +3777,23 @@ public class GameClient {
             String[] infos = packet.substring(2).split("\\|");
             int id = Integer.parseInt(infos[0]), quantity = Integer.parseInt(infos[1]);
 
-            if (!this.player.hasItemGuid(id)) {
+            // Vente au PNJ : seulement chez un PNJ marchand, jamais un objet equipe ou engage ailleurs (constat F1).
+            ExchangeAction<?> enCours = this.player.getExchangeAction();
+            if (enCours == null || enCours.getType() != ExchangeAction.TRADING_WITH_NPC) {
+                JournalMouvements.alerte("REJET ES hors PNJ marchand : perso " + this.player.getId() + " paquet " + packet);
+                SocketManager.GAME_SEND_SELL_ERROR_PACKET(this);
+                return;
+            }
+            try (Verrous.Prise verrou = Verrous.joueur(this.player)) {
+            GameObject objet = this.player.getItems().get(id);
+            if (!this.player.hasItemGuid(id) || objet == null || objet.getPosition() != Constant.ITEM_POS_NO_EQUIPED || quantity <= 0) {
                 SocketManager.GAME_SEND_SELL_ERROR_PACKET(this);
                 return;
             }
 
+            JournalMouvements.objet("PNJ", "perso:" + this.player.getId(), "pnj", id, objet.getTemplate().getId(), Math.min(quantity, objet.getQuantity()), "vente");
             this.player.sellItem(id, quantity);
+            }
         } catch (Exception e) {
             e.printStackTrace();
             SocketManager.GAME_SEND_SELL_ERROR_PACKET(this);
@@ -6098,9 +6172,11 @@ public class GameClient {
      * Object Packet *
      */
     private void parseObjectPacket(String packet) {
-        if (packet.charAt(1) == 'U' && (org.starloco.locos.command.AbrakPaquets.utiliser(this.player, packet) || org.starloco.locos.command.AbrakAutopilote.utiliser(this.player, packet))) return;
+        // Fenetre d'echange ouverte : un objet peut y etre engage -> ni destruction, ni jet, ni utilisation (paquets,
+        // potion d'autopilote comprises : constat F3). Le controle passe donc AVANT les utilisations Abrak.
         if (this.player.getExchangeAction() != null && packet.charAt(1) != 'M')
             return;
+        if (packet.charAt(1) == 'U' && (org.starloco.locos.command.AbrakPaquets.utiliser(this.player, packet) || org.starloco.locos.command.AbrakAutopilote.utiliser(this.player, packet))) return;
         switch (packet.charAt(1)) {
             case 'd':
                 destroyObject(packet);
@@ -6167,6 +6243,12 @@ public class GameClient {
     }
 
     private void dropObject(String packet) {
+        try (Verrous.Prise verrou = Verrous.joueur(this.player)) {
+            dropObjectSousVerrou(packet);
+        }
+    }
+
+    private void dropObjectSousVerrou(String packet) {
         int guid = -1;
         int qua = -1;
         try {
@@ -6199,18 +6281,34 @@ public class GameClient {
                     || obj.getPosition() == Constant.ITEM_POS_NO_EQUIPED)
                 SocketManager.GAME_SEND_ON_EQUIP_ITEM(this.player.getCurMap(), this.player);
         }
+        // La case est reservee (putIfAbsent) AVANT de retirer l'objet du sac : si un autre joueur vient d'y jeter un
+        // objet, rien n'est perdu (constat F2).
+        int quaJetee = Math.min(qua, obj.getQuantity());
         if (qua >= obj.getQuantity()) {
+            try {
+                this.player.getCurMap().getCase(cellPosition).tryDropItem(obj);
+            } catch (IllegalStateException e) {
+                SocketManager.GAME_SEND_Im_PACKET(this.player, "1145");
+                return;
+            }
             this.player.removeItem(guid);
-            this.player.getCurMap().getCase(cellPosition).tryDropItem(obj);
             obj.setPosition(Constant.ITEM_POS_NO_EQUIPED);
             SocketManager.GAME_SEND_REMOVE_ITEM_PACKET(this.player, guid);
         } else {
-            obj.setQuantity(obj.getQuantity() - qua);
             GameObject obj2 = obj.getClone(qua, true);
+            if (obj2 == null) return;
             obj2.setPosition(Constant.ITEM_POS_NO_EQUIPED);
-            this.player.getCurMap().getCase(cellPosition).tryDropItem(obj2);
+            try {
+                this.player.getCurMap().getCase(cellPosition).tryDropItem(obj2);
+            } catch (IllegalStateException e) {
+                DatabaseManager.get(org.starloco.locos.database.data.login.ObjectData.class).delete(obj2);
+                SocketManager.GAME_SEND_Im_PACKET(this.player, "1145");
+                return;
+            }
+            obj.setQuantity(obj.getQuantity() - qua);
             SocketManager.GAME_SEND_OBJECT_QUANTITY_PACKET(this.player, obj);
         }
+        JournalMouvements.objet("SOL", "perso:" + this.player.getId(), "sol:" + this.player.getCurMap().getId() + ":" + cellPosition, guid, obj.getTemplate().getId(), quaJetee, "jet");
         if (Logging.USE_LOG)
             Logging.getInstance().write("Object", "Dropping : " + this.player.getName() + " a jet? [" + obj.getTemplate().getId() + "@" + obj.getGuid() + ";" + qua + "]");
         SocketManager.GAME_SEND_Ow_PACKET(this.player);
@@ -6218,7 +6316,31 @@ public class GameClient {
         SocketManager.GAME_SEND_STATS_PACKET(this.player);
     }
 
+    /** Vrai seulement pendant movementObjectCoffreHeros (meme moniteur GameClient : invisible des autres threads). */
+    private boolean abrakEquipeDepuisCoffre = false;
+
+    /**
+     * Coffre de heros ouvert : equiper / desequiper sans retirer exchangeAction (constat M5 : l'ancien code mettait
+     * exchangeAction a null le temps de l'equipement, et un echange accepte pendant ce temps etait ecrase).
+     */
+    public synchronized void movementObjectCoffreHeros(String packet) {
+        this.abrakEquipeDepuisCoffre = true;
+        try {
+            movementObject(packet);
+        } finally {
+            this.abrakEquipeDepuisCoffre = false;
+        }
+    }
+
+    // Equiper / desequiper sous le verrou du joueur : la validation d'un echange (verrous des deux joueurs) voit une
+    // position d'objet stable. Ordre : moniteur GameClient -> joueur.
     public synchronized void movementObject(String packet) {
+        try (Verrous.Prise verrou = Verrous.joueur(this.player)) {
+            movementObjectSousVerrou(packet);
+        }
+    }
+
+    private void movementObjectSousVerrou(String packet) {
         String[] infos = packet.substring(2).split("" + (char) 0x0A)[0].split("\\|");
         try {
             int quantity = 1, id = Integer.parseInt(infos[0]), position = Integer.parseInt(infos[1]);
@@ -6227,7 +6349,8 @@ public class GameClient {
             } catch (Exception ignored) {}
 
             GameObject object = this.player.getItems().get(id);
-            if (object == null || player.getExchangeAction() != null)
+            ExchangeAction<?> enCours = player.getExchangeAction();
+            if (object == null || (enCours != null && !(this.abrakEquipeDepuisCoffre && enCours.getType() == ExchangeAction.IN_TRUNK)))
                 return;
             if (this.player.getFight() != null)
                 if (this.player.getFight().getState() > Constant.FIGHT_STATE_ACTIVE)
@@ -7162,8 +7285,9 @@ public class GameClient {
         long NewKamas = this.player.getKamas() - MP.getPrice();
         this.player.setKamas(NewKamas);
         if (Seller != null) {
-            long NewSellerBankKamas = Seller.getBankKamas() + MP.getPrice();
-            Seller.setBankKamas(NewSellerBankKamas);
+            Seller.getAccount().ajouterBankKamas(MP.getPrice()); // credit atomique (le vendeur peut etre en banque)
+            DatabaseManager.get(org.starloco.locos.database.data.game.BankData.class).update(Seller.getAccount());
+            org.starloco.locos.kernel.JournalMouvements.kamas("ENCLOS", "perso:" + this.player.getId(), "banque:" + Seller.getAccount().getId(), MP.getPrice(), "vente enclos");
             if (Seller.isOnline()) {
                 SocketManager.GAME_SEND_MESSAGE(this.player, this.player.getLang().trans("Vous venez de vendre votre enclos ! ", MP.getPrice()));
             }

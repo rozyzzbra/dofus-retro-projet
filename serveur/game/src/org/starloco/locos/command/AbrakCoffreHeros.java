@@ -7,6 +7,8 @@ import org.starloco.locos.database.data.game.TrunkData;
 import org.starloco.locos.entity.map.Trunk;
 import org.starloco.locos.game.action.ExchangeAction;
 import org.starloco.locos.game.world.World;
+import org.starloco.locos.kernel.JournalMouvements;
+import org.starloco.locos.kernel.Verrous;
 
 /**
  * Coffre de heros : un coffre partage par tous les persos joues depuis le meme PC (meme IP que le mode heros).
@@ -97,32 +99,50 @@ public final class AbrakCoffreHeros {
         if (h.getGameClient() == null) return h.getName() + " n'est pas connecte.";
         int guid = Integer.parseInt(t[1]), pos = Integer.parseInt(t[2]);
         if (h.getItems().get(guid) == null) return "Objet introuvable dans l'inventaire de " + h.getName() + ".";
-        // le coffre ouvert (echange) bloque les mouvements d'objets : on le met de cote le temps de l'equipement
+        // Le coffre ouvert (echange) bloque les mouvements d'objets : movementObjectCoffreHeros l'autorise pour le seul
+        // coffre de heros, sans toucher a exchangeAction (constat M5). Aucun verrou de joueur n'est tenu ici : l'ordre
+        // classe AbrakCoffreHeros -> moniteur GameClient -> joueur est respecte.
         ExchangeAction<?> ea = h.getExchangeAction();
         if (ea != null && (h != m || ouvertPar(m) == null)) return h.getName() + " est occupe (echange).";
-        try {
-            if (ea != null) h.setExchangeAction(null);
-            h.getGameClient().movementObject("OM" + guid + "|" + pos);
-        } finally {
-            if (ea != null) h.setExchangeAction(ea);
-        }
+        h.getGameClient().movementObjectCoffreHeros("OM" + guid + "|" + pos);
         return "";
+    }
+
+    /*
+     * Verrous (constat C4) : le moniteur de classe ne protegeait que les appels HTTP entre eux ; la fenetre de jeu du
+     * maitre (Trunk.addInTrunk / removeFromTrunk, kamas du coffre dans GameClient) prend maintenant les memes verrous :
+     * joueur (h) puis coffre (kernel.Verrous). Ordre global : classe AbrakCoffreHeros -> joueur -> coffre.
+     */
+
+    /** Ferme les fenetres d'un heros sans fenetre AVANT de prendre les verrous (leaveExchange peut rejouer un paquet sur son GameClient). */
+    private static void fermerPanneaux(Player h) {
+        if (h != null && h.getGameClient() != null) h.getGameClient().abrakFermerPanneaux();
     }
 
     /** Kamas entre le heros h et le coffre : depot (vers le coffre) ou retrait. */
     public static synchronized String kamas(Player m, Player h, long qua, boolean depot) {
+        fermerPanneaux(h);
+        try (Verrous.Prise v = Verrous.joueurEtCoffre(h, ouvertPar(m))) {
+            return kamasSousVerrou(m, h, qua, depot);
+        }
+    }
+
+    private static String kamasSousVerrou(Player m, Player h, long qua, boolean depot) {
         String err = occupe(m, h);
         if (err != null) return err;
         Trunk t = ouvertPar(m);
         if (qua <= 0) return "";
         if (depot) {
             qua = Math.min(qua, h.getKamas());
-            h.setKamas(h.getKamas() - qua);
+            if (qua <= 0 || !h.addKamas(-qua)) return "";
             t.setKamas(t.getKamas() + qua);
+            JournalMouvements.kamas("COFFRE_HEROS", "perso:" + h.getId(), "coffre:" + t.getId(), qua, "depot HTTP par " + m.getId());
         } else {
             qua = Math.min(qua, t.getKamas());
+            if (qua <= 0) return "";
             t.setKamas(t.getKamas() - qua);
-            h.setKamas(h.getKamas() + qua);
+            h.addKamas(qua);
+            JournalMouvements.kamas("COFFRE_HEROS", "coffre:" + t.getId(), "perso:" + h.getId(), qua, "retrait HTTP par " + m.getId());
         }
         diffuser(t, "G" + t.getKamas());
         SocketManager.GAME_SEND_STATS_PACKET(h);
@@ -131,6 +151,13 @@ public final class AbrakCoffreHeros {
     }
 
     public static synchronized String deposer(Player m, Player h, int guid, int qua) {
+        fermerPanneaux(h);
+        try (Verrous.Prise v = Verrous.joueurEtCoffre(h, ouvertPar(m))) {
+            return deposerSousVerrou(m, h, guid, qua);
+        }
+    }
+
+    private static String deposerSousVerrou(Player m, Player h, int guid, int qua) {
         String err = occupe(m, h);
         if (err != null) return err;
         Trunk t = ouvertPar(m);
@@ -138,6 +165,7 @@ public final class AbrakCoffreHeros {
         if (o == null || o.getPosition() != org.starloco.locos.kernel.Constant.ITEM_POS_NO_EQUIPED || o.isAttach()) return "Objet introuvable dans l'inventaire de " + h.getName() + ".";
         if (qua <= 0) return "";
         if (qua > o.getQuantity()) qua = o.getQuantity();
+        JournalMouvements.objet("COFFRE_HEROS", "perso:" + h.getId(), "coffre:" + t.getId(), guid, o.getTemplate().getId(), qua, "depot HTTP par " + m.getId());
         org.starloco.locos.object.GameObject sim = null;
         for (org.starloco.locos.object.GameObject x : t.getObject().values())
             if (World.world.getConditionManager().stackIfSimilar(x, o, true)) { sim = x; break; }
@@ -167,6 +195,13 @@ public final class AbrakCoffreHeros {
     }
 
     public static synchronized String retirer(Player m, Player h, int guid, int qua) {
+        fermerPanneaux(h);
+        try (Verrous.Prise v = Verrous.joueurEtCoffre(h, ouvertPar(m))) {
+            return retirerSousVerrou(m, h, guid, qua);
+        }
+    }
+
+    private static String retirerSousVerrou(Player m, Player h, int guid, int qua) {
         String err = occupe(m, h);
         if (err != null) return err;
         Trunk t = ouvertPar(m);
@@ -174,6 +209,7 @@ public final class AbrakCoffreHeros {
         if (c == null) return "Objet introuvable dans le coffre.";
         if (qua <= 0) return "";
         if (qua > c.getQuantity()) qua = c.getQuantity();
+        JournalMouvements.objet("COFFRE_HEROS", "coffre:" + t.getId(), "perso:" + h.getId(), guid, c.getTemplate().getId(), qua, "retrait HTTP par " + m.getId());
         org.starloco.locos.object.GameObject p = h.getSimilarItem(c);
         int reste = c.getQuantity() - qua;
         String str;
