@@ -50,6 +50,8 @@ start "StarLoco - Connexion" /D "%ROOT%serveur\login" %WRAP% -Journal "%ROOT%log
 timeout /t 8 /nobreak >nul
 
 echo [4/4] Serveur de jeu (port 5555)...
+rem Une demande d'arret restee d'une session precedente arreterait le serveur des son demarrage.
+if exist "%ROOT%serveur\game\arret.demande" del /q "%ROOT%serveur\game\arret.demande"
 start "StarLoco - Jeu" /D "%ROOT%serveur\game" %WRAP% -Journal "%ROOT%logs\game.log" -Programme "%JAVA%" "-Arguments:-Xms1536m -Xmx1536m -jar game.jar"
 
 echo.
