@@ -312,11 +312,8 @@ public class MonsterGroup {
     }
 
     public void startCondTimer() {
-        new Timer().schedule(new TimerTask() {
-            public void run() {
-                condition = "";
-            }
-        }, 60000 * 10);
+        // Audit 3 (M8) : un java.util.Timer (donc un thread) était créé par groupe à condition.
+        org.starloco.locos.util.TimerWaiter.addNext(() -> condition = "", 10, java.util.concurrent.TimeUnit.MINUTES);
     }
 
     public ArrayList<GameObject> getObjects() {

@@ -6,6 +6,7 @@ import org.apache.mina.core.session.IdleStatus;
 import org.apache.mina.filter.codec.ProtocolCodecFilter;
 import org.apache.mina.filter.codec.textline.LineDelimiter;
 import org.apache.mina.filter.codec.textline.TextLineCodecFactory;
+import org.apache.mina.transport.socket.SocketSessionConfig;
 import org.apache.mina.transport.socket.nio.NioSocketAcceptor;
 import org.slf4j.LoggerFactory;
 import org.starloco.locos.client.Account;
@@ -35,6 +36,9 @@ public class GameServer {
         this.acceptor.getFilterChain().addLast("codec", new ProtocolCodecFilter(new TextLineCodecFactory(StandardCharsets.UTF_8, LineDelimiter.NUL, new LineDelimiter("\n\0"))));
         // securite : evenement d'inactivite toutes les 30 s ; GameHandler.sessionIdle ferme les connexions sans ticket (slowloris)
         this.acceptor.getSessionConfig().setIdleTime(IdleStatus.READER_IDLE, 30);
+        // Audit 3 (E2) : désactive l'algorithme de Nagle. Le serveur envoie des rafales de petits paquets texte
+        // (GA, GTM, As, Im...) ; avec Nagle + ACK retardé du client, les paquets suivants attendaient 40 à 200 ms.
+        ((SocketSessionConfig) this.acceptor.getSessionConfig()).setTcpNoDelay(true);
         this.acceptor.setHandler(new GameHandler());
 
         ((Logger)LoggerFactory.getLogger("org.apache.mina.filter.codec.ProtocolCodecFilter")).setLevel(Level.OFF);

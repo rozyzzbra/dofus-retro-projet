@@ -51,15 +51,24 @@ public class AStarPathFinding {
         final Node start = new Node(map.getCase(cellStart), null);
         openList.put(cellStart, start);
 
+        // Audit 3 (E5) : mêmes tests qu'avant, sans recalculs inutiles (résultat identique) :
+        // - cases occupées : la liste des combattants (PathFinding.haveFighterOnThisCell recréait une ArrayList de
+        //   tous les combattants pour chaque voisin) est lue une fois par recherche ;
+        // - isWalkable (2 verrous globaux du World par appel) : mémorisé par case pour la durée de la recherche ;
+        // - cellArroundCaseIDisOccuped (8 streams) : n'était utilisé que si current == cellEnd, n'est plus
+        //   calculé que dans ce cas.
+        final Set<Integer> occupiedCells = fight != null ? occupiedCells(fight) : null;
+        final Map<Integer, Boolean> walkable = new HashMap<>();
+        final char[] dirs = {'b', 'd', 'f', 'h'};
 
         while (!openList.isEmpty() && !closeList.containsKey(cellEnd)) {
-            char[] dirs = {'b', 'd', 'f', 'h'};
             final Node current = bestNode();
 
-            boolean around = fight != null && PathFinding.cellArroundCaseIDisOccuped(fight, current.getCell().getId());
-
-            if (current.getCell().getId() == cellEnd && !around)
-                return getPath();
+            if (current.getCell().getId() == cellEnd) {
+                boolean around = fight != null && PathFinding.cellArroundCaseIDisOccuped(fight, current.getCell().getId());
+                if (!around)
+                    return getPath();
+            }
 
             addListClose(current);
             for (int loc0 = 0; loc0 < 4; loc0++) {
@@ -68,13 +77,14 @@ public class AStarPathFinding {
                 final GameCase cell = map.getCase(cellId);
                 if(cell == null) continue;
 
-                final Node node = new Node(cell, current);
-                if (node.getCell() == null || !node.getCell().isWalkable(true, true, -1) && cellId != cellEnd)
+                if (cellId != cellEnd && !walkable.computeIfAbsent(cellId, id -> cell.isWalkable(true, true, -1)))
                     continue;
 
-               boolean occupied = fight != null && PathFinding.haveFighterOnThisCell(cellId, fight, true);
+                boolean occupied = occupiedCells != null && occupiedCells.contains(cellId);
                 if (occupied && cellId != cellEnd || closeList.containsKey(cellId))
                     continue;
+
+                final Node node = new Node(cell, current);
 
                 if (openList.containsKey(cellId)) {
                     if (openList.get(cellId).getCountG() > getCostG(node)) {
@@ -119,6 +129,17 @@ public class AStarPathFinding {
             if (cell != null) path.add(cell);
         }
         return path;
+    }
+
+    /** Cases occupées au sens de PathFinding.haveFighterOnThisCell(cell, fight, true). */
+    private static Set<Integer> occupiedCells(Fight fight) {
+        final Set<Integer> cells = new HashSet<>();
+        for (org.starloco.locos.fight.Fighter f : fight.getFighters(3)) {
+            final GameCase c = f.getCell();
+            if (c != null && !f.isDead())
+                cells.add(c.getId());
+        }
+        return cells;
     }
 
     private Node getLastNode(Map<Integer, Node> list) {

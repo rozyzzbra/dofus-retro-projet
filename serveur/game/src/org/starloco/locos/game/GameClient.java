@@ -239,10 +239,10 @@ public class GameClient {
         }
         if(Logging.USE_LOG && Config.logs) {
             if (this.player != null) {
-                Logging.getInstance().write("RecvPacket", this.player.getName() + " : " + this.player.getAccount().getCurrentIp() + " : " + packet);
+                Logging.getInstance().write("RecvPacket", this.player.getName() + " : " + this.player.getAccount().getCurrentIp() + " : " + (packet.startsWith("AT") ? "AT***" : packet)); // ticket = jeton de session 8082 : jamais en clair dans les logs
             } else {
                 String IP = ((InetSocketAddress) (this.getSession().getRemoteAddress())).getAddress().getHostAddress();
-                Logging.getInstance().write("RecvPacket", IP + " : " + packet);
+                Logging.getInstance().write("RecvPacket", IP + " : " + (packet.startsWith("AT") ? "AT***" : packet)); // ticket = jeton de session 8082 : jamais en clair dans les logs
             }
         }
 
@@ -7763,6 +7763,9 @@ public class GameClient {
 
     /** Envoi brut au client (sans le filtre one window). */
     public void abrakEcrire(String packet) {
+        // Audit 3 (M9) : héros sans fenêtre = DummySession, personne ne lit ces paquets ; on évite de les
+        // chiffrer et de les faire passer dans la chaîne MINA (filtre et miroir restent appliqués avant, dans send()).
+        if (abrakEstSansFenetre()) return;
         try {
             if (Config.encryption && this.preparedKeys != null)
                 packet = World.world.getCryptManager().cryptMessage(packet, this.preparedKeys);

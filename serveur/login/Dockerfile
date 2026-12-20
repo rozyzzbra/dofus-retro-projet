@@ -7,4 +7,4 @@ COPY docker.config.properties /app/login.config.properties
 
 WORKDIR /app
 
-CMD ["java", "-jar", "login.jar"]
+CMD ["java", "-XX:MaxRAMPercentage=75", "-jar", "login.jar"]

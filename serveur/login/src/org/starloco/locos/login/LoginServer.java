@@ -29,6 +29,8 @@ public class LoginServer {
         acceptor.getFilterChain().addLast("codec", new ProtocolCodecFilter(codec));
         acceptor.getSessionConfig().setIdleTime(org.apache.mina.core.session.IdleStatus.READER_IDLE, Math.max(10, Config.delaiInactivite));
         acceptor.setHandler(new LoginHandler());
+        // Audit 3 (E2) : pas d'algorithme de Nagle (petits paquets texte envoyés en rafale).
+        acceptor.getSessionConfig().setTcpNoDelay(true);
         acceptor.setCloseOnDeactivation(true);
     }
 
