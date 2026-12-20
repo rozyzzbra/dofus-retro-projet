@@ -67,7 +67,7 @@ public final class AbrakPaquets {
     static java.util.Set<Integer> familles() { return FAMILLES.keySet(); }
 
     /** Donne des objets (sac + message du chat). */
-    static boolean donnerObjet(Player p, int tpl, int quantite) { return donner(p, tpl, quantite); }
+    static boolean donnerObjet(Player p, int tpl, int quantite) { return donner(p, tpl, quantite, "RECYCLEUR"); }
 
     /** Paquet "OU guid|cible|case|quantite". Vrai si l'objet est un fragment ou un paquet de cartes (demande traitee). */
     public static boolean utiliser(Player p, String packet) {
@@ -104,7 +104,10 @@ public final class AbrakPaquets {
             return true;
         }
         if (carte) {
-            if (AbrakClasseur.utiliserCarte(maitre, o.getTemplate().getId())) p.removeItem(guid, 1, true, true);
+            if (AbrakClasseur.utiliserCarte(maitre, o.getTemplate().getId())) {
+                org.starloco.locos.kernel.JournalMouvements.objet("PAQUET", "perso:" + p.getId(), "neant", guid, o.getTemplate().getId(), 1, "carte rangee au classeur du compte " + maitre.getAccID());
+                p.removeItem(guid, 1, true, true);
+            }
             donnerClasseur(maitre);
             SocketManager.GAME_SEND_Ow_PACKET(p);
             return true;
@@ -117,10 +120,11 @@ public final class AbrakPaquets {
 
     private static void ouvrirFragment(Player p, GameObject o) {
         List<World.Couple<Integer, Integer>> runes = o instanceof Fragment ? new ArrayList<>(((Fragment) o).getRunes()) : new ArrayList<>();
+        org.starloco.locos.kernel.JournalMouvements.objet("PAQUET", "perso:" + p.getId(), "neant", o.getGuid(), o.getTemplate().getId(), 1, "fragment ouvert");
         p.removeItem(o.getGuid(), 1, true, true);
         boolean vide = true;
         for (World.Couple<Integer, Integer> c : runes)
-            if (donner(p, c.first, c.second)) vide = false;
+            if (donner(p, c.first, c.second, "PAQUET")) vide = false;
         if (vide) p.sendMessage("Ce fragment ne contenait aucune rune.");
     }
 
@@ -138,15 +142,16 @@ public final class AbrakPaquets {
             p.sendMessage("Aucune carte n'existe pour ce paquet.");
             return;
         }
+        org.starloco.locos.kernel.JournalMouvements.objet("PAQUET", "perso:" + p.getId(), "neant", o.getGuid(), tpl, ouverts, "paquets de cartes ouverts");
         p.removeItem(o.getGuid(), ouverts, true, true);
-        for (Map.Entry<Integer, Integer> e : gains.entrySet()) donner(p, e.getKey(), e.getValue());
+        for (Map.Entry<Integer, Integer> e : gains.entrySet()) donner(p, e.getKey(), e.getValue(), "PAQUET");
         Player maitre = org.starloco.locos.fight.Fight.abrakPiloteur(p);
         donnerClasseur(maitre == null ? p : maitre);
     }
 
     /** Le classeur est offert avec la premiere carte. */
     private static void donnerClasseur(Player p) {
-        if (p.getItemTemplate(CLASSEUR) == null) donner(p, CLASSEUR, 1);
+        if (p.getItemTemplate(CLASSEUR) == null) donner(p, CLASSEUR, 1, "PAQUET");
     }
 
     /** Carte au hasard pour ce paquet (-1 = aucune). */
@@ -185,11 +190,12 @@ public final class AbrakPaquets {
     }
 
     /** Ajoute l'objet au sac (empile si possible) et l'annonce dans le chat. */
-    private static boolean donner(Player p, int tpl, int quantite) {
+    private static boolean donner(Player p, int tpl, int quantite, String type) {
         ObjectTemplate t = World.world.getObjTemplate(tpl);
         if (t == null || quantite < 1) return false;
         GameObject n = t.createNewItem(quantite, true);
         if (n == null) return false;
+        org.starloco.locos.kernel.JournalMouvements.objet(type, "monde", "perso:" + p.getId(), n.getGuid(), tpl, quantite, "objet donne");
         if (p.addItem(n, true, false)) World.world.addGameObject(n);
         else ((ObjectData) DatabaseManager.get(ObjectData.class)).delete(n); // empile sur un objet existant
         SocketManager.GAME_SEND_Im_PACKET(p, "021;" + quantite + "~" + tpl);

@@ -568,8 +568,10 @@ public class SPlayer extends DefaultUserdata<Player> {
         boolean isPerfect = args.nextOptionalBoolean(true);
 
 
-        int totalPrice = unitPrice * quantity;
+        long totalPrice = org.starloco.locos.kernel.Montants.prixTotal(unitPrice, quantity); // long : plus de debordement
+        if(quantity <= 0 || totalPrice < 0) return false;
         if(!p.modKamasDisplay(-totalPrice)) return false;
+        org.starloco.locos.kernel.JournalMouvements.kamas("PNJ", "perso:" + p.getId(), "pnj:script", totalPrice, "achat script " + quantity + " x " + itemID);
 
         p.addItem(itemID, quantity, isPerfect, true);
         return true;

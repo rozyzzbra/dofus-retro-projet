@@ -5216,6 +5216,7 @@ public class Fight {
                                     player.setMascotte(template.getId());
                                 } else if (template.getType() == Constant.ITEM_TYPE_FAMILIER && Config.maxPets) {
                                     GameObject obj = template.createNewItem(1, false);
+                                    if (obj != null) org.starloco.locos.kernel.JournalMouvements.objet("DROP", "monde", "perso:" + target.getId(), obj.getGuid(), template.getId(), 1, "combat " + this.getId());
                                     if (target.addItem(obj, true, false))//Si le joueur n'avait pas d'item similaire
                                         World.world.addGameObject(obj);
                                     SocketManager.GAME_SEND_Ow_PACKET(target);
@@ -5232,6 +5233,7 @@ public class Fight {
                                         mount.setToMax();
                                     }
 
+                                    if (newObj != null) org.starloco.locos.kernel.JournalMouvements.objet("DROP", "monde", "perso:" + receveur.getId(), newObj.getGuid(), template.getId(), entry.getValue(), "combat " + this.getId());
                                     if (newObj != null && receveur.getItems().get(newObj.getGuid()) == null) {
                                         if (receveur.addItem(newObj, true, false))
                                             World.world.addGameObject(newObj);
@@ -5332,13 +5334,17 @@ public class Fight {
                                     i.setLevelUp(true);
                             }
 
-                            if (winKamas != 0)
-                                abrakCibleKamas(player).addKamas(winKamas);
+                            if (winKamas != 0) {
+                                Player cibleKamas = abrakCibleKamas(player);
+                                if (cibleKamas.addKamas(winKamas) && winKamas > 0)
+                                    org.starloco.locos.kernel.JournalMouvements.kamas("DROP", "monde", "perso:" + cibleKamas.getId(), winKamas, "combat " + this.getId());
+                            }
                             if (xpGuild > 0 && player.getGuildMember() != null)
                                 player.getGuildMember().giveXpToGuild(xpGuild);
                         }
                         if (winKamas != 0 && i.isInvocation() && !(i instanceof CloneFighter) && i.getInvocator().getPlayer() != null)
-                            i.getInvocator().getPlayer().addKamas(winKamas);
+                            if (i.getInvocator().getPlayer().addKamas(winKamas) && winKamas > 0)
+                                org.starloco.locos.kernel.JournalMouvements.kamas("DROP", "monde", "perso:" + i.getInvocator().getPlayer().getId(), winKamas, "combat " + this.getId() + " (invocation)");
                     }
 
                     StringBuilder p = new StringBuilder();

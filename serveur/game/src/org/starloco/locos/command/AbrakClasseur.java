@@ -193,6 +193,7 @@ public final class AbrakClasseur {
                 if (o.getTemplate().getId() == id && o.getPosition() == org.starloco.locos.kernel.Constant.ITEM_POS_NO_EQUIPED) total += o.getQuantity();
             q = Math.min(q, total);
             if (q < 1 || !p.removeItemByTemplateId(id, q, false)) continue;
+            org.starloco.locos.kernel.JournalMouvements.objet("RECYCLEUR", "perso:" + p.getId(), "neant", -1, id, q, "cartes recyclees");
             SocketManager.GAME_SEND_Im_PACKET(p, "022;" + q + "~" + id);
             int chance = CHANCE_RECYCLAGE[t.getType() - 119];
             for (int i = 0; i < q; i++)
@@ -248,9 +249,11 @@ public final class AbrakClasseur {
             return;
         }
         if (!p.removeItemByTemplateId(id, besoin, false)) {
+            org.starloco.locos.kernel.JournalMouvements.alerte("CARTE_BRILLANTE_SANS_COUT\tperso:" + p.getId() + "\tcarte " + id + " : brillante rangee mais " + besoin + " cartes non retirees");
             p.sendMessage("Les cartes n'ont pas pu \u00eatre retir\u00e9es de ton sac.");
             return;
         }
+        org.starloco.locos.kernel.JournalMouvements.objet("RECYCLEUR", "perso:" + p.getId(), "neant", -1, id, besoin, "fusion en carte brillante " + brillante);
         SocketManager.GAME_SEND_Im_PACKET(p, "022;" + besoin + "~" + id);
         SocketManager.GAME_SEND_Ow_PACKET(p);
         p.send("ta" + brillante);

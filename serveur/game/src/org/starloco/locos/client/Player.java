@@ -3783,6 +3783,8 @@ public class Player implements Scripted<SPlayer>, Actor {
     }
 
     public boolean removeItemByTemplateId(int templateId, int count, boolean display) {
+        if (count < 0) return false; // une quantite negative ferait grossir le stack
+        if (count == 0) return true;
         // cle de donjon : prise dans le trousseau si le perso ne l'a pas dans son sac
         if (count == 1 && getItemTemplate(templateId, 1) == null && org.starloco.locos.command.AbrakTrousseau.consommer(this, templateId))
             return true;

@@ -1797,6 +1797,7 @@ public class GameClient {
                 }
 
                 player.addItem(offer.itemTemplate, qua,(npcTemplate.getFlags() & 0x1) != 0, true);
+                org.starloco.locos.kernel.JournalMouvements.objet("PNJ", "pnj:" + npcTemplate.getId(), "perso:" + player.getId(), -1, offer.itemTemplate.getId(), qua, "achat " + totalPrice + " " + offer.currency + (player.abrakDutyFree() ? " (duty free)" : ""));
                 SocketManager.GAME_SEND_BUY_OK_PACKET(this);
             } catch (Exception e) {
                 e.printStackTrace();
@@ -1988,6 +1989,7 @@ public class GameClient {
                     }
                 }
 
+                org.starloco.locos.kernel.JournalMouvements.objet("BRISAGE", "perso:" + this.player.getId(), "neant", object.getGuid(), object.getTemplate().getId(), couple.second, "objet brise");
                 if (couple.second == object.getQuantity()) {
                     this.player.deleteItem(object.getGuid());
                     World.world.removeGameObject(object.getGuid());
@@ -2006,6 +2008,7 @@ public class GameClient {
                 SocketManager.GAME_SEND_IO_PACKET_TO_MAP(this.player.getCurMap(), this.player.getId(), "-8378");
             } else {
                 objets.update(fragment); // runes enregistrees tout de suite (avant : perdues si le serveur s'arretait)
+                org.starloco.locos.kernel.JournalMouvements.objet("BRISAGE", "monde", "perso:" + this.player.getId(), fragment.getGuid(), 8378, 1, "fragment de " + fragment.getRunes().size() + " sorte(s) de runes");
                 World.world.addGameObject(fragment);
                 this.player.addItem(fragment, true);
                 SocketManager.GAME_SEND_Ec_PACKET(this.player, "K;8378");
