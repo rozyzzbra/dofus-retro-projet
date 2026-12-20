@@ -1,0 +1,9 @@
+#!/bin/bash
+# Usage: compile-check.sh <racine du dépôt (ou worktree)>
+# Compile serveur/game (+ frigost/serveur/src) et serveur/login dans un dossier temporaire. N'écrit rien dans le dépôt.
+R="${1:-.}"; T=$(mktemp -d)
+find "$R/serveur/game/src" "$R/frigost/serveur/src" -name '*.java' > $T/g.txt
+javac -nowarn -encoding UTF-8 -proc:none -cp "$R/serveur/game/libs/*:/Users/lowatell/.gradle/caches/modules-2/files-2.1/redis.clients/jedis/5.1.2/4e28b7f826216db9e6ffdffa4a270a614e3dbb59/jedis-5.1.2.jar:/Users/lowatell/.gradle/caches/modules-2/files-2.1/com.google.code.gson/gson/2.10.1/b3add478d4382b78ea20b1671390a858002feb6c/gson-2.10.1.jar:/Users/lowatell/.gradle/caches/modules-2/files-2.1/org.apache.commons/commons-pool2/2.12.0/458563f69fbdaebf7daadfe10dc3a22e42a7de50/commons-pool2-2.12.0.jar:/Users/lowatell/.gradle/caches/modules-2/files-2.1/org.json/json/20231013/e22e0c040fe16f04ffdb85d851d77b07fc05ea52/json-20231013.jar:/Users/lowatell/.gradle/caches/modules-2/files-2.1/org.reflections/reflections/0.10.2/b638d7ca0e0fe0146b60a0e7ba232ad852a73b31/reflections-0.10.2.jar:/Users/lowatell/.gradle/caches/modules-2/files-2.1/org.slf4j/slf4j-api/1.7.36/6c62681a2f655b49963a5983b8b0950a6120ae14/slf4j-api-1.7.36.jar:/Users/lowatell/.gradle/caches/modules-2/files-2.1/org.slf4j/slf4j-api/1.7.30/b5a4b6d16ab13e34a88fae84c35cd5d68cac922c/slf4j-api-1.7.30.jar:/Users/lowatell/.gradle/caches/modules-2/files-2.1/org.javassist/javassist/3.28.0-GA/9a958811a88381bb159cc2f5ed79c34a45c4af7a/javassist-3.28.0-GA.jar:" -d $T/g @$T/g.txt 2>&1 | grep -E "error:|^[0-9]+ errors?" ; echo "GAME javac exit: ${PIPESTATUS[0]}"
+find "$R/serveur/login/src" -name '*.java' > $T/l.txt
+javac -nowarn -encoding UTF-8 -proc:none -cp "$R/serveur/login/libs/*" -d $T/l @$T/l.txt 2>&1 | grep -E "error:|^[0-9]+ errors?" ; echo "LOGIN javac exit: ${PIPESTATUS[0]}"
+rm -rf $T
