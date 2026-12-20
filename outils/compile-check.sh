@@ -1,9 +1,29 @@
 #!/bin/bash
-# Usage: compile-check.sh <racine du dépôt (ou worktree)>
-# Compile serveur/game (+ frigost/serveur/src) et serveur/login dans un dossier temporaire. N'écrit rien dans le dépôt.
+# Usage : outils/compile-check.sh [racine du depot]
+# Compile serveur/game (+ frigost/serveur/src) et serveur/login dans un dossier temporaire, sans rien ecrire dans le depot.
+# Compilateur : JDK 25 (variable JAVA_HOME_25, sinon recherche automatique), bytecode Java 21 (--release 21), comme Gradle.
+# Les dependances Maven (MariaDB Connector/J, reflections, jedis...) doivent etre dans le cache Gradle :
+# lancer une fois `gradle compileJava` dans serveur/game et serveur/login pour les telecharger.
 R="${1:-.}"; T=$(mktemp -d)
+
+J="${JAVA_HOME_25:-}"
+[ -z "$J" ] && J=$(/usr/libexec/java_home -v 25 2>/dev/null)
+[ -z "$J" ] && for d in /opt/homebrew/opt/openjdk/libexec/openjdk.jdk/Contents/Home /usr/lib/jvm/*25*; do [ -x "$d/bin/javac" ] && J=$d && break; done
+[ -x "$J/bin/javac" ] || { echo "JDK 25 introuvable (definir JAVA_HOME_25)"; exit 2; }
+JAVAC="$J/bin/javac"
+
+C=~/.gradle/caches/modules-2/files-2.1
+dep() { find "$C/$1" -name "$2" 2>/dev/null | head -1; }
+MARIADB=$(dep org.mariadb.jdbc 'mariadb-java-client-3.5.11.jar')
+[ -n "$MARIADB" ] || { echo "Pilote MariaDB absent du cache Gradle : lancer gradle compileJava"; exit 2; }
+GAMECP="$R/serveur/game/libs/*:$MARIADB"
+for spec in "redis.clients jedis-5.1.2.jar" "com.google.code.gson gson-*.jar" "org.apache.commons commons-pool2-*.jar" \
+            "org.json json-*.jar" "org.reflections reflections-0.10.2.jar" "org.slf4j slf4j-api-*.jar" "org.javassist javassist-*.jar"; do
+  set -- $spec; f=$(dep "$1" "$2"); [ -n "$f" ] && GAMECP="$GAMECP:$f"
+done
+
 find "$R/serveur/game/src" "$R/frigost/serveur/src" -name '*.java' > $T/g.txt
-javac -nowarn -encoding UTF-8 -proc:none -cp "$R/serveur/game/libs/*:/Users/lowatell/.gradle/caches/modules-2/files-2.1/redis.clients/jedis/5.1.2/4e28b7f826216db9e6ffdffa4a270a614e3dbb59/jedis-5.1.2.jar:/Users/lowatell/.gradle/caches/modules-2/files-2.1/com.google.code.gson/gson/2.10.1/b3add478d4382b78ea20b1671390a858002feb6c/gson-2.10.1.jar:/Users/lowatell/.gradle/caches/modules-2/files-2.1/org.apache.commons/commons-pool2/2.12.0/458563f69fbdaebf7daadfe10dc3a22e42a7de50/commons-pool2-2.12.0.jar:/Users/lowatell/.gradle/caches/modules-2/files-2.1/org.json/json/20231013/e22e0c040fe16f04ffdb85d851d77b07fc05ea52/json-20231013.jar:/Users/lowatell/.gradle/caches/modules-2/files-2.1/org.reflections/reflections/0.10.2/b638d7ca0e0fe0146b60a0e7ba232ad852a73b31/reflections-0.10.2.jar:/Users/lowatell/.gradle/caches/modules-2/files-2.1/org.slf4j/slf4j-api/1.7.36/6c62681a2f655b49963a5983b8b0950a6120ae14/slf4j-api-1.7.36.jar:/Users/lowatell/.gradle/caches/modules-2/files-2.1/org.slf4j/slf4j-api/1.7.30/b5a4b6d16ab13e34a88fae84c35cd5d68cac922c/slf4j-api-1.7.30.jar:/Users/lowatell/.gradle/caches/modules-2/files-2.1/org.javassist/javassist/3.28.0-GA/9a958811a88381bb159cc2f5ed79c34a45c4af7a/javassist-3.28.0-GA.jar:" -d $T/g @$T/g.txt 2>&1 | grep -E "error:|^[0-9]+ errors?" ; echo "GAME javac exit: ${PIPESTATUS[0]}"
+"$JAVAC" -nowarn -encoding UTF-8 -proc:none --release 21 -cp "$GAMECP" -d $T/g @$T/g.txt 2>&1 | grep -E "error:|^[0-9]+ errors?" ; echo "GAME javac exit: ${PIPESTATUS[0]}"
 find "$R/serveur/login/src" -name '*.java' > $T/l.txt
-javac -nowarn -encoding UTF-8 -proc:none -cp "$R/serveur/login/libs/*" -d $T/l @$T/l.txt 2>&1 | grep -E "error:|^[0-9]+ errors?" ; echo "LOGIN javac exit: ${PIPESTATUS[0]}"
+"$JAVAC" -nowarn -encoding UTF-8 -proc:none --release 21 -cp "$R/serveur/login/libs/*:$MARIADB" -d $T/l @$T/l.txt 2>&1 | grep -E "error:|^[0-9]+ errors?" ; echo "LOGIN javac exit: ${PIPESTATUS[0]}"
 rm -rf $T

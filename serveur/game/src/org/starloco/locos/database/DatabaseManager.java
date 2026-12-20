@@ -140,12 +140,12 @@ public class DatabaseManager {
      */
     private HikariDataSource createHikariDataSource(String host, String port, String database, String user, String pass) {
         HikariConfig config = new HikariConfig();
-        config.setDataSourceClassName("com.mysql.jdbc.jdbc2.optional.MysqlDataSource");
-        config.addDataSourceProperty("serverName", host);
-        config.addDataSourceProperty("port", port);
-        config.addDataSourceProperty("databaseName", database);
-        config.addDataSourceProperty("user", user);
-        config.addDataSourceProperty("password", pass);
+        // Pilote MariaDB Connector/J 3.x (remplace mysql-connector-java 5.1.44). Sa DataSource n'accepte qu'une URL :
+        // on passe donc par jdbcUrl + driverClassName au lieu des proprietes serverName/port/databaseName.
+        config.setDriverClassName("org.mariadb.jdbc.Driver");
+        config.setJdbcUrl("jdbc:mariadb://" + host + ":" + port + "/" + database);
+        config.setUsername(user);
+        config.setPassword(pass);
         config.addDataSourceProperty("rewriteBatchedStatements", "true"); // lots JDBC (sauvegarde des objets)
         config.setAutoCommit(true); // AutoCommit, c'est cool
         config.setMaximumPoolSize(20);

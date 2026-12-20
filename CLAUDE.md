@@ -42,7 +42,7 @@ Les scripts et les notes parlent des chemins de la machine d'origine. Correspond
 | `C:\DofusLocal\creations\...`, `outils\`, `scripts\`, `web\`, `docs\` | même nom à la racine |
 | `C:\DofusLocal\*.bat` | `lanceurs/` |
 | `C:\RetroClient\...` | `client/...` (Frigost : `frigost/client/...`) |
-| `C:\DofusLocal\outils\jdk`, `outils\mariadb`, `outils\ffdec` | **absents** : JDK 21 (Temurin), MariaDB, FFDec à installer soi-même |
+| `C:\DofusLocal\outils\jdk`, `outils\mariadb`, `outils\ffdec` | **absents** : JDK 25 (Temurin), MariaDB, FFDec à installer soi-même |
 | `C:\DofusLocal\secrets\` | **absent** : mots de passe de la base, à recréer |
 | `C:\Users\utilisateur\...` | dossier utilisateur de la machine d'origine (anonymisé) |
 
@@ -77,7 +77,7 @@ Importer dans MariaDB : bases `starloco_game` et `starloco_login`, tous les fich
 Certains textes anciens de StarLoco ont des `?` à la place des accents : c'est déjà le cas dans la base d'origine.
 
 ## Compiler
-- Serveur : JDK 21. `outils/java.sh` montre la méthode (javac avec `game.jar;libs/*` dans le classpath, puis `jar uf`), à adapter aux chemins. Ou Gradle (`serveur/game/build.gradle`).
+- Serveur : JDK 25 (bytecode Java 21). `outils/compile-check.sh` compile tout pour verifier (pilote MariaDB via le cache Gradle). `outils/java.sh` montre la méthode (javac avec `game.jar;libs/*` dans le classpath, puis `jar uf`), à adapter aux chemins. Ou Gradle (`serveur/game/build.gradle`).
 - Client : suivre `client/README.md` (Docker, ou Node + Java + FFDec) : `tools/build.mjs` puis `tools/package.mjs`. Les fichiers de `frigost/client/` doivent être remis à leur place avant (au moins les `Lang*.as`).
 - Le `game.jar` fourni est celui qui tournait, Frigost compris.
 

@@ -13,7 +13,7 @@ Araknemu n'a aucune donnée de jeu, et le client Abrak est une appli chiffrée q
 | `serveur\login\` | Serveur de connexion (port 450) + `login.config.properties` |
 | `serveur\game\` | Serveur de jeu v1.0.6 (port 5555) + `game.config.properties` |
 | `web\lang\` | Fichiers « lang » lus par le client, servis sur `http://127.0.0.1/` |
-| `outils\` | Java 21 (Temurin) et MariaDB 11.4, versions portables |
+| `outils\` | Java 25 (Temurin) et MariaDB 11.4, versions portables |
 | `donnees\mariadb\` | La base de données (comptes, persos, monde) |
 | `secrets\` | Mots de passe générés de la base. **Ne pas partager.** |
 | `logs\` | Journaux : `login.log`, `game.log`, `lang.log`, `mariadb.log` (utiles en cas de souci) |

@@ -15,9 +15,14 @@ tasks.withType(JavaCompile).configureEach {
 }
 
 java {
+    // Compile avec le JDK 25 mais produit du bytecode Java 21 : les bibliotheques anciennes (Luna, reflections/javassist)
+    // n'ont pas a lire un format de classe plus recent. Le gain de perf vient de la JVM 25 qui execute le serveur.
     toolchain {
-        languageVersion = JavaLanguageVersion.of(21)
+        languageVersion = JavaLanguageVersion.of(25)
     }
+}
+tasks.withType(JavaCompile).configureEach {
+    options.release = 21
 }
 
 sourceSets {
@@ -38,6 +43,7 @@ repositories {
 dependencies {
     implementation 'redis.clients:jedis:5.1.2'
     implementation fileTree(include: ['*.jar'], dir: 'libs')
+    implementation 'org.mariadb.jdbc:mariadb-java-client:3.5.11' // remplace mysql-connector-java 5.1.44 (2017)
     implementation group: 'org.reflections', name: 'reflections', version: '0.10.2'
 }
 

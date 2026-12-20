@@ -1,2 +1,2 @@
-java -Xms256m -Xmx512m -jar login.jar
+java -Xms256m -Xmx512m -XX:+UseCompactObjectHeaders -jar login.jar
 pause

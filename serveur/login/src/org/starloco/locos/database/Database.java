@@ -34,13 +34,11 @@ public class Database {
 
         HikariConfig config = new HikariConfig();
 
-        config.setDataSourceClassName("com.mysql.jdbc.jdbc2.optional.MysqlDataSource");
-        //config.setDataSourceClassName("org.mariadb.jdbc.MySQLDataSource");
-        config.addDataSourceProperty("serverName", Config.databaseHost);
-        config.addDataSourceProperty("port", Config.databasePort);
-        config.addDataSourceProperty("databaseName", Config.databaseName);
-        config.addDataSourceProperty("user", Config.databaseUser);
-        config.addDataSourceProperty("password", Config.databasePass);
+        // Pilote MariaDB Connector/J 3.x (remplace mysql-connector-java 5.1.44) : configuration par URL.
+        config.setDriverClassName("org.mariadb.jdbc.Driver");
+        config.setJdbcUrl("jdbc:mariadb://" + Config.databaseHost + ":" + Config.databasePort + "/" + Config.databaseName);
+        config.setUsername(Config.databaseUser);
+        config.setPassword(Config.databasePass);
 
         dataSource = new HikariDataSource(config);
         if (!testConnection(dataSource)) {

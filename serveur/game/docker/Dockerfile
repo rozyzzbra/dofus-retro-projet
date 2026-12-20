@@ -1,4 +1,4 @@
-FROM amazoncorretto:21-alpine
+FROM amazoncorretto:25-alpine
 
 ENV STARLOCO_CONFIG_PATH=/app/config/game.config.properties
 

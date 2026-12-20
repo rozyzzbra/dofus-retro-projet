@@ -21,5 +21,5 @@ nouveaux donjons (Mine de Sakaï, Aquadôme de Merkator, Hell Mina, Pandocre, Mi
 | [`web/`](web), [`site/`](site) | Fichiers servis au client, pages héros / forgemagie, launcher |
 | [`docs/`](docs) | Notes, liste des fonctions, commandes console |
 
-Ce dépôt ne contient pas les programmes tiers (JDK 21, MariaDB, FFDec) ni aucun compte, mot de passe ou perso.
+Ce dépôt ne contient pas les programmes tiers (JDK 25, MariaDB, FFDec) ni aucun compte, mot de passe ou perso.
 Les mots de passe de configuration sont à remplacer (`CHANGER_MOI`).
