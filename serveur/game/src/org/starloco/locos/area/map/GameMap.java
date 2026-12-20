@@ -1571,7 +1571,7 @@ public class GameMap {
     <T extends Actor> void addActor(int cellId, T actor) {
         // Safety: remove actor from other cells
         this.actors.values().forEach(l -> l.remove(actor));
-        this.actors.computeIfAbsent(cellId, i -> new HashSet<>()).add(actor);
+        this.actors.computeIfAbsent(cellId, i -> ConcurrentHashMap.newKeySet()).add(actor); // ensemble concurrent : diffusions pendant les deplacements
     }
 
     public SMap scripted() { return scriptVal; }

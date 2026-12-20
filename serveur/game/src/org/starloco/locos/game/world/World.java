@@ -56,8 +56,9 @@ public class World implements Scripted<SWorld> {
     public final static World world = new World();
 
     public Logger logger = (Logger) LoggerFactory.getLogger(World.class);
-    private final Map<Integer, Account> accounts = new HashMap<>();
-    private final Map<Integer, Player> players = new HashMap<>();
+    // Concurrentes : lues et modifiees par les threads reseau, HTTP 8082, TimerWaiter et la sauvegarde (CME, entrees perdues)
+    private final Map<Integer, Account> accounts = new ConcurrentHashMap<>();
+    private final Map<Integer, Player> players = new ConcurrentHashMap<>();
     private final Map<Integer, GameMap> maps = new ConcurrentHashMap<>();
     private final Map<Integer, ScriptMapData> mapsData = new ConcurrentHashMap<>();
     private final Map<Integer, GameObject> objects = new ConcurrentHashMap<>();

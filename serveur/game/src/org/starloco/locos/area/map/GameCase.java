@@ -90,7 +90,7 @@ public class GameCase {
     }
 
     private <T extends Actor> void addActor(T actor) {
-        map.actors.computeIfAbsent(cellId, i -> new HashSet<>()).add(actor);
+        map.actors.computeIfAbsent(cellId, i -> java.util.concurrent.ConcurrentHashMap.newKeySet()).add(actor); // ensemble concurrent
     }
 
     public void addPlayer(Player player) {
