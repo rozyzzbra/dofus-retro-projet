@@ -157,3 +157,53 @@ Graphe des verrous relevé : moniteur `GameClient` (`movementItemOrKamas`, `move
 - Le thread exact qui termine chaque combat (réseau, IA ou minuterie) : je l'ai seulement constaté pour l'attribution des drops (`TimerWaiter`, `Fight.java:5212`).
 - Le comportement côté client (la fenêtre 1.50 peut envoyer d'elle-même des paquets en rafale, ce qui rendrait E1 ou E4 accidentels).
 - Le dossier `frigost/` (serveur séparé) n'a pas été audité.
+
+---
+
+## 7. Corrections appliquées — verrous
+
+Branche `correctifs/verrous`. Compilation vérifiée (`outils/compile-check.sh` : GAME et LOGIN javac exit 0). Rien n'a pu être exécuté (pas de base) : chaque verrou a été relu pour l'ordre de prise.
+
+### Modèle de verrouillage (`kernel/Verrous.java`)
+- Un `ReentrantLock` par joueur (id du perso), un par conteneur partagé (coffre de maison, coffre de héros, percepteur). Utilisation en `try (Verrous.Prise v = Verrous.joueur(p)) { … }`.
+- **Ordre de prise, toujours de haut en bas** :
+  0. moniteurs existants de haut niveau : `GameClient` (méthodes `synchronized`), classe `AbrakCoffreHeros`, classe `AbrakFm` ;
+  1. verrous de joueurs : `Verrous.joueurs(a, b)` prend **le plus petit id d'abord** ; un thread qui tient un joueur n'en prend jamais un second ailleurs ;
+  2. verrou d'un coffre (`Verrous.coffre`, `Verrous.joueurEtCoffre`) : un seul à la fois ;
+  3. moniteurs internes feuilles : échange (`PlayerExchange`, `CraftSecure`, `NpcExchange`), `JobAction`, `listingsLock` de l'HDV, `Player` (`addKamas`/`setKamas`), `Account` (`ajouterBankKamas`).
+- Aucun code exécuté sous un verrou de joueur n'appelle une méthode `synchronized` d'un `GameClient`, ni `AbrakCoffreHeros`/`AbrakFm` (vérifié pour chaque section ; `GameClient.send` n'est pas `synchronized`). Les fenêtres d'un héros sans fenêtre sont fermées **avant** la prise des verrous du coffre de héros.
+- Filet de sécurité : chaque prise attend au plus 5 s ; au-delà, alerte dans `logs/alertes.log` et `IllegalStateException` levée **avant** toute modification. Un interblocage oublié devient un refus d'action, jamais un serveur figé.
+
+### Constat → correction → commit
+
+| Constat | Correction | Commit |
+|---|---|---|
+| C4 coffres partagés | `Trunk.addInTrunk/removeFromTrunk` sous joueur puis coffre ; kamas du coffre (`GameClient`, `EMG` en `IN_TRUNK`) sous le verrou du coffre ; `AbrakCoffreHeros.kamas/deposer/retirer` (HTTP 8082) sous joueur (héros) puis coffre, avec revérification à l'intérieur. Débit vérifié (`addKamas`) avant crédit. Objets du coffre en `ConcurrentHashMap`. Achat de maison : coffres vidés sous leur verrou. | `9557fbe0`, `14a1cea1`, `d0b8f6b1` |
+| E1 échange joueur | `ready()` prend les verrous des deux joueurs puis `Exchange.toogleOkEtAppliquer` (accepter + appliquer dans une seule section). État `termine` : plus d'ajout, de retrait, de kamas ni de seconde application. `apply` revérifie possession, position « non équipé », quantité et kamas des deux côtés avant toute modification (refus = acceptations retirées + alerte) ; débits avant crédits ; si un débit échoue, rien n'est crédité (le premier débit est rendu). | `d80e51d6`, `14a1cea1` |
+| E2 craft sécurisé | Paiement vérifié avant le craft ; débit du client avant crédit de l'artisan ; `setPayKamas`/`setPayItems` `synchronized` ; validation sous les verrous des deux joueurs. | `d80e51d6` |
+| E3 banque + HTTP 8082 | `Player.addInBank/removeFromBank` sous le verrou du joueur (pris aussi par `AbrakFm.deplacerRunes/appliquerRune/transferer`) ; banque du compte en `CopyOnWriteArrayList`. Refus des runes HTTP si des objets sont engagés dans une fenêtre d'échange. | `d0b8f6b1` |
+| E4 brisage répété | Section de brisage de `ready()` sous le verrou du joueur (EK réseau et `TimerWaiter`), avec revérification que le concasseur est toujours ouvert. | `14a1cea1` |
+| E5 mises à jour perdues | Drops différés de fin de combat sous les verrous du gagnant et du receveur (maître) ; craft et craft répété sous le verrou du joueur avant le `JobAction` ; `Player.addKamas/setKamas` atomiques ; `Account.ajouterBankKamas` atomique pour les crédits venant d'un autre thread (HDV, vente de maison, enclos, enchères, coût de banque) et pour les dépôts/retraits de kamas en banque. | `373adeb2`, `d0b8f6b1`, `14a1cea1` |
+| E6 boutique de marchand | Achat sous les verrous de l'acheteur et du vendeur (ordre des id) : le second acheteur ne voit plus l'objet. | `14a1cea1` |
+| M5 `equiper` du coffre de héros | Nouveau `GameClient.movementObjectCoffreHeros` : autorise l'équipement coffre de héros ouvert sans toucher à `exchangeAction`. | `14a1cea1` |
+| M6 atelier concurrent | Verrou du joueur pris par le thread réseau (ajout d'ingrédients), `TimerWaiter` (craft, craft répété) et HTTP (forgemagie), toujours avant le moniteur du `JobAction`. | `373adeb2`, `d0b8f6b1` |
+| M7 `objects` en `HashMap` | Sac du joueur en `ConcurrentHashMap` (plus de `ConcurrentModificationException` à la sauvegarde ou depuis HTTP). | `d0b8f6b1` |
+| F1 vente PNJ | `ES` refusé hors d'un PNJ marchand (alerte journalisée) et pour un objet équipé ; sous le verrou du joueur. | `14a1cea1` |
+| F2 jet au sol | La case est réservée (`tryDropItem`) avant de retirer l'objet du sac ; en cas d'échec, rien n'est perdu (le clone partiel est supprimé). | `14a1cea1` |
+| F3 objet engagé consommé | Contrôle « fenêtre d'échange ouverte » placé avant les utilisations Abrak (paquets, potion d'autopilote). | `14a1cea1` |
+| F5 journal de l'échange | Journal `ECHANGE` écrit après le transfert, avec les quantités réellement transférées. | `d80e51d6` |
+| F6 `isPodsOK` | Objet détruit pendant l'échange ignoré (plus de NPE) ; `apply` le refuse. `NpcExchange.apply` : même NPE corrigée. | `d80e51d6` |
+| Objet engagé dans un échange | Bloqué pour : équipement (déjà), destruction / jet / utilisation (F3), vente PNJ (F1), banque HTTP (E3), coffre de héros HTTP (déjà : héros « occupé »). Validation finale sous verrous des deux joueurs. | `14a1cea1`, `d0b8f6b1` |
+| Percepteur (non listé) | Retrait de kamas et d'objets d'un percepteur sous le verrou du percepteur (deux membres de guilde). | `14a1cea1` |
+| Audit 3 : collections du monde | `World.accounts` / `World.players` en `ConcurrentHashMap` ; ensembles d'acteurs par case en `ConcurrentHashMap.newKeySet()`. | `be46da28` |
+| E8 journal | `JournalMouvements.objet/kamas` appelés pour : échange, coffre et coffre de héros (réseau et HTTP), banque (objets, kamas, coût FM), marchand, achat/vente/échange PNJ, achat HDV, percepteur, maison, enclos, craft sécurisé, jet au sol. `JournalMouvements.alerte` pour : échange refusé à la validation, validation d'un échange terminé, craft sécurisé non payable, `ES` hors PNJ, attente de verrou dépassée. | tous |
+
+### Non corrigé (et pourquoi)
+- **C1, M2, M3, M4** (quantités écrites toutes les 20 min, clones insérés avant modification, sauvegarde concurrente, colonnes `int`) : persistance (`WorldSave`, `ObjectData`, `PlayerData`, schéma SQL), confiés à un autre agent. Les verrous par joueur sont prêts pour que la sauvegarde les prenne pendant la lecture d'un joueur (M3).
+- **C2, C3, M1** (débordement du prix marchand, quantités négatives du craft sécurisé, lots HDV) : validations de quantités et de prix, confiées à l'agent « débordements ». Les verrous ont été posés autour (marchand, craft sécurisé, HDV) sans toucher à ces validations.
+- **E7** (coffre de héros identifié par l'IP) : changer l'identifiant (compte du maître) rendrait inaccessibles les coffres existants et touche à l'authentification de l'API 8082 (agent sécurité) ; décision de conception à prendre avec l'utilisateur.
+- **E3, coût de banque** : `/fm/runes` et la pose de rune depuis la banque restent gratuits ; c'est un choix de jeu (fonction Abrak), pas une course.
+- **M6, logique du craft** : « vérifier tous les ingrédients avant de consommer » et « additionner les quantités par modèle » demandent de réécrire `JobAction.craft` (2 500 lignes, forgemagie comprise) : non fait sans pouvoir tester.
+- **F4** (HDV : objet de la vente orphelin quand il s'empile) : correctif simple mais il supprime une ligne `world_objects` ; laissé à l'agent persistance pour rester cohérent avec C1.
+- **Scripts Lua, quêtes, cadeaux, montures (`IN_MOUNT`), percepteurs en combat** : ils modifient l'inventaire sans prendre le verrou du joueur. Ils s'exécutent sur le thread réseau du joueur (sauf exceptions non vérifiées), donc le risque est faible ; à reprendre avec `Verrous.joueur(p)` si un chemin hors thread réseau est trouvé.
+- **Combats manipulés en parallèle** (IA, `TimerWaiter`, threads réseau sur `Fight`) : hors périmètre (fight/ia confié à un autre agent) ; seuls les drops et les kamas de fin de combat passent maintenant par les verrous des joueurs.
