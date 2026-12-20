@@ -61,13 +61,13 @@ public class PacketHandler {
 
             case WAIT_PASSWORD: // ok
                 if (packet.length() < 3) {
-                    Console.instance.write("[" + client.getIoSession().getId() + "] Sending of packet '" + packet + "' to verify the password. The client going to be kicked.");
+                    Console.instance.write("[" + client.getIoSession().getId() + "] Invalid password packet. The client going to be kicked.");
                     client.send("AlEf");
                     client.kick();
                     return;
                 }
 
-                Console.instance.write("[" + client.getIoSession().getId() + "] Verification of password '" + packet + "'.");
+                Console.instance.write("[" + client.getIoSession().getId() + "] Verification of password."); // securite : paquet jamais journalise
                 Password.verify(client, packet);
                 break;
 

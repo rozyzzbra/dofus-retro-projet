@@ -128,7 +128,7 @@ public class Party {
 
     private boolean haveSameIp(Player follower) {
         if(follower.getAccount() != null && this.master != null && this.master.getAccount() != null)
-            return follower.getAccount().getCurrentIp().equals(this.master.getAccount().getCurrentIp());
+            return org.starloco.locos.command.AbrakLiens.pilotable(this.master, follower); // securite : meme IP ET lien explicite
         return false;
     }
 

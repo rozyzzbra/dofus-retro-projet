@@ -9,6 +9,22 @@ class dofus.HerosWindow
       var ip = _global.CONFIG.connexionServer.ip;
       return ip == undefined || ip == "" ? dofus.HerosWindow.HOST : "http://" + ip + ":8082";
    }
+   // securite : appel a l'API 8082 en POST avec le jeton de cette session de jeu
+   // (le ticket de connexion, connu seulement de ce client et du serveur : une page web piegee ne peut pas le deviner)
+   static function envoyer(lv, url)
+   {
+      var _e = new LoadVars();
+      _e.jeton = _global.API.datacenter.Basics.aks_ticket;
+      _e.sendAndLoad(url,lv,"POST");
+   }
+   // securite : appel au launcher local (8084) en POST avec l'en-tete X-Launcher
+   static function lanceur(lv, url)
+   {
+      var _e = new LoadVars();
+      _e.addRequestHeader("X-Launcher","1");
+      _e.r = getTimer();
+      _e.sendAndLoad(url,lv,"POST");
+   }
    static var W = 700;
    static var H = 401;
    static var _mc;
@@ -481,7 +497,7 @@ class dofus.HerosWindow
          dofus.HerosWindow._busy = false;
          dofus.HerosWindow.refresh();
       };
-      _loc2_.load(_loc3_ + "&r=" + getTimer());
+      dofus.HerosWindow.envoyer(_loc2_,_loc3_ + "&r=" + getTimer());
    }
    // coffre des heros : s'ouvre a gauche de l'inventaire, qui reste ouvert ; un second appel le ferme
    static function coffre()
@@ -517,7 +533,7 @@ class dofus.HerosWindow
       {
          cb(dofus.HerosWindow.parse(src));
       };
-      _loc3_.load(_loc2_ + "&r=" + getTimer());
+      dofus.HerosWindow.envoyer(_loc3_,_loc2_ + "&r=" + getTimer());
    }
    static function setMsg(s)
    {
@@ -586,7 +602,7 @@ class dofus.HerosWindow
          dofus.HerosWindow._equipes = _loc2_.equipes == undefined ? [] : _loc2_.equipes;
          dofus.HerosWindow.draw(dofus.HerosWindow._persos);
       };
-      _loc2_.load(dofus.HerosWindow.host() + "/heros?perso=" + escape(dofus.HerosWindow.playerName()) + "&r=" + getTimer());
+      dofus.HerosWindow.envoyer(_loc2_,dofus.HerosWindow.host() + "/heros?perso=" + escape(dofus.HerosWindow.playerName()) + "&r=" + getTimer());
    }
    // nouvelles donnees du serveur : bandeau d'infos + onglet actif (seuls les onglets qui en dependent)
    static function draw(persos)
@@ -1736,7 +1752,7 @@ class dofus.HerosWindow
             }
          }
       };
-      _loc2_.load(dofus.HerosWindow.LAUNCHER + "/creer?nom=" + escape(_loc1_) + "&classe=" + dofus.HerosWindow._cClasse + "&sexe=" + dofus.HerosWindow._cSexe + "&compte=" + escape(dofus.HerosWindow._compte) + "&principal=" + escape(dofus.HerosWindow.playerName()) + "&r=" + getTimer());
+      dofus.HerosWindow.lanceur(_loc2_,dofus.HerosWindow.LAUNCHER + "/creer?nom=" + escape(_loc1_) + "&classe=" + dofus.HerosWindow._cClasse + "&sexe=" + dofus.HerosWindow._cSexe + "&compte=" + escape(dofus.HerosWindow._compte) + "&principal=" + escape(dofus.HerosWindow.playerName()) + "&r=" + getTimer());
    }
    // bascule la fenetre sur ce perso (touche W ciblee), puis ouvre l'interface demandee de la banniere
    static function jouer(nom, bouton)

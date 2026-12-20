@@ -69,13 +69,14 @@ public class ConditionParser {
 
         try {
             //Stats stuff compris
-            jep.addVariable("CI", perso.getTotalStats(false).getEffect(Constant.STATS_ADD_INTE));
-            jep.addVariable("CV", perso.getTotalStats(false).getEffect(Constant.STATS_ADD_VITA));
-            jep.addVariable("CA", perso.getTotalStats(false).getEffect(Constant.STATS_ADD_AGIL));
-            jep.addVariable("CW", perso.getTotalStats(false).getEffect(Constant.STATS_ADD_SAGE));
-            jep.addVariable("CC", perso.getTotalStats(false).getEffect(Constant.STATS_ADD_CHAN));
-            jep.addVariable("CS", perso.getTotalStats(false).getEffect(Constant.STATS_ADD_FORC));
-            jep.addVariable("CM", perso.getTotalStats(false).getEffect(Constant.STATS_ADD_PM));
+            final org.starloco.locos.client.other.Stats total = perso.getTotalStats(false); // audit 3 (M6) : 1 calcul au lieu de 7
+            jep.addVariable("CI", total.getEffect(Constant.STATS_ADD_INTE));
+            jep.addVariable("CV", total.getEffect(Constant.STATS_ADD_VITA));
+            jep.addVariable("CA", total.getEffect(Constant.STATS_ADD_AGIL));
+            jep.addVariable("CW", total.getEffect(Constant.STATS_ADD_SAGE));
+            jep.addVariable("CC", total.getEffect(Constant.STATS_ADD_CHAN));
+            jep.addVariable("CS", total.getEffect(Constant.STATS_ADD_FORC));
+            jep.addVariable("CM", total.getEffect(Constant.STATS_ADD_PM));
             //Stats de bases
             jep.addVariable("Ci", perso.getStats().getEffect(Constant.STATS_ADD_INTE));
             jep.addVariable("Cs", perso.getStats().getEffect(Constant.STATS_ADD_FORC));
@@ -558,6 +559,11 @@ public class ConditionParser {
                     return false;
                 break;
         }
+
+        // Audit 3 (F2) : modèle différent => false de toute façon (voir le return final) ; on évite la
+        // comparaison des effets en O(e²) pour chaque pile de l'inventaire.
+        if (item.getTemplate().getId() != newItem.getTemplate().getId())
+            return false;
 
         for (SpellEffect effect1 : item.getEffects()) {
             boolean ok = false;

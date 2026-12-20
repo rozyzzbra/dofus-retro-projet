@@ -68,16 +68,31 @@ class ServerSelected {
             return;
         }
 
-        server.send("WA" + account.getUUID() + "");
+        // securite : ticket aleatoire (128 bits), a usage unique, valable 60 s et lie a l'IP du client (verifie par le jeu).
+        // Avant, le ticket etait l'identifiant du compte : n'importe qui pouvait envoyer AT<id> au serveur de jeu.
+        String ticket = nouveauTicket();
+        String ipClient = ((java.net.InetSocketAddress) client.getIoSession().getRemoteAddress()).getAddress().getHostAddress();
+        server.send("WA" + account.getUUID() + "|" + ticket + "|" + ipClient);
 
         StringBuilder sb = new StringBuilder();
         String ip = client.getIoSession().getLocalAddress().toString().replace("/", "").split(":")[0];
 
-        sb.append("AYK").append((ip.equals("127.0.0.1") ? "127.0.0.1" : server.getIp())).append(":").append(server.getPort()).append(";").append(account.getUUID());
+        sb.append("AYK").append((ip.equals("127.0.0.1") ? "127.0.0.1" : server.getIp())).append(":").append(server.getPort()).append(";").append(ticket);
 
         client.send(sb.toString());
         client.getAccount().setState(0);
         Console.instance.write("[" + client.getIoSession().getId() + "] The account name " + account.getName() + " has chosen the server successfully.");
+    }
+
+    private static final java.security.SecureRandom ALEA = new java.security.SecureRandom();
+
+    /** 16 octets aleatoires en hexadecimal (32 caracteres [0-9a-f], compatibles avec le client 1.50 : AYK ...;ticket puis AT<ticket>). */
+    private static String nouveauTicket() {
+        byte[] b = new byte[16];
+        ALEA.nextBytes(b);
+        StringBuilder s = new StringBuilder(32);
+        for (byte x : b) s.append(String.format("%02x", x & 0xff));
+        return s.toString();
     }
 
     private static String getFreeServer() {

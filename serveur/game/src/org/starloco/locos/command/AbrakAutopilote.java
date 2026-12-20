@@ -64,6 +64,19 @@ public final class AbrakAutopilote {
         } catch (Exception e) { e.printStackTrace(); }
     }
 
+    /**
+     * Audit 3 (M5) : construit le graphe des téléportations en arrière-plan au démarrage. Avant, le premier
+     * trajet lisait les 9 520 fichiers de cartes sur le thread réseau du joueur (gel de plusieurs secondes).
+     */
+    public static void prechargerGraphe() {
+        Thread t = new Thread(() -> {
+            try { arcs(); } catch (Throwable e) { e.printStackTrace(); }
+        }, "Autopilote-graphe");
+        t.setDaemon(true);
+        t.setPriority(Thread.MIN_PRIORITY);
+        t.start();
+    }
+
     private static synchronized Map<Integer, List<int[]>> arcs() {
         if (arcs != null) return arcs;
         Map<Integer, List<int[]>> a = new HashMap<>();

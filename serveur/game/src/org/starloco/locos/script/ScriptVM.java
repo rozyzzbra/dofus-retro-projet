@@ -49,7 +49,7 @@ public class ScriptVM {
         this.state = StateContexts.newDefaultInstance();
         RuntimeEnvironment rtEnv = RuntimeEnvironments.system();
 
-        this.loader = CompilerChunkLoader.of(name);
+        this.loader = CachingChunkLoader.of(name); // audit 3 (E6) : cache disque du bytecode Lua compilé
         this.env = state.newTable();
         BasicLib.installInto(state, env, rtEnv, null);
         ModuleLib.installInto(state, env, rtEnv, this.loader, null);

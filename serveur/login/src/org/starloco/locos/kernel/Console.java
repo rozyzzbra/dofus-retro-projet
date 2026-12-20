@@ -56,7 +56,7 @@ public class Console extends Thread {
                         break;
                     case "PASSWORD":
                         String password = infos[1];
-                        this.write("Hashed password : " + Password.encrypt(password));
+                        this.write("Hashed password : " + Password.hacher(password)); // securite : nouveau format PBKDF2
                         break;
                     case "UPTIME":
                         this.write(EmulatorInfo.uptime());

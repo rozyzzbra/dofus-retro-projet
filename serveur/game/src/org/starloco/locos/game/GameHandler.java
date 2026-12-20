@@ -15,10 +15,14 @@ import org.starloco.locos.kernel.Config;
 public class GameHandler implements IoHandler {
     private final static Logger logger = LoggerFactory.getLogger(GameHandler.class);
     private final static PacketFilter filter = new PacketFilter().activeSafeMode();
+    private final static int MAX_PAQUETS_PAR_SECONDE = 200; // securite : large pour le jeu normal (combats, deplacements)
 
     @Override
     public void sessionCreated(IoSession arg0) {
-        if (!filter.authorizes(arg0.getRemoteAddress().toString().substring(1).split(":")[0])) {
+        String ip = ((java.net.InetSocketAddress) arg0.getRemoteAddress()).getAddress().getHostAddress();
+        // securite : rythme de connexion ET nombre de connexions simultanees par IP
+        int max = Math.max(32, Config.limitByIp * 2);
+        if (!filter.authorizes(ip) || Config.gameServer.connexionsDepuis(ip, arg0) >= max) {
             arg0.close(true);
         } else {
             World.world.logger.info("Session " + arg0.getId() + " created");
@@ -30,6 +34,17 @@ public class GameHandler implements IoHandler {
     public void messageReceived(IoSession arg0, Object arg1) throws Exception {
         GameClient client = (GameClient) arg0.getAttribute("client");
         String packet = (String) arg1;
+
+        // securite : plafond de paquets par seconde et par connexion (flood une fois connecte)
+        long now = System.currentTimeMillis();
+        long[] debit = (long[]) arg0.getAttribute("debit");
+        if (debit == null) arg0.setAttribute("debit", debit = new long[]{now, 0});
+        if (now - debit[0] >= 1000) { debit[0] = now; debit[1] = 0; }
+        if (++debit[1] > MAX_PAQUETS_PAR_SECONDE) {
+            World.world.logger.warn("Session " + arg0.getId() + " : plus de " + MAX_PAQUETS_PAR_SECONDE + " paquets/s, connexion fermee.");
+            arg0.close(true);
+            return;
+        }
 
         if(client != null) {
             if (Config.encryption && !packet.startsWith("AT") && !packet.startsWith("Ak")) {
@@ -54,7 +69,7 @@ public class GameHandler implements IoHandler {
                             abstractDofusMessage.setClient(client);
                             logger.info("Receive message: {} with header: {}", abstractDofusMessage.getClass().getName(), p.substring(0, 2));
                             EventDispatcherFactory.dispatch(abstractDofusMessage);
-                            return;
+                            continue; // les paquets suivants de la meme trame ne sont plus ignores
                         }
                     }
                     client.parsePacket(p);
@@ -109,8 +124,13 @@ public class GameHandler implements IoHandler {
 
     @Override
     public void sessionIdle(IoSession arg0, IdleStatus arg1) {
-        World.world.logger.info("Session " + arg0.getId() + " idle");
-}
+        // securite : une connexion qui n'a toujours pas donne de ticket apres 30 s est fermee (slowloris)
+        GameClient client = (GameClient) arg0.getAttribute("client");
+        if (client == null || client.getAccount() == null) {
+            World.world.logger.info("Session " + arg0.getId() + " inactive sans ticket : fermee");
+            arg0.close(true);
+        }
+    }
 
     @Override
     public void sessionOpened(IoSession arg0) {

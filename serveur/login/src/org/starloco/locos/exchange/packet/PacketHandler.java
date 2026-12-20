@@ -35,6 +35,7 @@ public class PacketHandler {
                                 if (!server.getKey().equals(key)) {
                                     client.send("SKR");
                                     client.kick();
+                                    break; // securite : un serveur a la mauvaise cle n'est plus enregistre
                                 }
 
                                 server.setClient(client);

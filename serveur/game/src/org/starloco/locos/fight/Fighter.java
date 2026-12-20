@@ -763,10 +763,11 @@ public abstract  class Fighter implements Comparable<Fighter>, Scripted<Object>,
     boolean critStrikeCheck(int tauxCC) {
         if (tauxCC < 2)
             return false;
-        int agi = getTotalStats().getEffect(Constant.STATS_ADD_AGIL);
+        Stats total = getTotalStats(); // audit 3 (E3) : un seul calcul au lieu de deux
+        int agi = total.getEffect(Constant.STATS_ADD_AGIL);
         if (agi < 0)
             agi = 0;
-        tauxCC -= getTotalStats().getEffect(Constant.STATS_ADD_CC);
+        tauxCC -= total.getEffect(Constant.STATS_ADD_CC);
         tauxCC = (int) ((tauxCC * 2.9901) / Math.log(agi + 12));//Influence de l'agi
         if (tauxCC < 2)
             tauxCC = 2;

@@ -1,6 +1,7 @@
 # Cree (ou met a jour) un compte de jeu dans la base StarLoco locale.
 # Le mot de passe est tape ici, en local : il n'est ni affiche ni enregistre en clair.
-# Format StarLoco : SHA-512( hex( MD5(mot de passe) ) ).
+# Format : pbkdf2_sha256$iterations$sel$hachage (base64), comme le serveur de login (Password.hacher).
+# Necessite .NET Framework 4.7.2 ou plus (Windows 10/11 a jour).
 
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
@@ -29,14 +30,16 @@ while ($true) {
     $p2 = Read-Host "Confirme le mot de passe" -AsSecureString
     $s1 = [Runtime.InteropServices.Marshal]::PtrToStringBSTR([Runtime.InteropServices.Marshal]::SecureStringToBSTR($p1))
     $s2 = [Runtime.InteropServices.Marshal]::PtrToStringBSTR([Runtime.InteropServices.Marshal]::SecureStringToBSTR($p2))
-    if ($s1.Length -lt 4) { Write-Host "  4 caracteres minimum." -ForegroundColor Yellow; continue }
+    if ($s1.Length -lt 8) { Write-Host "  8 caracteres minimum." -ForegroundColor Yellow; continue }
     if ($s1 -ne $s2)      { Write-Host "  Les deux mots de passe ne correspondent pas." -ForegroundColor Yellow; continue }
     break
 }
 
-function Get-Hex([byte[]]$bytes) { -join ($bytes | ForEach-Object { $_.ToString('x2') }) }
-$md5  = Get-Hex ([System.Security.Cryptography.MD5]::Create().ComputeHash([Text.Encoding]::UTF8.GetBytes($s1)))
-$hash = Get-Hex ([System.Security.Cryptography.SHA512]::Create().ComputeHash([Text.Encoding]::ASCII.GetBytes($md5)))
+$iter = 310000
+$sel = New-Object byte[] 16
+[System.Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($sel)
+$kdf = New-Object System.Security.Cryptography.Rfc2898DeriveBytes([Text.Encoding]::UTF8.GetBytes($s1), $sel, $iter, [System.Security.Cryptography.HashAlgorithmName]::SHA256)
+$hash = 'pbkdf2_sha256$' + $iter + '$' + [Convert]::ToBase64String($sel) + '$' + [Convert]::ToBase64String($kdf.GetBytes(32))
 $s1 = $null; $s2 = $null
 
 $sql = "INSERT INTO world_accounts (account, pass, pseudo, logged) VALUES ('$account', '$hash', '$pseudo', 0) " +

@@ -37,7 +37,7 @@ public class Logging {
         }
     }
 
-    public void stop() {
+    public synchronized void stop() {
         logs.stream().filter(log -> log.getBuffer() != null).forEach(log -> {
             try {
                 log.getBuffer().close();
@@ -48,7 +48,7 @@ public class Logging {
         this.logs.clear();
     }
 
-    public void write(String name, String arg0) {
+    public synchronized void write(String name, String arg0) { // synchronized : appelée par plusieurs threads MINA (audit 3, E4)
         for (Log log : logs) {
             if (log.getName().equals(name)) {
                 try {

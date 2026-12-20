@@ -119,6 +119,10 @@ class dofus.AutoConnect
       {
          dofus.AutoConnect._oConfig = !bSuccess ? {} : {login:this.login,password:this.password,character:this.character,creer:this.creer};
       };
-      lv.load(dofus.AutoConnect.URL + "?r=" + getTimer());
+      // securite : POST avec l'en-tete X-Launcher (le launcher refuse le GET : un lien ou une image ne peut plus vider la file)
+      var _e = new LoadVars();
+      _e.addRequestHeader("X-Launcher","1");
+      _e.r = getTimer();
+      _e.sendAndLoad(dofus.AutoConnect.URL,lv,"POST");
    }
 }

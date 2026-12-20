@@ -253,36 +253,131 @@ public class Stats {
         return val;
     }
 
+    /*
+     * Audit 3 (E3) : cumulStat / cumulStatFight bouclaient de 0 à MAX_EFFECTS_ID (1 501 tours, 2 à 4 HashMap.get
+     * avec boxing chacun) pour additionner deux petites maps. On ne parcourt plus que les clés présentes.
+     * Résultat strictement identique à l'ancienne boucle : mêmes clés (seulement 0..MAX_EFFECTS_ID, valeur null
+     * = absente), mêmes sommes, et clés insérées dans l'ordre croissant dans un HashMap neuf, donc même ordre
+     * d'itération qu'avant (vérifié par un test aléatoire comparant ancien et nouveau calcul).
+     */
     public static Stats cumulStat(Stats s1, Stats s2) {
+        int[] keys = collectKeys(s1.effects, s2.effects, false);
         HashMap<Integer, Integer> effets = new HashMap<>();
-        for (int a = 0; a <= Constant.MAX_EFFECTS_ID; a++) {
-            if (s1.effects.get(a) == null && s2.effects.get(a) == null)
-                continue;
-
+        for (int a : keys) {
+            Integer v1 = s1.effects.get(a), v2 = s2.effects.get(a);
             int som = 0;
-            if (s1.effects.get(a) != null)
-                som += s1.effects.get(a);
-            if (s2.effects.get(a) != null)
-                som += s2.effects.get(a);
-
+            if (v1 != null) som += v1;
+            if (v2 != null) som += v2;
             effets.put(a, som);
         }
         return new Stats(effets, false, null);
     }
 
     public static Stats cumulStatFight(Stats s1, Stats s2) {
+        int[] keys = collectKeys(s1.effects, s2.effects, true);
         HashMap<Integer, Integer> effets = new HashMap<>();
-        for (int a = 0; a <= Constant.MAX_EFFECTS_ID; a++) {
-            if ((s1.effects.get(a) == null || s1.effects.get(a) == 0)
-                    && (s2.effects.get(a) == null || s2.effects.get(a) == 0))
-                continue;
+        for (int a : keys) {
+            Integer v1 = s1.effects.get(a), v2 = s2.effects.get(a);
             int som = 0;
-            if (s1.effects.get(a) != null)
-                som += s1.effects.get(a);
-            if (s2.effects.get(a) != null)
-                som += s2.effects.get(a);
+            if (v1 != null) som += v1;
+            if (v2 != null) som += v2;
             effets.put(a, som);
         }
         return new Stats(effets, false, null);
+    }
+
+    /**
+     * Clés (triées, sans doublon) comprises entre 0 et MAX_EFFECTS_ID dont la valeur est non nulle
+     * (et, si skipZero, différente de 0) dans au moins une des deux maps.
+     */
+    private static int[] collectKeys(Map<Integer, Integer> m1, Map<Integer, Integer> m2, boolean skipZero) {
+        int[] keys;
+        int n = 0;
+        try {
+            keys = new int[m1.size() + m2.size()];
+            n = addKeys(m1, keys, n, skipZero);
+            n = addKeys(m2, keys, n, skipZero);
+        } catch (java.util.ConcurrentModificationException | ArrayIndexOutOfBoundsException e) {
+            // Une map modifiée par un autre thread pendant le parcours : on revient au balayage complet
+            // de l'ancienne version (qui ne faisait que des get() et ne levait donc jamais d'exception).
+            keys = new int[Constant.MAX_EFFECTS_ID + 1];
+            n = 0;
+            for (int a = 0; a <= Constant.MAX_EFFECTS_ID; a++) {
+                Integer v1 = m1.get(a), v2 = m2.get(a);
+                boolean p1 = v1 != null && (!skipZero || v1 != 0), p2 = v2 != null && (!skipZero || v2 != 0);
+                if (p1 || p2) keys[n++] = a;
+            }
+        }
+        java.util.Arrays.sort(keys, 0, n);
+        int u = 0;
+        for (int i = 0; i < n; i++)
+            if (u == 0 || keys[u - 1] != keys[i])
+                keys[u++] = keys[i];
+        return u == keys.length ? keys : java.util.Arrays.copyOf(keys, u);
+    }
+
+    private static int addKeys(Map<Integer, Integer> m, int[] keys, int n, boolean skipZero) {
+        for (Entry<Integer, Integer> e : m.entrySet()) {
+            Integer k = e.getKey(), v = e.getValue();
+            if (k == null || v == null || k < 0 || k > Constant.MAX_EFFECTS_ID) continue;
+            if (skipZero && v == 0) continue;
+            keys[n++] = k;
+        }
+        return n;
+    }
+
+    /**
+     * Audit 3 (E3) : équivalent exact d'une chaîne « s = cumulStat(s, x1); s = cumulStat(s, x2); ... » partant
+     * d'une Stats vide, mais en un seul passage : chaque cumulStat de la chaîne recréait un HashMap complet.
+     * Le résultat d'une telle chaîne est l'union des clés 0..MAX_EFFECTS_ID à valeur non nulle des x_i, avec la
+     * somme de leurs valeurs, insérées dans l'ordre croissant : c'est ce que produit toStats().
+     * Non thread-safe : un accumulateur par calcul.
+     */
+    public static final class Accumulator {
+        private final int[] sums = new int[Constant.MAX_EFFECTS_ID + 1];
+        private final boolean[] present = new boolean[Constant.MAX_EFFECTS_ID + 1];
+        private int[] keys = new int[64];
+        private int count;
+        private int[] tmpK = new int[32], tmpV = new int[32];
+
+        public Accumulator add(Stats stats) {
+            if (stats == null) throw new NullPointerException(); // comme cumulStat(s, null)
+            Map<Integer, Integer> m = stats.effects;
+            int n = 0;
+            try {
+                if (tmpK.length < m.size()) { tmpK = new int[m.size() + 16]; tmpV = new int[m.size() + 16]; }
+                for (Entry<Integer, Integer> e : m.entrySet()) {
+                    Integer k = e.getKey(), v = e.getValue();
+                    if (k == null || v == null || k < 0 || k > Constant.MAX_EFFECTS_ID) continue;
+                    tmpK[n] = k; tmpV[n] = v; n++;
+                }
+            } catch (java.util.ConcurrentModificationException | ArrayIndexOutOfBoundsException ex) {
+                // map modifiée par un autre thread : balayage par get(), comme l'ancienne version
+                n = 0;
+                tmpK = new int[Constant.MAX_EFFECTS_ID + 1]; tmpV = new int[Constant.MAX_EFFECTS_ID + 1];
+                for (int a = 0; a <= Constant.MAX_EFFECTS_ID; a++) {
+                    Integer v = m.get(a);
+                    if (v != null) { tmpK[n] = a; tmpV[n] = v; n++; }
+                }
+            }
+            for (int i = 0; i < n; i++) {
+                int k = tmpK[i];
+                if (!present[k]) {
+                    present[k] = true;
+                    if (count == keys.length) keys = java.util.Arrays.copyOf(keys, count * 2);
+                    keys[count++] = k;
+                }
+                sums[k] += tmpV[i];
+            }
+            return this;
+        }
+
+        public Stats toStats() {
+            java.util.Arrays.sort(keys, 0, count);
+            HashMap<Integer, Integer> effets = new HashMap<>();
+            for (int i = 0; i < count; i++)
+                effets.put(keys[i], sums[keys[i]]);
+            return new Stats(effets, false, null);
+        }
     }
 }

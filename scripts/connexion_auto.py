@@ -232,16 +232,40 @@ def _entrer_en_jeu(h):
         time.sleep(1.5)
     return _en_jeu(h)
 
-def grouper(chef):
-    """Groupe tous les persos connectes de ce PC autour du chef, qui devient maitre (API du serveur de jeu)."""
+# securite : l'API 8082 exige un jeton. Le launcher, sur le PC du serveur, lit le jeton local ecrit par le serveur
+# de jeu au demarrage (serveur/game/abrak-api-jeton.txt) et l'envoie dans l'en-tete X-Jeton-Local.
+JETON_LOCAL = os.path.join(ROOT, 'serveur', 'game', 'abrak-api-jeton.txt')
+
+def api_heros(params, timeout=5):
+    """Appel de l'API /heros du serveur de jeu : etat en GET, actions en POST (avec le jeton local)."""
     import urllib.request, urllib.parse, json as _j
+    entetes = {}
+    try:
+        with open(JETON_LOCAL, encoding='ascii') as f:
+            entetes['X-Jeton-Local'] = f.read().strip()
+    except OSError:
+        pass
+    if 'a' in params:
+        req = urllib.request.Request(API + '/heros/action', data=urllib.parse.urlencode(params).encode(), headers=entetes, method='POST')
+    else:
+        req = urllib.request.Request(API + '/heros?' + urllib.parse.urlencode(params), headers=entetes)
+    return _j.loads(urllib.request.urlopen(req, timeout=timeout).read())
+
+def grouper(chef, autres=()):
+    """Groupe les persos connectes de ce PC autour du chef, qui devient maitre (API du serveur de jeu).
+    autres : persos connectes par ce launcher (il connait leur mot de passe) : ils sont d'abord lies au chef."""
     if not chef or chef.startswith('Dofus Retro'): return None
     msg = None
+    for h in autres:
+        if h and not h.startswith('Dofus Retro') and h.lower() != chef.lower():
+            try:
+                api_heros({'perso': chef, 'a': 'lier', 'cible': h})
+            except Exception:
+                pass
     for a in ('dissoudre', 'groupe'):
-        url = API + '/heros/action?' + urllib.parse.urlencode({'perso': chef, 'a': a})
         for _ in range(5):
             try:
-                msg = _j.loads(urllib.request.urlopen(url, timeout=5).read()).get('msg'); break
+                msg = api_heros({'perso': chef, 'a': a}).get('msg'); break
             except Exception:
                 time.sleep(1)
     return msg
@@ -329,7 +353,7 @@ def lancer(comptes, princ=None, sans_perso=()):
                         cacher(h)
                 if principal and u32.IsWindow(principal):
                     _devant(principal, placer=False)
-                    grouper(_titre(principal).split(' - ')[0])
+                    grouper(_titre(principal).split(' - ')[0], [_titre(h).split(' - ')[0] for _c, h in connectes if h != principal])
         finally:
             _en_cours.difference_update(comptes)
     threading.Thread(target=travail, daemon=True).start()

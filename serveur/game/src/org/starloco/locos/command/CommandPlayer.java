@@ -61,6 +61,14 @@ public class CommandPlayer {
                 String[] t = msg.trim().split("\\s+", 2);
                 player.sendMessage(AbrakSansFenetre.connecter(player, t.length > 1 ? t[1] : null));
                 return true;
+            }else if (command(msg, "autoriser")) {
+                return AbrakLiens.commandeAutoriser(player, msg);
+            }else if (command(msg, "interdire")) {
+                return AbrakLiens.commandeInterdire(player, msg);
+            }else if (command(msg, "liens")) {
+                return AbrakLiens.commandeListe(player);
+            }else if (command(msg, "jeton")) {
+                return AbrakFmHttp.commandeJeton(player);
             }else if (command(msg, "deconnecter")) {
                 String[] t = msg.trim().split("\\s+", 2);
                 player.sendMessage(AbrakSansFenetre.deconnecter(player, t.length > 1 ? t[1] : null));
@@ -101,7 +109,7 @@ public class CommandPlayer {
                 if (player.isInPrison() || player.getFight() != null)
                     return true;
                 final byte[] count = {0};
-                World.world.getOnlinePlayers().stream().filter(p -> !p.equals(player) && p.getParty() == null && p.getAccount().getCurrentIp().equals(player.getAccount().getCurrentIp()) && p.getFight() == null && !p.isInPrison()).forEach(p -> {
+                World.world.getOnlinePlayers().stream().filter(p -> !p.equals(player) && p.getParty() == null && AbrakLiens.pilotable(player, p) && p.getFight() == null && !p.isInPrison()).forEach(p -> {
                     if(player.getParty() == null || player.getParty().getPlayers().size() < AbrakHeros.MAX_HEROS) { // 16 persos dans le groupe, 8 par combat
                         if (player.getParty() == null) {
                             Party party = new Party(player, p);
@@ -576,7 +584,7 @@ public class CommandPlayer {
         int n = 0;
         for (Player p : new ArrayList<>(party.getPlayers())) {
             if (p == null || p.getId() == player.getId() || p.getGameClient() == null || p.getFight() != null || p.isInPrison()) continue;
-            if (p.getAccount() == null || !p.getAccount().getCurrentIp().equals(player.getAccount().getCurrentIp())) continue;
+            if (p.getAccount() == null || !AbrakLiens.pilotable(player, p)) continue; // securite : meme IP ET lien explicite
             p.teleport(player.getCurMap().getId(), player.getCurCell().getId());
             n++;
         }
