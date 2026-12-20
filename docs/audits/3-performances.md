@@ -140,3 +140,46 @@ Scénarios et mesures à faire :
 - **Client, launcher Python, fenêtres web** : hors périmètre, sauf leur fréquence d'interrogation de l'API 8082.
 - **Effets propres à Windows** (antivirus sur `Logs/`, `tour.txt`, ACK retardé) : déduits du code, pas observés.
 - Les questions de **concurrence et d'intégrité** (courses entre threads de combat, IA et réseau ; HashMap partagées ; lignes `world_objects` orphelines) sont seulement signalées : elles relèvent de l'audit de consistance.
+
+---
+
+## 7. Corrections appliquées (branche `correctifs/performances`)
+
+Vérification : `outils/compile-check.sh` → `GAME javac exit: 0`, `LOGIN javac exit: 0` après chaque commit. Pas de base ni de serveur lancé ; les tests autonomes cités sont hors dépôt (bancs comparant l'ancien et le nouveau calcul).
+
+| # | Constat | Correction | Commit |
+|---|---|---|---|
+| E2 | Nagle actif sur le jeu et le login | `setTcpNoDelay(true)` sur les acceptors MINA de `GameServer` et `LoginServer` | `e3a09c06` |
+| E4 | Journal des paquets : écriture + `flush()` par ligne sur le thread réseau, `ArrayList` partagée non synchronisée, pas de changement de fichier à minuit | `kernel/Logging` (jeu) : `write()` met la ligne horodatée dans une file bornée (200 000 lignes, au-delà les lignes sont abandonnées plutôt que de bloquer) ; un thread `Logging-writer` écrit par lots, un `flush()` par lot, nouveau fichier quand la date change. Format et noms de fichiers inchangés. Login : `write`/`stop` synchronisés. `system.server.logs` reste à `true` (journal utile à l'audit de sécurité). | `e3a09c06` |
+| E3 | `cumulStat` boucle 0..1500 ; `getStuffStats`/`getTotalStats` enchaînent ~20 `cumulStat` | `Stats.cumulStat`/`cumulStatFight` ne parcourent que les clés présentes (repli sur l'ancien balayage si une map est modifiée par un autre thread). Nouveau `Stats.Accumulator` = équivalent exact d'une chaîne de `cumulStat` en un passage, utilisé par `Player.getStuffStats`/`getTotalStats`. `getInitiative` (4 → 1 calcul), `Fighter.critStrikeCheck` (2 → 1), `ConditionParser.validConditions` (7 → 1). **Test** : 200 000 paires et 50 000 chaînes aléatoires, résultat identique à l'ancien code, contenu **et ordre d'itération** du `HashMap`. **Banc** : 20 cumuls 116 µs → 2,3 µs (≈ 50×). | `7178edb6`, `e85ce094` |
+| E5 | A* : `ArrayList` de tous les combattants par voisin, 2 verrous globaux par `isWalkable`, 8 streams par nœud | `AStarPathFinding.getShortestPath` : cases occupées lues une fois par recherche, `isWalkable` mémorisé par case pendant la recherche, `cellArroundCaseIDisOccuped` calculé seulement sur la case cible (seul cas où il servait). Liste ouverte et départage des égalités inchangés. **Test** sur 100 000 grilles aléatoires : chemins identiques ; `isWalkable` 24,5 M → 10,9 M appels, `haveFighterOnThisCell` 19,6 M → 1 lecture par recherche, `cellArroundCaseIDisOccuped` 6,2 M → 0,09 M. | `30dc3c0d` |
+| E6 | 12 512 fichiers Lua recompilés à chaque démarrage | `script/CachingChunkLoader` : même compilateur Luna, mêmes réglages, même nom de source ; les classes produites sont rangées dans `serveur/game/cache/luna/` (clé SHA-256 : version + compilateur + nom + texte). Script inchangé = rechargé sans compilation ; script modifié = recompilé. Erreurs de syntaxe et commandes admin passent par le chargeur d'origine. `-Dstarloco.luaCache=off` pour désactiver. **Mesure** (ce Mac, sans base, 10 491 scripts) : 10,8 s sans cache → 7,1 à 8,5 s avec cache, monde chargé identique (mêmes nombres de cartes, PNJ, animations, objets interactifs). Cache : 152 Mo sur disque, ignoré par git. | `0337c08a` |
+| F9 | Pas de réglage GC ni de journal GC | `Lancer-StarLoco.bat` et `serveur/game/start.bat` : G1, `MaxGCPauseMillis=50`, `UseStringDeduplication`, vidage du tas sur `OutOfMemoryError`, `gc.log` tournant (5 × 10 Mo, dans `serveur/game`). Login : tas borné dans `start.bat`. Docker : `MaxRAMPercentage=75` (jeu surchargeable par `JAVA_OPTS`). | `2cc328ab` |
+| M5 | Graphe de l'autopilote construit sur le thread réseau du premier joueur | Construit en arrière-plan au démarrage (`AbrakAutopilote.prechargerGraphe`, thread démon de basse priorité) | `e85ce094` |
+| M8 | Un `java.util.Timer` (un thread) par groupe de monstres à condition | `TimerWaiter.addNext(..., 10 min)` | `e85ce094` |
+| M9 | Paquets des héros sans fenêtre chiffrés et écrits dans une `DummySession` | `abrakEcrire` ne fait rien pour une `DummySession` (filtre et miroir, appliqués avant dans `send`, inchangés) | `e85ce094` |
+| F2 | `stackIfSimilar` compare les effets en O(e²) avant le modèle | Modèle comparé d'abord (même résultat, le `return` final l'exigeait déjà) | `e85ce094` |
+| F6 | `mapsAlreadyMoved` en `ArrayList` | `HashSet` | `e85ce094` |
+| C2 (partiel) | `return` dans la boucle de `GameHandler.messageReceived` | `continue` : les paquets suivants du même message ne sont plus perdus | `e85ce094` |
+
+### Pourquoi pas de cache des caractéristiques avec invalidation
+
+Le cache demandé (invalidé quand l'équipement, les buffs ou le niveau changent) n'a **pas** été mis en place : les entrées du calcul sont modifiées en place à de très nombreux endroits sans point central (≈ 110 appels qui modifient les `Stats` d'un objet ou d'un perso : forgemagie, exo, runes, familiers, objets vivants, restat, parchemins…; 32 `setPosition` ; montée/descente de monture ; buffs de combat posés par `Fight`/`SpellEffect` ; panoplies). Oublier un seul de ces points donnerait des caractéristiques fausses, sans erreur visible. Le correctif algorithmique ci-dessus donne déjà ≈ 50× sur le même chemin avec un résultat prouvé identique, ce qui rend le cache peu utile : `Fighter.getTotalStats()` passe d'environ 100 µs à quelques µs.
+
+## 8. Non corrigé (et pourquoi)
+
+| # | Raison |
+|---|---|
+| C1, E1, M3, M4, F8 (sauvegardes, `PlayerData`/`ObjectData`, `DatabaseManager`, index, InnoDB, quêtes) | Périmètre de l'agent « persistance ». |
+| C2 (`ExecutorFilter`) | Changer le modèle de threads (logique de jeu hors des threads MINA) touche toute la concurrence du jeu : à faire avec l'agent « verrous », après ses corrections. Seule la perte de paquets (`return`) est corrigée. |
+| M1, M2 (`GameMap.getPlayers`, `World.players`/`accounts`, acteurs de carte) | Périmètre de l'agent « verrous » (collections du `World` et des cartes). |
+| M7 (`tour.txt` écrit à chaque tour), F3, F7 | Code dans `Fight.java`, périmètre de l'agent IA. Correctif conseillé : n'écrire que si le nom change, hors du verrou du combat. |
+| E5 (BFS unique par réflexion, `PriorityQueue`) | Remplacer les A\* par un BFS ou changer la file ouverte modifierait le départage des égalités, donc les chemins choisis par les monstres. Seules les optimisations à résultat identique ont été faites. `AttackFighterMind` n'a pas été modifié : son second appel à `getShortestPath()` sur la même instance ne refait quasiment aucun calcul. |
+| E6 (chargement paresseux des cartes) | Les fichiers de cartes contiennent du code (boucles de PNJ, `onMovementEnd`), et les donjons et `AbrakDonjons.lua` modifient `MAPS` après le chargement : un chargement à la demande changerait l'ordre d'exécution des scripts. Le cache de bytecode garde le même ordre. |
+| M6 (`new Jep()` par évaluation) | Réutiliser l'analyseur (variables gardées d'un appel à l'autre) changerait potentiellement les résultats ; seuls les 7 `getTotalStats` ont été réduits à 1. |
+| M10 (`_vmLock` Lua global) | Une VM par thread ou par carte demande une refonte des scripts. |
+| F1 (`InetAddress.getLocalHost()` dans `AbrakFmHttp`) | Ligne de contrôle d'accès de l'API HTTP, revue par l'agent sécurité. Le recalcul des stats par héros y est désormais peu coûteux (E3). |
+| F4 | Purge de `PacketFilter` : agent sécurité. |
+| F5 (logger `World` à `ALL`, `System.err` sans tampon, `logback.xml`) | Faible gain (messages rares : connexions, sauvegardes) ; laissé tel quel pour ne pas masquer de messages utiles. |
+| F10 | Coût négligeable. |
+| Métaspace non bornée | La taille réelle de la métaspace Luna n'a pas été mesurée sur la machine d'origine ; un `MaxMetaspaceSize` trop bas ferait échouer le démarrage. À mesurer avec `jcmd <pid> VM.metaspace`. |
