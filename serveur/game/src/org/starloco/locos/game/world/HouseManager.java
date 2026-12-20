@@ -96,10 +96,12 @@ public class HouseManager {
             return;
         }
 
-        if (player.getKamas() < house.getSale())
+        if (house.getSale() < 0 || player.getKamas() < house.getSale())
             return;
 
-        player.setKamas(player.getKamas() - house.getSale());
+        if (!player.addKamas(-house.getSale())) // debit verifie (prix negatif = gain impossible)
+            return;
+        org.starloco.locos.kernel.JournalMouvements.kamas("MAISON", "perso:" + player.getId(), house.getOwnerId() > 0 ? "banque:" + house.getOwnerId() : "neant", house.getSale(), "achat de la maison " + house.getId());
 
         long kamas = Trunk.getTrunksByHouse(house).mapToLong(trunk -> {
             if (house.getOwnerId() > 0)
@@ -137,6 +139,10 @@ public class HouseManager {
     {
         House h = P.getInHouse();
         int price = Integer.parseInt(packet);
+        if (!org.starloco.locos.kernel.Montants.kamasValide(price)) { // prix negatif : l'acheteur aurait gagne des kamas
+            org.starloco.locos.kernel.JournalMouvements.rejet(P, "vente de maison : prix invalide", packet);
+            return;
+        }
         if (h.isHouse(P, h)) {
             SocketManager.GAME_SEND_hOUSE(P, "V");
             SocketManager.GAME_SEND_hOUSE(P, "SK" + h.getId() + "|" + price);

@@ -217,6 +217,10 @@ public class Account {
     }
 
     public void setBankKamas(long i) {
+        if (!org.starloco.locos.kernel.Montants.kamasValide(i)) { // la colonne banks.kamas est un int : jamais negatif ni au-dela du plafond
+            org.starloco.locos.kernel.JournalMouvements.alerte("KAMAS_HORS_BORNES\tbanque:" + this.getId() + "\tsetBankKamas(" + i + ") ramene dans [0, " + org.starloco.locos.kernel.Montants.KAMAS_MAX + "]");
+            i = i < 0 ? 0 : org.starloco.locos.kernel.Montants.KAMAS_MAX;
+        }
         this.bankKamas = i;
         DatabaseManager.get(BankData.class).update(this);
     }

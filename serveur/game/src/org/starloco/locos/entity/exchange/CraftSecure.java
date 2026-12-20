@@ -10,6 +10,8 @@ import org.starloco.locos.job.JobConstant;
 import org.starloco.locos.job.JobStat;
 import org.starloco.locos.kernel.Config;
 import org.starloco.locos.kernel.Constant;
+import org.starloco.locos.kernel.JournalMouvements;
+import org.starloco.locos.kernel.Montants;
 import org.starloco.locos.object.GameObject;
 
 import java.util.ArrayList;
@@ -63,8 +65,16 @@ public class CraftSecure extends PlayerExchange {
 
         boolean success = jobAction.craftPublicMode(this.player1, this.player2, items);
 
-        this.player1.addKamas(payKamas + (success ? payIfSuccessKamas : 0));
-        this.player2.addKamas(-payKamas - (success ? payIfSuccessKamas : 0));
+        // paiement en kamas : debit du client d'abord, l'artisan n'est credite que si le debit a reussi
+        long paiement = payKamas + (success ? payIfSuccessKamas : 0);
+        if (paiement > 0) {
+            if (!Montants.peutRecevoir(this.player1.getKamas(), paiement) || !this.player2.addKamas(-paiement)) {
+                JournalMouvements.alerte("CRAFT_SECURISE_PAIEMENT_ECHOUE\tperso:" + this.player2.getId() + " -> perso:" + this.player1.getId() + "\t" + paiement + " k non verses");
+            } else {
+                this.player1.addKamas(paiement);
+                JournalMouvements.kamas("CRAFT", "perso:" + this.player2.getId(), "perso:" + this.player1.getId(), paiement, "paiement craft securise");
+            }
+        }
 
 
         if (success) this.giveObjects(this.payItems, this.payItemsIfSuccess);
@@ -105,7 +115,7 @@ public class CraftSecure extends PlayerExchange {
     private final void giveObjects(ArrayList<Couple<Integer, Integer>>... arrays) {
         for(ArrayList<Couple<Integer, Integer>> array : arrays) {
             for (Couple<Integer, Integer> couple : array) {
-                if (couple.second == 0)
+                if (couple.second <= 0)
                     continue;
 
                 GameObject object = World.world.getGameObject(couple.first);
@@ -119,6 +129,10 @@ public class CraftSecure extends PlayerExchange {
                     continue;
                 }
 
+                int donne = Math.min(couple.second, object.getQuantity());
+                boolean entier = donne >= object.getQuantity();
+                JournalMouvements.objet("CRAFT", "perso:" + this.player2.getId(), "perso:" + this.player1.getId(), entier ? object.getGuid() : -1,
+                        object.getTemplate().getId(), donne, "paiement craft securise" + (entier ? "" : " (partiel, stack source " + object.getGuid() + ")"));
                 this.giveObject(couple, object);
             }
         }
@@ -166,7 +180,9 @@ public class CraftSecure extends PlayerExchange {
     public void setPayItems(byte type, boolean adding, int guid, int quantity) {
         GameObject object = World.world.getGameObject(guid);
 
-        if (object == null)
+        if (object == null || quantity <= 0)
+            return;
+        if (adding && !this.player2.hasItemGuid(guid)) // seulement un objet du sac du client
             return;
         if (object.getPosition() != Constant.ITEM_POS_NO_EQUIPED || object.isAttach())
             return;
@@ -186,8 +202,14 @@ public class CraftSecure extends PlayerExchange {
     }
 
     private void addItem(GameObject object, int quantity, byte type) {
-        if (object.getQuantity() < quantity)
-            quantity = object.getQuantity();
+        // jamais plus que le stack, en comptant ce qui est deja engage dans les deux paiements
+        int deja = 0;
+        for (Couple<Integer, Integer> c : this.payItems) if (c.first == object.getGuid()) deja += c.second;
+        for (Couple<Integer, Integer> c : this.payItemsIfSuccess) if (c.first == object.getGuid()) deja += c.second;
+        if (quantity > object.getQuantity() - deja)
+            quantity = object.getQuantity() - deja;
+        if (quantity <= 0)
+            return;
 
         ArrayList<Couple<Integer, Integer>> items = (type == 1 ? this.payItems : this.payItemsIfSuccess);
         Couple<Integer, Integer> couple = getCoupleInList(items, object.getGuid());
@@ -206,6 +228,7 @@ public class CraftSecure extends PlayerExchange {
     }
 
     private void removeItem(GameObject object, int quantity, byte type) {
+        if (quantity <= 0) return;
         ArrayList<Couple<Integer, Integer>> items = (type == 1 ? this.payItems : this.payItemsIfSuccess);
         Couple<Integer, Integer> couple = getCoupleInList(items, object.getGuid());
 
