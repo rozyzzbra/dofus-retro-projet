@@ -11,6 +11,8 @@ import org.starloco.locos.database.data.login.PlayerData;
 import org.starloco.locos.game.action.ExchangeAction;
 import org.starloco.locos.game.world.World;
 import org.starloco.locos.kernel.Constant;
+import org.starloco.locos.kernel.JournalMouvements;
+import org.starloco.locos.kernel.Verrous;
 import org.starloco.locos.object.GameObject;
 
 import java.util.HashMap;
@@ -29,7 +31,7 @@ public class Trunk {
     private int ownerId;
     private long kamas;
     private Player player = null;
-    private Map<Integer, GameObject> object = new HashMap<>();
+    private Map<Integer, GameObject> object = new java.util.concurrent.ConcurrentHashMap<>(); // lu sans verrou (affichage, sauvegarde)
 
     public Trunk(int id, int houseId, int mapId, int cellId) {
         this.id = id;
@@ -213,7 +215,20 @@ public class Trunk {
         return packet.toString();
     }
 
+    /** Type du journal : coffre de heros (id >= 1 000 000 000, sans maison) ou coffre de maison. */
+    public String typeJournal() {
+        return this.id >= 1_000_000_000 ? "COFFRE_HEROS" : "COFFRE";
+    }
+
+    // Verrou : joueur puis coffre (ordre de kernel.Verrous). Deux ouvreurs du meme coffre (guilde, code, coffre de heros
+    // fenetre de jeu + HTTP 8082) ne peuvent plus verifier puis retirer le meme objet en parallele (constat C4).
     public void addInTrunk(int guid, int qua, Player P) {
+        try (Verrous.Prise v = Verrous.joueurEtCoffre(P, this)) {
+            addInTrunkSousVerrou(guid, qua, P);
+        }
+    }
+
+    private void addInTrunkSousVerrou(int guid, int qua, Player P) {
         if (qua <= 0)
             return;
         if (((Trunk) P.getExchangeAction().getValue()).getId() != getId())
@@ -240,6 +255,8 @@ public class Trunk {
 
         GameObject TrunkObj = getSimilarTrunkItem(PersoObj);
         int newQua = PersoObj.getQuantity() - qua;
+        int quaJournal = newQua <= 0 ? PersoObj.getQuantity() : qua;
+        int templateJournal = PersoObj.getTemplate().getId();
         if (TrunkObj == null)//S'il n'y pas d'item du meme Template
         {
             //S'il ne reste pas d'item dans le sac
@@ -302,12 +319,19 @@ public class Trunk {
             if (perso.getExchangeAction() != null && perso.getExchangeAction().getType() == ExchangeAction.IN_TRUNK && getId() == ((Trunk) perso.getExchangeAction().getValue()).getId())
                 SocketManager.GAME_SEND_EsK_PACKET(perso, str);
 
+        JournalMouvements.objet(typeJournal(), "perso:" + P.getId(), "coffre:" + getId(), guid, templateJournal, quaJournal, "depot");
         SocketManager.GAME_SEND_Ow_PACKET(P);
         ((TrunkData) DatabaseManager.get(TrunkData.class)).update(this);
         ((PlayerData) DatabaseManager.get(PlayerData.class)).update(P);
     }
 
     public void removeFromTrunk(int guid, int qua, Player P) {
+        try (Verrous.Prise v = Verrous.joueurEtCoffre(P, this)) {
+            removeFromTrunkSousVerrou(guid, qua, P);
+        }
+    }
+
+    private void removeFromTrunkSousVerrou(int guid, int qua, Player P) {
         if (qua <= 0)
             return;
         if (((Trunk) P.getExchangeAction().getValue()).getId() != getId())
@@ -323,6 +347,7 @@ public class Trunk {
         GameObject PersoObj = P.getSimilarItem(TrunkObj);
         String str = "";
         int newQua = TrunkObj.getQuantity() - qua;
+        int quaJournal = newQua <= 0 ? TrunkObj.getQuantity() : qua;
 
         if (PersoObj == null)//Si le joueur n'avait aucun item similaire
         {
@@ -388,6 +413,7 @@ public class Trunk {
             if (perso.getExchangeAction() != null && perso.getExchangeAction().getType() == ExchangeAction.IN_TRUNK && getId() == ((Trunk) perso.getExchangeAction().getValue()).getId())
                 SocketManager.GAME_SEND_EsK_PACKET(perso, str);
 
+        JournalMouvements.objet(typeJournal(), "coffre:" + getId(), "perso:" + P.getId(), guid, TrunkObj.getTemplate().getId(), quaJournal, "retrait");
         SocketManager.GAME_SEND_Ow_PACKET(P);
         ((TrunkData) DatabaseManager.get(TrunkData.class)).update(this);
         ((PlayerData) DatabaseManager.get(PlayerData.class)).update(P);
