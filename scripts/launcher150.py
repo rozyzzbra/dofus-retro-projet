@@ -27,8 +27,8 @@ def _persos_par_compte():
     return {c['compte']: c for c in ancien.comptes()}
 
 def _api(params):
-    url = API + '/heros' + ('/action' if 'a' in params else '') + '?' + urllib.parse.urlencode(params)
-    return json.loads(urllib.request.urlopen(url, timeout=5).read())
+    # securite : actions en POST avec le jeton local du serveur (voir connexion_auto.api_heros)
+    return connexion_auto.api_heros(params)
 
 def _apres(principal_perso, persos, sans_fenetre=()):
     """Attend que tous les persos soient en jeu, connecte les heros sans fenetre, puis groupe autour du principal et le rend maitre."""
@@ -48,6 +48,14 @@ def _apres(principal_perso, persos, sans_fenetre=()):
         if all(p.lower() in en_ligne for p in persos):
             break
     refus = []
+    # securite : le launcher connait le mot de passe de ces comptes (fenetres ouvertes par lui ou heros crees par lui) :
+    # il les lie au compte principal, seule facon (avec .autoriser) de les piloter en mode heros
+    for h in list(persos) + list(sans_fenetre):
+        if h and h.lower() != principal_perso.lower():
+            try:
+                _api({'perso': principal_perso, 'a': 'lier', 'cible': h})
+            except Exception:
+                pass
     for h in sans_fenetre:
         try:
             r = _api({'perso': principal_perso, 'a': 'connecter', 'cible': h})
@@ -90,6 +98,9 @@ def lancer(liste, principal, choix=None, sans=()):
     principal_ok = principal in liste and principal in infos and bool(_perso(principal))
     for c in liste:
         if principal_ok and c != principal and c in sans:
+            # securite : heros sans fenetre seulement pour un compte dont le mot de passe est enregistre ici (preuve de propriete)
+            if not connexion_auto._mdp(c):
+                sans_mdp.append(c); continue
             if _perso(c): heros.append(_perso(c))
             continue
         mdp = connexion_auto._mdp(c)
@@ -174,8 +185,19 @@ class H(BaseHTTPRequestHandler):
         self.send_header('Cache-Control', 'no-store')
         self.end_headers()
         self.wfile.write(b)
+    def hote_ok(self):
+        """Securite (DNS rebinding) : seulement http://127.0.0.1:8084 ou http://localhost:8084."""
+        return (self.headers.get('Host') or '').lower() in (f'127.0.0.1:{PORT}', f'localhost:{PORT}')
+
+    def origine_ok(self):
+        """Securite (CSRF) : refuse toute page web autre que celle du launcher (le client Flash n'envoie pas d'Origin http)."""
+        o = (self.headers.get('Origin') or '').lower()
+        return not o.startswith(('http://', 'https://')) or o in (f'http://127.0.0.1:{PORT}', f'http://localhost:{PORT}')
+
     def do_GET(self):
         u = urlparse(self.path)
+        if not self.hote_ok():
+            return self.envoyer(403, '{}')
         if u.path in ('/', '/launcher.html'):
             with open(PAGE, 'rb') as f: self.envoyer(200, f.read(), 'text/html; charset=utf-8')
         elif re.fullmatch(r'/img/[a-z0-9]+\.jpg', u.path):   # decors de la page (web\launcher)
@@ -183,23 +205,9 @@ class H(BaseHTTPRequestHandler):
                 with open(os.path.join(ROOT, 'web', 'launcher', u.path[5:]), 'rb') as f: self.envoyer(200, f.read(), 'image/jpeg')
             except OSError:
                 self.envoyer(404, '{}')
-        elif u.path == '/connexion':
-            # demande faite par le client Flash (pas d'en-tete Origin) ; un site web ne peut pas lire la reponse
-            if (self.headers.get('Origin') or '').startswith('http'):
-                return self.envoyer(403, '')
-            x = prochaine_connexion()
-            corps = '' if not x else urllib.parse.urlencode({'login': x['login'], 'password': x['password'], 'character': x['character'], 'creer': x.get('creer', '')})
-            self.envoyer(200, corps, 'text/plain; charset=utf-8')
-        elif u.path == '/creer':
-            # demande du client Flash (onglet Creation) : pas d'en-tete Origin, comme /connexion
-            if (self.headers.get('Origin') or '').startswith('http'):
-                return self.envoyer(403, '{}')
-            q = {k: v[0] for k, v in urllib.parse.parse_qs(u.query).items()}
-            try:
-                r = creer_heros(q.get('nom', ''), int(q.get('classe', '0')), int(q.get('sexe', '0')), q.get('principal', ''), q.get('compte', ''))
-            except Exception as ex:
-                r = {'ok': False, 'msg': f'Erreur : {ex}'}
-            self.envoyer(200, json.dumps(r))
+        elif u.path in ('/connexion', '/creer'):
+            # securite : ces deux adresses sont maintenant en POST avec l'en-tete X-Launcher (un <img> ou un lien ne peut plus les declencher)
+            self.envoyer(405, '{}')
         elif u.path == '/comptesLibres':
             # demande du client Flash (bouton Creer un heros) : noms de comptes seulement, jamais de mot de passe
             if (self.headers.get('Origin') or '').startswith('http'):
@@ -221,10 +229,28 @@ class H(BaseHTTPRequestHandler):
             self.envoyer(404, '{}')
     def do_POST(self):
         u = urlparse(self.path)
-        if self.headers.get('X-Launcher') != '1':
+        # securite : en-tete X-Launcher (impossible a envoyer depuis un autre site sans autorisation CORS), Host et Origin verifies
+        if self.headers.get('X-Launcher') != '1' or not self.hote_ok() or not self.origine_ok():
             return self.envoyer(404, '{}')
         n = min(int(self.headers.get('Content-Length', 0)), 8192)
-        corps = json.loads(self.rfile.read(n) or b'{}')
+        brut = self.rfile.read(n)
+        if u.path == '/connexion':
+            # demande du client Flash (dofus.AutoConnect) : compte suivant de la file
+            x = prochaine_connexion()
+            corps = '' if not x else urllib.parse.urlencode({'login': x['login'], 'password': x['password'], 'character': x['character'], 'creer': x.get('creer', '')})
+            return self.envoyer(200, corps, 'text/plain; charset=utf-8')
+        if u.path == '/creer':
+            # demande du client Flash (onglet Creation de Mes heros), parametres dans l'adresse
+            q = {k: v[0] for k, v in urllib.parse.parse_qs(u.query).items()}
+            try:
+                r = creer_heros(q.get('nom', ''), int(q.get('classe', '0')), int(q.get('sexe', '0')), q.get('principal', ''), q.get('compte', ''))
+            except Exception:
+                r = {'ok': False, 'msg': 'Erreur pendant la creation.'}
+            return self.envoyer(200, json.dumps(r))
+        try:
+            corps = json.loads(brut or b'{}')
+        except ValueError:
+            return self.envoyer(400, '{}')
         if u.path == '/lancer':
             liste = [str(c) for c in corps.get('comptes', [])][:8]
             choix = {str(k): str(v) for k, v in (corps.get('persos') or {}).items()}
