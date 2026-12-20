@@ -125,6 +125,8 @@ public class MountData extends FunctionDAO<Mount> {
 
     @Override
     public void update(Mount entity) {
+        // Quantites des objets references ecrites AVANT la liste (audit 2-consistance C1).
+        org.starloco.locos.database.ObjetsSales.vider();
         PreparedStatement p = null;
         try {
             p = getPreparedStatement("UPDATE " + getTableName() + " SET `name` = ?, `xp` = ?, `level` = ?, `endurance` = ?, `amour` = ?, `maturity` = ?, `serenity` = ?, `reproductions` = ?," +

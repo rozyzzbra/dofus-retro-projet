@@ -59,6 +59,8 @@ public class BankData extends FunctionDAO<Account> {
     }
 
     public void update(Account acc) {
+        // Quantites des objets references ecrites AVANT la liste (audit 2-consistance C1).
+        org.starloco.locos.database.ObjetsSales.vider();
         PreparedStatement p = null;
         try {
             p = getPreparedStatement("UPDATE " + getTableName() + " SET `kamas` = ?, `items` = ? WHERE `id` = ?");
