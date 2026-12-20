@@ -32,8 +32,13 @@ public class Turn implements Runnable {
 
     @Override
     public void run() {
-        if (this.stop || this.fighter.isDead()) {
+        if (this.stop)
+            return;
+        if (this.fighter.isDead()) {
             this.stop();
+            // audit F-9 : s'il est mort et toujours le combattant courant, personne ne finissait son tour
+            if (this.fight.getFighterByGameOrder() == this.fighter)
+                this.fight.endTurn(false, this.fighter);
             return;
         }
 
