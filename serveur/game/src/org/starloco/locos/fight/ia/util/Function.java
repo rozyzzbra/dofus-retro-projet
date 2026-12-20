@@ -111,7 +111,7 @@ public class Function {
     }
 
     public boolean hasMobInFight(Fight fight, int id) {
-        for(Fighter fighter : fight.getFighters(7))
+        for(Fighter fighter : fight.getFighters(3))
             if(fighter.getMob() != null && !fighter.isDead() && fighter.getMob().getTemplate() != null && fighter.getMob().getTemplate().getId() == id)
                 return true;
         return false;

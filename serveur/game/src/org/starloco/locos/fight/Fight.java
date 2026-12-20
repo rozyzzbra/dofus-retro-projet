@@ -2125,7 +2125,7 @@ public class Fight {
         if (getType() == Constant.FIGHT_TYPE_AGRESSION || getType() == Constant.FIGHT_TYPE_CONQUETE || this.getType() == Constant.FIGHT_TYPE_PVT) {
             boolean multiIp = false;
 
-            for (Fighter f : this.getFighters(7))
+            for (Fighter f : this.getFighters(3)) // combattants seulement (pas les spectateurs)
                 if (f.getPlayer() != null)
                     if (perso.getAccount().getCurrentIp().compareTo(f.getPlayer().getAccount().getCurrentIp()) == 0)
                         multiIp = true;
@@ -3179,7 +3179,13 @@ public class Fight {
         int nStep = PathFinding.isValidPath(getMap(), fighter.getCell().getId(), pathRef, this, null, -1);
         String newPath = pathRef.get();
 
-        if (nStep > getCurFighterPm() || nStep == -1000) {
+        // Correctif (audit, PM negatifs) : isValidPath renvoie -pas quand le chemin s'arrete avant la fin ("stop")
+        // et -pas-10000 ("stoptp"). Avant, curFighterPm - nStep faisait GAGNER des PM (exploitable par un client modifie).
+        if (nStep != -1000) {
+            if (nStep <= -10000) nStep = -(nStep + 10000);
+            else if (nStep < 0) nStep = -nStep;
+        }
+        if (nStep > getCurFighterPm() || nStep == -1000 || newPath.length() < 2) {
             if (fighter.getPlayer() != null)
                 SocketManager.GAME_SEND_GA_PACKET(fighter.getPlayer().getGameClient(), "", "0", "", "");
             this.setCurAction("");
@@ -3511,9 +3517,11 @@ public class Fight {
         ArrayList<Fighter> fighters = new ArrayList<>();
 
         if (teams - 4 >= 0) {
+            // Correctif : les spectateurs etaient crees mais jamais ajoutes a la liste, ils ne recevaient aucun paquet du combat
             this.getViewer().values().stream()
                 .filter(Objects::nonNull)
-                    .forEach(player -> Fighter.NewPlayer(this, player)); // TODO: Viewers shouldn't need to be fighters
+                    .map(player -> Fighter.NewPlayer(this, player))
+                    .forEach(fighters::add); // TODO: Viewers shouldn't need to be fighters
             teams -= 4;
         }
         if (teams - 2 >= 0) {

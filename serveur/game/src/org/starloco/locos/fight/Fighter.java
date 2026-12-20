@@ -639,7 +639,7 @@ public abstract  class Fighter implements Comparable<Fighter>, Scripted<Object>,
     }
 
     private void refreshEndTurnShield() {
-        for (Fighter fighter : this.fight.getFighters(7)) {
+        for (Fighter fighter : this.fight.getFighters(3)) { // combattants seulement (pas les spectateurs)
             Iterator<SpellEffect> iterator = fighter.getFightBuff().iterator();
 
             while (iterator.hasNext()) {
