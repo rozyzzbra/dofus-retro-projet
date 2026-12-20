@@ -10239,7 +10239,7 @@ CREATE TABLE `world_accounts`  (
   `votes` int(11) NOT NULL DEFAULT 0,
   PRIMARY KEY (`guid`) USING BTREE,
   UNIQUE INDEX `account`(`account`) USING BTREE
-) ENGINE = MyISAM AUTO_INCREMENT = 4 CHARACTER SET = latin1 COLLATE = latin1_swedish_ci ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 4 CHARACTER SET = latin1 COLLATE = latin1_swedish_ci ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of world_accounts
@@ -12650,7 +12650,7 @@ CREATE TABLE `world_guilds`  (
   `date` bigint(20) NOT NULL,
   PRIMARY KEY (`id`) USING BTREE,
   INDEX `id`(`id`) USING BTREE
-) ENGINE = MyISAM AUTO_INCREMENT = 1 CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of world_guilds
@@ -12687,7 +12687,7 @@ CREATE TABLE `world_mounts`  (
   `savage` int(11) NOT NULL,
   PRIMARY KEY (`id`) USING BTREE,
   UNIQUE INDEX `id`(`id`) USING BTREE
-) ENGINE = MyISAM AUTO_INCREMENT = 1 CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of world_mounts
@@ -12704,8 +12704,8 @@ CREATE TABLE `world_objects`  (
   `position` int(11) NOT NULL,
   `stats` text CHARACTER SET latin1 COLLATE latin1_swedish_ci NOT NULL,
   `puit` int(11) NOT NULL DEFAULT 0,
-  UNIQUE INDEX `guid`(`id`) USING BTREE
-) ENGINE = MyISAM AUTO_INCREMENT = 7 CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
+  PRIMARY KEY (`id`) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 7 CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of world_objects
@@ -12724,7 +12724,7 @@ DROP TABLE IF EXISTS `world_obvijevans`;
 CREATE TABLE `world_obvijevans`  (
   `id` int(11) NOT NULL,
   `template` int(11) NOT NULL
-) ENGINE = MyISAM CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Fixed;
+) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of world_obvijevans
@@ -12744,7 +12744,7 @@ CREATE TABLE `world_pets`  (
   `isEPO` int(11) NOT NULL DEFAULT 0,
   PRIMARY KEY (`id`) USING BTREE,
   UNIQUE INDEX `id`(`id`) USING BTREE
-) ENGINE = MyISAM AUTO_INCREMENT = 1 CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of world_pets
@@ -12816,8 +12816,10 @@ CREATE TABLE `world_players`  (
   `deathCount` int(11) NOT NULL DEFAULT 0,
   `totalKills` int(11) NOT NULL DEFAULT 0,
   `revive` tinyint(4) NOT NULL DEFAULT 0,
-  PRIMARY KEY (`id`) USING BTREE
-) ENGINE = MyISAM AUTO_INCREMENT = 2 CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
+  PRIMARY KEY (`id`) USING BTREE,
+  KEY `idx_account_server` (`account`,`server`),
+  KEY `idx_name` (`name`)
+) ENGINE = InnoDB AUTO_INCREMENT = 2 CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of world_players
@@ -12835,7 +12837,7 @@ CREATE TABLE `world_players_quests`  (
   `player` int(11) NOT NULL,
   `stepsValidation` text CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT NULL,
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = MyISAM AUTO_INCREMENT = 1 CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of world_players_quests
