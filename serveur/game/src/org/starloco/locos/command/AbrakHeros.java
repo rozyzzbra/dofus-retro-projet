@@ -344,12 +344,12 @@ public final class AbrakHeros {
         return actif;
     }
 
-    /** Persos en ligne joues depuis la meme IP que p (p compris). */
+    /** Persos en ligne joues depuis la meme IP que p (p compris) ET dont le compte a autorise celui de p (securite : AbrakLiens). */
     public static List<Player> equipe(Player p) {
         List<Player> l = new ArrayList<>();
         String ip = p.getAccount().getCurrentIp();
         for (Player o : World.world.getOnlinePlayers())
-            if (o.getAccount() != null && ip.equals(o.getAccount().getCurrentIp())) l.add(o);
+            if (o.getAccount() != null && ip.equals(o.getAccount().getCurrentIp()) && AbrakLiens.autorise(p.getAccount(), o.getAccount())) l.add(o);
         return l;
     }
 
@@ -403,6 +403,7 @@ public final class AbrakHeros {
         for (Player o : World.world.getOnlinePlayers()) if (o.getAccount() != null) comptesEnLigne.add(o.getAccount().getId());
         for (String[] h : persosDeIp(p.getAccount().getCurrentIp())) {
             if (comptesEnLigne.contains(Integer.parseInt(h[4]))) continue;
+            if (!AbrakLiens.autorise(p.getAccount().getId(), Integer.parseInt(h[4]))) continue; // securite : seulement les comptes lies
             if (!first) b.append(',');
             first = false;
             b.append("{\"nom\":").append(js.apply(h[0])).append(",\"classe\":").append(h[1]).append(",\"sexe\":").append(h[2])
