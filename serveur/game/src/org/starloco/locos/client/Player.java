@@ -2271,8 +2271,15 @@ public class Player implements Scripted<SPlayer>, Actor {
 
     public Stats getStuffStats() {
         if (this.useStats) return new Stats();
+        return addStuffStats(new Stats.Accumulator()).toStats();
+    }
 
-        Stats stats = new Stats(false, null);
+    /**
+     * Audit 3 (E3) : ajoute à acc les caractéristiques d'équipement (objets équipés, bonus de panoplie, monture).
+     * Même parcours et mêmes ajouts que l'ancien getStuffStats() (chaîne de Stats.cumulStat), mais sans recréer
+     * un HashMap à chaque objet. Le résultat est identique (voir Stats.Accumulator).
+     */
+    private Stats.Accumulator addStuffStats(Stats.Accumulator acc) {
         ArrayList<Integer> itemSetApplied = new ArrayList<>();
         synchronized(objects) {
             for (GameObject gameObject : new ArrayList<>(this.objects.values())) {
@@ -2281,23 +2288,23 @@ public class Player implements Scripted<SPlayer>, Actor {
                     if (position >= 35 && position <= 48)
                         continue;
 
-                    stats = Stats.cumulStat(stats, gameObject.getStats());
+                    acc.add(gameObject.getStats());
                     int id = gameObject.getTemplate().getPanoId();
 
                     if (id > 0 && !itemSetApplied.contains(id)) {
                         itemSetApplied.add(id);
                         ObjectSet objectSet = World.world.getItemSet(id);
                         if (objectSet != null)
-                            stats = Stats.cumulStat(stats, objectSet.getBonusStatByItemNumb(this.getNumbEquipedItemOfPanoplie(id)));
+                            acc.add(objectSet.getBonusStatByItemNumb(this.getNumbEquipedItemOfPanoplie(id)));
                     }
                 }
             }
         }
 
         if (this._mount != null && this._onMount)
-            stats = Stats.cumulStat(stats, this._mount.getStats());
+            acc.add(this._mount.getStats());
 
-        return stats;
+        return acc;
     }
 
     public Stats getBuffsStats() {
@@ -2330,10 +2337,11 @@ public class Player implements Scripted<SPlayer>, Actor {
             double coef = maxPdv / fact;
 
             coef += getStuffStats().getEffect(Constant.STATS_ADD_INIT);
-            coef += getTotalStats(false).getEffect(Constant.STATS_ADD_AGIL);
-            coef += getTotalStats(false).getEffect(Constant.STATS_ADD_CHAN);
-            coef += getTotalStats(false).getEffect(Constant.STATS_ADD_INTE);
-            coef += getTotalStats(false).getEffect(Constant.STATS_ADD_FORC);
+            Stats total = getTotalStats(false); // audit 3 (E3) : calculé une fois au lieu de 4
+            coef += total.getEffect(Constant.STATS_ADD_AGIL);
+            coef += total.getEffect(Constant.STATS_ADD_CHAN);
+            coef += total.getEffect(Constant.STATS_ADD_INTE);
+            coef += total.getEffect(Constant.STATS_ADD_FORC);
 
             int init = 1;
             if (maxPdv != 0)
@@ -2347,17 +2355,18 @@ public class Player implements Scripted<SPlayer>, Actor {
     }
 
     public Stats getTotalStats(boolean lessBuff) {
-        Stats total = new Stats(false, null);
         if (!useStats) {
-            total = Stats.cumulStat(total, this.getStats());
-            total = Stats.cumulStat(total, this.getStuffStats());
-            total = Stats.cumulStat(total, this.getDonsStats());
+            // Audit 3 (E3) : même chaîne de cumulStat qu'avant, calculée en un seul passage (résultat identique).
+            Stats.Accumulator acc = new Stats.Accumulator();
+            acc.add(this.getStats());
+            addStuffStats(acc); // = getStuffStats() (useStats est faux ici)
+            acc.add(this.getDonsStats());
             if (fight != null && !lessBuff)
-                total = Stats.cumulStat(total, this.getBuffsStats());
+                acc.add(this.getBuffsStats());
+            return acc.toStats();
         } else {
             return newStatsMorph();
         }
-        return total;
     }
 
     public Stats getDonsStats() {
